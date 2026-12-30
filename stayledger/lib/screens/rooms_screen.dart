@@ -1508,10 +1508,12 @@ class _RoomsScreenState extends State<RoomsScreen>
       isScrollControlled: true,
       showDragHandle: true,
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setS) => Padding(
-          padding: EdgeInsets.fromLTRB(
-              16, 0, 16, MediaQuery.of(ctx).viewInsets.bottom + 18),
-          child: SingleChildScrollView(
+        builder: (ctx, setS) => SafeArea(
+          top: false,
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(
+                16, 0, 16, MediaQuery.viewInsetsOf(ctx).bottom + 18),
+            child: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1696,6 +1698,7 @@ class _RoomsScreenState extends State<RoomsScreen>
                 ),
               ],
             ),
+            ),
           ),
         ),
       ),
@@ -1757,10 +1760,12 @@ void showPropertyEditorSheet(BuildContext context, AppStore store,
     isScrollControlled: true,
     showDragHandle: true,
     builder: (ctx) => StatefulBuilder(
-      builder: (ctx, setS) => Padding(
-        padding: EdgeInsets.fromLTRB(
-            16, 0, 16, MediaQuery.of(ctx).viewInsets.bottom + 18),
-        child: SingleChildScrollView(
+      builder: (ctx, setS) => SafeArea(
+        top: false,
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(
+              16, 0, 16, MediaQuery.viewInsetsOf(ctx).bottom + 18),
+          child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -2055,6 +2060,7 @@ void showPropertyEditorSheet(BuildContext context, AppStore store,
                 ),
               ),
             ],
+          ),
           ),
         ),
       ),

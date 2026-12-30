@@ -433,10 +433,12 @@ void showTenantOnboardingSheet(
             firstDueDateAfterMoveIn(previewJoin, previewDueDay);
         final roomCount = store.tenantsInRoom(selectedRoom.id).length;
 
-        return Padding(
-          padding: EdgeInsets.fromLTRB(
-              16, 0, 16, MediaQuery.of(ctx).viewInsets.bottom + 18),
-          child: SingleChildScrollView(
+        return SafeArea(
+          top: false,
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(
+                16, 0, 16, MediaQuery.viewInsetsOf(ctx).bottom + 18),
+            child: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -796,6 +798,7 @@ void showTenantOnboardingSheet(
                   ),
                 ),
               ],
+            ),
             ),
           ),
         );

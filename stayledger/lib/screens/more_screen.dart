@@ -58,27 +58,31 @@ class MoreScreen extends StatelessWidget {
         showModalBottomSheet(
           context: context,
           showDragHandle: true,
-          builder: (ctx) => ListView(
-            shrinkWrap: true,
-            children: [
-              const Padding(
-                padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
-                child: Text('Open Offline Tenant View As:',
-                    style:
-                        TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
-              ),
-              for (final t in active)
-                ListTile(
-                  leading: const Icon(Icons.person_outline),
-                  title: Text(t.fullName),
-                  subtitle: Text(
-                      '${store.propertyName(t.propertyId)} • ${store.roomLabel(t.roomId)}'),
-                  onTap: () {
-                    Navigator.pop(ctx);
-                    store.enterTenantMode(t.id);
-                  },
+          builder: (ctx) => SafeArea(
+            top: false,
+            child: ListView(
+              shrinkWrap: true,
+              padding: const EdgeInsets.only(bottom: 12),
+              children: [
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
+                  child: Text('Open Offline Tenant View As:',
+                      style:
+                          TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
                 ),
-            ],
+                for (final t in active)
+                  ListTile(
+                    leading: const Icon(Icons.person_outline),
+                    title: Text(t.fullName),
+                    subtitle: Text(
+                        '${store.propertyName(t.propertyId)} • ${store.roomLabel(t.roomId)}'),
+                    onTap: () {
+                      Navigator.pop(ctx);
+                      store.enterTenantMode(t.id);
+                    },
+                  ),
+              ],
+            ),
           ),
         );
       }),
