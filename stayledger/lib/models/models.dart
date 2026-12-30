@@ -36,10 +36,19 @@ class FloorConfig {
   }
 }
 
+const List<String> kPropertyTypes = [
+  'PG',
+  'Hostel',
+  'Co-Living',
+  'Flat',
+  'Studio',
+  'Building',
+];
+
 class Property {
   String id;
   String name;
-  String type; // PG, Hostel, Co-Living, Flat, Studio
+  String type; // PG, Hostel, Co-Living, Flat, Studio, Building
   String genderType; // Boys, Girls, Co-ed
   String address;
   String ownerName;
@@ -1383,6 +1392,14 @@ class AppData {
   int receiptSeq;
   String currencySymbol;
   bool darkMode;
+  bool autoCloudBackupEnabled;
+  bool cloudBackupIncludeAttachments;
+  String cloudBackupUri;
+  String cloudBackupFileName;
+  String lastCloudBackupAt;
+  String lastCloudBackupStatus; // never, synced, pending, offline, error, disabled
+  String lastCloudBackupMessage;
+  int lastCloudBackupBytes;
   List<Property> properties;
   List<Room> rooms;
   List<Bed> beds;
@@ -1410,6 +1427,14 @@ class AppData {
     this.receiptSeq = 1,
     this.currencySymbol = '₹',
     this.darkMode = false,
+    this.autoCloudBackupEnabled = false,
+    this.cloudBackupIncludeAttachments = false,
+    this.cloudBackupUri = '',
+    this.cloudBackupFileName = '',
+    this.lastCloudBackupAt = '',
+    this.lastCloudBackupStatus = 'never',
+    this.lastCloudBackupMessage = '',
+    this.lastCloudBackupBytes = 0,
     List<Property>? properties,
     List<Room>? rooms,
     List<Bed>? beds,
@@ -1458,6 +1483,14 @@ class AppData {
         'receiptSeq': receiptSeq,
         'currencySymbol': currencySymbol,
         'darkMode': darkMode,
+        'autoCloudBackupEnabled': autoCloudBackupEnabled,
+        'cloudBackupIncludeAttachments': cloudBackupIncludeAttachments,
+        'cloudBackupUri': cloudBackupUri,
+        'cloudBackupFileName': cloudBackupFileName,
+        'lastCloudBackupAt': lastCloudBackupAt,
+        'lastCloudBackupStatus': lastCloudBackupStatus,
+        'lastCloudBackupMessage': lastCloudBackupMessage,
+        'lastCloudBackupBytes': lastCloudBackupBytes,
         'properties': properties.map((e) => e.toJson()).toList(),
         'rooms': rooms.map((e) => e.toJson()).toList(),
         'beds': beds.map((e) => e.toJson()).toList(),
@@ -1488,6 +1521,16 @@ class AppData {
         receiptSeq: (j['receiptSeq'] ?? 1) as int,
         currencySymbol: (j['currencySymbol'] ?? '₹') as String,
         darkMode: (j['darkMode'] ?? false) as bool,
+        autoCloudBackupEnabled: (j['autoCloudBackupEnabled'] ?? false) as bool,
+        cloudBackupIncludeAttachments:
+            (j['cloudBackupIncludeAttachments'] ?? false) as bool,
+        cloudBackupUri: (j['cloudBackupUri'] ?? '') as String,
+        cloudBackupFileName: (j['cloudBackupFileName'] ?? '') as String,
+        lastCloudBackupAt: (j['lastCloudBackupAt'] ?? '') as String,
+        lastCloudBackupStatus: (j['lastCloudBackupStatus'] ?? 'never') as String,
+        lastCloudBackupMessage: (j['lastCloudBackupMessage'] ?? '') as String,
+        lastCloudBackupBytes:
+            ((j['lastCloudBackupBytes'] ?? 0) as num).toInt(),
         properties: _list(j['properties'], Property.fromJson),
         rooms: _list(j['rooms'], Room.fromJson),
         beds: _list(j['beds'], Bed.fromJson),

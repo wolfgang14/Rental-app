@@ -122,7 +122,7 @@ class DashboardScreen extends StatelessWidget {
                 SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    '100% Offline • Free & MIT Open Source • Zero Cloud Sync',
+                    'Local-First • Free & MIT Open Source • Optional Drive Backup',
                     style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w700,

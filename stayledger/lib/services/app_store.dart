@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -5,6 +6,7 @@ import 'package:flutter/foundation.dart';
 
 import '../models/models.dart';
 import '../widgets/common.dart';
+import 'cloud_backup_service.dart';
 import 'local_io.dart';
 import 'sample_data.dart';
 
@@ -16,7 +18,25 @@ class AppStore extends ChangeNotifier {
   int dbSizeBytes = 0;
   bool loaded = false;
 
-  AppStore({AppData? initialData}) : data = initialData ?? AppData();
+  final CloudBackupAdapter cloudBackupAdapter;
+  final Duration autoBackupDebounce;
+  bool isCloudSyncing = false;
+  bool _hasPendingCloudSync = false;
+  Timer? _autoBackupTimer;
+
+  AppStore({
+    AppData? initialData,
+    CloudBackupAdapter? cloudBackupAdapter,
+    this.autoBackupDebounce = const Duration(seconds: 2),
+  })  : data = initialData ?? AppData(),
+        cloudBackupAdapter =
+            cloudBackupAdapter ?? const PlatformCloudBackupAdapter();
+
+  @override
+  void dispose() {
+    _autoBackupTimer?.cancel();
+    super.dispose();
+  }
 
   Future<void> init({bool seedIfEmpty = true}) async {
     final dir = await LocalIo.getFilesDir();
@@ -83,9 +103,38 @@ class AppStore extends ChangeNotifier {
     }
   }
 
-  void _commit() {
+  void _commit({bool triggerCloudSync = true}) {
     notifyListeners();
     _persist();
+    if (triggerCloudSync) {
+      unawaited(cloudBackupAdapter.notifyOsBackupDataChanged());
+      if (data.autoCloudBackupEnabled) {
+        _scheduleAutoCloudBackup();
+      }
+    }
+  }
+
+  void _scheduleAutoCloudBackup() {
+    _autoBackupTimer?.cancel();
+    if (autoBackupDebounce == Duration.zero) {
+      unawaited(backupToCloudNow(interactiveIfUnlinked: false, isAuto: true));
+      return;
+    }
+    _autoBackupTimer = Timer(autoBackupDebounce, () {
+      if (data.autoCloudBackupEnabled) {
+        unawaited(backupToCloudNow(interactiveIfUnlinked: false, isAuto: true));
+      }
+    });
+  }
+
+  /// Flushes local writes and triggers an automatic cloud backup when the app pauses.
+  Future<void> onAppPaused() async {
+    await flush();
+    await cloudBackupAdapter.notifyOsBackupDataChanged();
+    if (data.autoCloudBackupEnabled && data.cloudBackupUri.isNotEmpty) {
+      _autoBackupTimer?.cancel();
+      await backupToCloudNow(interactiveIfUnlinked: false, isAuto: true);
+    }
   }
 
   // ---------- Filtering helpers ----------
@@ -1022,8 +1071,8 @@ class AppStore extends ChangeNotifier {
     if (p.notes.isNotEmpty) buf.writeln('Notes      : ${p.notes}');
     buf
       ..writeln('----------------------------------------')
-      ..writeln('Generated locally by StayLedger (Offline)')
-      ..writeln('No cloud storage • Verified local record');
+      ..writeln('Generated locally by StayLedger')
+      ..writeln('Local-first record • Open Source (MIT)');
     return buf.toString();
   }
 
@@ -1487,29 +1536,274 @@ Prepared offline with StayLedger (Open Source)
 
   // ---------- Backup / Restore / Demo / Reset ----------
   Future<void> loadDemoData() async {
-    data = buildSampleData();
+    final prevUri = data.cloudBackupUri;
+    final prevName = data.cloudBackupFileName;
+    final prevAuto = data.autoCloudBackupEnabled;
+    final prevIncludeAtt = data.cloudBackupIncludeAttachments;
+    final prevLastAt = data.lastCloudBackupAt;
+    final prevLastStatus = data.lastCloudBackupStatus;
+    final prevLastMsg = data.lastCloudBackupMessage;
+    final prevLastBytes = data.lastCloudBackupBytes;
+
+    data = buildSampleData()
+      ..cloudBackupUri = prevUri
+      ..cloudBackupFileName = prevName
+      ..autoCloudBackupEnabled = prevAuto
+      ..cloudBackupIncludeAttachments = prevIncludeAtt
+      ..lastCloudBackupAt = prevLastAt
+      ..lastCloudBackupStatus = prevLastStatus
+      ..lastCloudBackupMessage = prevLastMsg
+      ..lastCloudBackupBytes = prevLastBytes;
     selectedPropertyId = null;
     tenantModeTenantId = null;
     _commit();
   }
 
   Future<void> clearAllData() async {
-    data = AppData();
+    final prevUri = data.cloudBackupUri;
+    final prevName = data.cloudBackupFileName;
+    final prevAuto = data.autoCloudBackupEnabled;
+    final prevIncludeAtt = data.cloudBackupIncludeAttachments;
+    final prevLastAt = data.lastCloudBackupAt;
+    final prevLastStatus = data.lastCloudBackupStatus;
+    final prevLastMsg = data.lastCloudBackupMessage;
+    final prevLastBytes = data.lastCloudBackupBytes;
+
+    data = AppData()
+      ..cloudBackupUri = prevUri
+      ..cloudBackupFileName = prevName
+      ..autoCloudBackupEnabled = prevAuto
+      ..cloudBackupIncludeAttachments = prevIncludeAtt
+      ..lastCloudBackupAt = prevLastAt
+      ..lastCloudBackupStatus = prevLastStatus
+      ..lastCloudBackupMessage = prevLastMsg
+      ..lastCloudBackupBytes = prevLastBytes;
     selectedPropertyId = null;
     tenantModeTenantId = null;
     _commit();
   }
 
-  bool importFromJsonString(String raw) {
+  bool importFromJsonString(String raw, {bool triggerCloudSync = true}) {
     try {
       final decoded = jsonDecode(raw) as Map<String, dynamic>;
-      data = AppData.fromJson(decoded);
+      final incoming = AppData.fromJson(decoded);
+      // Preserve this device's active Google Drive SAF link if already set.
+      if (data.cloudBackupUri.isNotEmpty) {
+        incoming.cloudBackupUri = data.cloudBackupUri;
+        incoming.cloudBackupFileName = data.cloudBackupFileName;
+        incoming.autoCloudBackupEnabled = data.autoCloudBackupEnabled;
+        incoming.cloudBackupIncludeAttachments =
+            data.cloudBackupIncludeAttachments;
+        incoming.lastCloudBackupAt = data.lastCloudBackupAt;
+        incoming.lastCloudBackupStatus = data.lastCloudBackupStatus;
+        incoming.lastCloudBackupMessage = data.lastCloudBackupMessage;
+        incoming.lastCloudBackupBytes = data.lastCloudBackupBytes;
+      }
+      data = incoming;
       selectedPropertyId = null;
-      _commit();
+      _commit(triggerCloudSync: triggerCloudSync);
       return true;
     } catch (_) {
       return false;
     }
+  }
+
+  void _saveCloudMeta() {
+    notifyListeners();
+    _persist();
+  }
+
+  /// Enables or disables automatic Google Drive backup sync.
+  void setAutoCloudBackup(bool enabled) {
+    data.autoCloudBackupEnabled = enabled;
+    if (!enabled) {
+      _autoBackupTimer?.cancel();
+      _hasPendingCloudSync = false;
+      data.lastCloudBackupStatus = 'disabled';
+      data.lastCloudBackupMessage = 'Automatic backup paused';
+    } else if (data.cloudBackupUri.isEmpty) {
+      data.lastCloudBackupStatus = 'pending';
+      data.lastCloudBackupMessage = 'Link a Google Drive file to start syncing';
+    } else if (data.lastCloudBackupStatus == 'disabled' ||
+        data.lastCloudBackupStatus == 'never') {
+      data.lastCloudBackupStatus = 'pending';
+      data.lastCloudBackupMessage = 'Waiting to sync';
+    }
+    _saveCloudMeta();
+    if (enabled && data.cloudBackupUri.isNotEmpty) {
+      _scheduleAutoCloudBackup();
+    }
+  }
+
+  void setCloudBackupIncludeAttachments(bool include) {
+    data.cloudBackupIncludeAttachments = include;
+    _saveCloudMeta();
+  }
+
+  /// Prompts the user to create/select a Google Drive backup file via SAF.
+  Future<CloudTarget?> linkCloudBackupTarget({bool? includeAttachments}) async {
+    final useZip = includeAttachments ?? data.cloudBackupIncludeAttachments;
+    final target = await cloudBackupAdapter.pickBackupTarget(
+      fileName: useZip ? 'stayledger_backup.zip' : 'stayledger_db.json',
+      mimeType: useZip ? 'application/zip' : 'application/json',
+    );
+    if (target == null) return null;
+    data.cloudBackupUri = target.uri;
+    data.cloudBackupFileName = target.name;
+    if (includeAttachments != null) {
+      data.cloudBackupIncludeAttachments = includeAttachments;
+    }
+    if (data.lastCloudBackupStatus == 'never' ||
+        data.lastCloudBackupStatus == 'disabled') {
+      data.lastCloudBackupStatus = 'pending';
+      data.lastCloudBackupMessage = 'Linked to ${target.name}';
+    }
+    _saveCloudMeta();
+    return target;
+  }
+
+  Future<void> unlinkCloudBackupTarget() async {
+    _autoBackupTimer?.cancel();
+    _hasPendingCloudSync = false;
+    final oldUri = data.cloudBackupUri;
+    if (oldUri.isNotEmpty) {
+      await cloudBackupAdapter.releaseUri(oldUri);
+    }
+    data.cloudBackupUri = '';
+    data.cloudBackupFileName = '';
+    data.autoCloudBackupEnabled = false;
+    data.lastCloudBackupStatus = 'never';
+    data.lastCloudBackupMessage = 'Google Drive backup unlinked';
+    _saveCloudMeta();
+  }
+
+  /// Syncs stayledger_db.json (and attachments ZIP if enabled) to Google Drive.
+  Future<CloudBackupResult> backupToCloudNow({
+    bool interactiveIfUnlinked = true,
+    bool isAuto = false,
+  }) async {
+    if (isCloudSyncing) {
+      _hasPendingCloudSync = true;
+      return const CloudBackupResult(
+        ok: false,
+        error: 'Cloud backup already in progress',
+      );
+    }
+
+    if (data.cloudBackupUri.isEmpty) {
+      if (!interactiveIfUnlinked) {
+        data.lastCloudBackupStatus = 'pending';
+        data.lastCloudBackupMessage = 'Link a Google Drive file to sync';
+        _saveCloudMeta();
+        return const CloudBackupResult(
+          ok: false,
+          error: 'No Google Drive backup file linked',
+        );
+      }
+      final target = await linkCloudBackupTarget(
+        includeAttachments: data.cloudBackupIncludeAttachments,
+      );
+      if (target == null) {
+        return const CloudBackupResult(
+          ok: false,
+          cancelled: true,
+          error: 'Backup cancelled',
+        );
+      }
+    }
+
+    await cloudBackupAdapter.notifyOsBackupDataChanged();
+
+    final online = await cloudBackupAdapter.isOnline();
+    if (!online) {
+      data.lastCloudBackupStatus = 'offline';
+      data.lastCloudBackupMessage = 'Offline — will sync when connected';
+      _hasPendingCloudSync = true;
+      _saveCloudMeta();
+      return const CloudBackupResult(
+        ok: false,
+        error: 'No internet connection. Local data is safe.',
+      );
+    }
+
+    isCloudSyncing = true;
+    notifyListeners();
+
+    CloudBackupResult result;
+    try {
+      result = await cloudBackupAdapter.writeBackup(
+        uri: data.cloudBackupUri,
+        jsonContent: data.toPrettyJson(),
+        includeAttachments: data.cloudBackupIncludeAttachments,
+      );
+    } catch (e) {
+      result = CloudBackupResult(ok: false, error: e.toString());
+    }
+
+    if (result.ok) {
+      data.lastCloudBackupAt = DateTime.now().toIso8601String();
+      data.lastCloudBackupStatus = 'synced';
+      data.lastCloudBackupBytes = result.bytes;
+      if (result.name.isNotEmpty) {
+        data.cloudBackupFileName = result.name;
+      }
+      data.lastCloudBackupMessage = result.isZip
+          ? 'Synced DB + ${result.attachmentsCount} attachment(s)'
+          : 'Synced ${data.cloudBackupFileName.isEmpty ? "stayledger_db.json" : data.cloudBackupFileName}';
+      _hasPendingCloudSync = false;
+    } else {
+      data.lastCloudBackupStatus = 'error';
+      data.lastCloudBackupMessage =
+          result.error ?? (isAuto ? 'Auto backup failed' : 'Backup failed');
+    }
+
+    isCloudSyncing = false;
+    notifyListeners();
+    await _persist();
+
+    if (_hasPendingCloudSync && result.ok && data.autoCloudBackupEnabled) {
+      _hasPendingCloudSync = false;
+      _scheduleAutoCloudBackup();
+    }
+    return result;
+  }
+
+  /// Restores database (and attachments if ZIP) from Google Drive.
+  Future<CloudRestoreResult> restoreFromCloud({bool pickFile = true}) async {
+    CloudRestoreResult? picked;
+    if (pickFile || data.cloudBackupUri.isEmpty) {
+      picked = await cloudBackupAdapter.pickAndReadRestoreSource();
+      if (picked == null) {
+        return const CloudRestoreResult(
+          ok: false,
+          cancelled: true,
+          error: 'Restore cancelled',
+        );
+      }
+    } else {
+      picked = await cloudBackupAdapter.readBackup(data.cloudBackupUri);
+    }
+
+    if (!picked.ok || picked.content == null || picked.content!.isEmpty) {
+      return CloudRestoreResult(
+        ok: false,
+        error: picked.error ?? 'Could not read backup file',
+      );
+    }
+
+    final ok = importFromJsonString(picked.content!, triggerCloudSync: false);
+    if (!ok) {
+      return const CloudRestoreResult(
+        ok: false,
+        error: 'Invalid StayLedger backup JSON file',
+      );
+    }
+
+    data.lastCloudBackupMessage = picked.isZip
+        ? 'Restored DB + ${picked.restoredAttachments} attachment(s)'
+        : 'Restored from ${picked.name.isEmpty ? "Google Drive" : picked.name}';
+    _saveCloudMeta();
+    return picked;
   }
 
   // ---------- CSV Report Builders (20+ reports) ----------

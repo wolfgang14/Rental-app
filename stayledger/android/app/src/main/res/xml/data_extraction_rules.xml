@@ -1,17 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <data-extraction-rules>
     <cloud-backup>
-        <exclude domain="root" path="." />
-        <exclude domain="file" path="." />
-        <exclude domain="database" path="." />
-        <exclude domain="sharedpref" path="." />
-        <exclude domain="external" path="." />
+        <include domain="file" path="stayledger_db.json" />
+        <include domain="file" path="attachments" />
+        <exclude domain="file" path="stayledger_db.json.tmp" />
     </cloud-backup>
     <device-transfer>
-        <exclude domain="root" path="." />
-        <exclude domain="file" path="." />
-        <exclude domain="database" path="." />
-        <exclude domain="sharedpref" path="." />
-        <exclude domain="external" path="." />
+        <include domain="file" path="stayledger_db.json" />
+        <include domain="file" path="attachments" />
+        <exclude domain="file" path="stayledger_db.json.tmp" />
     </device-transfer>
 </data-extraction-rules>

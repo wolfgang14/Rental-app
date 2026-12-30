@@ -1,17 +1,16 @@
 # StayLedger
 
-**100% Free, Open Source (MIT), Offline-First PG, Hostel & Rental Management App for Android.**
+**100% Free, Open Source (MIT), Local-First PG, Hostel & Rental Management App for Android — with optional Google Drive Backup.**
 
-StayLedger is a clean-room, open-source reimplementation of the common operational workflows found in modern PG/hostel management apps—built strictly **without** subscriptions, paywalls, ads, cloud servers, analytics, telemetry, or internet access.
+StayLedger is a clean-room, open-source reimplementation of the common operational workflows found in modern PG/hostel management apps—built strictly **without** subscriptions, paywalls, ads, analytics, or telemetry.
 
 ---
 
-## Privacy & Offline Guarantees
+## Privacy & Data Guarantees
 
-- **Zero Network Permissions**: `android/app/src/main/AndroidManifest.xml` explicitly removes `INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`, `CHANGE_NETWORK_STATE`, and `CHANGE_WIFI_STATE` with `tools:node="remove"`.
-- **Zero Cloud Backup**: `android:allowBackup="false"`, `android:fullBackupContent="false"`, and `android:dataExtractionRules` exclude all app files from Google Drive cloud sync and device transfers.
-- **Zero Third-Party Plugins / Trackers**: Only the Flutter SDK + `material_ui` are used—no Firebase, no analytics, no billing SDK, no ad networks, no HTTP clients.
-- **Atomic On-Device Storage**: All records persist in app-private `stayledger_db.json` (atomic `.tmp` swap + rolling `.bak` backup).
+- **Local-First Architecture**: All core PG operations run offline from app-private `stayledger_db.json` (atomic `.tmp` swap + rolling `.bak` backup).
+- **Optional Google Drive Backup**: `android:allowBackup="true"` with `data_extraction_rules.xml` and `backup_rules.xml` enables Android OS Auto Backup for `stayledger_db.json` and `attachments/` (excluding `.tmp` files). You can also enable in-app **Automatic Google Drive Backup** or manually backup/restore via Android Storage Access Framework (`INTERNET` and `ACCESS_NETWORK_STATE` permissions are enabled solely for cloud backup).
+- **Zero Third-Party Trackers**: No Firebase, no analytics, no billing SDK, and no ad networks.
 - **Live Permission Audit**: Open **More → Settings & Privacy Audit** inside the app to inspect `PackageManager` requested permissions at runtime.
 
 ---

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../services/app_store.dart';
 import '../services/local_io.dart';
+import '../widgets/cloud_backup_card.dart';
 import '../widgets/common.dart';
 
 class ReportsScreen extends StatelessWidget {
@@ -52,11 +53,15 @@ class ReportsScreen extends StatelessWidget {
         final totalExp = expByCat.values.fold(0.0, (a, b) => a + b);
 
         return Scaffold(
-          appBar: AppBar(title: const Text('Reports & Local Backups')),
+          appBar: AppBar(title: const Text('Reports & Backups')),
           body: ListView(
             padding: const EdgeInsets.fromLTRB(14, 10, 14, 28),
             children: [
-              // Backup / Restore Card
+              // Google Drive Automatic Backup & Sync Card
+              CloudBackupCard(store: store),
+              const SizedBox(height: 10),
+
+              // Local Backup / Restore Card
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(14),
@@ -67,14 +72,14 @@ class ReportsScreen extends StatelessWidget {
                         children: [
                           Icon(Icons.save_outlined, color: AppTheme.primary),
                           SizedBox(width: 8),
-                          Text('Full Offline JSON Backup & Restore',
+                          Text('Manual Local JSON Backup & Restore',
                               style: TextStyle(
                                   fontSize: 15, fontWeight: FontWeight.w800)),
                         ],
                       ),
                       const SizedBox(height: 4),
                       const Text(
-                        'Save or restore your entire database locally via Android file picker. Zero cloud upload.',
+                        'Save or restore stayledger_db.json directly on this device via the Android file picker.',
                         style: TextStyle(fontSize: 12, color: AppTheme.slate),
                       ),
                       const SizedBox(height: 10),

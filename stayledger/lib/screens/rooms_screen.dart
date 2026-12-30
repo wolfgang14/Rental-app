@@ -1795,7 +1795,10 @@ void showPropertyEditorSheet(BuildContext context, AppStore store,
                     child: DropdownButtonFormField<String>(
                       initialValue: type,
                       decoration: const InputDecoration(labelText: 'Type'),
-                      items: const ['PG', 'Hostel', 'Co-Living', 'Flat', 'Studio']
+                      items: [
+                        ...kPropertyTypes,
+                        if (!kPropertyTypes.contains(type)) type,
+                      ]
                           .map((e) =>
                               DropdownMenuItem(value: e, child: Text(e)))
                           .toList(),

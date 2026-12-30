@@ -44,7 +44,7 @@ class MoreScreen extends StatelessWidget {
           'Team, attendance, payroll, tasks', AppTheme.primary,
           () => push(StaffScreen(store: store))),
       _MoreItem(Icons.bar_chart_outlined, 'Reports & Backups',
-          '22 CSV exports & JSON backup', AppTheme.secondary,
+          '22 CSV exports & Drive/local backup', AppTheme.secondary,
           () => push(ReportsScreen(store: store))),
       _MoreItem(Icons.smartphone_outlined, 'Tenant Self-View',
           'Offline tenant app mode', AppTheme.reserved, () {
@@ -83,7 +83,7 @@ class MoreScreen extends StatelessWidget {
         );
       }),
       _MoreItem(Icons.verified_user_outlined, 'Settings & Privacy Audit',
-          'Zero network proof & MIT license', AppTheme.success,
+          'Cloud backup, privacy & MIT license', AppTheme.success,
           () => push(SettingsPrivacyScreen(store: store))),
     ];
 

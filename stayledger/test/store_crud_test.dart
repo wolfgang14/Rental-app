@@ -5,9 +5,82 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:stayledger/main.dart';
 import 'package:stayledger/models/models.dart';
+import 'package:stayledger/screens/reports_screen.dart';
+import 'package:stayledger/screens/rooms_screen.dart';
 import 'package:stayledger/services/app_store.dart';
+import 'package:stayledger/services/cloud_backup_service.dart';
 import 'package:stayledger/services/sample_data.dart';
 import 'package:stayledger/widgets/common.dart';
+
+class FakeCloudBackupAdapter implements CloudBackupAdapter {
+  bool online = true;
+  int osNotifyCount = 0;
+  int writeCount = 0;
+  int releaseCount = 0;
+  String? lastWrittenUri;
+  String? lastWrittenJson;
+  bool? lastWrittenIncludeAttachments;
+  CloudTarget? nextTarget = const CloudTarget(
+    uri: 'content://com.google.android.apps.docs.storage/stayledger_db.json',
+    name: 'stayledger_db.json',
+  );
+  CloudBackupResult? nextWriteResult;
+  CloudRestoreResult? nextRestoreResult;
+
+  @override
+  Future<bool> isOnline() async => online;
+
+  @override
+  Future<bool> notifyOsBackupDataChanged() async {
+    osNotifyCount++;
+    return true;
+  }
+
+  @override
+  Future<CloudTarget?> pickBackupTarget({
+    required String fileName,
+    required String mimeType,
+  }) async =>
+      nextTarget;
+
+  @override
+  Future<CloudBackupResult> writeBackup({
+    required String uri,
+    required String jsonContent,
+    required bool includeAttachments,
+  }) async {
+    writeCount++;
+    lastWrittenUri = uri;
+    lastWrittenJson = jsonContent;
+    lastWrittenIncludeAttachments = includeAttachments;
+    return nextWriteResult ??
+        CloudBackupResult(
+          ok: true,
+          bytes: jsonContent.length,
+          attachmentsCount: includeAttachments ? 2 : 0,
+          name: includeAttachments ? 'stayledger_backup.zip' : 'stayledger_db.json',
+          isZip: includeAttachments,
+        );
+  }
+
+  @override
+  Future<CloudRestoreResult?> pickAndReadRestoreSource() async =>
+      nextRestoreResult;
+
+  @override
+  Future<CloudRestoreResult> readBackup(String uri) async =>
+      nextRestoreResult ??
+      const CloudRestoreResult(ok: false, error: 'Nothing to restore');
+
+  @override
+  Future<bool> releaseUri(String uri) async {
+    releaseCount++;
+    return true;
+  }
+
+  @override
+  Future<bool> hasPersistedPermission(String uri) async => true;
+}
 
 void main() {
   test('newId produces unique IDs even in tight loops', () {
@@ -276,6 +349,12 @@ void main() {
     await tester.tap(find.text('Settings & Privacy Audit'));
     await tester.pumpAndSettle();
 
+    expect(find.text('Google Drive Backup & Sync'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Dark Mode'),
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
     await tester.tap(find.text('Dark Mode'));
     await tester.pumpAndSettle();
     expect(store.data.darkMode, isTrue);
@@ -468,5 +547,151 @@ void main() {
     expect(store.data.rooms.length, 4);
     expect(store.data.beds.length, 8);
     expect(find.text('Rm 101'), findsOneWidget);
+  });
+
+  test('Property types include Building alongside existing options and round-trip JSON',
+      () {
+    expect(kPropertyTypes, containsAll(['PG', 'Hostel', 'Co-Living', 'Flat', 'Studio', 'Building']));
+
+    final prop = Property(
+      id: 'p_bldg',
+      name: 'Sunrise Towers',
+      type: 'Building',
+    );
+    final store = AppStore(initialData: AppData(properties: [prop]))
+      ..loaded = true;
+
+    final restored = AppStore();
+    expect(restored.importFromJsonString(store.data.toPrettyJson()), isTrue);
+    expect(restored.data.properties.single.type, 'Building');
+  });
+
+  testWidgets('Property editor dropdown lists Building option',
+      (WidgetTester tester) async {
+    final store = AppStore(initialData: AppData())..loaded = true;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Builder(
+            builder: (context) => ElevatedButton(
+              onPressed: () => showPropertyEditorSheet(context, store),
+              child: const Text('Open Editor'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Open Editor'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('PG'));
+    await tester.pumpAndSettle();
+    expect(find.text('Building'), findsOneWidget);
+    await tester.tap(find.text('Building').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Building'), findsOneWidget);
+  });
+
+  test('Google Drive backup settings, auto-sync, app-pause trigger, offline state, and restore',
+      () async {
+    final adapter = FakeCloudBackupAdapter();
+    final store = AppStore(
+      initialData: buildSampleData(),
+      cloudBackupAdapter: adapter,
+      autoBackupDebounce: Duration.zero,
+    )..loaded = true;
+    addTearDown(store.dispose);
+
+    // Initially disabled and not linked
+    expect(store.data.autoCloudBackupEnabled, isFalse);
+    expect(store.data.lastCloudBackupStatus, 'never');
+
+    // Manual backup links target and syncs
+    final manualRes = await store.backupToCloudNow(interactiveIfUnlinked: true);
+    expect(manualRes.ok, isTrue);
+    expect(adapter.writeCount, 1);
+    expect(store.data.cloudBackupUri, isNotEmpty);
+    expect(store.data.lastCloudBackupStatus, 'synced');
+    expect(store.data.lastCloudBackupAt, isNotEmpty);
+    expect(store.data.lastCloudBackupBytes, greaterThan(0));
+
+    // Enabling auto backup triggers sync on subsequent data change
+    store.setAutoCloudBackup(true);
+    await Future<void>.delayed(Duration.zero);
+    final countAfterEnable = adapter.writeCount;
+    expect(countAfterEnable, greaterThanOrEqualTo(2));
+
+    store.saveProperty(Property(id: 'p_auto', name: 'Auto Sync Building', type: 'Building'));
+    await Future<void>.delayed(Duration.zero);
+    expect(adapter.writeCount, greaterThan(countAfterEnable));
+    expect(adapter.lastWrittenJson, contains('Auto Sync Building'));
+
+    // App pause flushes and triggers cloud backup
+    final beforePause = adapter.writeCount;
+    await store.onAppPaused();
+    expect(adapter.writeCount, beforePause + 1);
+    expect(adapter.osNotifyCount, greaterThan(0));
+
+    // Offline state records offline status gracefully without losing local data
+    adapter.online = false;
+    final offlineRes = await store.backupToCloudNow(interactiveIfUnlinked: false);
+    expect(offlineRes.ok, isFalse);
+    expect(store.data.lastCloudBackupStatus, 'offline');
+    expect(store.propertyById('p_auto')?.type, 'Building');
+
+    // Restore from Google Drive ZIP does not trigger a re-upload loop and keeps device URI
+    adapter.online = true;
+    final incomingData = AppData(
+      properties: [Property(id: 'p_restored', name: 'Restored Tower', type: 'Building')],
+    );
+    adapter.nextRestoreResult = CloudRestoreResult(
+      ok: true,
+      content: incomingData.toPrettyJson(),
+      uri: 'content://remote/stayledger_backup.zip',
+      name: 'stayledger_backup.zip',
+      restoredAttachments: 3,
+      isZip: true,
+    );
+    final beforeRestoreWrites = adapter.writeCount;
+    final restoreRes = await store.restoreFromCloud(pickFile: true);
+    expect(restoreRes.ok, isTrue);
+    await Future<void>.delayed(Duration.zero);
+    expect(adapter.writeCount, beforeRestoreWrites);
+    expect(store.data.properties.single.name, 'Restored Tower');
+    expect(store.data.properties.single.type, 'Building');
+    expect(store.data.cloudBackupUri,
+        'content://com.google.android.apps.docs.storage/stayledger_db.json');
+    expect(store.data.lastCloudBackupMessage, contains('3 attachment(s)'));
+
+    // Unlink releases URI and turns off auto backup
+    await store.unlinkCloudBackupTarget();
+    expect(adapter.releaseCount, 1);
+    expect(store.data.cloudBackupUri, isEmpty);
+    expect(store.data.autoCloudBackupEnabled, isFalse);
+  });
+
+  testWidgets('Reports & Backups and Settings display Google Drive backup controls',
+      (WidgetTester tester) async {
+    final adapter = FakeCloudBackupAdapter();
+    final store = AppStore(
+      initialData: buildSampleData(),
+      cloudBackupAdapter: adapter,
+      autoBackupDebounce: Duration.zero,
+    )..loaded = true;
+    addTearDown(store.dispose);
+
+    await tester.pumpWidget(MaterialApp(home: ReportsScreen(store: store)));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Reports & Backups'), findsOneWidget);
+    expect(find.text('Google Drive Backup & Sync'), findsOneWidget);
+    expect(find.text('Automatic Google Drive Backup'), findsOneWidget);
+    expect(find.text('Backup Now to Google Drive'), findsOneWidget);
+    expect(find.text('Restore from Google Drive'), findsOneWidget);
+
+    await tester.tap(find.text('Automatic Google Drive Backup'));
+    await tester.pumpAndSettle();
+    expect(store.data.autoCloudBackupEnabled, isTrue);
+    expect(find.text('Synced'), findsOneWidget);
   });
 }

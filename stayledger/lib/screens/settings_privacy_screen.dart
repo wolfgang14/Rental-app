@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../services/app_store.dart';
 import '../services/local_io.dart';
+import '../widgets/cloud_backup_card.dart';
 import '../widgets/common.dart';
 import 'rooms_screen.dart';
 
@@ -36,21 +37,19 @@ class _SettingsPrivacyScreenState extends State<SettingsPrivacyScreen> {
         final perms = _permissions ?? const [];
         final hasInternet =
             perms.any((p) => p.toUpperCase().contains('INTERNET'));
+        final autoBackup = store.data.autoCloudBackupEnabled;
+        final isDark = Theme.of(context).brightness == Brightness.dark;
 
         return Scaffold(
           appBar: AppBar(title: const Text('Settings & Privacy Audit')),
           body: ListView(
             padding: const EdgeInsets.fromLTRB(14, 10, 14, 28),
             children: [
-              // Live Privacy & Offline Audit Card
+              // Live Privacy & Storage Audit Card
               Card(
-                color: hasInternet
-                    ? (Theme.of(context).brightness == Brightness.dark
-                        ? const Color(0xFF3F1D24)
-                        : const Color(0xFFFEF2F2))
-                    : (Theme.of(context).brightness == Brightness.dark
-                        ? const Color(0xFF0F2E22)
-                        : const Color(0xFFF0FDF4)),
+                color: isDark
+                    ? const Color(0xFF0F2E22)
+                    : const Color(0xFFF0FDF4),
                 child: Padding(
                   padding: const EdgeInsets.all(14),
                   child: Column(
@@ -60,33 +59,37 @@ class _SettingsPrivacyScreenState extends State<SettingsPrivacyScreen> {
                         children: [
                           Icon(
                             hasInternet
-                                ? Icons.warning_amber
+                                ? Icons.cloud_done_outlined
                                 : Icons.verified_user,
-                            color: hasInternet
-                                ? AppTheme.danger
-                                : AppTheme.success,
+                            color: AppTheme.success,
                           ),
                           const SizedBox(width: 8),
-                          Expanded(
+                          const Expanded(
                             child: Text(
-                              hasInternet
-                                  ? 'Network Permission Detected (Debug Build)'
-                                  : 'Verified Offline — Zero Network Access',
+                              'Local-First Storage • Optional Cloud Backup',
                               style: TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w800,
-                                color: hasInternet
-                                    ? AppTheme.danger
-                                    : AppTheme.success,
+                                color: AppTheme.success,
                               ),
                             ),
                           ),
                         ],
                       ),
                       const SizedBox(height: 10),
-                      _auditRow('INTERNET Permission',
-                          hasInternet ? 'Present (debug)' : 'NONE (Removed)'),
-                      _auditRow('Cloud Sync / Auto Backup', 'DISABLED'),
+                      _auditRow('Primary Storage', 'On-device (stayledger_db.json)'),
+                      _auditRow(
+                        'INTERNET Permission',
+                        hasInternet
+                            ? 'Enabled (Google Drive backup)'
+                            : 'Not requested',
+                      ),
+                      _auditRow(
+                        'Google Drive Sync',
+                        autoBackup
+                            ? 'Auto Backup Enabled'
+                            : 'Manual / Off (OS Auto Backup ready)',
+                      ),
                       _auditRow('Analytics / Telemetry SDKs', 'NONE'),
                       _auditRow('Ads / Tracking', 'NONE'),
                       _auditRow('Paid Features / Subscriptions', 'NONE (100% Free)'),
@@ -101,6 +104,9 @@ class _SettingsPrivacyScreenState extends State<SettingsPrivacyScreen> {
                   ),
                 ),
               ),
+
+              const SectionHeader(title: 'Cloud Backup'),
+              CloudBackupCard(store: store),
 
               const SectionHeader(title: 'Appearance'),
               Card(
@@ -185,7 +191,7 @@ class _SettingsPrivacyScreenState extends State<SettingsPrivacyScreen> {
                 ),
               ),
 
-              const SectionHeader(title: 'Data Management (Local Only)'),
+              const SectionHeader(title: 'Data Management'),
               Card(
                 child: Column(
                   children: [
@@ -244,9 +250,10 @@ class _SettingsPrivacyScreenState extends State<SettingsPrivacyScreen> {
                 child: Padding(
                   padding: const EdgeInsets.all(14),
                   child: Text(
-                    'StayLedger is an original, clean-room, open-source (MIT License) offline property & PG management app. '
-                    'It contains no proprietary code, no third-party tracking plugins, no cloud servers, and no paid tiers. '
-                    'All data stays on this device unless you explicitly export a local JSON/CSV file.',
+                    'StayLedger is an original, clean-room, open-source (MIT License) local-first property & PG management app. '
+                    'It contains no proprietary code, no third-party tracking plugins, no ads, and no paid tiers. '
+                    'All core data stays fast and accessible offline on this device, with optional Google Drive cloud backup '
+                    '(via in-app sync and Android Auto Backup) and manual local JSON/CSV export.',
                     style: TextStyle(
                         fontSize: 12.5,
                         color: Theme.of(context).colorScheme.onSurfaceVariant),
