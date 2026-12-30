@@ -15,10 +15,13 @@ class ComplaintsScreen extends StatefulWidget {
 class _ComplaintsScreenState extends State<ComplaintsScreen>
     with SingleTickerProviderStateMixin {
   late final TabController _tabs = TabController(length: 2, vsync: this);
+  String _statusFilter = 'all';
+  final _searchCtrl = TextEditingController();
 
   @override
   void dispose() {
     _tabs.dispose();
+    _searchCtrl.dispose();
     super.dispose();
   }
 
@@ -57,70 +60,142 @@ class _ComplaintsScreenState extends State<ComplaintsScreen>
   }
 
   Widget _ticketsTab(AppStore store) {
-    final list = store.visibleComplaints;
-    if (list.isEmpty) {
-      return const EmptyState(
-        icon: Icons.build_circle_outlined,
-        title: 'No complaints logged',
-        subtitle: 'Track maintenance tickets with activity logs & costs.',
-      );
-    }
-    return ListView.separated(
-      padding: const EdgeInsets.fromLTRB(14, 10, 14, 88),
-      itemCount: list.length,
-      separatorBuilder: (_, _) => const SizedBox(height: 8),
-      itemBuilder: (ctx, i) {
-        final c = list[i];
-        return Card(
-          child: InkWell(
-            borderRadius: BorderRadius.circular(14),
-            onTap: () => _showTicketSheet(context, store, c),
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(c.title,
-                            style: const TextStyle(
-                                fontSize: 14.5, fontWeight: FontWeight.w700)),
-                      ),
-                      StatusBadge(
-                        label: c.status.replaceAll('_', ' ').toUpperCase(),
-                        color: statusColor(c.status),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${store.propertyName(c.propertyId)} • ${store.roomLabel(c.roomId)} • ${c.category}'
-                    '${c.cost > 0 ? ' • Cost ${fmtMoney(c.cost)}' : ''}',
-                    style:
-                        const TextStyle(fontSize: 12, color: AppTheme.slate),
-                  ),
-                  const SizedBox(height: 4),
-                  Wrap(
-                    spacing: 6,
-                    children: [
-                      StatusBadge(
-                        label: 'Priority: ${c.priority}',
-                        color: statusColor(c.priority),
-                      ),
-                      if (c.assignedStaffId != null)
-                        StatusBadge(
-                          label: store.staffById(c.assignedStaffId)?.name ?? '',
-                          color: AppTheme.primary,
-                        ),
-                    ],
-                  ),
-                ],
+    final q = _searchCtrl.text.trim().toLowerCase();
+    final list = store.visibleComplaints.where((c) {
+      if (_statusFilter != 'all' && c.status != _statusFilter) return false;
+      if (q.isNotEmpty) {
+        final hay =
+            '${c.title} ${c.description} ${c.category} ${store.roomLabel(c.roomId)}'
+                .toLowerCase();
+        if (!hay.contains(q)) return false;
+      }
+      return true;
+    }).toList();
+    return Column(
+      children: [
+        Container(
+          color: Theme.of(context).colorScheme.surface,
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+          child: Column(
+            children: [
+              TextField(
+                controller: _searchCtrl,
+                onChanged: (_) => setState(() {}),
+                decoration: InputDecoration(
+                  hintText: 'Search tickets by title, category, or room...',
+                  prefixIcon: const Icon(Icons.search, size: 19),
+                  suffixIcon: q.isNotEmpty
+                      ? IconButton(
+                          icon: const Icon(Icons.close, size: 18),
+                          onPressed: () {
+                            _searchCtrl.clear();
+                            setState(() {});
+                          },
+                        )
+                      : null,
+                ),
               ),
-            ),
+              const SizedBox(height: 6),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    for (final s in [
+                      ('all', 'All'),
+                      ('open', 'Open'),
+                      ('in_progress', 'In Progress'),
+                      ('resolved', 'Resolved'),
+                      ('closed', 'Closed'),
+                    ])
+                      Padding(
+                        padding: const EdgeInsets.only(right: 6),
+                        child: ChoiceChip(
+                          label: Text(s.$2,
+                              style: const TextStyle(fontSize: 12)),
+                          selected: _statusFilter == s.$1,
+                          onSelected: (_) =>
+                              setState(() => _statusFilter = s.$1),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
           ),
-        );
-      },
+        ),
+        Expanded(
+          child: list.isEmpty
+              ? const EmptyState(
+                  icon: Icons.build_circle_outlined,
+                  title: 'No matching complaints',
+                  subtitle:
+                      'Track maintenance tickets with activity logs & costs.',
+                )
+              : ListView.separated(
+                  padding: const EdgeInsets.fromLTRB(14, 10, 14, 88),
+                  itemCount: list.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 8),
+                  itemBuilder: (ctx, i) {
+                    final c = list[i];
+                    return Card(
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(14),
+                        onTap: () => _showTicketSheet(context, store, c),
+                        child: Padding(
+                          padding: const EdgeInsets.all(12),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(c.title,
+                                        style: const TextStyle(
+                                            fontSize: 14.5,
+                                            fontWeight: FontWeight.w700)),
+                                  ),
+                                  StatusBadge(
+                                    label: c.status
+                                        .replaceAll('_', ' ')
+                                        .toUpperCase(),
+                                    color: statusColor(c.status),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                '${store.propertyName(c.propertyId)} • ${store.roomLabel(c.roomId)} • ${c.category}'
+                                '${c.cost > 0 ? ' • Cost ${fmtMoney(c.cost)}' : ''}',
+                                style: const TextStyle(
+                                    fontSize: 12, color: AppTheme.slate),
+                              ),
+                              const SizedBox(height: 4),
+                              Wrap(
+                                spacing: 6,
+                                children: [
+                                  StatusBadge(
+                                    label: 'Priority: ${c.priority}',
+                                    color: statusColor(c.priority),
+                                  ),
+                                  if (c.assignedStaffId != null)
+                                    StatusBadge(
+                                      label: store
+                                              .staffById(c.assignedStaffId)
+                                              ?.name ??
+                                          '',
+                                      color: AppTheme.primary,
+                                    ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+        ),
+      ],
     );
   }
 
@@ -200,7 +275,9 @@ class _ComplaintsScreenState extends State<ComplaintsScreen>
                                     value: e.value /
                                         (all.isEmpty ? 1 : all.length),
                                     minHeight: 8,
-                                    backgroundColor: const Color(0xFFE2E8F0),
+                                    backgroundColor: Theme.of(context)
+                                        .colorScheme
+                                        .surfaceContainerHighest,
                                   ),
                                 ),
                               ),
@@ -297,22 +374,48 @@ class _ComplaintsScreenState extends State<ComplaintsScreen>
                             fontSize: 12, color: AppTheme.slate)),
                   ),
                 const SizedBox(height: 12),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton(
-                    onPressed: () {
-                      store.updateComplaintStatus(
-                        c.id,
-                        status,
-                        assignedStaffId: staffId,
-                        cost: double.tryParse(costCtrl.text),
-                        logAsExpense: logExp,
-                      );
-                      Navigator.pop(ctx);
-                      showSnack(context, 'Ticket updated');
-                    },
-                    child: const Text('Update Ticket'),
-                  ),
+                Row(
+                  children: [
+                    OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(
+                          foregroundColor: AppTheme.danger),
+                      onPressed: () async {
+                        final ok = await showConfirmDialog(
+                          ctx,
+                          title: 'Delete Ticket?',
+                          message: 'Remove "${c.title}"?',
+                          confirmLabel: 'Delete',
+                          destructive: true,
+                        );
+                        if (ok) {
+                          store.deleteComplaint(c.id);
+                          if (ctx.mounted) Navigator.pop(ctx);
+                          if (context.mounted) {
+                            showSnack(context, 'Ticket deleted');
+                          }
+                        }
+                      },
+                      icon: const Icon(Icons.delete_outline, size: 17),
+                      label: const Text('Delete'),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: FilledButton(
+                        onPressed: () {
+                          store.updateComplaintStatus(
+                            c.id,
+                            status,
+                            assignedStaffId: staffId,
+                            cost: double.tryParse(costCtrl.text),
+                            logAsExpense: logExp,
+                          );
+                          Navigator.pop(ctx);
+                          showSnack(context, 'Ticket updated');
+                        },
+                        child: const Text('Update Ticket'),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),

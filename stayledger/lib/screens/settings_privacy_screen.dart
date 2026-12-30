@@ -45,8 +45,12 @@ class _SettingsPrivacyScreenState extends State<SettingsPrivacyScreen> {
               // Live Privacy & Offline Audit Card
               Card(
                 color: hasInternet
-                    ? const Color(0xFFFEF2F2)
-                    : const Color(0xFFF0FDF4),
+                    ? (Theme.of(context).brightness == Brightness.dark
+                        ? const Color(0xFF3F1D24)
+                        : const Color(0xFFFEF2F2))
+                    : (Theme.of(context).brightness == Brightness.dark
+                        ? const Color(0xFF0F2E22)
+                        : const Color(0xFFF0FDF4)),
                 child: Padding(
                   padding: const EdgeInsets.all(14),
                   child: Column(
@@ -98,6 +102,23 @@ class _SettingsPrivacyScreenState extends State<SettingsPrivacyScreen> {
                 ),
               ),
 
+              const SectionHeader(title: 'Appearance'),
+              Card(
+                child: SwitchListTile(
+                  secondary: Icon(
+                    store.data.darkMode
+                        ? Icons.dark_mode_outlined
+                        : Icons.light_mode_outlined,
+                    color: AppTheme.primary,
+                  ),
+                  title: const Text('Dark Mode',
+                      style: TextStyle(fontWeight: FontWeight.w700)),
+                  subtitle: const Text('Saved locally on this device'),
+                  value: store.data.darkMode,
+                  onChanged: (v) => store.toggleDarkMode(v),
+                ),
+              ),
+
               const SectionHeader(title: 'Properties'),
               Card(
                 child: Column(
@@ -114,13 +135,41 @@ class _SettingsPrivacyScreenState extends State<SettingsPrivacyScreen> {
                           '${store.data.properties[i].type} • ${store.data.properties[i].genderType} • '
                           '₹${store.data.properties[i].electricityRate}/kWh',
                         ),
-                        trailing: IconButton(
-                          icon: const Icon(Icons.edit_outlined),
-                          onPressed: () => showPropertyEditorSheet(
-                            context,
-                            store,
-                            existing: store.data.properties[i],
-                          ),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              tooltip: 'Edit Property',
+                              icon: const Icon(Icons.edit_outlined),
+                              onPressed: () => showPropertyEditorSheet(
+                                context,
+                                store,
+                                existing: store.data.properties[i],
+                              ),
+                            ),
+                            IconButton(
+                              tooltip: 'Delete Property',
+                              icon: const Icon(Icons.delete_outline,
+                                  color: AppTheme.danger),
+                              onPressed: () async {
+                                final p = store.data.properties[i];
+                                final ok = await showConfirmDialog(
+                                  context,
+                                  title: 'Delete ${p.name}?',
+                                  message:
+                                      'This deletes the property along with all its rooms, beds, tenants, dues, payments, and logs.',
+                                  confirmLabel: 'Delete',
+                                  destructive: true,
+                                );
+                                if (ok) {
+                                  store.deleteProperty(p.id);
+                                  if (context.mounted) {
+                                    showSnack(context, 'Deleted ${p.name}');
+                                  }
+                                }
+                              },
+                            ),
+                          ],
                         ),
                       ),
                     ],
@@ -191,14 +240,16 @@ class _SettingsPrivacyScreenState extends State<SettingsPrivacyScreen> {
               ),
 
               const SectionHeader(title: 'Open Source Notice'),
-              const Card(
+              Card(
                 child: Padding(
-                  padding: EdgeInsets.all(14),
+                  padding: const EdgeInsets.all(14),
                   child: Text(
                     'StayLedger is an original, clean-room, open-source (MIT License) offline property & PG management app. '
                     'It contains no proprietary code, no third-party tracking plugins, no cloud servers, and no paid tiers. '
                     'All data stays on this device unless you explicitly export a local JSON/CSV file.',
-                    style: TextStyle(fontSize: 12.5, color: Color(0xFF334155)),
+                    style: TextStyle(
+                        fontSize: 12.5,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant),
                   ),
                 ),
               ),
@@ -221,9 +272,7 @@ class _SettingsPrivacyScreenState extends State<SettingsPrivacyScreen> {
                       fontSize: 12, fontWeight: FontWeight.w600)),
             ),
             Expanded(
-              child: Text(v,
-                  style: const TextStyle(
-                      fontSize: 12, color: Color(0xFF0F172A))),
+              child: Text(v, style: const TextStyle(fontSize: 12)),
             ),
           ],
         ),

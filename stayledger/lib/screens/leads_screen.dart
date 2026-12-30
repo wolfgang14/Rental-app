@@ -15,6 +15,13 @@ class LeadsScreen extends StatefulWidget {
 
 class _LeadsScreenState extends State<LeadsScreen> {
   String _stage = 'all';
+  final _searchCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -22,50 +29,79 @@ class _LeadsScreenState extends State<LeadsScreen> {
       animation: widget.store,
       builder: (context, _) {
         final store = widget.store;
-        final leads = store.visibleLeads
-            .where((l) => _stage == 'all' || l.status == _stage)
-            .toList();
+        final q = _searchCtrl.text.trim().toLowerCase();
+        final leads = store.visibleLeads.where((l) {
+          if (_stage != 'all' && l.status != _stage) return false;
+          if (q.isNotEmpty) {
+            final hay = '${l.name} ${l.phone} ${l.source} ${l.notes}'.toLowerCase();
+            if (!hay.contains(q)) return false;
+          }
+          return true;
+        }).toList();
         return Scaffold(
           appBar: AppBar(title: const Text('Leads & Enquiries')),
           body: Column(
             children: [
               Container(
-                color: Colors.white,
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: [
-                      for (final s in [
-                        ('all', 'All'),
-                        ('new', 'New'),
-                        ('visited', 'Visited'),
-                        ('follow_up', 'Follow-Up'),
-                        ('booked', 'Booked'),
-                        ('converted', 'Converted'),
-                        ('lost', 'Lost'),
-                      ])
-                        Padding(
-                          padding: const EdgeInsets.only(right: 6),
-                          child: ChoiceChip(
-                            label: Text(s.$2, style: const TextStyle(fontSize: 12)),
-                            selected: _stage == s.$1,
-                            onSelected: (_) => setState(() => _stage = s.$1),
-                          ),
-                        ),
-                    ],
-                  ),
+                color: Theme.of(context).colorScheme.surface,
+                padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+                child: Column(
+                  children: [
+                    TextField(
+                      controller: _searchCtrl,
+                      onChanged: (_) => setState(() {}),
+                      decoration: InputDecoration(
+                        hintText: 'Search leads by name, phone, or notes...',
+                        prefixIcon: const Icon(Icons.search, size: 19),
+                        suffixIcon: q.isNotEmpty
+                            ? IconButton(
+                                icon: const Icon(Icons.close, size: 18),
+                                onPressed: () {
+                                  _searchCtrl.clear();
+                                  setState(() {});
+                                },
+                              )
+                            : null,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: [
+                          for (final s in [
+                            ('all', 'All'),
+                            ('new', 'New'),
+                            ('visited', 'Visited'),
+                            ('follow_up', 'Follow-Up'),
+                            ('booked', 'Booked'),
+                            ('converted', 'Converted'),
+                            ('lost', 'Lost'),
+                          ])
+                            Padding(
+                              padding: const EdgeInsets.only(right: 6),
+                              child: ChoiceChip(
+                                label: Text(s.$2,
+                                    style: const TextStyle(fontSize: 12)),
+                                selected: _stage == s.$1,
+                                onSelected: (_) => setState(() => _stage = s.$1),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
               ),
               Expanded(
                 child: leads.isEmpty
                     ? EmptyState(
                         icon: Icons.person_search_outlined,
-                        title: 'No leads in this stage',
+                        title: 'No leads match',
                         subtitle:
                             'Capture walk-in or call enquiries to fill vacant beds.',
                         buttonLabel: 'Add Lead',
-                        onPressed: () => _showAddLeadDialog(context, store),
+                        onPressed: () => _showLeadDialog(context, store),
                       )
                     : ListView.separated(
                         padding: const EdgeInsets.fromLTRB(14, 10, 14, 88),
@@ -132,20 +168,55 @@ class _LeadsScreenState extends State<LeadsScreen> {
                                     Text(l.notes,
                                         style: const TextStyle(fontSize: 12)),
                                   ],
-                                  if (l.status != 'converted' &&
-                                      l.status != 'lost') ...[
-                                    const SizedBox(height: 8),
-                                    FilledButton.tonalIcon(
-                                      onPressed: () =>
-                                          showTenantOnboardingSheet(
-                                        context,
-                                        store,
-                                        fromLead: l,
+                                  const SizedBox(height: 8),
+                                  Wrap(
+                                    spacing: 8,
+                                    runSpacing: 6,
+                                    crossAxisAlignment:
+                                        WrapCrossAlignment.center,
+                                    children: [
+                                      if (l.status != 'converted' &&
+                                          l.status != 'lost')
+                                        FilledButton.tonalIcon(
+                                          onPressed: () =>
+                                              showTenantOnboardingSheet(
+                                            context,
+                                            store,
+                                            fromLead: l,
+                                          ),
+                                          icon: const Icon(Icons.person_add,
+                                              size: 16),
+                                          label:
+                                              const Text('Convert to Tenant'),
+                                        ),
+                                      IconButton(
+                                        tooltip: 'Edit Lead',
+                                        visualDensity: VisualDensity.compact,
+                                        icon: const Icon(Icons.edit_outlined,
+                                            size: 19),
+                                        onPressed: () => _showLeadDialog(
+                                            context, store,
+                                            existing: l),
                                       ),
-                                      icon: const Icon(Icons.person_add, size: 16),
-                                      label: const Text('Convert to Tenant'),
-                                    ),
-                                  ],
+                                      IconButton(
+                                        tooltip: 'Delete Lead',
+                                        visualDensity: VisualDensity.compact,
+                                        icon: const Icon(Icons.delete_outline,
+                                            size: 19, color: AppTheme.danger),
+                                        onPressed: () async {
+                                          final ok = await showConfirmDialog(
+                                            context,
+                                            title: 'Delete Lead?',
+                                            message:
+                                                'Remove enquiry for "${l.name}"?',
+                                            confirmLabel: 'Delete',
+                                            destructive: true,
+                                          );
+                                          if (ok) store.deleteLead(l.id);
+                                        },
+                                      ),
+                                    ],
+                                  ),
                                 ],
                               ),
                             ),
@@ -156,7 +227,7 @@ class _LeadsScreenState extends State<LeadsScreen> {
             ],
           ),
           floatingActionButton: FloatingActionButton.extended(
-            onPressed: () => _showAddLeadDialog(context, store),
+            onPressed: () => _showLeadDialog(context, store),
             icon: const Icon(Icons.add),
             label: const Text('Add Lead'),
           ),
@@ -165,25 +236,30 @@ class _LeadsScreenState extends State<LeadsScreen> {
     );
   }
 
-  void _showAddLeadDialog(BuildContext context, AppStore store) {
+  void _showLeadDialog(BuildContext context, AppStore store, {Lead? existing}) {
     if (store.data.properties.isEmpty) {
       showSnack(context, 'Add a property first', isError: true);
       return;
     }
-    String propId = store.selectedPropertyId ?? store.data.properties.first.id;
-    String source = 'Walk-in';
-    String sharing = 'Double';
-    final nameCtrl = TextEditingController();
-    final phoneCtrl = TextEditingController();
-    final budgetCtrl = TextEditingController(text: '8500');
-    final followCtrl = TextEditingController(text: todayIso());
-    final notesCtrl = TextEditingController();
+    String propId = existing?.propertyId ??
+        store.selectedPropertyId ??
+        store.data.properties.first.id;
+    String source = existing?.source ?? 'Walk-in';
+    String sharing = existing?.sharingPref ?? 'Double';
+    final nameCtrl = TextEditingController(text: existing?.name ?? '');
+    final phoneCtrl = TextEditingController(text: existing?.phone ?? '');
+    final budgetCtrl = TextEditingController(
+        text: (existing?.budget ?? 8500).toStringAsFixed(0));
+    final followCtrl =
+        TextEditingController(text: existing?.followUpDate ?? todayIso());
+    final notesCtrl = TextEditingController(text: existing?.notes ?? '');
 
     showDialog(
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setS) => AlertDialog(
-          title: const Text('New Enquiry / Lead'),
+          title:
+              Text(existing == null ? 'New Enquiry / Lead' : 'Edit Lead'),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -198,7 +274,9 @@ class _LeadsScreenState extends State<LeadsScreen> {
                     decoration: const InputDecoration(labelText: 'Phone')),
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(
-                  initialValue: propId,
+                  initialValue: store.data.properties.any((p) => p.id == propId)
+                      ? propId
+                      : store.data.properties.first.id,
                   decoration: const InputDecoration(labelText: 'Property'),
                   items: [
                     for (final p in store.data.properties)
@@ -274,19 +352,23 @@ class _LeadsScreenState extends State<LeadsScreen> {
               onPressed: () {
                 if (nameCtrl.text.trim().isEmpty) return;
                 store.saveLead(Lead(
-                  id: newId('ld'),
+                  id: existing?.id ?? newId('ld'),
                   propertyId: propId,
                   name: nameCtrl.text.trim(),
                   phone: phoneCtrl.text.trim(),
                   source: source,
                   sharingPref: sharing,
                   budget: double.tryParse(budgetCtrl.text) ?? 0,
+                  status: existing?.status ?? 'new',
+                  expectedMoveIn: existing?.expectedMoveIn ?? '',
+                  assignedStaffId: existing?.assignedStaffId,
                   followUpDate: followCtrl.text.trim(),
                   notes: notesCtrl.text.trim(),
-                  createdAt: todayIso(),
+                  createdAt: existing?.createdAt ?? todayIso(),
                 ));
                 Navigator.pop(ctx);
-                showSnack(context, 'Lead saved');
+                showSnack(context,
+                    existing == null ? 'Lead saved' : 'Lead updated');
               },
               child: const Text('Save'),
             ),

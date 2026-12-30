@@ -1,7 +1,9 @@
 import 'dart:convert';
 
+int _idSeq = 0;
+
 String _id(String prefix) =>
-    '${prefix}_${DateTime.now().microsecondsSinceEpoch}';
+    '${prefix}_${DateTime.now().microsecondsSinceEpoch}_${_idSeq++}';
 
 String newId(String prefix) => _id(prefix);
 
@@ -1318,6 +1320,7 @@ class AppData {
   int schemaVersion;
   int receiptSeq;
   String currencySymbol;
+  bool darkMode;
   List<Property> properties;
   List<Room> rooms;
   List<Bed> beds;
@@ -1344,6 +1347,7 @@ class AppData {
     this.schemaVersion = 1,
     this.receiptSeq = 1,
     this.currencySymbol = '₹',
+    this.darkMode = false,
     List<Property>? properties,
     List<Room>? rooms,
     List<Bed>? beds,
@@ -1391,6 +1395,7 @@ class AppData {
         'schemaVersion': schemaVersion,
         'receiptSeq': receiptSeq,
         'currencySymbol': currencySymbol,
+        'darkMode': darkMode,
         'properties': properties.map((e) => e.toJson()).toList(),
         'rooms': rooms.map((e) => e.toJson()).toList(),
         'beds': beds.map((e) => e.toJson()).toList(),
@@ -1420,6 +1425,7 @@ class AppData {
         schemaVersion: (j['schemaVersion'] ?? 1) as int,
         receiptSeq: (j['receiptSeq'] ?? 1) as int,
         currencySymbol: (j['currencySymbol'] ?? '₹') as String,
+        darkMode: (j['darkMode'] ?? false) as bool,
         properties: _list(j['properties'], Property.fromJson),
         rooms: _list(j['rooms'], Room.fromJson),
         beds: _list(j['beds'], Bed.fromJson),

@@ -17,11 +17,16 @@ class StayLedgerApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'StayLedger',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light(),
-      home: HomeShell(store: store),
+    return AnimatedBuilder(
+      animation: store,
+      builder: (context, _) => MaterialApp(
+        title: 'StayLedger',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light(),
+        darkTheme: AppTheme.dark(),
+        themeMode: store.data.darkMode ? ThemeMode.dark : ThemeMode.light,
+        home: HomeShell(store: store),
+      ),
     );
   }
 }

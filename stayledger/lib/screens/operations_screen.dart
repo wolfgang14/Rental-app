@@ -251,6 +251,25 @@ class _OperationsScreenState extends State<OperationsScreen>
                             Text(g.timestamp.split(' ').last,
                                 style: const TextStyle(
                                     fontSize: 12, color: AppTheme.slate)),
+                            IconButton(
+                              tooltip: 'Delete Log',
+                              visualDensity: VisualDensity.compact,
+                              padding: EdgeInsets.zero,
+                              constraints: const BoxConstraints(),
+                              icon: const Icon(Icons.delete_outline,
+                                  size: 17, color: AppTheme.slate),
+                              onPressed: () async {
+                                final ok = await showConfirmDialog(
+                                  context,
+                                  title: 'Delete Gate Log?',
+                                  message:
+                                      'Remove log for "${g.personName}"?',
+                                  confirmLabel: 'Delete',
+                                  destructive: true,
+                                );
+                                if (ok) store.deleteGateLog(g.id);
+                              },
+                            ),
                           ],
                         ),
                         const SizedBox(height: 6),

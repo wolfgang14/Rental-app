@@ -93,6 +93,11 @@ class AppStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  void toggleDarkMode([bool? enabled]) {
+    data.darkMode = enabled ?? !data.darkMode;
+    _commit();
+  }
+
   bool _matchesProp(String propId) =>
       selectedPropertyId == null || propId == selectedPropertyId;
 
@@ -304,6 +309,79 @@ class AppStore extends ChangeNotifier {
     _commit();
   }
 
+  /// Removes a property and all records scoped to it.
+  void deleteProperty(String propertyId) {
+    data.properties.removeWhere((p) => p.id == propertyId);
+    data.rooms.removeWhere((r) => r.propertyId == propertyId);
+    data.beds.removeWhere((b) => b.propertyId == propertyId);
+    final removedTenantIds = data.tenants
+        .where((t) => t.propertyId == propertyId)
+        .map((t) => t.id)
+        .toSet();
+    data.tenants.removeWhere((t) => t.propertyId == propertyId);
+    data.bookings.removeWhere((b) => b.propertyId == propertyId);
+    data.dues.removeWhere((d) => d.propertyId == propertyId);
+    data.payments.removeWhere((p) => p.propertyId == propertyId);
+    data.readings.removeWhere((r) => r.propertyId == propertyId);
+    data.expenses.removeWhere((e) => e.propertyId == propertyId);
+    data.leads.removeWhere((l) => l.propertyId == propertyId);
+    data.complaints.removeWhere((c) => c.propertyId == propertyId);
+    data.menuDays.removeWhere((m) => m.propertyId == propertyId);
+    data.attendance.removeWhere((a) => a.propertyId == propertyId);
+    data.gateLogs.removeWhere((g) => g.propertyId == propertyId);
+    data.notices.removeWhere((n) => n.propertyId == propertyId);
+    data.vehicles.removeWhere((v) => v.propertyId == propertyId);
+    data.staffTasks.removeWhere((t) => t.propertyId == propertyId);
+    data.settlements.removeWhere((s) => s.propertyId == propertyId);
+    for (final s in data.staff) {
+      s.assignedPropertyIds.remove(propertyId);
+    }
+    if (selectedPropertyId == propertyId) selectedPropertyId = null;
+    if (tenantModeTenantId != null &&
+        removedTenantIds.contains(tenantModeTenantId)) {
+      tenantModeTenantId = null;
+    }
+    _commit();
+  }
+
+  void updateRoom(Room room) {
+    final idx = data.rooms.indexWhere((r) => r.id == room.id);
+    if (idx >= 0) {
+      data.rooms[idx] = room;
+      _commit();
+    }
+  }
+
+  /// Deletes a room if none of its beds are occupied, on notice, or reserved.
+  /// Returns true if deleted.
+  bool deleteRoom(String roomId) {
+    final beds = data.beds.where((b) => b.roomId == roomId).toList();
+    final hasActive = beds.any((b) =>
+        b.status == 'occupied' ||
+        b.status == 'notice' ||
+        b.status == 'reserved');
+    if (hasActive) return false;
+    data.beds.removeWhere((b) => b.roomId == roomId);
+    data.readings.removeWhere((r) => r.roomId == roomId);
+    data.rooms.removeWhere((r) => r.id == roomId);
+    _commit();
+    return true;
+  }
+
+  /// Deletes a bed if it is vacant or blocked. Returns true if deleted.
+  bool deleteBed(String bedId) {
+    final b = bedById(bedId);
+    if (b == null) return false;
+    if (b.status == 'occupied' ||
+        b.status == 'notice' ||
+        b.status == 'reserved') {
+      return false;
+    }
+    data.beds.removeWhere((e) => e.id == bedId);
+    _commit();
+    return true;
+  }
+
   // ---------- Tenant Onboarding / Lifecycle ----------
   void addTenant(
     Tenant tenant, {
@@ -493,6 +571,29 @@ class AppStore extends ChangeNotifier {
     _commit();
   }
 
+  /// Releases any occupied bed and removes the tenant along with linked records.
+  void deleteTenant(String tenantId) {
+    final t = tenantById(tenantId);
+    if (t == null) return;
+    final b = bedById(t.bedId);
+    if (b != null && b.tenantId == t.id) {
+      b.status = 'vacant';
+      b.tenantId = null;
+    }
+    data.tenants.removeWhere((e) => e.id == tenantId);
+    data.dues.removeWhere((d) => d.tenantId == tenantId);
+    data.payments.removeWhere((p) => p.tenantId == tenantId);
+    data.attendance.removeWhere((a) => a.tenantId == tenantId);
+    data.gateLogs.removeWhere((g) => g.tenantId == tenantId);
+    data.vehicles.removeWhere((v) => v.tenantId == tenantId);
+    data.settlements.removeWhere((s) => s.tenantId == tenantId);
+    for (final c in data.complaints) {
+      if (c.tenantId == tenantId) c.tenantId = null;
+    }
+    if (tenantModeTenantId == tenantId) tenantModeTenantId = null;
+    _commit();
+  }
+
   // ---------- Bookings ----------
   void addBooking(Booking booking, {String? convertLeadId}) {
     final b = bedById(booking.bedId);
@@ -656,6 +757,36 @@ class AppStore extends ChangeNotifier {
 
   void addCustomDue(DueItem due) {
     data.dues.insert(0, due);
+    _commit();
+  }
+
+  void updateDue(DueItem due) {
+    final idx = data.dues.indexWhere((d) => d.id == due.id);
+    if (idx >= 0) {
+      data.dues[idx] = due;
+      _commit();
+    }
+  }
+
+  void deleteDue(String dueId) {
+    data.dues.removeWhere((d) => d.id == dueId);
+    for (final p in data.payments) {
+      if (p.dueId == dueId) p.dueId = null;
+    }
+    _commit();
+  }
+
+  /// Voids a payment record and rolls back paidAmount on its linked due item.
+  void deletePayment(String paymentId) {
+    final p = data.payments.where((e) => e.id == paymentId).firstOrNull;
+    if (p == null) return;
+    if (p.dueId != null) {
+      final due = data.dues.where((d) => d.id == p.dueId).firstOrNull;
+      if (due != null) {
+        due.paidAmount = (due.paidAmount - p.amount).clamp(0, due.totalDue);
+      }
+    }
+    data.payments.removeWhere((e) => e.id == paymentId);
     _commit();
   }
 
@@ -832,10 +963,23 @@ Prepared offline with StayLedger (Open Source)
     return occupants.length;
   }
 
+  void deleteElectricityReading(String readingId) {
+    data.readings.removeWhere((r) => r.id == readingId);
+    _commit();
+  }
+
   // ---------- Expenses ----------
   void addExpense(ExpenseRecord e) {
     data.expenses.insert(0, e);
     _commit();
+  }
+
+  void updateExpense(ExpenseRecord e) {
+    final idx = data.expenses.indexWhere((x) => x.id == e.id);
+    if (idx >= 0) {
+      data.expenses[idx] = e;
+      _commit();
+    }
   }
 
   void deleteExpense(String id) {
@@ -862,10 +1006,20 @@ Prepared offline with StayLedger (Open Source)
     }
   }
 
+  void deleteLead(String id) {
+    data.leads.removeWhere((l) => l.id == id);
+    _commit();
+  }
+
   // ---------- Complaints ----------
   void addComplaint(Complaint c) {
     c.activityLog.add('${nowTimestamp()} - Ticket created (${c.status})');
     data.complaints.insert(0, c);
+    _commit();
+  }
+
+  void deleteComplaint(String id) {
+    data.complaints.removeWhere((c) => c.id == id);
     _commit();
   }
 
@@ -956,9 +1110,22 @@ Prepared offline with StayLedger (Open Source)
     }
   }
 
+  void deleteGateLog(String id) {
+    data.gateLogs.removeWhere((g) => g.id == id);
+    _commit();
+  }
+
   void addNotice(NoticeItem n) {
     data.notices.insert(0, n);
     _commit();
+  }
+
+  void updateNotice(NoticeItem n) {
+    final idx = data.notices.indexWhere((e) => e.id == n.id);
+    if (idx >= 0) {
+      data.notices[idx] = n;
+      _commit();
+    }
   }
 
   void deleteNotice(String id) {
@@ -969,6 +1136,14 @@ Prepared offline with StayLedger (Open Source)
   void addVehicle(VehicleRecord v) {
     data.vehicles.insert(0, v);
     _commit();
+  }
+
+  void updateVehicle(VehicleRecord v) {
+    final idx = data.vehicles.indexWhere((e) => e.id == v.id);
+    if (idx >= 0) {
+      data.vehicles[idx] = v;
+      _commit();
+    }
   }
 
   void deleteVehicle(String id) {
@@ -983,6 +1158,23 @@ Prepared offline with StayLedger (Open Source)
       data.staff[idx] = s;
     } else {
       data.staff.add(s);
+    }
+    _commit();
+  }
+
+  /// Removes a staff member and cleans up attendance, salaries, and assignments.
+  void deleteStaff(String staffId) {
+    data.staff.removeWhere((s) => s.id == staffId);
+    data.staffAttendance.removeWhere((a) => a.staffId == staffId);
+    data.staffSalaries.removeWhere((r) => r.staffId == staffId);
+    for (final l in data.leads) {
+      if (l.assignedStaffId == staffId) l.assignedStaffId = null;
+    }
+    for (final c in data.complaints) {
+      if (c.assignedStaffId == staffId) c.assignedStaffId = null;
+    }
+    for (final t in data.staffTasks) {
+      if (t.assignedStaffId == staffId) t.assignedStaffId = null;
     }
     _commit();
   }
@@ -1027,6 +1219,10 @@ Prepared offline with StayLedger (Open Source)
   }
 
   void updateSalary(StaffSalaryRecord rec, {bool markPaidLogExpense = false}) {
+    final idx = data.staffSalaries.indexWhere((r) => r.id == rec.id);
+    if (idx >= 0) {
+      data.staffSalaries[idx] = rec;
+    }
     if (markPaidLogExpense && rec.paid) {
       final s = staffById(rec.staffId);
       data.expenses.insert(
@@ -1048,8 +1244,26 @@ Prepared offline with StayLedger (Open Source)
     _commit();
   }
 
+  void deleteSalary(String salaryId) {
+    data.staffSalaries.removeWhere((r) => r.id == salaryId);
+    _commit();
+  }
+
   void addTask(StaffTask t) {
     data.staffTasks.insert(0, t);
+    _commit();
+  }
+
+  void updateTask(StaffTask t) {
+    final idx = data.staffTasks.indexWhere((e) => e.id == t.id);
+    if (idx >= 0) {
+      data.staffTasks[idx] = t;
+      _commit();
+    }
+  }
+
+  void deleteTask(String id) {
+    data.staffTasks.removeWhere((e) => e.id == id);
     _commit();
   }
 
@@ -1161,8 +1375,10 @@ Prepared offline with StayLedger (Open Source)
         break;
       case 'pnl':
         final months = <String>{
-          ...visiblePayments.map((p) => p.paidDate.substring(0, 7)),
-          ...visibleExpenses.map((e) => e.date.substring(0, 7)),
+          for (final p in visiblePayments)
+            if (p.paidDate.length >= 7) p.paidDate.substring(0, 7),
+          for (final e in visibleExpenses)
+            if (e.date.length >= 7) e.date.substring(0, 7),
         }.toList()
           ..sort();
         rows.add(['Month', 'Collections', 'Expenses', 'Net Profit']);
@@ -1219,6 +1435,13 @@ Prepared offline with StayLedger (Open Source)
         rows.add(['Month', 'Staff', 'Role', 'Base Salary', 'Advance', 'Deduction', 'Net Payable', 'Paid', 'Paid Date']);
         for (final r in data.staffSalaries) {
           final s = staffById(r.staffId);
+          if (selectedPropertyId != null) {
+            if (s == null ||
+                (s.assignedPropertyIds.isNotEmpty &&
+                    !s.assignedPropertyIds.contains(selectedPropertyId))) {
+              continue;
+            }
+          }
           rows.add([r.monthKey, s?.name ?? '', s?.role ?? '', r.baseSalary.toStringAsFixed(0), r.advance.toStringAsFixed(0), r.deduction.toStringAsFixed(0), r.netPayable.toStringAsFixed(0), r.paid ? 'Yes' : 'No', r.paidDate ?? '']);
         }
         break;

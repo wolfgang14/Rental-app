@@ -71,7 +71,7 @@ class _PeopleScreenState extends State<PeopleScreen>
       body: Column(
         children: [
           Container(
-            color: Colors.white,
+            color: Theme.of(context).colorScheme.surface,
             child: Column(
               children: [
                 TabBar(

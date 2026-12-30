@@ -24,10 +24,13 @@ class _RoomsScreenState extends State<RoomsScreen>
     with SingleTickerProviderStateMixin {
   late final TabController _tabs = TabController(length: 2, vsync: this);
   String _statusFilter = 'all';
+  bool _acOnly = false;
+  final _searchCtrl = TextEditingController();
 
   @override
   void dispose() {
     _tabs.dispose();
+    _searchCtrl.dispose();
     super.dispose();
   }
 
@@ -37,7 +40,7 @@ class _RoomsScreenState extends State<RoomsScreen>
     return Column(
       children: [
         Container(
-          color: Colors.white,
+          color: Theme.of(context).colorScheme.surface,
           child: TabBar(
             controller: _tabs,
             tabs: const [
@@ -60,7 +63,21 @@ class _RoomsScreenState extends State<RoomsScreen>
   }
 
   Widget _buildFloorPlan(AppStore store) {
-    final rooms = store.visibleRooms;
+    final q = _searchCtrl.text.trim().toLowerCase();
+    final rooms = store.visibleRooms.where((r) {
+      if (_acOnly && !r.isAc) return false;
+      if (q.isNotEmpty) {
+        final roomBeds = store.data.beds.where((b) => b.roomId == r.id);
+        final tenantNames = roomBeds
+            .map((b) => store.tenantById(b.tenantId)?.fullName ?? '')
+            .join(' ');
+        final hay =
+            '${r.roomNumber} ${r.sharingType} ${r.meterId} $tenantNames'
+                .toLowerCase();
+        if (!hay.contains(q)) return false;
+      }
+      return true;
+    }).toList();
     final floors = rooms.map((r) => r.floor).toSet().toList()..sort();
 
     return Stack(
@@ -68,6 +85,24 @@ class _RoomsScreenState extends State<RoomsScreen>
         ListView(
           padding: const EdgeInsets.fromLTRB(14, 10, 14, 90),
           children: [
+            TextField(
+              controller: _searchCtrl,
+              onChanged: (_) => setState(() {}),
+              decoration: InputDecoration(
+                hintText: 'Search room no., sharing, meter, or tenant...',
+                prefixIcon: const Icon(Icons.search, size: 19),
+                suffixIcon: q.isNotEmpty
+                    ? IconButton(
+                        icon: const Icon(Icons.close, size: 18),
+                        onPressed: () {
+                          _searchCtrl.clear();
+                          setState(() {});
+                        },
+                      )
+                    : null,
+              ),
+            ),
+            const SizedBox(height: 8),
             // Filter bar
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
@@ -90,6 +125,11 @@ class _RoomsScreenState extends State<RoomsScreen>
                             setState(() => _statusFilter = item.$1),
                       ),
                     ),
+                  FilterChip(
+                    label: const Text('AC Only', style: TextStyle(fontSize: 12)),
+                    selected: _acOnly,
+                    onSelected: (v) => setState(() => _acOnly = v),
+                  ),
                 ],
               ),
             ),
@@ -97,10 +137,10 @@ class _RoomsScreenState extends State<RoomsScreen>
             if (rooms.isEmpty)
               EmptyState(
                 icon: Icons.meeting_room_outlined,
-                title: 'No rooms yet',
-                subtitle: 'Add a property and rooms to track every bed visually.',
+                title: 'No rooms match',
+                subtitle: 'Add a room or adjust search/filter criteria.',
                 buttonLabel: 'Add Room',
-                onPressed: () => _showAddRoomSheet(context, store),
+                onPressed: () => _showRoomSheet(context, store),
               )
             else
               for (final f in floors) ...[
@@ -123,14 +163,14 @@ class _RoomsScreenState extends State<RoomsScreen>
                 heroTag: 'add_prop_fab',
                 onPressed: () => showPropertyEditorSheet(context, store),
                 tooltip: 'Add Property',
-                backgroundColor: Colors.white,
+                backgroundColor: Theme.of(context).colorScheme.surface,
                 foregroundColor: AppTheme.primary,
                 child: const Icon(Icons.add_business_outlined),
               ),
               const SizedBox(height: 8),
               FloatingActionButton.extended(
                 heroTag: 'add_room_fab',
-                onPressed: () => _showAddRoomSheet(context, store),
+                onPressed: () => _showRoomSheet(context, store),
                 icon: const Icon(Icons.add),
                 label: const Text('Add Room'),
               ),
@@ -200,6 +240,36 @@ class _RoomsScreenState extends State<RoomsScreen>
                   },
                   icon: const Icon(Icons.add_circle_outline, size: 20),
                 ),
+                PopupMenuButton<String>(
+                  tooltip: 'Room options',
+                  onSelected: (v) async {
+                    if (v == 'edit') {
+                      _showRoomSheet(context, store, existing: room);
+                    } else if (v == 'delete') {
+                      final ok = await showConfirmDialog(
+                        context,
+                        title: 'Delete Room ${room.roomNumber}?',
+                        message:
+                            'Deletes this room and all its beds (only allowed if no beds are occupied or booked).',
+                        confirmLabel: 'Delete',
+                        destructive: true,
+                      );
+                      if (!ok || !context.mounted) return;
+                      final deleted = store.deleteRoom(room.id);
+                      showSnack(
+                        context,
+                        deleted
+                            ? 'Room ${room.roomNumber} deleted'
+                            : 'Move out tenants/cancel bookings before deleting',
+                        isError: !deleted,
+                      );
+                    }
+                  },
+                  itemBuilder: (_) => const [
+                    PopupMenuItem(value: 'edit', child: Text('Edit Room')),
+                    PopupMenuItem(value: 'delete', child: Text('Delete Room')),
+                  ],
+                ),
               ],
             ),
             const SizedBox(height: 10),
@@ -257,10 +327,10 @@ class _RoomsScreenState extends State<RoomsScreen>
               sub.isEmpty ? bedStatusLabel(bed.status) : sub,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
+              style: TextStyle(
                   fontSize: 11.5,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF1E293B)),
+                  color: Theme.of(context).colorScheme.onSurface),
             ),
             Text(
               bedStatusLabel(bed.status),
@@ -392,20 +462,73 @@ class _RoomsScreenState extends State<RoomsScreen>
                   ),
                 ],
               ),
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton.icon(
+                  style: TextButton.styleFrom(foregroundColor: AppTheme.danger),
+                  onPressed: () async {
+                    final ok = await showConfirmDialog(
+                      ctx,
+                      title: 'Delete Bed ${bed.label}?',
+                      message:
+                          'Remove vacant Bed ${bed.label} from Room ${room.roomNumber}?',
+                      confirmLabel: 'Delete',
+                      destructive: true,
+                    );
+                    if (ok) {
+                      store.deleteBed(bed.id);
+                      if (ctx.mounted) Navigator.pop(ctx);
+                      if (context.mounted) {
+                        showSnack(context, 'Bed ${bed.label} deleted');
+                      }
+                    }
+                  },
+                  icon: const Icon(Icons.delete_outline, size: 17),
+                  label: const Text('Delete Bed'),
+                ),
+              ),
             ] else if (bed.status == 'blocked') ...[
               Text('Reason: ${bed.blockReason}'),
               const SizedBox(height: 10),
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton.icon(
-                  onPressed: () {
-                    store.toggleBlockBed(bed.id);
-                    Navigator.pop(ctx);
-                    showSnack(context, 'Bed unblocked and ready');
-                  },
-                  icon: const Icon(Icons.check_circle_outline),
-                  label: const Text('Unblock Bed'),
-                ),
+              Row(
+                children: [
+                  OutlinedButton.icon(
+                    style:
+                        OutlinedButton.styleFrom(foregroundColor: AppTheme.danger),
+                    onPressed: () async {
+                      final ok = await showConfirmDialog(
+                        ctx,
+                        title: 'Delete Bed ${bed.label}?',
+                        message:
+                            'Remove blocked Bed ${bed.label} from Room ${room.roomNumber}?',
+                        confirmLabel: 'Delete',
+                        destructive: true,
+                      );
+                      if (ok) {
+                        store.deleteBed(bed.id);
+                        if (ctx.mounted) Navigator.pop(ctx);
+                        if (context.mounted) {
+                          showSnack(context, 'Bed ${bed.label} deleted');
+                        }
+                      }
+                    },
+                    icon: const Icon(Icons.delete_outline, size: 17),
+                    label: const Text('Delete'),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: FilledButton.icon(
+                      onPressed: () {
+                        store.toggleBlockBed(bed.id);
+                        Navigator.pop(ctx);
+                        showSnack(context, 'Bed unblocked and ready');
+                      },
+                      icon: const Icon(Icons.check_circle_outline),
+                      label: const Text('Unblock Bed'),
+                    ),
+                  ),
+                ],
               ),
             ],
           ],
@@ -612,22 +735,29 @@ class _RoomsScreenState extends State<RoomsScreen>
     );
   }
 
-  void _showAddRoomSheet(BuildContext context, AppStore store) {
+  void _showRoomSheet(BuildContext context, AppStore store, {Room? existing}) {
     if (store.data.properties.isEmpty) {
       showSnack(context, 'Add a property first', isError: true);
       showPropertyEditorSheet(context, store);
       return;
     }
-    String propId = store.selectedPropertyId ?? store.data.properties.first.id;
-    String sharing = 'Double';
-    final floorCtrl = TextEditingController(text: '1');
-    final roomNoCtrl = TextEditingController();
+    String propId = existing?.propertyId ??
+        store.selectedPropertyId ??
+        store.data.properties.first.id;
+    String sharing = existing?.sharingType ?? 'Double';
+    final floorCtrl =
+        TextEditingController(text: (existing?.floor ?? 1).toString());
+    final roomNoCtrl =
+        TextEditingController(text: existing?.roomNumber ?? '');
     final bedsCtrl = TextEditingController(text: '2');
-    final rentCtrl = TextEditingController(text: '8500');
-    final depCtrl = TextEditingController(text: '17000');
-    final meterCtrl = TextEditingController();
-    final flatElecCtrl = TextEditingController(text: '0');
-    bool isAc = false;
+    final rentCtrl = TextEditingController(
+        text: (existing?.defaultRent ?? 8500).toStringAsFixed(0));
+    final depCtrl = TextEditingController(
+        text: (existing?.defaultDeposit ?? 17000).toStringAsFixed(0));
+    final meterCtrl = TextEditingController(text: existing?.meterId ?? '');
+    final flatElecCtrl = TextEditingController(
+        text: (existing?.flatElectricityPerBed ?? 0).toStringAsFixed(0));
+    bool isAc = existing?.isAc ?? false;
 
     showModalBottomSheet(
       context: context,
@@ -642,20 +772,22 @@ class _RoomsScreenState extends State<RoomsScreen>
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Add Room & Beds',
-                    style:
-                        TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+                Text(existing == null ? 'Add Room & Beds' : 'Edit Room ${existing.roomNumber}',
+                    style: const TextStyle(
+                        fontSize: 17, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 12),
-                DropdownButtonFormField<String>(
-                  initialValue: propId,
-                  decoration: const InputDecoration(labelText: 'Property'),
-                  items: [
-                    for (final p in store.data.properties)
-                      DropdownMenuItem(value: p.id, child: Text(p.name))
-                  ],
-                  onChanged: (v) => setS(() => propId = v ?? propId),
-                ),
-                const SizedBox(height: 8),
+                if (existing == null) ...[
+                  DropdownButtonFormField<String>(
+                    initialValue: propId,
+                    decoration: const InputDecoration(labelText: 'Property'),
+                    items: [
+                      for (final p in store.data.properties)
+                        DropdownMenuItem(value: p.id, child: Text(p.name))
+                    ],
+                    onChanged: (v) => setS(() => propId = v ?? propId),
+                  ),
+                  const SizedBox(height: 8),
+                ],
                 Row(
                   children: [
                     Expanded(
@@ -690,25 +822,29 @@ class _RoomsScreenState extends State<RoomsScreen>
                           if (v == null) return;
                           setS(() {
                             sharing = v;
-                            bedsCtrl.text = switch (v) {
-                              'Single' => '1',
-                              'Double' => '2',
-                              'Triple' => '3',
-                              'Quad' => '4',
-                              _ => '1',
-                            };
+                            if (existing == null) {
+                              bedsCtrl.text = switch (v) {
+                                'Single' => '1',
+                                'Double' => '2',
+                                'Triple' => '3',
+                                'Quad' => '4',
+                                _ => '1',
+                              };
+                            }
                           });
                         },
                       ),
                     ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: TextField(
-                          controller: bedsCtrl,
-                          keyboardType: TextInputType.number,
-                          decoration:
-                              const InputDecoration(labelText: 'Bed Count')),
-                    ),
+                    if (existing == null) ...[
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: TextField(
+                            controller: bedsCtrl,
+                            keyboardType: TextInputType.number,
+                            decoration:
+                                const InputDecoration(labelText: 'Bed Count')),
+                      ),
+                    ],
                   ],
                 ),
                 const SizedBox(height: 8),
@@ -762,21 +898,44 @@ class _RoomsScreenState extends State<RoomsScreen>
                   child: FilledButton(
                     onPressed: () {
                       if (roomNoCtrl.text.trim().isEmpty) return;
-                      store.addRoomWithBeds(
-                        propertyId: propId,
-                        floor: int.tryParse(floorCtrl.text) ?? 1,
-                        roomNumber: roomNoCtrl.text.trim(),
-                        sharingType: sharing,
-                        bedCount: (int.tryParse(bedsCtrl.text) ?? 1).clamp(1, 12),
-                        defaultRent: double.tryParse(rentCtrl.text) ?? 8000,
-                        defaultDeposit: double.tryParse(depCtrl.text) ?? 16000,
-                        isAc: isAc,
-                        meterId: meterCtrl.text.trim(),
-                        flatElectricityPerBed:
-                            double.tryParse(flatElecCtrl.text) ?? 0,
-                      );
-                      Navigator.pop(ctx);
-                      showSnack(context, 'Room ${roomNoCtrl.text.trim()} added');
+                      if (existing == null) {
+                        store.addRoomWithBeds(
+                          propertyId: propId,
+                          floor: int.tryParse(floorCtrl.text) ?? 1,
+                          roomNumber: roomNoCtrl.text.trim(),
+                          sharingType: sharing,
+                          bedCount:
+                              (int.tryParse(bedsCtrl.text) ?? 1).clamp(1, 12),
+                          defaultRent: double.tryParse(rentCtrl.text) ?? 8000,
+                          defaultDeposit:
+                              double.tryParse(depCtrl.text) ?? 16000,
+                          isAc: isAc,
+                          meterId: meterCtrl.text.trim(),
+                          flatElectricityPerBed:
+                              double.tryParse(flatElecCtrl.text) ?? 0,
+                        );
+                        Navigator.pop(ctx);
+                        showSnack(
+                            context, 'Room ${roomNoCtrl.text.trim()} added');
+                      } else {
+                        existing.floor =
+                            int.tryParse(floorCtrl.text) ?? existing.floor;
+                        existing.roomNumber = roomNoCtrl.text.trim();
+                        existing.sharingType = sharing;
+                        existing.defaultRent = double.tryParse(rentCtrl.text) ??
+                            existing.defaultRent;
+                        existing.defaultDeposit =
+                            double.tryParse(depCtrl.text) ??
+                                existing.defaultDeposit;
+                        existing.isAc = isAc;
+                        existing.meterId = meterCtrl.text.trim();
+                        existing.flatElectricityPerBed =
+                            double.tryParse(flatElecCtrl.text) ?? 0;
+                        store.updateRoom(existing);
+                        Navigator.pop(ctx);
+                        showSnack(
+                            context, 'Room ${existing.roomNumber} updated');
+                      }
                     },
                     child: const Text('Save Room'),
                   ),

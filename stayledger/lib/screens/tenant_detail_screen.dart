@@ -39,6 +39,11 @@ class TenantDetailScreen extends StatelessWidget {
             title: Text(t.fullName),
             actions: [
               IconButton(
+                tooltip: 'Edit Profile',
+                icon: const Icon(Icons.edit_outlined),
+                onPressed: () => _showEditProfileDialog(context, t),
+              ),
+              IconButton(
                 tooltip: 'Preview Tenant Self-View Mode',
                 icon: const Icon(Icons.smartphone_outlined),
                 onPressed: () {
@@ -54,6 +59,24 @@ class TenantDetailScreen extends StatelessWidget {
                   Clipboard.setData(ClipboardData(text: text));
                   showSnack(context,
                       'Reminder copied! Share manually (no auto online send).');
+                },
+              ),
+              IconButton(
+                tooltip: 'Delete Tenant',
+                icon: const Icon(Icons.delete_outline, color: AppTheme.danger),
+                onPressed: () async {
+                  final ok = await showConfirmDialog(
+                    context,
+                    title: 'Delete ${t.fullName}?',
+                    message:
+                        'Releases their bed and deletes their dues, receipts, attendance, gate logs, and vehicles.',
+                    confirmLabel: 'Delete',
+                    destructive: true,
+                  );
+                  if (ok) {
+                    store.deleteTenant(t.id);
+                    if (context.mounted) Navigator.pop(context);
+                  }
                 },
               ),
             ],
@@ -762,6 +785,134 @@ class TenantDetailScreen extends StatelessWidget {
             label: const Text('Print PDF'),
           ),
         ],
+      ),
+    );
+  }
+
+  void _showEditProfileDialog(BuildContext context, Tenant t) {
+    final nameCtrl = TextEditingController(text: t.fullName);
+    final phoneCtrl = TextEditingController(text: t.phone);
+    final emailCtrl = TextEditingController(text: t.email);
+    final orgCtrl = TextEditingController(text: t.organization);
+    final guardianNameCtrl = TextEditingController(text: t.guardianName);
+    final guardianPhoneCtrl = TextEditingController(text: t.guardianPhone);
+    final addrCtrl = TextEditingController(text: t.permanentAddress);
+    final rentCtrl =
+        TextEditingController(text: t.monthlyRent.toStringAsFixed(0));
+    final depCtrl =
+        TextEditingController(text: t.securityDeposit.toStringAsFixed(0));
+    String foodPref = t.foodPref;
+    bool foodIncluded = t.foodIncluded;
+
+    showDialog(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setS) => AlertDialog(
+          title: const Text('Edit Tenant Profile'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                    controller: nameCtrl,
+                    decoration: const InputDecoration(labelText: 'Full Name')),
+                const SizedBox(height: 8),
+                TextField(
+                    controller: phoneCtrl,
+                    keyboardType: TextInputType.phone,
+                    decoration: const InputDecoration(labelText: 'Phone')),
+                const SizedBox(height: 8),
+                TextField(
+                    controller: emailCtrl,
+                    decoration: const InputDecoration(labelText: 'Email')),
+                const SizedBox(height: 8),
+                TextField(
+                    controller: orgCtrl,
+                    decoration: const InputDecoration(
+                        labelText: 'Company / College')),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                          controller: rentCtrl,
+                          keyboardType: TextInputType.number,
+                          decoration: const InputDecoration(
+                              labelText: 'Monthly Rent (₹)')),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: TextField(
+                          controller: depCtrl,
+                          keyboardType: TextInputType.number,
+                          decoration:
+                              const InputDecoration(labelText: 'Deposit (₹)')),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                DropdownButtonFormField<String>(
+                  initialValue: foodPref,
+                  decoration:
+                      const InputDecoration(labelText: 'Food Preference'),
+                  items: const ['Veg', 'Non-Veg', 'Jain', 'Eggetarian']
+                      .map((e) => DropdownMenuItem(value: e, child: Text(e)))
+                      .toList(),
+                  onChanged: (v) => setS(() => foodPref = v ?? foodPref),
+                ),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('Food included in rent'),
+                  value: foodIncluded,
+                  onChanged: (v) => setS(() => foodIncluded = v),
+                ),
+                TextField(
+                    controller: guardianNameCtrl,
+                    decoration:
+                        const InputDecoration(labelText: 'Guardian Name')),
+                const SizedBox(height: 8),
+                TextField(
+                    controller: guardianPhoneCtrl,
+                    keyboardType: TextInputType.phone,
+                    decoration:
+                        const InputDecoration(labelText: 'Guardian Phone')),
+                const SizedBox(height: 8),
+                TextField(
+                    controller: addrCtrl,
+                    maxLines: 2,
+                    decoration:
+                        const InputDecoration(labelText: 'Permanent Address')),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('Cancel')),
+            FilledButton(
+              onPressed: () {
+                if (nameCtrl.text.trim().isEmpty) return;
+                t.fullName = nameCtrl.text.trim();
+                t.phone = phoneCtrl.text.trim();
+                t.email = emailCtrl.text.trim();
+                t.organization = orgCtrl.text.trim();
+                t.monthlyRent =
+                    double.tryParse(rentCtrl.text) ?? t.monthlyRent;
+                t.securityDeposit =
+                    double.tryParse(depCtrl.text) ?? t.securityDeposit;
+                t.foodPref = foodPref;
+                t.foodIncluded = foodIncluded;
+                t.guardianName = guardianNameCtrl.text.trim();
+                t.guardianPhone = guardianPhoneCtrl.text.trim();
+                t.permanentAddress = addrCtrl.text.trim();
+                store.updateTenant(t);
+                Navigator.pop(ctx);
+                showSnack(context, 'Tenant profile updated');
+              },
+              child: const Text('Save'),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -73,6 +73,76 @@ class AppTheme {
       ),
     );
   }
+
+  static ThemeData dark() {
+    const darkBg = Color(0xFF0B1120);
+    const darkSurface = Color(0xFF151E31);
+    const darkBorder = Color(0xFF26334D);
+    const darkPrimary = Color(0xFF60A5FA);
+    final scheme = ColorScheme.fromSeed(
+      seedColor: primary,
+      primary: darkPrimary,
+      secondary: const Color(0xFF2DD4BF),
+      brightness: Brightness.dark,
+      surface: darkSurface,
+    );
+    return ThemeData(
+      useMaterial3: true,
+      colorScheme: scheme,
+      scaffoldBackgroundColor: darkBg,
+      appBarTheme: const AppBarTheme(
+        backgroundColor: darkSurface,
+        foregroundColor: Color(0xFFF1F5F9),
+        elevation: 0,
+        scrolledUnderElevation: 1,
+        centerTitle: false,
+      ),
+      cardTheme: CardThemeData(
+        color: darkSurface,
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: const BorderSide(color: darkBorder),
+        ),
+      ),
+      dividerTheme: const DividerThemeData(color: darkBorder),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: const Color(0xFF0F172A),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: darkBorder),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: darkBorder),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: darkPrimary, width: 1.6),
+        ),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        isDense: true,
+      ),
+      chipTheme: ChipThemeData(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: darkSurface,
+        indicatorColor: darkPrimary.withValues(alpha: 0.18),
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          final selected = states.contains(WidgetState.selected);
+          return TextStyle(
+            fontSize: 11.5,
+            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+            color: selected ? darkPrimary : const Color(0xFF94A3B8),
+          );
+        }),
+      ),
+    );
+  }
 }
 
 String fmtMoney(double amount, {String symbol = '₹'}) {
@@ -317,10 +387,10 @@ class KpiCard extends StatelessWidget {
                 value,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 19,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
               if (sub != null && sub!.isNotEmpty) ...[
@@ -364,10 +434,10 @@ class SectionHeader extends StatelessWidget {
           Expanded(
             child: Text(
               title,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF0F172A),
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
           ),
@@ -482,7 +552,8 @@ class SimpleBarPair extends StatelessWidget {
                         value: (first / safeMax).clamp(0, 1),
                         minHeight: 7,
                         color: firstColor,
-                        backgroundColor: const Color(0xFFE2E8F0),
+                        backgroundColor:
+                            Theme.of(context).colorScheme.surfaceContainerHighest,
                       ),
                     ),
                     const SizedBox(height: 3),
@@ -492,7 +563,8 @@ class SimpleBarPair extends StatelessWidget {
                         value: (second / safeMax).clamp(0, 1),
                         minHeight: 7,
                         color: secondColor,
-                        backgroundColor: const Color(0xFFE2E8F0),
+                        backgroundColor:
+                            Theme.of(context).colorScheme.surfaceContainerHighest,
                       ),
                     ),
                   ],

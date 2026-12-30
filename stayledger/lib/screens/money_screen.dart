@@ -18,11 +18,19 @@ class _MoneyScreenState extends State<MoneyScreen>
     with SingleTickerProviderStateMixin {
   late final TabController _tabs = TabController(length: 5, vsync: this);
   String _dueFilter = 'pending'; // pending, overdue, paid, all
+  String _dueCatFilter = 'All';
   String _modeFilter = 'All';
+  String _expCatFilter = 'All';
+  final _dueSearchCtrl = TextEditingController();
+  final _paySearchCtrl = TextEditingController();
+  final _expSearchCtrl = TextEditingController();
 
   @override
   void dispose() {
     _tabs.dispose();
+    _dueSearchCtrl.dispose();
+    _paySearchCtrl.dispose();
+    _expSearchCtrl.dispose();
     super.dispose();
   }
 
@@ -32,7 +40,7 @@ class _MoneyScreenState extends State<MoneyScreen>
     return Column(
       children: [
         Container(
-          color: Colors.white,
+          color: Theme.of(context).colorScheme.surface,
           child: TabBar(
             controller: _tabs,
             isScrollable: true,
@@ -64,12 +72,19 @@ class _MoneyScreenState extends State<MoneyScreen>
 
   Widget _duesTab(AppStore store) {
     final today = todayIso();
+    final q = _dueSearchCtrl.text.trim().toLowerCase();
     final all = store.visibleDues;
     final filtered = all.where((d) {
       final st = d.statusAt(today);
-      if (_dueFilter == 'pending') return st != 'paid';
-      if (_dueFilter == 'overdue') return st == 'overdue';
-      if (_dueFilter == 'paid') return st == 'paid';
+      if (_dueFilter == 'pending' && st == 'paid') return false;
+      if (_dueFilter == 'overdue' && st != 'overdue') return false;
+      if (_dueFilter == 'paid' && st != 'paid') return false;
+      if (_dueCatFilter != 'All' && d.category != _dueCatFilter) return false;
+      if (q.isNotEmpty) {
+        final tName = store.tenantById(d.tenantId)?.fullName ?? '';
+        final hay = '$tName ${d.title} ${d.category} ${d.notes}'.toLowerCase();
+        if (!hay.contains(q)) return false;
+      }
       return true;
     }).toList();
 
@@ -115,6 +130,24 @@ class _MoneyScreenState extends State<MoneyScreen>
             ],
           ),
           const SizedBox(height: 10),
+          TextField(
+            controller: _dueSearchCtrl,
+            onChanged: (_) => setState(() {}),
+            decoration: InputDecoration(
+              hintText: 'Search dues by tenant, title, or notes...',
+              prefixIcon: const Icon(Icons.search, size: 19),
+              suffixIcon: q.isNotEmpty
+                  ? IconButton(
+                      icon: const Icon(Icons.close, size: 18),
+                      onPressed: () {
+                        _dueSearchCtrl.clear();
+                        setState(() {});
+                      },
+                    )
+                  : null,
+            ),
+          ),
+          const SizedBox(height: 8),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
@@ -131,6 +164,16 @@ class _MoneyScreenState extends State<MoneyScreen>
                       label: Text(f.$2, style: const TextStyle(fontSize: 12)),
                       selected: _dueFilter == f.$1,
                       onSelected: (_) => setState(() => _dueFilter = f.$1),
+                    ),
+                  ),
+                for (final c in ['All', 'Rent', 'Electricity', 'Other'])
+                  Padding(
+                    padding: const EdgeInsets.only(right: 6),
+                    child: FilterChip(
+                      label: Text(c == 'All' ? 'Any Type' : c,
+                          style: const TextStyle(fontSize: 11.5)),
+                      selected: _dueCatFilter == c,
+                      onSelected: (_) => setState(() => _dueCatFilter = c),
                     ),
                   ),
               ],
@@ -189,6 +232,23 @@ class _MoneyScreenState extends State<MoneyScreen>
                   ),
                 ),
                 StatusBadge(label: st.toUpperCase(), color: statusColor(st)),
+                IconButton(
+                  tooltip: 'Delete Due',
+                  visualDensity: VisualDensity.compact,
+                  icon: const Icon(Icons.delete_outline,
+                      size: 18, color: AppTheme.slate),
+                  onPressed: () async {
+                    final ok = await showConfirmDialog(
+                      context,
+                      title: 'Delete Due?',
+                      message:
+                          'Remove "${d.title}" (${fmtMoney(d.totalDue)})? Linked receipts remain intact.',
+                      confirmLabel: 'Delete',
+                      destructive: true,
+                    );
+                    if (ok) store.deleteDue(d.id);
+                  },
+                ),
               ],
             ),
             const SizedBox(height: 8),
@@ -251,9 +311,17 @@ class _MoneyScreenState extends State<MoneyScreen>
   }
 
   Widget _paymentsTab(AppStore store) {
+    final q = _paySearchCtrl.text.trim().toLowerCase();
     final payments = store.visiblePayments.where((p) {
-      if (_modeFilter == 'All') return true;
-      return p.mode == _modeFilter;
+      if (_modeFilter != 'All' && p.mode != _modeFilter) return false;
+      if (q.isNotEmpty) {
+        final tName = store.tenantById(p.tenantId)?.fullName ?? '';
+        final hay =
+            '$tName ${p.receiptNo} ${p.utrRef} ${p.mode} ${p.category}'
+                .toLowerCase();
+        if (!hay.contains(q)) return false;
+      }
+      return true;
     }).toList();
 
     final total = payments.fold(0.0, (a, b) => a + b.amount);
@@ -285,6 +353,24 @@ class _MoneyScreenState extends State<MoneyScreen>
           ),
         ),
         const SizedBox(height: 8),
+        TextField(
+          controller: _paySearchCtrl,
+          onChanged: (_) => setState(() {}),
+          decoration: InputDecoration(
+            hintText: 'Search receipts by tenant, receipt no., or UTR...',
+            prefixIcon: const Icon(Icons.search, size: 19),
+            suffixIcon: q.isNotEmpty
+                ? IconButton(
+                    icon: const Icon(Icons.close, size: 18),
+                    onPressed: () {
+                      _paySearchCtrl.clear();
+                      setState(() {});
+                    },
+                  )
+                : null,
+          ),
+        ),
+        const SizedBox(height: 8),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
@@ -312,16 +398,16 @@ class _MoneyScreenState extends State<MoneyScreen>
         if (payments.isEmpty)
           const EmptyState(
             icon: Icons.receipt_long_outlined,
-            title: 'No receipts yet',
+            title: 'No receipts match',
             subtitle: 'Collected payments generate offline numbered receipts.',
           )
         else
           for (final p in payments) ...[
             Card(
               child: ListTile(
-                leading: const CircleAvatar(
-                  backgroundColor: Color(0xFFDCFCE7),
-                  child: Icon(Icons.receipt, color: AppTheme.success),
+                leading: CircleAvatar(
+                  backgroundColor: AppTheme.success.withValues(alpha: 0.14),
+                  child: const Icon(Icons.receipt, color: AppTheme.success),
                 ),
                 title: Text(
                   '${store.tenantById(p.tenantId)?.fullName ?? 'Tenant'} • ${fmtMoney(p.amount)}',
@@ -332,10 +418,37 @@ class _MoneyScreenState extends State<MoneyScreen>
                   'By: ${p.collectedBy}${p.utrRef.isNotEmpty ? ' • UTR: ${p.utrRef}' : ''}',
                 ),
                 isThreeLine: true,
-                trailing: IconButton(
-                  icon: const Icon(Icons.print_outlined),
-                  onPressed: () => showReceiptDialog(
-                      context, p.receiptNo, store.buildReceiptText(p)),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      tooltip: 'Print / View Receipt',
+                      icon: const Icon(Icons.print_outlined, size: 20),
+                      onPressed: () => showReceiptDialog(
+                          context, p.receiptNo, store.buildReceiptText(p)),
+                    ),
+                    IconButton(
+                      tooltip: 'Void Receipt',
+                      icon: const Icon(Icons.delete_outline,
+                          size: 20, color: AppTheme.danger),
+                      onPressed: () async {
+                        final ok = await showConfirmDialog(
+                          context,
+                          title: 'Void ${p.receiptNo}?',
+                          message:
+                              'Remove this ${fmtMoney(p.amount)} payment and restore the balance on its linked due.',
+                          confirmLabel: 'Void',
+                          destructive: true,
+                        );
+                        if (ok) {
+                          store.deletePayment(p.id);
+                          if (context.mounted) {
+                            showSnack(context, 'Payment voided');
+                          }
+                        }
+                      },
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -368,7 +481,7 @@ class _MoneyScreenState extends State<MoneyScreen>
                 return Card(
                   child: ListTile(
                     leading: CircleAvatar(
-                      backgroundColor: const Color(0xFFFEF3C7),
+                      backgroundColor: AppTheme.warning.withValues(alpha: 0.14),
                       child: Icon(Icons.electric_meter_outlined,
                           color: r.billed ? AppTheme.success : AppTheme.warning),
                     ),
@@ -379,21 +492,42 @@ class _MoneyScreenState extends State<MoneyScreen>
                     subtitle: Text(
                       '${r.openingReading.toStringAsFixed(0)} → ${r.closingReading.toStringAsFixed(0)} @ ₹${r.ratePerUnit}/unit • ${monthLabel(r.monthKey)}',
                     ),
-                    trailing: r.billed
-                        ? StatusBadge(
-                            label: 'Billed (${r.splitCount})',
-                            color: AppTheme.success)
-                        : FilledButton.tonal(
-                            onPressed: () {
-                              final cnt = store.billExistingReading(r.id);
-                              showSnack(
-                                  context,
-                                  cnt > 0
-                                      ? 'Posted split electricity due to $cnt tenant(s)'
-                                      : 'No active occupants in this room');
-                            },
-                            child: const Text('Bill Room'),
-                          ),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        r.billed
+                            ? StatusBadge(
+                                label: 'Billed (${r.splitCount})',
+                                color: AppTheme.success)
+                            : FilledButton.tonal(
+                                onPressed: () {
+                                  final cnt = store.billExistingReading(r.id);
+                                  showSnack(
+                                      context,
+                                      cnt > 0
+                                          ? 'Posted split electricity due to $cnt tenant(s)'
+                                          : 'No active occupants in this room');
+                                },
+                                child: const Text('Bill Room'),
+                              ),
+                        IconButton(
+                          tooltip: 'Delete Reading',
+                          icon: const Icon(Icons.delete_outline,
+                              size: 19, color: AppTheme.slate),
+                          onPressed: () async {
+                            final ok = await showConfirmDialog(
+                              context,
+                              title: 'Delete Meter Reading?',
+                              message:
+                                  'Remove reading for Rm ${room?.roomNumber ?? ''} (${monthLabel(r.monthKey)})?',
+                              confirmLabel: 'Delete',
+                              destructive: true,
+                            );
+                            if (ok) store.deleteElectricityReading(r.id);
+                          },
+                        ),
+                      ],
+                    ),
                   ),
                 );
               },
@@ -408,7 +542,17 @@ class _MoneyScreenState extends State<MoneyScreen>
   }
 
   Widget _expensesTab(AppStore store) {
-    final expenses = store.visibleExpenses;
+    final q = _expSearchCtrl.text.trim().toLowerCase();
+    final expenses = store.visibleExpenses.where((e) {
+      if (_expCatFilter != 'All' && e.category != _expCatFilter) return false;
+      if (q.isNotEmpty) {
+        final hay =
+            '${e.title} ${e.vendor} ${e.category} ${e.paidBy} ${e.mode}'
+                .toLowerCase();
+        if (!hay.contains(q)) return false;
+      }
+      return true;
+    }).toList();
     final total = expenses.fold(0.0, (a, b) => a + b.amount);
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -441,20 +585,65 @@ class _MoneyScreenState extends State<MoneyScreen>
               ),
             ),
           ),
+          const SizedBox(height: 8),
+          TextField(
+            controller: _expSearchCtrl,
+            onChanged: (_) => setState(() {}),
+            decoration: InputDecoration(
+              hintText: 'Search expenses by title, vendor, or payer...',
+              prefixIcon: const Icon(Icons.search, size: 19),
+              suffixIcon: q.isNotEmpty
+                  ? IconButton(
+                      icon: const Icon(Icons.close, size: 18),
+                      onPressed: () {
+                        _expSearchCtrl.clear();
+                        setState(() {});
+                      },
+                    )
+                  : null,
+            ),
+          ),
+          const SizedBox(height: 6),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                for (final c in [
+                  'All',
+                  'Maintenance',
+                  'Electricity',
+                  'Food/Groceries',
+                  'Staff Salary',
+                  'Water',
+                  'Internet',
+                  'Cleaning',
+                  'Misc'
+                ])
+                  Padding(
+                    padding: const EdgeInsets.only(right: 6),
+                    child: ChoiceChip(
+                      label: Text(c, style: const TextStyle(fontSize: 11.5)),
+                      selected: _expCatFilter == c,
+                      onSelected: (_) => setState(() => _expCatFilter = c),
+                    ),
+                  ),
+              ],
+            ),
+          ),
           const SizedBox(height: 10),
           if (expenses.isEmpty)
             const EmptyState(
               icon: Icons.account_balance_wallet_outlined,
-              title: 'No expenses logged',
+              title: 'No expenses match',
               subtitle: 'Track groceries, power, maintenance, and vendor bills.',
             )
           else
             for (final e in expenses) ...[
               Card(
                 child: ListTile(
-                  leading: const CircleAvatar(
-                    backgroundColor: Color(0xFFFEE2E2),
-                    child: Icon(Icons.receipt_long, color: AppTheme.danger),
+                  leading: CircleAvatar(
+                    backgroundColor: AppTheme.danger.withValues(alpha: 0.14),
+                    child: const Icon(Icons.receipt_long, color: AppTheme.danger),
                   ),
                   title: Text('${e.title} • ${fmtMoney(e.amount)}',
                       style: const TextStyle(fontWeight: FontWeight.w700)),
@@ -463,19 +652,32 @@ class _MoneyScreenState extends State<MoneyScreen>
                     'Paid by: ${e.paidBy}${e.attachmentName.isNotEmpty ? ' • 📎 ${e.attachmentName}' : ''}',
                   ),
                   isThreeLine: true,
-                  trailing: IconButton(
-                    icon: const Icon(Icons.delete_outline,
-                        size: 20, color: AppTheme.slate),
-                    onPressed: () async {
-                      final ok = await showConfirmDialog(
-                        context,
-                        title: 'Delete Expense?',
-                        message: 'Remove "${e.title}" (${fmtMoney(e.amount)})?',
-                        destructive: true,
-                        confirmLabel: 'Delete',
-                      );
-                      if (ok) store.deleteExpense(e.id);
-                    },
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        tooltip: 'Edit Expense',
+                        icon: const Icon(Icons.edit_outlined, size: 19),
+                        onPressed: () =>
+                            showAddExpenseSheet(context, store, existing: e),
+                      ),
+                      IconButton(
+                        tooltip: 'Delete Expense',
+                        icon: const Icon(Icons.delete_outline,
+                            size: 20, color: AppTheme.danger),
+                        onPressed: () async {
+                          final ok = await showConfirmDialog(
+                            context,
+                            title: 'Delete Expense?',
+                            message:
+                                'Remove "${e.title}" (${fmtMoney(e.amount)})?',
+                            destructive: true,
+                            confirmLabel: 'Delete',
+                          );
+                          if (ok) store.deleteExpense(e.id);
+                        },
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -994,21 +1196,25 @@ void showElectricityDialog(BuildContext context, AppStore store) {
   );
 }
 
-void showAddExpenseSheet(BuildContext context, AppStore store) {
+void showAddExpenseSheet(BuildContext context, AppStore store,
+    {ExpenseRecord? existing}) {
   if (store.data.properties.isEmpty) {
     showSnack(context, 'Add a property first', isError: true);
     return;
   }
-  String propId = store.selectedPropertyId ?? store.data.properties.first.id;
-  String category = 'Maintenance';
-  String mode = 'UPI (Manual)';
-  final titleCtrl = TextEditingController();
-  final amtCtrl = TextEditingController();
-  final vendorCtrl = TextEditingController();
-  final paidByCtrl = TextEditingController(text: 'Owner');
-  final dateCtrl = TextEditingController(text: todayIso());
-  String attachPath = '';
-  String attachName = '';
+  String propId = existing?.propertyId ??
+      store.selectedPropertyId ??
+      store.data.properties.first.id;
+  String category = existing?.category ?? 'Maintenance';
+  String mode = existing?.mode ?? 'UPI (Manual)';
+  final titleCtrl = TextEditingController(text: existing?.title ?? '');
+  final amtCtrl = TextEditingController(
+      text: existing != null ? existing.amount.toStringAsFixed(0) : '');
+  final vendorCtrl = TextEditingController(text: existing?.vendor ?? '');
+  final paidByCtrl = TextEditingController(text: existing?.paidBy ?? 'Owner');
+  final dateCtrl = TextEditingController(text: existing?.date ?? todayIso());
+  String attachPath = existing?.attachmentPath ?? '';
+  String attachName = existing?.attachmentName ?? '';
 
   showModalBottomSheet(
     context: context,
@@ -1023,11 +1229,14 @@ void showAddExpenseSheet(BuildContext context, AppStore store) {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Add Expense',
-                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+              Text(existing == null ? 'Add Expense' : 'Edit Expense',
+                  style: const TextStyle(
+                      fontSize: 17, fontWeight: FontWeight.w800)),
               const SizedBox(height: 10),
               DropdownButtonFormField<String>(
-                initialValue: propId,
+                initialValue: store.data.properties.any((p) => p.id == propId)
+                    ? propId
+                    : store.data.properties.first.id,
                 decoration: const InputDecoration(labelText: 'Property'),
                 items: [
                   for (final p in store.data.properties)
@@ -1135,8 +1344,8 @@ void showAddExpenseSheet(BuildContext context, AppStore store) {
                   onPressed: () {
                     final amt = double.tryParse(amtCtrl.text) ?? 0;
                     if (amt <= 0 || titleCtrl.text.trim().isEmpty) return;
-                    store.addExpense(ExpenseRecord(
-                      id: newId('exp'),
+                    final rec = ExpenseRecord(
+                      id: existing?.id ?? newId('exp'),
                       propertyId: propId,
                       category: category,
                       title: titleCtrl.text.trim(),
@@ -1147,9 +1356,16 @@ void showAddExpenseSheet(BuildContext context, AppStore store) {
                       date: dateCtrl.text.trim(),
                       attachmentPath: attachPath,
                       attachmentName: attachName,
-                    ));
+                      notes: existing?.notes ?? '',
+                    );
+                    if (existing == null) {
+                      store.addExpense(rec);
+                    } else {
+                      store.updateExpense(rec);
+                    }
                     Navigator.pop(ctx);
-                    showSnack(context, 'Expense saved');
+                    showSnack(context,
+                        existing == null ? 'Expense saved' : 'Expense updated');
                   },
                   child: const Text('Save Expense'),
                 ),

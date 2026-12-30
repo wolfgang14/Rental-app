@@ -108,12 +108,44 @@ class _StaffScreenState extends State<StaffScreen>
                           ],
                         ),
                         const SizedBox(height: 6),
-                        Wrap(
-                          spacing: 6,
-                          runSpacing: 4,
+                        Row(
                           children: [
-                            for (final p in s.permissions)
-                              StatusBadge(label: p, color: AppTheme.primary),
+                            Expanded(
+                              child: Wrap(
+                                spacing: 6,
+                                runSpacing: 4,
+                                children: [
+                                  for (final p in s.permissions)
+                                    StatusBadge(
+                                        label: p, color: AppTheme.primary),
+                                ],
+                              ),
+                            ),
+                            IconButton(
+                              tooltip: 'Edit Staff',
+                              visualDensity: VisualDensity.compact,
+                              icon: const Icon(Icons.edit_outlined, size: 19),
+                              onPressed: () => _showStaffDialog(
+                                  context, store,
+                                  existing: s),
+                            ),
+                            IconButton(
+                              tooltip: 'Delete Staff',
+                              visualDensity: VisualDensity.compact,
+                              icon: const Icon(Icons.delete_outline,
+                                  size: 19, color: AppTheme.danger),
+                              onPressed: () async {
+                                final ok = await showConfirmDialog(
+                                  context,
+                                  title: 'Delete ${s.name}?',
+                                  message:
+                                      'Removes this staff member, attendance, salaries, and clears assignments.',
+                                  confirmLabel: 'Delete',
+                                  destructive: true,
+                                );
+                                if (ok) store.deleteStaff(s.id);
+                              },
+                            ),
                           ],
                         ),
                       ],
@@ -124,7 +156,7 @@ class _StaffScreenState extends State<StaffScreen>
             ),
       floatingActionButton: FloatingActionButton.extended(
         heroTag: 'staff_fab',
-        onPressed: () => _showAddStaffDialog(context, store),
+        onPressed: () => _showStaffDialog(context, store),
         icon: const Icon(Icons.add),
         label: const Text('Add Staff'),
       ),
@@ -156,6 +188,7 @@ class _StaffScreenState extends State<StaffScreen>
           for (final r in salaries) ...[
             Card(
               child: ListTile(
+                onTap: () => _showEditSalaryDialog(context, store, r),
                 title: Text(
                   '${store.staffById(r.staffId)?.name ?? 'Staff'} — ${monthLabel(r.monthKey)}',
                   style: const TextStyle(fontWeight: FontWeight.w700),
@@ -170,8 +203,8 @@ class _StaffScreenState extends State<StaffScreen>
                           r.paid = true;
                           r.paidDate = todayIso();
                           store.updateSalary(r, markPaidLogExpense: true);
-                          showSnack(
-                              context, 'Salary marked paid & added to Expenses');
+                          showSnack(context,
+                              'Salary marked paid & added to Expenses');
                         },
                         child: const Text('Pay'),
                       ),
@@ -203,6 +236,34 @@ class _StaffScreenState extends State<StaffScreen>
                   child: CheckboxListTile(
                     value: t.done,
                     onChanged: (_) => store.toggleTask(t.id),
+                    secondary: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          tooltip: 'Edit Task',
+                          visualDensity: VisualDensity.compact,
+                          icon: const Icon(Icons.edit_outlined, size: 18),
+                          onPressed: () =>
+                              _showTaskDialog(context, store, existing: t),
+                        ),
+                        IconButton(
+                          tooltip: 'Delete Task',
+                          visualDensity: VisualDensity.compact,
+                          icon: const Icon(Icons.delete_outline,
+                              size: 18, color: AppTheme.danger),
+                          onPressed: () async {
+                            final ok = await showConfirmDialog(
+                              context,
+                              title: 'Delete Task?',
+                              message: 'Remove "${t.title}"?',
+                              confirmLabel: 'Delete',
+                              destructive: true,
+                            );
+                            if (ok) store.deleteTask(t.id);
+                          },
+                        ),
+                      ],
+                    ),
                     title: Text(
                       t.title,
                       style: TextStyle(
@@ -220,22 +281,24 @@ class _StaffScreenState extends State<StaffScreen>
             ),
       floatingActionButton: FloatingActionButton.extended(
         heroTag: 'task_fab',
-        onPressed: () => _showAddTaskDialog(context, store),
+        onPressed: () => _showTaskDialog(context, store),
         icon: const Icon(Icons.add_task),
         label: const Text('Add Task'),
       ),
     );
   }
 
-  void _showAddStaffDialog(BuildContext context, AppStore store) {
-    final nameCtrl = TextEditingController();
-    final phoneCtrl = TextEditingController();
-    final salCtrl = TextEditingController(text: '14000');
-    String role = 'Caretaker';
+  void _showStaffDialog(BuildContext context, AppStore store,
+      {StaffMember? existing}) {
+    final nameCtrl = TextEditingController(text: existing?.name ?? '');
+    final phoneCtrl = TextEditingController(text: existing?.phone ?? '');
+    final salCtrl = TextEditingController(
+        text: (existing?.monthlySalary ?? 14000).toStringAsFixed(0));
+    String role = existing?.role ?? 'Caretaker';
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Add Staff Member'),
+        title: Text(existing == null ? 'Add Staff Member' : 'Edit Staff Member'),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -280,17 +343,21 @@ class _StaffScreenState extends State<StaffScreen>
             onPressed: () {
               if (nameCtrl.text.trim().isEmpty) return;
               store.saveStaff(StaffMember(
-                id: newId('st'),
+                id: existing?.id ?? newId('st'),
                 name: nameCtrl.text.trim(),
                 phone: phoneCtrl.text.trim(),
                 role: role,
                 monthlySalary: double.tryParse(salCtrl.text) ?? 12000,
-                assignedPropertyIds: store.selectedPropertyId != null
-                    ? [store.selectedPropertyId!]
-                    : store.data.properties.map((p) => p.id).toList(),
+                active: existing?.active ?? true,
+                permissions: existing?.permissions ?? ['Rooms', 'Complaints'],
+                assignedPropertyIds: existing?.assignedPropertyIds ??
+                    (store.selectedPropertyId != null
+                        ? [store.selectedPropertyId!]
+                        : store.data.properties.map((p) => p.id).toList()),
               ));
               Navigator.pop(ctx);
-              showSnack(context, 'Staff member added');
+              showSnack(context,
+                  existing == null ? 'Staff member added' : 'Staff updated');
             },
             child: const Text('Save'),
           ),
@@ -299,15 +366,83 @@ class _StaffScreenState extends State<StaffScreen>
     );
   }
 
-  void _showAddTaskDialog(BuildContext context, AppStore store) {
-    if (store.data.properties.isEmpty) return;
-    final titleCtrl = TextEditingController();
-    String freq = 'Daily';
-    String? staffId = store.data.staff.firstOrNull?.id;
+  void _showEditSalaryDialog(
+      BuildContext context, AppStore store, StaffSalaryRecord rec) {
+    final baseCtrl =
+        TextEditingController(text: rec.baseSalary.toStringAsFixed(0));
+    final advCtrl = TextEditingController(text: rec.advance.toStringAsFixed(0));
+    final dedCtrl =
+        TextEditingController(text: rec.deduction.toStringAsFixed(0));
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Add Staff Checklist Task'),
+        title: Text('Edit Salary (${monthLabel(rec.monthKey)})'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+                controller: baseCtrl,
+                keyboardType: TextInputType.number,
+                decoration:
+                    const InputDecoration(labelText: 'Base Salary (₹)')),
+            const SizedBox(height: 8),
+            TextField(
+                controller: advCtrl,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(labelText: 'Advance (₹)')),
+            const SizedBox(height: 8),
+            TextField(
+                controller: dedCtrl,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(labelText: 'Deduction (₹)')),
+          ],
+        ),
+        actions: [
+          TextButton(
+            style: TextButton.styleFrom(foregroundColor: AppTheme.danger),
+            onPressed: () async {
+              final ok = await showConfirmDialog(
+                ctx,
+                title: 'Delete Salary Record?',
+                message: 'Remove this salary entry?',
+                confirmLabel: 'Delete',
+                destructive: true,
+              );
+              if (ok) {
+                store.deleteSalary(rec.id);
+                if (ctx.mounted) Navigator.pop(ctx);
+              }
+            },
+            child: const Text('Delete'),
+          ),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          FilledButton(
+            onPressed: () {
+              rec.baseSalary = double.tryParse(baseCtrl.text) ?? rec.baseSalary;
+              rec.advance = double.tryParse(advCtrl.text) ?? 0;
+              rec.deduction = double.tryParse(dedCtrl.text) ?? 0;
+              store.updateSalary(rec);
+              Navigator.pop(ctx);
+              showSnack(context, 'Salary updated');
+            },
+            child: const Text('Save'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showTaskDialog(BuildContext context, AppStore store,
+      {StaffTask? existing}) {
+    if (store.data.properties.isEmpty) return;
+    final titleCtrl = TextEditingController(text: existing?.title ?? '');
+    String freq = existing?.frequency ?? 'Daily';
+    String? staffId = existing?.assignedStaffId ?? store.data.staff.firstOrNull?.id;
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(existing == null ? 'Add Staff Checklist Task' : 'Edit Task'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -326,9 +461,11 @@ class _StaffScreenState extends State<StaffScreen>
             if (store.data.staff.isNotEmpty) ...[
               const SizedBox(height: 8),
               DropdownButtonFormField<String?>(
-                initialValue: staffId,
+                initialValue:
+                    store.data.staff.any((s) => s.id == staffId) ? staffId : null,
                 decoration: const InputDecoration(labelText: 'Assign To'),
                 items: [
+                  const DropdownMenuItem(value: null, child: Text('Unassigned')),
                   for (final s in store.data.staff)
                     DropdownMenuItem(value: s.id, child: Text(s.name))
                 ],
@@ -343,19 +480,27 @@ class _StaffScreenState extends State<StaffScreen>
           FilledButton(
             onPressed: () {
               if (titleCtrl.text.trim().isEmpty) return;
-              store.addTask(StaffTask(
-                id: newId('tsk'),
-                propertyId:
-                    store.selectedPropertyId ?? store.data.properties.first.id,
-                title: titleCtrl.text.trim(),
-                assignedStaffId: staffId,
-                frequency: freq,
-                dueDate: todayIso(),
-              ));
+              if (existing == null) {
+                store.addTask(StaffTask(
+                  id: newId('tsk'),
+                  propertyId: store.selectedPropertyId ??
+                      store.data.properties.first.id,
+                  title: titleCtrl.text.trim(),
+                  assignedStaffId: staffId,
+                  frequency: freq,
+                  dueDate: todayIso(),
+                ));
+              } else {
+                existing.title = titleCtrl.text.trim();
+                existing.frequency = freq;
+                existing.assignedStaffId = staffId;
+                store.updateTask(existing);
+              }
               Navigator.pop(ctx);
-              showSnack(context, 'Task added');
+              showSnack(
+                  context, existing == null ? 'Task added' : 'Task updated');
             },
-            child: const Text('Add'),
+            child: const Text('Save'),
           ),
         ],
       ),
