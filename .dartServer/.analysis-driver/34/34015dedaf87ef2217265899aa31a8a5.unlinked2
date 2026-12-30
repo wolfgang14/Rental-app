@@ -1,0 +1,918 @@
+cdidPopRoutehandleStartBackGesturehandleUpdateBackGestureProgresshandleCommitBackGesturehandleCancelBackGesturehandleStatusBarTapdidPushRoutedidPushRouteInformationdidChangeMetricsdidChangeTextScaleFactordidChangePlatformBrightnessdidChangeLocalesdidChangeAppLifecycleStatedidChangeViewFocusdidRequestAppExitdidHaveMemoryPressuredidChangeAccessibilityFeaturesinitInstancesinstance	_instance debugShowWidgetInspectorOverride(debugShowWidgetInspectorOverrideNotifier/_debugShowWidgetInspectorOverrideNotifierObject)debugWidgetInspectorSelectionOnTapEnabled8_debugWidgetInspectorSelectionOnTapEnabledNotifierObjectdebugExcludeRootWidgetInspector _debugExcludeRootWidgetInspectorresetInternalState_debugAddStackFiltersinitServiceExtensions_formatEvaluationResult_forceRebuild
+buildOwner_buildOwnerfocusManagerplatformMenuDelegate
+_observersaddObserverremoveObserverhandleRequestAppExithandleMetricsChangedhandleTextScaleFactorChangedhandlePlatformBrightnessChanged"handleAccessibilityFeaturesChangedhandleLocaleChangeddispatchLocalesChanged$dispatchAccessibilityFeaturesChanged_handleStatusBarActionshandlePopRoute_backGestureObservers_handleStartBackGesture _handleUpdateBackGestureProgress_handleCommitBackGesture_handleCancelBackGesturehandlePushRoute_handlePushRouteInformation_handleNavigationInvocation_handleBackGestureInvocationhandleAppLifecycleStateChangedhandleViewFocusChangedhandleMemoryPressure_needToReportFirstFrame_firstFrameCompleterfirstFrameRasterizedwaitUntilFirstFrameRasterizeddebugDidSendFirstFrameEvent_handleBuildScheduleddebugBuildingDirtyElements	drawFramerootElement_rootElementrenderViewElement_readyToProduceFramesframesEnabledwrapWithDefaultViewscheduleAttachRootWidgetattachRootWidgetattachToBuildOwnerisRootWidgetAttachedperformReassemblecomputePlatformResolvedLocalewindowingOwner_windowingOwnerchilddebugShortDescriptioncreateElementattachtoStringShort_childvisitChildrenforgetChildmountupdate
+_newWidgetperformRebuild_rebuilddebugDoingBuilddebugExpectsRenderObjectForSlotensureInitialized
+WidgetsBindingObserverWidgetsBindingrunApp	runWidget
+_runWidget_debugDumpAppStringdebugDumpApp
+RootWidgetRootElementWidgetsFlutterBindingjAccessibilityFeaturesAppExitResponseAppLifecycleStateFrameTimingLocalePlatformDispatcherTimingsCallbackViewFocusEventaddObserverremoveObserver
+MediaQueryState
+WidgetsApp	NavigatorSystemChannels
+navigationFutureboolvalue$PredictiveBackPageTransitionsBuilderPredictiveBackEventvoidScaffoldCupertinoPageScaffold
+DeprecatedStringRouteInformationuriUridecodeComponenttoStringpathisEmptyqueryParametersqueryParametersAllfragmentStatefulWidgetsizeOftextScaleFactorOfplatformBrightnessOfList	lifecycleAppLifecycleListenerFlutterViewBuildContextcancelServicesBindingexitApplicationexitsystemElementrootElementattachRootWidgetRendererBindingrenderObjectRenderObjectViewViewCollectionRenderObjectWidgetInheritedWidget
+ViewAnchordebugExpectsRenderObjectForSlotRenderObjectElementBindingBaseSchedulerBindingGestureBindingSemanticsBindingoverrideinitInstances	_instance_debugAddStackFilters_buildOwner
+BuildOwneronBuildScheduled
+buildOwner_handleBuildScheduledonLocaleChangedplatformDispatcherhandleLocaleChangedsetMethodCallHandler_handleNavigationInvocationbackGesture_handleBackGestureInvocation	statusBar_handleStatusBarActionsaddpropertiesTransformersFlutterErrorDetailsdebugTransformDebugCreatorplatformMenuDelegateDefaultPlatformMenuDelegate_windowingOwnercreateDefaultWindowingOwnerensureInitializedcheckInstance(debugShowWidgetInspectorOverrideNotifier debugShowWidgetInspectorOverrideValueNotifier/_debugShowWidgetInspectorOverrideNotifierObject8_debugWidgetInspectorSelectionOnTapEnabledNotifierObjectWidgetInspector _debugExcludeRootWidgetInspectorvisibleForTestingresetInternalStatedisposePartialStackFramepackage	classNamemethodaddDefaultStackFilterFlutterErrorRepetitiveStackFrameFilterframesreplacementinitServiceExtensionskReleaseModeregisterServiceExtensionnamedebugDumpAppWidgetsServiceExtensionscallbackMapObjectdebugDumpFocusTreetoStringDeepfocusManagerkIsWebregisterBoolServiceExtensionshowPerformanceOverlaygettershowPerformanceOverlayOverridesetter_forceRebuilddidSendFirstFrameEventdynamic_needToReportFirstFrame didSendFirstFrameRasterizedEventfirstFrameRasterizedprofileWidgetBuildsdebugProfileBuildsEnabledprofileUserWidgetBuilds$debugProfileBuildsEnabledUserWidgetsaccessibilityEvaluations
+parameters	ExceptionAccessibilityEvaluationTypefirstOrNullwherevalueseminimumTextContrastEvaluationResultevaluateMinimumTextContrastEvaluationminNormalTextContrastRatioparsedoubleminLargeTextContrastRatio_formatEvaluationResult
+violationsminimumTapTargetMinimumTapTargetEvaluationsizesquareSize
+targetSizelabeledTapTargetLabeledTapTargetEvaluationresultminimumNonTextContrastunlabeledLeafNodetitledebugAllowBannerdebugAllowBannerOverrideinstanceAccessibilityInspectorWidgetInspectorService	ViolationtoListmapidnode	violationreason
+reassemble
+endOfFrame
+FocusScopeofFocusScopeNodeFocusManagerPlatformMenuBarPlatformMenuDelegate
+_observersremove_backGestureObserverscontainsobserverdidRequestAppExitreportError	exceptionstacklibrarycontextErrorDescriptionhandleMetricsChangeddidChangeMetricshandleTextScaleFactorChangeddidChangeTextScaleFactorhandlePlatformBrightnessChangeddidChangePlatformBrightness"handleAccessibilityFeaturesChangeddidChangeAccessibilityFeaturesdispatchLocalesChanged	protectedmustCallSuperlocalesdidChangeLocalesonAccessibilityFeaturesChanged
+MethodCallhandleStatusBarTapdidPopRouteSystemNavigatorpopsetFrameworkHandlesBackPopScopeNavigationNotification	unawaited
+catchError
+StackTraceclearfromMaphandleStartBackGesture
+isNotEmptyhandleUpdateBackGestureProgresshandlePopRoutehandleCommitBackGesturehandleCancelBackGesturedidPushRoutedidPushRouteInformationstatehandlePushRoute	arguments_handlePushRouteInformationcast_handleStartBackGesture _handleUpdateBackGestureProgress_handleCommitBackGesture_handleCancelBackGestureMissingPluginExceptionhandleAppLifecycleStateChangeddidChangeAppLifecycleStatehandleViewFocusChangeddidChangeViewFocushandleMemoryPressuredidHaveMemoryPressure	CompleterwaitUntilFirstFrameRasterizedisCompleted_firstFrameCompleterfuturedebugBuildingDirtyElements	fromPartsDiagnosticsNodeErrorSummary	ErrorHintensureVisualUpdatehandleDrawFramehandleBeginFrameonBeginFramescheduleFrameCallbackTickerAnimationController	AnimationonDrawFrame	drawFramebuildsetStateperformLayoutmarkNeedsLayoutmarkNeedsCompositingBitsUpdatepaintLayermarkNeedsPaintSceneassembleSemanticsNodeSemanticsNodemarkNeedsSemanticsUpdatePipelineOwnerfinalizeTreeaddPostFrameCallbackmakeCurrent
+defaultTagUserTaginstantSyncTimeline	postEventremoveTimingsCallbackcompleteaddTimingsCallback
+buildScopesendFramesToEngine_rootElementframesEnabled_readyToProduceFramesimplicitView
+StateErrorWidgetview9deprecatedDoNotUseWillBeRemovedWithoutNoticePipelineOwnerpipelineOwner6deprecatedDoNotUseWillBeRemovedWithoutNoticeRenderView
+renderViewchildTimerrunRenderObjectToWidgetAdapterattachToRenderTreeattachToBuildOwnerdebugShortDescriptionWidgetTesterrestartAndRestoreattach
+pumpWidgetTestWidgetsFlutterBindingperformReassemblelocaleListResolutionCallbackcomputePlatformResolvedLocaleWindowingOwnerBaseWindowControllerUnsupportedErrorisWindowingEnabledinternalAlignCenterSizedBoxshrinkwrapWithDefaultViewviewsdebugCheckZonescheduleAttachRootWidgetscheduleWarmUpFrame
+kDebugModeStringBufferwritelnruntimeType
+debugPrintkey	lockStateassignOwnermount
+_newWidgetmarkNeedsBuildtoStringShortRootElementMixinwidgetElementVisitorforgetChildperformRebuildupdateupdateChildPaintingBindingtestWidgetsBindingBaseServicesBindingSchedulerBindingGestureBindingRendererBindingSemanticsBindingWidgetElementRootElementMixinPaintingBindingWidgetsBindingo¢zÒˆ#¿ÄÛ)(mğO…ş†AppLifecycleStateLocale …ídart:ui   ‚‹   
+dart:async  ‚    ‚·‚º	developer‚ºdart:developer‚Úƒ¢AccessibilityFeaturesAppExitResponseAppLifecycleStateFrameTimingLocalePlatformDispatcherTimingsCallbackViewFocusEvent ‚Æ   dart:ui  ƒ¦   package:flutter/foundation.dart  ƒĞ   package:flutter/gestures.dart  ƒø   package:flutter/rendering.dart  „!   package:flutter/scheduler.dart  „J   package:flutter/services.dart  „s   ../foundation/_features.dart  „š   _accessibility_evaluations.dart  „Ä   _window.dart  „Û   accessibility_inspector.dart  …   app.dart  …   
+debug.dart  …*   focus_manager.dart  …G   framework.dart  …`   platform_menu_bar.dart  …   router.dart  …—   service_extensions.dart  …¹   	view.dart  …Í   widget_inspector.dartÀ ¾A À>Zˆz <€†€¤€¥€¿€ğ!QŠ­Ûø‚‚>‚_‚€‚‰‚Š‚Ÿ‚Å‚Ö‚ß‚şƒƒ2ƒGƒWƒsƒŒƒ¤ƒ¥ƒÏƒ÷„ „I„q„r„™„Ã„Ú………)…F…_…€…–…¸…Ì…ì…í†††7†Z†ä†å‡-‡1‡‡µ‡ıˆEˆŠˆˆİ‰ ‰m‰¬‰°ŠŠNŠyŠÇŠíŠñ‹‹E‹‹È‹ÌŒŒ[Œ_ŒµŒÅŒó@x~ÃûB‰Ë4:u˜ÓGMè‘9‘ˆ‘‘Ú’'’o’§’­’ø“6“„“““™“à“ÿ”F”G”z”€”Ñ”ÿ••L•k•´•µ––5–;–Œ–Ó—!—'—n——±—²—ş˜˜#˜t˜¢˜¨˜ï™™2™3™}™”™š™éš5šišošÁšîšô››
+›_›{›š›››é›úœ œAœ‡œ«œ±œíK…‰ÑÒSYšàŸŸ
+ŸQŸtŸzŸË  k y Å ï¡¡#¡0¡c¡¾¡ş¢¢¢$¢(¢)¢m¢Œ¢’¢¿¢ô¢ú£££Z£©£Ú£à£î¤"¤O¤U¤g¤®¤¶¤¼¥¥6¥<¥N¥i¥†¥»¥Å¥Ë¥İ¦¦-¦¦»¦ğ¦ú§ §§+§c§~§ˆ§§ §Â¨	¨¨¨+¨X¨‹¨•¨¨§¨¹¨¿©©V©j©p©€©†©Ï©åªªª?ªEªŒªÑªäªê««T«Z«p«v«„«À«ó«ù¬¬b¬j¬p¬¿¬ç­­U­[­m­ˆ­¥­Ú­ä­ê­ü®®M®h®r®x®Š®´®Ì®ï¯;¯I¯S¯Y¯k¯˜¯Ş¯è¯ğ¯ú°°°"°(°|°’°·°¸°ë°ñ±±^±d±t±z±Ë±å²²²T²˜²¨²®²Û³³A³B³‰³ª³°³ü´8´>´‡´´´£´éµµOµPµ µÉµÏ¶¶'¶-¶y¶Ê··2·e·f···½¸¸F¸L¸“¸™¸©¸¯¹¹&¹\¹}¹¹‚¹¹¹¿º ººAºBº‘º¡º§ºÔ»»B»D»E»„»ˆ»Ú¼+¼=¼A¼e¼i¼¶¼ç¼ë½:½S½W½¥½ô¾B¾“¾ä¿¿¿U¿¥¿ğÀ @:À @‡À @ÔÀ A#À AoÀ A»À AÕÀ AÙÀ B(À BxÀ B¾À BşÀ CÀ CPÀ CTÀ C£À CñÀ DAÀ D‰À DÀ D¥À DºÀ DÓÀ DíÀ EÀ EÀ E9À EEÀ E^À EyÀ EÀ EÀ E À E¿À EÒÀ EÜÀ EİÀ FÀ FeÀ F¢À FÂÀ FüÀ G:À G‹À GŞÀ H*À H:À HŒÀ HŸÀ H©À HãÀ IÀ IÀ IÀ IZÀ I`À I®À IÿÀ J<À JŠÀ J®À J¯À JéÀ JïÀ K9À K?À KÀ K‡À KÙÀ L*À LxÀ L¹À LçÀ M"À M&À M'À M\À M˜À MœÀ MÀ MÔÀ NÀ NpÀ N¸À N¹À OÀ O?À OEÀ OÀ OŞÀ P%À PƒÀ PÔÀ PÕÀ Q"À Q5À Q;À Q…À QÓÀ R#À R2À R8À R†À R×À RğÀ S@À SAÀ SuÀ S£À S§À S¨À SÙÀ SÚÀ SïÀ SûÀ TÀ TÀ T¡À TáÀ UÀ UfÀ U«À U¯À U°À UÑÀ VÀ VBÀ V^À V}À V„À V¶À VóÀ WÀ W,À W3À WaÀ WÀ WºÀ WÓÀ WÚÀ XÀ XUÀ XzÀ XšÀ X¡À XÛÀ YÀ Y=À YZÀ YaÀ Y–À YÓÀ YøÀ ZÀ ZÀ ZOÀ ZŒÀ Z°À ZÍÀ ZÔÀ [À [AÀ [tÀ [‹À [’À [ÈÀ \À \)À \IÀ \PÀ \QÀ \’À \“À \¶À \ŞÀ ]À ]+À ]KÀ ]iÀ ]“À ]­À ]ÓÀ ]ôÀ ]ÿÀ ^'À ^0À ^7À ^_À ^‡À ^¬À ^ÊÀ ^ôÀ _À _4À _UÀ _`À _ˆÀ _‘À _˜À _™À _»À _ãÀ `À `0À `PÀ `nÀ `˜À `ºÀ `ÔÀ `úÀ aÀ a@À aKÀ asÀ a|À aƒÀ a«À aÓÀ aøÀ bÀ b@À bbÀ b|À b¢À bÇÀ bèÀ bóÀ cÀ c$À c+À c,À c]À c…À c­À dÀ d6À d?À dFÀ dnÀ d–À dáÀ e	À eÀ eÀ eÀ eÀ e*À eKÀ enÀ eoÀ eˆÀ e¨À eâÀ fÀ fRÀ fƒÀ fÀ f—À f˜À f¸À føÀ g3À gnÀ gŸÀ gªÀ g³À g´À gÉÀ gïÀ h5À hŒÀ h­À hóÀ iÀ i,À ikÀ iÀ iœÀ i§À i¯À i°À iĞÀ jÀ j2À jVÀ j˜À jæÀ k!À kdÀ kqÀ k|À k…À k†À k¦À kôÀ lÀ l6À lxÀ lÆÀ mÀ mAÀ mNÀ mYÀ mbÀ mcÀ m­À mÑÀ nÀ nIÀ nnÀ n›À n¦À n¯À nÓÀ oÀ oZÀ oÀ o·À oÂÀ oËÀ oÌÀ oìÀ p2À pmÀ p À p¾À pùÀ qÀ qÀ qgÀ q¯À qËÀ qÌÀ qğÀ r2À rVÀ r­À sÀ sÀ sjÀ sÂÀ tÀ t:À t}À tÀ tÁÀ u À uMÀ uŸÀ uŞÀ v À vCÀ vSÀ v‡À vÆÀ w'À w=À wNÀ wÀ wÔÀ xÀ xHÀ x_À x•À x¡À x¬À xµÀ x»À x¼À xÌÀ xğÀ y.À y}À yœÀ yÚÀ zÀ zÀ zFÀ zhÀ zsÀ z|À zÓÀ {*À {+À {>À {HÀ {LÀ {MÀ {¬À {ÜÀ |À |4À |fÀ |À |˜À |«À |²À |¶À |·À |ØÀ |÷À }#À }<À }BÀ }cÀ }gÀ }hÀ }±À }ÛÀ ~À ~WÀ ~›À ~ÃÀ ~ŞÀ ~ßÀ À À aÀ ˜À À ÉÀ €À €À €VÀ €ŸÀ €¥À €ñÀ À :À ;À ‰À ŠÀ ÊÀ ‚À ‚OÀ ‚À ‚ÓÀ ‚ÙÀ ƒÀ ƒ^À ƒ¢À ƒßÀ „$À „[À „aÀ „qÀ „wÀ „ÄÀ …À …cÀ …dÀ …«À …îÀ † À †À †À †À †kÀ †¹À †òÀ ‡À ‡À ‡GÀ ‡KÀ ‡LÀ ‡XÀ ‡‘À ‡¬À ‡öÀ ˆ"À ˆ4À ˆ<À ˆHÀ ˆ–À ˆ²À ‰ À ‰IÀ ‰À ‰šÀ ‰½À ‰ßÀ ‰şÀ Š À Š:À ŠbÀ Š‰À ŠçÀ ŠöÀ ‹À ‹À ‹À ‹À ‹bÀ ‹fÀ ‹gÀ ‹sÀ ‹“À ‹µÀ ‹ÿÀ ŒÀ Œ0À ŒSÀ ŒuÀ Œ”À Œ¶À ŒĞÀ ŒøÀ À |À ‹À ˜À £À «À ±À µÀ ¶À ÂÀ êÀ À ^À jÀ —À ºÀ ÜÀ ûÀ À 7À _À †À ëÀ úÀ À À À  À $À %À 1À \À ‰À ÓÀ ßÀ ‘À ‘2À ‘TÀ ‘sÀ ‘•À ‘¯À ‘×À ‘şÀ ’fÀ ’uÀ ’‚À ’À ’•À ’›À ’ŸÀ ’ À ’¬À ’ÚÀ “
+À “TÀ “`À ““À “¶À “ØÀ “÷À ”À ”3À ”[À ”‚À ”íÀ ”üÀ •	À •À •À •"À •&À •'À •TÀ •ZÀ • À •¦À •ŞÀ •ëÀ •üÀ –À –0À –hÀ –lÀ –mÀ –¯À –ñÀ —À —À —HÀ —À —šÀ —«À —âÀ ˜,À ˜8À ˜dÀ ˜‡À ˜©À ˜ÈÀ ˜êÀ ™À ™,À ™SÀ ™°À ™¿À ™ÌÀ ™×À ™ßÀ ™åÀ ™éÀ ™êÀ š8À š‹À š¶À š¼À ›À ›VÀ ›cÀ ›tÀ ›¤À ›îÀ œÀ œ%À œ)À œ*À œjÀ œšÀ œäÀ œğÀ À :À gÀ ‡À ŸÀ ÅÀ À À >À •À À £À §À ¨À İÀ ãÀ ŸÀ ŸhÀ Ÿ´À  À  0À  6À  xÀ  ½À  ØÀ  ŞÀ ¡À ¡<À ¡BÀ ¡zÀ ¡ À ¡¦À ¡ğÀ ¢>À ¢DÀ ¢”À ¢åÀ £6À £ƒÀ £ÔÀ ¤À ¤À ¤\À ¤£À ¤íÀ ¥6À ¥‚À ¥¨À ¥½À ¥ÊÀ ¥ßÀ ¦À ¦QÀ ¦]À ¦‰À ¦ À ¦ªÀ ¦ÍÀ ¦ïÀ §À §0À §JÀ §rÀ §™À §ñÀ ¨ À ¨À ¨À ¨ À ¨&À ¨5À ¨ƒÀ ¨¥À ¨ÄÀ ¨æÀ © À ©(À ©fÀ ©sÀ ©~À ©ˆÀ ©À ©¡À ©¥À ©¦À ©øÀ ªQÀ ªRÀ ª”À ª·À ªõÀ «?À «KÀ «…À «´À «¾À «áÀ ¬À ¬"À ¬DÀ ¬^À ¬†À ¬­À ­À ­À ­,À ­7À ­?À ­EÀ ­rÀ ­vÀ ­wÀ ­ÂÀ ­ëÀ ­ùÀ ­ÿÀ ® À ®>À ®‰À ®•À ®ÒÀ ®õÀ ¯À ¯6À ¯XÀ ¯rÀ ¯šÀ ¯ÁÀ °-À °<À °IÀ °TÀ °\À °bÀ °fÀ °gÀ °™À °ÂÀ ±À ±cÀ ±²À ² À ²0À ²NÀ ²\À ²bÀ ²­À ²¹À ²åÀ ³À ³*À ³IÀ ³kÀ ³…À ³­À ³ÔÀ ´8À ´GÀ ´TÀ ´_À ´gÀ ´mÀ ´qÀ ´rÀ ´–À ´áÀ ´íÀ µÀ µ<À µ^À µ}À µŸÀ µ¹À µáÀ ¶À ¶lÀ ¶{À ¶ˆÀ ¶“À ¶›À ¶¡À ¶¥À ¶¦À ¶ìÀ ¶ıÀ ·À ·4À ·ƒÀ ·ÏÀ ¸À ¸À ¸YÀ ¸|À ¸‰À ¸šÀ ¸¯À ¸äÀ ¹*À ¹tÀ ¹€À ¹ÈÀ ¹ßÀ ¹éÀ ºÀ º.À ºMÀ ºoÀ º‰À º±À ºØÀ »<À »KÀ »XÀ »cÀ »kÀ »qÀ »ƒÀ »‡À »ˆÀ »áÀ ¼À ¼LÀ ¼}À ¼„À ¼ÎÀ ¼ÚÀ ½"À ½9À ½CÀ ½fÀ ½ˆÀ ½§À ½ÉÀ ½ãÀ ¾À ¾2À ¾–À ¾¥À ¾²À ¾½À ¾ÅÀ ¾ËÀ ¾İÀ ¾áÀ ¾âÀ ¿&À ¿NÀ ¿tÀ ¿ºÀ ¿÷À À.À À7À ÀcÀ À‰À ÀÀ À”À À•À ÀãÀ ÁAÀ ÁeÀ ÁÀ ÁÎÀ Â!À ÂZÀ Â“À Â¾À ÂÅÀ ÂÉÀ ÂÊÀ ÂÖÀ ÃÀ ÃHÀ Ã’À ÃÀ ÃÒÀ ÃõÀ ÄÀ Ä6À ÄXÀ ÄrÀ ÄšÀ ÄÁÀ Å(À Å7À ÅDÀ ÅOÀ ÅWÀ Å]À ÅaÀ ÅbÀ ÅnÀ Å¤À ÅÍÀ ÆÀ Æ#À ÆOÀ ÆrÀ Æ”À Æ³À ÆÕÀ ÆïÀ ÇÀ Ç>À ÇÀ Ç¬À Ç¹À ÇÄÀ ÇÌÀ ÇÒÀ ÇÖÀ Ç×À ÇãÀ ÈÀ È%À ÈoÀ È{À È¥À ÈÈÀ ÈêÀ É	À É+À ÉEÀ ÉmÀ É”À ÉöÀ ÊÀ ÊÀ ÊÀ Ê%À Ê+À Ê/À Ê0À ÊWÀ ÊXÀ ÊšÀ Ê›À ÊÜÀ ÊâÀ Ë4À Ë„À ËÈÀ ËÎÀ ËŞÀ ËäÀ Ì5À ÌLÀ Ì‘À Ì’À ÌáÀ ÌîÀ ÌôÀ ÍFÀ Í–À ÍÚÀ ÍàÀ ÍğÀ ÍöÀ ÎAÀ Î’À Î“À ÎÈÀ ÎÎÀ ÏÀ Ï@À ÏFÀ ÏVÀ Ï\À Ï­À ÏñÀ ÏòÀ ĞÀ Ğ[À Ğ‚À Ğ’À ĞºÀ ĞòÀ Ñ+À ÑGÀ Ñ”À ÑÙÀ ÑæÀ ÑûÀ ÒGÀ ÒfÀ Ò´À ÓÀ ÓZÀ Ó­À ÔÀ ÔWÀ ÔœÀ ÔíÀ Õ+À ÕqÀ Õ~À ÕŠÀ Õ’À Õ¥À Õ¯À ÕÉÀ ÕÍÀ ÕÎÀ ÖÀ ÖAÀ ÖGÀ ÖƒÀ Ö‰À Ö¸À ÖÅÀ ÖğÀ ÖñÀ ×2À ×8À ×À ×ÊÀ ××À ×İÀ ØÀ ØÀ ØgÀ ØµÀ ÙÀ ÙEÀ Ù”À Ù¶À Ù¼À ÚÀ Ú\À Ú§À ÚÃÀ ÚÉÀ ÛÀ Û^À ÛªÀ ÛØÀ ÛŞÀ Ü(À ÜwÀ ÜÈÀ ÜÜÀ ÜâÀ İ2À İƒÀ İÄÀ İÊÀ ŞÀ Ş?À ŞtÀ ŞzÀ ŞÄÀ ßÀ ßbÀ ßyÀ ßÀ ßËÀ ßâÀ ßèÀ à7À à†À à´À áÀ á&À á,À áfÀ álÀ á¶À âÀ â>À âpÀ âvÀ âÁÀ ãÀ ã4À ã9À ãÀ ãÀ ã¢À ãËÀ ãÛÀ äÀ äÀ ä!À ä"À äKÀ ävÀ ä™À äÊÀ äËÀ åÀ å/À åLÀ åÀ åìÀ æ:À æqÀ æ§À æòÀ ç<À çFÀ ç”À ç·À çàÀ çéÀ è3À è€À èÀÀ é	À éÀ éÀ éÀ é;À éiÀ éqÀ éŠÀ éœÀ éÔÀ ééÀ éõÀ êÀ ê'À ê9À êeÀ êzÀ ê†À êŒÀ ê¥À êàÀ ë,À ë4À ë:À ë_À ëœÀ ëìÀ ì	À ì/À ì{À ìÀ ì…À ì†À ìÍÀ ìÓÀ íÀ í<À íUÀ íVÀ í˜À íÀ í¿À íÎÀ íîÀ î(À î,À î]À î^À î„À î…À î‘À îÛÀ îÜÀ ï,À ï2À ï€À ïÕÀ ğ*À ğ9À ğ?À ğ‰À ğ¤À ğÖÀ ñ	À ñ!À ñmÀ ñºÀ òÀ ò4À ò„À ò¹À óÀ óRÀ ólÀ óÀÀ óÉÀ óÏÀ óĞÀ óáÀ ôÀ ô_À ô©À ôÂÀ ôÉÀ ôÍÀ ôÎÀ õÀ õÀ õ[À õ¨À õµÀ õêÀ õıÀ ö!À ö)À ö-À ö.À öxÀ ö‰À öÀ öÎÀ öÔÀ öäÀ öêÀ ÷6À ÷jÀ ÷—À ÷ïÀ ÷óÀ ÷ôÀ øBÀ øVÀ ø\À ø¬À ø²À ù À ùFÀ ù–À ù±À ùàÀ úÀ ú4À ú€À úœÀ úÒÀ úØÀ úÜÀ úİÀ ûÀ ûÀ ûiÀ û«À ûäÀ ûåÀ ûñÀ üÀ ü&À üaÀ ütÀ ü~À üÀ üÀ üÊÀ üĞÀ üöÀ üúÀ üûÀ ı<À ıBÀ ıuÀ ıÃÀ şÀ ş\À ş‚À şˆÀ şÖÀ ÿÀ ÿÀ ÿqÀ ÿ”À ÿšÀ ÿÉÀ ÿÏÀ ÿüÀ LÀ À ïÀÀ	À\ÀtÀîÀÀÀoÀµÀ»À
+ÀVÀqÀwÀÊÀÀ.ÀwÀÆÀÊÀËÀ(À.ÀuÀ{ÀºÀÀÀşÀLÀ™À©À¯ÀüÀ.À4ÀpÀ…À‘À·ÀÖÀ÷ÀÀÀ`À™ÀšÀ¾ÀëÀ	À	À	IÀ	OÀ	UÀ	qÀ	uÀ	vÀ	—À	À	äÀ	êÀ
+.À
+4À
+oÀ
+{À
+¨À
+ÇÀ
+èÀÀ	ÀQÀŠÀ‹À¯ÀÜÀÀÀ:À@ÀFÀcÀgÀhÀÀ‘À’ÀÊÀÎÀ-ÀpÀ¿ÀÀOÀSÀŸÀéÀ7ÀnÀrÀÀÀÀZÀ¦ÀÓÀ×ÀÀ#ÀSÀoÀsÀÂÀÀ`À¬À¹À½ÀÀ?ÀCÀÀ¼ÀÏÀÓÀÀ[À_ÀÀÉÀÍÀÀdÀ°ÀùÀCÀiÀ|À€ÀğÀ=ÀyÀ}À‹ÀÀ×ÀÀ\ÀuÀÅÀïÀ<ÀÀ™ÀåÀ(À*À+ÀgÀkÀÊÀÀkÀºÀÀUÀ£ÀæÀêÀşÀKÀ|À€ÀŒÀ›À§ÀÄÀâÀëÀòÀúÀ
+ÀÀ\À«ÀöÀFÀdÀhÀ°À´ÀáÀåÀ /À yÀ •À ™À ÇÀ ËÀ!;À!‰À!ÁÀ!ÅÀ!ÓÀ!×À"%À";À"‹À"¤À"ôÀ#À#kÀ#®À#ËÀ$À$@À$BÀ$CÀ$‘À$ÄÀ$ÎÀ$òÀ%À%À%À%1À%KÀ%`À%uÀ%ŒÀ%¤À%ÅÀ&	À&>À&‡À&’À&ÅÀ&ÉÀ&åÀ&çÀ&èÀ'(À'>À'cÀ'eÀ'fÀ'”À'˜À'éÀ(À(À(gÀ(À(²À(ĞÀ)À)À)JÀ)PÀ)À)˜À)™À)ÚÀ*À*À*À*BÀ*CÀ*‹À*‘À*áÀ+1À+7À+ˆÀ+³À+ôÀ,À,*À,MÀ,nÀ,“À,À,ÃÀ,ÿÀ-	À-À-7À-WÀ-]À-rÀ-vÀ-wÀ-ƒÀ-ÏÀ-ÑÀ-ÒÀ-ôÀ-øÀ.FÀ.“À.¼À.ÀÀ/À/WÀ/£À/±À/ëÀ0(À0PÀ0QÀ0dÀ0eÀ0qÀ0 À0ºÀ0ÒÀ0ØÀ0ÜÀ0İÀ0éÀ1À1*À1=À1[À1_À1`À1lÀ1À1ÍÀ1ïÀ1ÿÀ2À2RÀ2VÀ2WÀ2cÀ2‰À2¦À2ÇÀ2×À2ÛÀ2ÜÀ3À3>À3XÀ3YÀ3eÀ3À3À3ßÀ3ıÀ4-À4FÀ4_À4eÀ4À4¡À4¥À4¦À4ºÀ4ÄÀ5À58À5cÀ5À5—À5»À5şÀ6À60À6…À6šÀ6 À6¤À6¥À6±À7À7À7À7jÀ7©À7«À7¬À7ôÀ7øÀ8=À8AÀ8À8ÁÀ8ğÀ8ôÀ98À9{À9ÃÀ9ûÀ:3À:kÀ:¢À:ÒÀ:ÛÀ:óÀ;À;&À;?À;YÀ;rÀ;‹À;ÄÀ<À<MÀ<XÀ<^À<¤À<ÏÀ<ÕÀ=À=YÀ=|À=±À=ßÀ>À>*À>0À>TÀ>XÀ>Z   Ú/// @docImport 'dart:ui';
+/// @docImport 'package:flutter/animation.dart';
+/// @docImport 'package:flutter/cupertino.dart';
+/// @docImport 'package:flutter/material.dart';
+/// @docImport 'package:flutter_test/flutter_test.dart';
+///
+/// @docImport 'adapter.dart';
+/// @docImport 'app_lifecycle_listener.dart';
+/// @docImport 'basic.dart';
+/// @docImport 'focus_scope.dart';
+/// @docImport 'media_query.dart';
+/// @docImport 'navigator.dart';
+/// @docImport 'pop_scope.dart';‚Š  ‚Ÿ‚º ‚Å ‚Úƒ¢ƒ¥  ƒÏ  ƒ÷  „   „I  „r  „™  „Ã  „Ú  …  …  …)  …F  …_  …€  …–  …¸  …Ì  …í…ş†         ŒõŒõƒâ‚¿/// Called when the system tells the app to pop the current route, such as
+/// after a system back button press or back gesture.
+///
+/// Observers are notified in registration order until one returns
+/// true. If none return true, the application quits.
+///
+/// Observers are expected to return true if they were able to
+/// handle the notification, for example by closing an active dialog
+/// box, and false otherwise. The [WidgetsApp] widget uses this
+/// mechanism to notify the [Navigator] widget that it should pop
+/// its current route if possible.
+///
+/// This method exposes the `popRoute` notification from
+/// [SystemChannels.navigation].
+///
+/// {@macro flutter.widgets.AndroidPredictiveBack}   ”””1  „4”ƒÉ/// Called at the start of a predictive back gesture.
+///
+/// Observers are notified in registration order until one returns true or all
+/// observers have been notified. If an observer returns true then that
+/// observer, and only that observer, will be notified of subsequent events in
+/// this same gesture (for example [handleUpdateBackGestureProgress], etc.).
+///
+/// Observers are expected to return true if they were able to handle the
+/// notification, for example by starting a predictive back animation, and
+/// false otherwise. [PredictiveBackPageTransitionsBuilder] uses this
+/// mechanism to listen for predictive back gestures.
+///
+/// If all observers indicate they are not handling this back gesture by
+/// returning false, then a navigation pop will result when
+/// [handleCommitBackGesture] is called, as in a non-predictive system back
+/// gesture.
+///
+/// Currently, this is only used on Android devices that support the
+/// predictive back feature.   •’•’•¦  ”I”Ij•r/// Called when a predictive back gesture moves.
+///
+/// The observer which was notified of this gesture's [handleStartBackGesture]
+/// is the same observer notified for this.
+///
+/// Currently, this is only used on Android devices that support the
+/// predictive back feature.   •·•·ù—”Å/// Called when a predictive back gesture is finished successfully, indicating
+/// that the current route should be popped.
+///
+/// The observer which was notified of this gesture's [handleStartBackGesture]
+/// is the same observer notified for this. If there is none, then a
+/// navigation pop will result, as in a non-predictive system back gesture.
+///
+/// Currently, this is only used on Android devices that support the
+/// predictive back feature.   —´—´}™K/// Called when a predictive back gesture is canceled, indicating that no
+/// navigation should occur.
+///
+/// The observer which was notified of this gesture's [handleStartBackGesture]
+/// is the same observer notified for this.
+///
+/// Currently, this is only used on Android devices that support the
+/// predictive back feature.   ™5™5‚d›‚‚+/// Called when the user taps the status bar on iOS, to scroll a scroll
+/// view to the top.
+///
+/// This event should usually only be handled by at most one scroll view, so
+/// implementer(s) of this callback must coordinate to determine the most
+/// suitable scroll view for handling this event.
+///
+/// This callback is only called on iOS. The default implementation provided by
+/// [WidgetsBindingObserver] does nothing.
+///
+/// See also:
+///
+///  * [Scaffold] and [CupertinoPageScaffold] which use this callback to implement
+///    iOS scroll-to-top.   ¥¥¬ ‡#O››‚3˜b/// Called when the host tells the application to push a new route onto the
+/// navigator.
+///
+/// Observers are expected to return true if they were able to
+/// handle the notification. Observers are notified in registration
+/// order until one returns true.
+///
+/// This method exposes the `pushRoute` notification from
+/// [SystemChannels.navigation].       ! ±  ÔÔ„S ˆ‚2/// Called when the host tells the application to push a new
+/// [RouteInformation] and a restoration state onto the router.
+///
+/// Observers are expected to return true if they were able to
+/// handle the notification. Observers are notified in registration
+/// order until one returns true.
+///
+/// This method exposes the `pushRouteInformation` notification from
+/// [SystemChannels.navigation].
+///
+/// The default implementation is to call the [didPushRoute] directly with the
+/// string constructed from [RouteInformation.uri]'s path and query parameters.   ¢+¢+‡Ö©ì‡;/// Called when the application's dimensions change. For example,
+/// when a phone is rotated.
+///
+/// This method exposes notifications from
+/// [dart:ui.PlatformDispatcher.onMetricsChanged].
+///
+/// {@tool snippet}
+///
+/// This [StatefulWidget] implements the parts of the [State] and
+/// [WidgetsBindingObserver] protocols necessary to react when the device is
+/// rotated (or otherwise changes dimensions).
+///
+/// ```dart
+/// class MetricsReactor extends StatefulWidget {
+///   const MetricsReactor({ super.key });
+///
+///   @override
+///   State<MetricsReactor> createState() => _MetricsReactorState();
+/// }
+///
+/// class _MetricsReactorState extends State<MetricsReactor> with WidgetsBindingObserver {
+///   late Size _lastSize;
+///
+///   @override
+///   void initState() {
+///     super.initState();
+///     WidgetsBinding.instance.addObserver(this);
+///   }
+///
+///   @override
+///   void didChangeDependencies() {
+///     super.didChangeDependencies();
+///     // [View.of] exposes the view from `WidgetsBinding.instance.platformDispatcher.views`
+///     // into which this widget is drawn.
+///     _lastSize = View.of(context).physicalSize;
+///   }
+///
+///   @override
+///   void dispose() {
+///     WidgetsBinding.instance.removeObserver(this);
+///     super.dispose();
+///   }
+///
+///   @override
+///   void didChangeMetrics() {
+///     setState(() { _lastSize = View.of(context).physicalSize; });
+///   }
+///
+///   @override
+///   Widget build(BuildContext context) {
+///     return Text('Current size: $_lastSize');
+///   }
+/// }
+/// ```
+/// {@end-tool}
+///
+/// In general, this is unnecessary as the layout system takes care of
+/// automatically recomputing the application geometry when the application
+/// size changes.
+///
+/// See also:
+///
+///  * [MediaQuery.sizeOf], which provides a similar service with less
+///    boilerplate.   ªª†±°™†/// Called when the platform's text scale factor changes.
+///
+/// This typically happens as the result of the user changing system
+/// preferences, and it should affect all of the text sizes in the
+/// application.
+///
+/// This method exposes notifications from
+/// [dart:ui.PlatformDispatcher.onTextScaleFactorChanged].
+///
+/// {@tool snippet}
+///
+/// ```dart
+/// class TextScaleFactorReactor extends StatefulWidget {
+///   const TextScaleFactorReactor({super.key});
+///
+///   @override
+///   State<TextScaleFactorReactor> createState() => _TextScaleFactorReactorState();
+/// }
+///
+/// class _TextScaleFactorReactorState extends State<TextScaleFactorReactor>
+///     with WidgetsBindingObserver {
+///   double _lastTextScaleFactor =
+///       WidgetsBinding.instance.platformDispatcher.textScaleFactor;
+///
+///   @override
+///   void initState() {
+///     super.initState();
+///     WidgetsBinding.instance.addObserver(this);
+///   }
+///
+///   @override
+///   void dispose() {
+///     WidgetsBinding.instance.removeObserver(this);
+///     super.dispose();
+///   }
+///
+///   @override
+///   void didChangeTextScaleFactor() {
+///     setState(() {
+///       _lastTextScaleFactor =
+///           WidgetsBinding.instance.platformDispatcher.textScaleFactor;
+///     });
+///   }
+///
+///   @override
+///   Widget build(BuildContext context) {
+///     return Text('Current scale factor: $_lastTextScaleFactor');
+///   }
+/// }
+/// ```
+/// {@end-tool}
+///
+/// See also:
+///
+///  * [MediaQuery.textScaleFactorOf], which provides a similar service with less
+///    boilerplate.   °º°ºR±ì/// Called when the platform brightness changes.
+///
+/// This method exposes notifications from
+/// [dart:ui.PlatformDispatcher.onPlatformBrightnessChanged].
+///
+/// See also:
+///
+/// * [MediaQuery.platformBrightnessOf], which provides a similar service with
+///   less boilerplate.   ³'³'³5  ²²0³€ô/// Called when the system tells the app that the user's locale has
+/// changed. For example, if the user changes the system language
+/// settings.
+///
+/// This method exposes notifications from
+/// [dart:ui.PlatformDispatcher.onLocaleChanged].   µ3µ3µE  ³D³D‚
+µ¶/// Called when the system puts the app in the background or returns
+/// the app to the foreground.
+///
+/// An example of implementing this method is provided in the class-level
+/// documentation for the [WidgetsBindingObserver] class.
+///
+/// This method exposes notifications from [SystemChannels.lifecycle].
+///
+/// See also:
+///
+///  * [AppLifecycleListener], an alternative API for responding to
+///    application lifecycle changes.   ·L·L·[  µRµR‚·9Í/// Called whenever the [PlatformDispatcher] receives a notification that the
+/// focus state on a view has changed.
+///
+/// The [event] contains the view ID for the view that changed its focus
+/// state.
+///
+/// The view ID of the [FlutterView] in which a particular [BuildContext]
+/// resides can be retrieved with `View.of(context).viewId`, so that it may be
+/// compared with the view ID in the `event` to see if the event pertains to
+/// the given context.   ·h·h‚¹@©/// Called when a request is received from the system to exit the application.
+///
+/// If any observer responds with [AppExitResponse.cancel], it will cancel the
+/// exit. All observers will be asked before exiting.
+///
+/// {@macro flutter.services.binding.ServicesBinding.requestAppExit}
+///
+/// See also:
+///
+/// * [ServicesBinding.exitApplication] for a function to call that will request
+///   that the application exits.   ¹„¹„€¼º&€”/// Called when the system is running low on memory.
+///
+/// This method exposes the `memoryPressure` notification from
+/// [SystemChannels.system].   ºDºD€ı»€Ê/// Called when the system changes the set of currently active accessibility
+/// features.
+///
+/// This method exposes notifications from
+/// [dart:ui.PlatformDispatcher.onAccessibilityFeaturesChanged]. †å†å´^ŒÚ…ß/// Interface for classes that register with the Widgets layer binding.
+///
+/// This can be used by any class, not just widgets. It provides an interface
+/// which is used by [WidgetsBinding.addObserver] and
+/// [WidgetsBinding.removeObserver] to notify objects of changes in the
+/// environment, such as changes to the device metrics or accessibility
+/// settings. It is used to implement features such as [MediaQuery].
+///
+/// This class can be extended directly, or mixed in, to get default behaviors
+/// for all of the handlers. Alternatively it can be used with the
+/// `implements` keyword, in which case all the handlers must be implemented
+/// (and the analyzer will list those that have been omitted).
+///
+/// To start receiving notifications, call `WidgetsBinding.instance.addObserver`
+/// with a reference to the object implementing the [WidgetsBindingObserver]
+/// interface. To avoid memory leaks, call
+/// `WidgetsBinding.instance.removeObserver` to unregister the object when it
+/// reaches the end of its lifecycle.
+///
+/// {@tool dartpad}
+/// This sample shows how to implement parts of the [State] and
+/// [WidgetsBindingObserver] protocols necessary to react to application
+/// lifecycle messages. See [didChangeAppLifecycleState].
+///
+/// To respond to other notifications, replace the [didChangeAppLifecycleState]
+/// method in this example with other methods from this class.
+///
+/// ** See code in examples/api/lib/widgets/binding/widget_binding_observer.0.dart **
+/// {@end-tool}  À(Ø À(â      À(äÀ(ä	À(ê   À(ïÀ(ï
+À(ô   À(ûÀ(ûÀ)   À(´À(´d /// Creates a [RootWidget].  À)‘À)zÀ)‘`/// The widget below this widget in the tree.
+///
+/// {@macro flutter.widgets.ProxyWidget.child} À)êÀ)›dÀ)ê>/// A short description of this widget used by debugging aids.    À*À*À*À*=À*    À+ÈÀ+ÈÀ+Ó   À+ÛÀ+ÛÀ+è  À*EÀ*Eƒ0À+Áa/// Inflate this widget and attaches it to the provided [BuildOwner].
+///
+/// If `element` is null, this function will create a new element. Otherwise,
+/// the given element will have an update scheduled to switch to this widget.
+///
+/// Used by [WidgetsBinding.attachToBuildOwner] (which is indirectly called by
+/// [runApp]) to bootstrap applications.  À-yÀ-zÀ-yÀ-yUÀ-Œ  À'fÀ'f†jÀ(–)/// A widget for the root of the widget tree.
+///
+/// Exposes an [attach] method to attach the widget tree to a [BuildOwner]. That
+/// method also bootstraps the element tree.
+///
+/// Used by [WidgetsBinding.attachRootWidget] (which is indirectly called by
+/// [runApp]) to bootstrap applications.  À0* À05      À06À06À0G  À/íÀ/íb :/// Creates a [RootElement] for the provided [RootWidget].  À0\À0SÀ0\  À3LÀ3@À3L   À6§À6¨À6§À6§.À6¼     À0†À0†À0• À0gÀ0hÀ0gÀ0gtÀ0x    À0üÀ0üÀ1 À0ßÀ0àÀ0ßÀ0ßÀ0ğ    À1yÀ1yÀ1‚   À1ŠÀ1ŠÀ1’ À1bÀ1cÀ1bÀ1b€óÀ1s    À2qÀ2qÀ2| À2YÀ2ZÀ2YÀ2Y€À2j   À3[À3\À3[À3[IÀ3l    À4¨À4¨ûÀ4­    À7‘À7‘À7™ À7À7À7À7€£À7q  À-ÒÀ-Ò‰ØÀ/·Ş/// The root of the element tree.
+///
+/// This element class is the instantiation of a [RootWidget]. It can be used
+/// only as the root of an [Element] tree (it cannot be mounted into another
+/// [Element]; its parent must be null).
+///
+/// In typical usage, it will be instantiated for a [RootWidget] by calling
+/// [RootWidget.attach]. In this usage, it is normally instantiated by the
+/// bootstrapping logic in the [WidgetsFlutterBinding] singleton created by
+/// [runApp].        À;À;‚ÊÀ=É‚/// Returns an instance of the binding that implements
+/// [WidgetsBinding]. If no binding has yet been initialized, the
+/// [WidgetsFlutterBinding] class is used to create and initialize
+/// one.
+///
+/// You only need to call this method if you need the binding to be
+/// initialized before calling [runApp].
+///
+/// In the `flutter_test` framework, [testWidgets] initializes the
+/// binding instance to a [TestWidgetsFlutterBinding], not a
+/// [WidgetsFlutterBinding]. See
+/// [TestWidgetsFlutterBinding.ensureInitialized]. À7¬À7¬†­À:¨‚õ/// A concrete binding for applications based on the Widgets framework.
+///
+/// This is the glue that binds the framework to the Flutter engine.
+///
+/// When using the widgets framework, this binding, or one that
+/// implements the same interfaces, must be used. The following
+/// mixins are used to implement this binding:
+///
+/// * [GestureBinding], which implements the basics of hit testing.
+/// * [SchedulerBinding], which introduces the concepts of frames.
+/// * [ServicesBinding], which provides access to the plugin subsystem.
+/// * [PaintingBinding], which enables decoding images.
+/// * [SemanticsBinding], which supports accessibility.
+/// * [RendererBinding], which handles the render tree.
+/// * [WidgetsBinding], which handles the widget tree.       À J£À JŒ À J£  À N‡À NrDÀ N‡  À PšÀ P…MÀ Pš À SÒÀ S¯À Sª-À S¯  À ~ÑÀ ~ÅÀ ~Ñ  À $À €
+.À $€õ/// A delegate that communicates with a platform plugin for serializing and
+/// managing platform-rendered menu bars created by [PlatformMenuBar].
+///
+/// This is set by default to a [DefaultPlatformMenuDelegate] instance in
+/// [initInstances].À …À †À mÀ „À nÀ `À =JÀ ` À ªMÀ ªNÀ ª5À ªLÀ ª6À ªÀ ©úUÀ ª À ÊQÀ Ê7À Ê2#À Ê7 À Ê‡À ÊÀ Ê•À Ê‘À Ê–À Ê—À ÊpÀ ÊZ>À Êp À ÖºÀ Ö»À ÖéÀ ÖÌÀ ÕĞÀ ÖÌ€İ/// Whether we are currently in a frame. This is used to verify
+/// that frames are not scheduled redundantly.
+///
+/// This is public so that test frameworks can change it.
+///
+/// This flag is not used in release builds. À íGÀ í>À íG À î}À îeÀ î`"À îe  À~Àj#À~    À IÀ IjÀ JX/// The current [WidgetsBinding], if one has been created.
+///
+/// Provides access to the features exposed by this mixin. The binding must
+/// be initialized before using this getter; this is typically done by calling
+/// [runApp] or [WidgetsFlutterBinding.ensureInitialized].   À J±À J±‚tÀ LÄõ/// If true, forces the widget inspector to be visible.
+///
+/// Overrides the `debugShowWidgetInspector` value set in [WidgetsApp].
+///
+/// Used by the `debugShowWidgetInspector` debugging extension.
+///
+/// The inspector allows the selection of a location on your device or emulator
+/// and view what widgets and render objects associated with it. An outline of
+/// the selected widget and some summary information is shown on device and
+/// more detailed information is shown in the IDE or DevTools.   À MŸÀ MŸ€ĞÀ Mî4/// Notifier for [debugShowWidgetInspectorOverride].   À N»À N»ÇÀ Oø/// The notifier for whether or not taps on the device are treated as widget
+/// selections when the widget inspector is enabled.
+///
+/// - If true, taps in the app are intercepted by the widget inspector.
+/// - If false, taps in the app are not intercepted by the widget inspector.   À P×À P×‚hÀ Rû‚/// If true, [WidgetInspector] will not be automatically injected into the
+/// widget tree.
+///
+/// This overrides the behavior where [WidgetInspector] is added to the
+/// widget tree created by [WidgetsApp] when the `debugShowWidgetInspector`
+/// value is set in [WidgetsApp] or [debugShowWidgetInspectorOverride] is set
+/// to true.
+///
+/// Used by tools that want more control over which widgets can be selected
+/// and highlighted by the widget inspector by manually injecting instances of
+/// [WidgetInspector].   À }jÀ }j€À }ín/// The [BuildOwner] in charge of executing the build pipeline for the
+/// widget tree rooted at this binding.   À ~áÀ ~á%À Ü€İ/// The object in charge of the focus tree.
+///
+/// Rarely used directly. Instead, consider using [FocusScope.of] to obtain
+/// the [FocusScopeNode] for a given [BuildContext].
+///
+/// See [FocusManager] for more details.   À ÊÀ ÊóÀ ÌWœ/// Whether the Flutter engine has rasterized the first frame.
+///
+/// Usually, the time that a frame is rasterized is very close to the time that
+/// it gets presented on the display. Specifically, rasterization is the last
+/// expensive phase of a frame that's still in Flutter's control.
+///
+/// See also:
+///
+///  * [waitUntilFirstFrameRasterized], the future when [firstFrameRasterized]
+///    becomes true.   À Ì”À Ì”ıÀ ÎTš/// A future that completes when the Flutter engine has rasterized the first
+/// frame.
+///
+/// Usually, the time that a frame is rasterized is very close to the time that
+/// it gets presented on the display. Specifically, rasterization is the last
+/// expensive phase of a frame that's still in Flutter's control.
+///
+/// See also:
+///
+///  * [firstFrameRasterized], whether this future has completed or not.   À Î•À Î•[À Ï¸	/// Whether the first frame has finished building.
+///
+/// This value can also be obtained over the VM service protocol as
+/// `ext.flutter.didSendFirstFrameEvent`.
+///
+/// See also:
+///
+///  * [firstFrameRasterized], whether the first frame has finished rendering.   À ìˆÀ ìˆ€³À í€ƒ/// The [Element] that is at the root of the element tree hierarchy.
+///
+/// This is initialized the first time [runApp] is called.  À íÁÀ íÂÀ íÌÀ î*À íÒÀ íòÀ íXÀ íXÀ î;b/// Deprecated. Will be removed in a future version of Flutter.
+///
+/// Use [rootElement] instead.  À î‡À îˆÀ î‡À î‡SÀ îœ    À úßÀ úßÀ û¶€Å/// Whether the [rootElement] has been initialized.
+///
+/// This will be false until [runApp] is called (or [WidgetTester.pumpWidget]
+/// is called in the context of a [TestWidgetsFlutterBinding]).  À‡ÀˆÀÍÀÍ„§À¦‚›/// The [WindowingOwner] is responsible for creating and managing [BaseWindowController]s.
+///
+/// The default [WindowingOwner] supports macOS, Linux, and Windows.
+///
+/// A custom [WindowingOwner] can be provided by the setter.
+///
+/// {@template flutter.widgets.binding.window.experimental}
+/// Do not use this API in production applications or packages published to
+/// pub.dev. Flutter will make breaking changes to this API, even in patch
+/// versions.
+///
+/// This API throws an [UnsupportedError] error unless Flutterâ€™s windowing
+/// feature is enabled by [isWindowingEnabled].
+///
+/// See: https://github.com/flutter/flutter/issues/30701.
+/// {@endtemplate}   À MNÀ MN
+À MS  À M)À M)rÀ M-    À SgÀ Sg
+À Sl  À SCÀ SCcÀ SG    À
+À
+À
+Ÿ À
+qÀ
+rÀ	xÀ	x‚îÀ
+€ê/// Sets the [WindowingOwner].
+///
+/// The default [WindowingOwner] supports macOS, Linux, and Windows.
+///
+/// This setter can be used to provide a custom [WindowingOwner].
+///
+/// {@macro flutter.widgets.binding.window.experimental}%  À E;À E<À E;À E;ƒàÀ EL   À SÜÀ SİÀ SñÀ SòÀ SÜÀ SÜÒÀ T    À U²À U²jÀ U·   À e À e!À e À e –+À e1    À {À {À {  À {OÀ {OfÀ {v    À |¹À |¹€­À |Æ    À …%À …%À …<  À ŒÀ ŒƒÖÀ …ƒe/// Registers the given object as a binding observer. Binding
+/// observers are notified when various application events occur,
+/// for example when the system locale changes. Generally, one
+/// widget in the widget tree registers itself as a binding
+/// observer, and converts the system state into inherited widgets.
+///
+/// For example, the [WidgetsApp] widget registers as a binding
+/// observer and passes the screen size to a [MediaQuery] widget
+/// each time it is built, which enables other widgets to use the
+/// [MediaQuery.sizeOf] static method and (implicitly) the
+/// [InheritedWidget] mechanism to be notified whenever the screen
+/// size changes (e.g. whenever the screen rotates).
+///
+/// See also:
+///
+///  * [removeObserver], to release the resources reserved by this method.
+///  * [WidgetsBindingObserver], which has an example of using this method.   À †ÏÀ †ÏÀ †æ  À …fÀ …fäÀ †ÀD/// Unregisters the given observer. This should be used sparingly as
+/// it is relatively expensive (O(N) in the number of registered
+/// observers).
+///
+/// See also:
+///
+///  * [addObserver], for the method that adds observers in the first place.
+///  * [WidgetsBindingObserver], which has an example of using this method.  À ‡NÀ ‡OÀ ‡NÀ ‡N„À ‡r   À ‹iÀ ‹jÀ ‹iÀ ‹i‚KÀ ‹z   À ¸À ¹À ¸À ¸‚kÀ É   À 'À (À 'À '‚wÀ 8   À ’¢À ’£À ’¢À ’¢‚ƒÀ ’³   À •àÀ •áÀ •íÀ •îÀ •şÀ •ÿÀ •)À •)BÀ –€¬/// Called when the system locale changes.
+///
+/// Calls [dispatchLocalesChanged] to notify the binding observers.
+///
+/// See [dart:ui.PlatformDispatcher.onLocaleChanged].   À —ÉÀ —ÉÀ —× À —À —À —œÀ —À –oÀ –oƒyÀ —²/// Notify all the observers that the locale has changed (using
+/// [WidgetsBindingObserver.didChangeLocales]), giving them the
+/// `locales` argument.
+///
+/// This is called by [handleLocaleChanged] when the
+/// [PlatformDispatcher.onLocaleChanged] notification is received.  À ›XÀ ›YÀ ›eÀ ›fÀ ™ìÀ ™ì‚<À ›{_/// Notify all the observers that the active set of [AccessibilityFeatures]
+/// has changed (using [WidgetsBindingObserver.didChangeAccessibilityFeatures]),
+/// giving them the `features` argument.
+///
+/// This is called by [handleAccessibilityFeaturesChanged] when the
+/// [PlatformDispatcher.onAccessibilityFeaturesChanged] notification is received.   À œQÀ œQÀ œ\  À œ,À œ,‚zÀ œ9   À ¥¿À ¥ÀÀ ¥ÌÀ ¥ÍÀ ªÀ ªŠúÀ ¥î†Î/// Called when the system pops the current route.
+///
+/// This first notifies the binding observers (using
+/// [WidgetsBindingObserver.didPopRoute]), in registration order, until one
+/// returns true, meaning that it was able to handle the request (e.g. by
+/// closing a dialog box). If none return true, then the application is shut
+/// down by calling [SystemNavigator.pop].
+///
+/// [WidgetsApp] uses this in conjunction with a [Navigator] to
+/// cause the back button to close dialog boxes, return from modal
+/// pages, and so forth.
+///
+/// This method exposes the `popRoute` notification from
+/// [SystemChannels.navigation].
+///
+/// {@template flutter.widgets.AndroidPredictiveBack}
+/// ## Handling backs ahead of time
+///
+/// Not all system backs will result in a call to this method. Some are
+/// handled entirely by the system without informing the Flutter framework.
+///
+/// Android API 33+ introduced a feature called predictive back, which allows
+/// the user to peek behind the current app or route during a back gesture and
+/// then decide to cancel or commit the back. Flutter enables or disables this
+/// feature ahead of time, before a back gesture occurs, and back gestures
+/// that trigger predictive back are handled entirely by the system and do not
+/// trigger this method here in the framework.
+///
+/// By default, the framework communicates when it would like to handle system
+/// back gestures using [SystemNavigator.setFrameworkHandlesBack] in
+/// [WidgetsApp]. This is done automatically based on the status of the
+/// [Navigator] stack and the state of any [PopScope] widgets present.
+/// Developers can manually set this by calling the method directly or by
+/// using [NavigationNotification].
+/// {@endtemplate}   À ªqÀ ªqÀ ª‡  À ªTÀ ªTƒ!À ªY    À ­ŸÀ ­ŸÀ ­µ  À ­yÀ ­y‚ìÀ ­~    À °iÀ °i„À °v    À ´tÀ ´t‚0À ´y    À ¸ÎÀ ¸ÎÀ ¸Õ À ¸~À ¸À ¸‹À ¸ŒÀ ¸œÀ ¸À ¶¨À ¶¨„ŞÀ ¸¾Á/// Called when the host tells the app to push a new route onto the
+/// navigator.
+///
+/// This notifies the binding observers (using
+/// [WidgetsBindingObserver.didPushRoute]), in registration order, until one
+/// returns true, meaning that it was able to handle the request (e.g. by
+/// opening a dialog box). If none return true, then nothing happens.
+///
+/// This method exposes the `pushRoute` notification from
+/// [SystemChannels.navigation].   À »³À »³$À »É  À »ŠÀ »ŠƒVÀ »—    À ¿À ¿À ¿  À ¾äÀ ¾ä¯À ¾ñ    À ÀÄÀ ÀÄÀ ÀÏ  À À—À À—‚1À À§    À ÂüÀ ÂüÀ Ã À ÂÌÀ ÂÍÀ ÂÌÀ ÂÌ‚”À Âİ    À ÅŒÀ ÅŒÀ Å› À ÅdÀ ÅeÀ ÅdÀ Åd‚qÀ Åu   À ÇÙÀ ÇÚÀ ÇÙÀ ÇÙ‚UÀ Çê    À ÏôÀ Ïô…ØÀ Ïù   À ãƒÀ ã„À ÖóÀ Öó•‘À ã”‹Æ/// Pump the build and rendering pipeline to generate a frame.
+///
+/// This method is called by [handleDrawFrame], which itself is called
+/// automatically by the engine when it is time to lay out and paint a
+/// frame.
+///
+/// Each frame consists of the following phases:
+///
+/// 1. The animation phase: The [handleBeginFrame] method, which is registered
+/// with [PlatformDispatcher.onBeginFrame], invokes all the transient frame
+/// callbacks registered with [scheduleFrameCallback], in registration order.
+/// This includes all the [Ticker] instances that are driving
+/// [AnimationController] objects, which means all of the active [Animation]
+/// objects tick at this point.
+///
+/// 2. Microtasks: After [handleBeginFrame] returns, any microtasks that got
+/// scheduled by transient frame callbacks get to run. This typically includes
+/// callbacks for futures from [Ticker]s and [AnimationController]s that
+/// completed this frame.
+///
+/// After [handleBeginFrame], [handleDrawFrame], which is registered with
+/// [PlatformDispatcher.onDrawFrame], is called, which invokes all the
+/// persistent frame callbacks, of which the most notable is this method,
+/// [drawFrame], which proceeds as follows:
+///
+/// 3. The build phase: All the dirty [Element]s in the widget tree are
+/// rebuilt (see [State.build]). See [State.setState] for further details on
+/// marking a widget dirty for building. See [BuildOwner] for more information
+/// on this step.
+///
+/// 4. The layout phase: All the dirty [RenderObject]s in the system are laid
+/// out (see [RenderObject.performLayout]). See [RenderObject.markNeedsLayout]
+/// for further details on marking an object dirty for layout.
+///
+/// 5. The compositing bits phase: The compositing bits on any dirty
+/// [RenderObject] objects are updated. See
+/// [RenderObject.markNeedsCompositingBitsUpdate].
+///
+/// 6. The paint phase: All the dirty [RenderObject]s in the system are
+/// repainted (see [RenderObject.paint]). This generates the [Layer] tree. See
+/// [RenderObject.markNeedsPaint] for further details on marking an object
+/// dirty for paint.
+///
+/// 7. The compositing phase: The layer tree is turned into a [Scene] and
+/// sent to the GPU.
+///
+/// 8. The semantics phase: All the dirty [RenderObject]s in the system have
+/// their semantics updated (see [RenderObject.assembleSemanticsNode]). This
+/// generates the [SemanticsNode] tree. See
+/// [RenderObject.markNeedsSemanticsUpdate] for further details on marking an
+/// object dirty for semantics.
+///
+/// For more details on steps 4-8, see [PipelineOwner].
+///
+/// 9. The finalization phase in the widgets layer: The widgets tree is
+/// finalized. This causes [State.dispose] to be invoked on any objects that
+/// were removed from the widgets tree this frame. See
+/// [BuildOwner.finalizeTree] for more details.
+///
+/// 10. The finalization phase in the scheduler layer: After [drawFrame]
+/// returns, [handleDrawFrame] then invokes post-frame callbacks (registered
+/// with [addPostFrameCallback]).   À ğÁÀ ğÁÀ ğÈ  À îŞÀ îŞ…îÀ ğ­µ/// Used by [runApp] to wrap the provided `rootWidget` in the default [View].
+///
+/// The [View] determines into what [FlutterView] the app is rendered into.
+/// This is currently [PlatformDispatcher.implicitView] from [platformDispatcher].
+/// This method will throw a [StateError] if the [PlatformDispatcher.implicitView]
+/// is null.
+///
+/// The `rootWidget` widget provided to this method must not already be
+/// wrapped in a [View].   À õÕÀ õÕÀ õÜ À õªÀ õ«À ôĞÀ ôĞ\À õ¼€Ñ/// Schedules a [Timer] for attaching the root widget.
+///
+/// This is called by [runApp] to configure the widget tree. Consider using
+/// [attachRootWidget] if you want to build the widget tree synchronously.   À ÷‚À ÷‚À ÷‰  À ö0À ö0ÂÀ ÷q)/// Takes a widget and attaches it to the [rootElement], creating it if
+/// necessary.
+///
+/// This is called by [runApp] to configure the widget tree.
+///
+/// See also:
+///
+///  * [RenderObjectToWidgetAdapter.attachToRenderTree], which inflates a
+///    widget and attaches it to the render tree.   À ùËÀ ùËÀ ùÖ  À ÷öÀ ÷ö‚åÀ ù¸ª/// Called by [attachRootWidget] to attach the provided [RootWidget] to the
+/// [buildOwner].
+///
+/// This creates the [rootElement], if necessary, or re-uses an existing one.
+///
+/// This method is rarely called directly, but it can be useful in tests to
+/// restore the element tree to a previous version by providing the
+/// [RootWidget] of that version (see [WidgetTester.restartAndRestore] for an
+/// exemplary use case).  À ûçÀ ûèÀ ûçÀ ûçÀ ü     ÀVÀVÀc  À üıÀ üı‡ÌÀ8†è/// Computes the locale the current platform would resolve to.
+///
+/// This method is meant to be used as part of a
+/// [WidgetsApp.localeListResolutionCallback]. Since this method may return
+/// null, a Flutter/dart algorithm should still be provided as a fallback in
+/// case a native resolved locale cannot be determined or if the native
+/// resolved locale is undesirable.
+///
+/// This method may return a null [Locale] if the platform does not support
+/// native locale resolution, or if the resolution failed.
+///
+/// The first `supportedLocale` is treated as the default locale and will be returned
+/// if no better match is found.
+///
+/// Android and iOS are currently supported.
+///
+/// On Android, the algorithm described in
+/// https://developer.android.com/guide/topics/resources/multilingual-support
+/// is used to determine the resolved locale. Depending on the android version
+/// of the device, either the modern (>= API 24) or legacy (< API 24) algorithm
+/// will be used.
+///
+/// On iOS, the result of `preferredLocalizationsFromArray` method of `NSBundle`
+/// is returned. See:
+/// https://developer.apple.com/documentation/foundation/nsbundle/1417249-preferredlocalizationsfromarray?language=objc
+/// for details on the used method.
+///
+/// iOS treats script code as necessary for a match, so a user preferred locale of
+/// `zh_Hans_CN` will not resolve to a supported locale of `zh_CN`.
+///
+/// Since implementation may vary by platform and has potential to be heavy,
+/// it is recommended to cache the results of this method if the value is
+/// used multiple times.
+///
+/// Second-best (and n-best) matching locales should be obtained by calling this
+/// method again with the matched locale of the first call omitted from
+/// `supportedLocales`. »E»EÀ ÑKÀ Dˆõ/// The glue between the widgets layer and the Flutter engine.
+///
+/// The [WidgetsBinding] manages a single [Element] tree rooted at [rootElement].
+/// Calling [runApp] (which indirectly calls [attachRootWidget]) bootstraps that
+/// element tree.
+///
+/// ## Relationship to render trees
+///
+/// Multiple render trees may be associated with the element tree. Those are
+/// managed by the underlying [RendererBinding].
+///
+/// The element tree is segmented into two types of zones: rendering zones and
+/// non-rendering zones.
+///
+/// A rendering zone is a part of the element tree that is backed by a render
+/// tree and it describes the pixels that are drawn on screen. For elements in
+/// this zone, [Element.renderObject] never returns null because the elements
+/// are all associated with [RenderObject]s. Almost all widgets can be placed in
+/// a rendering zone; notable exceptions are the [View] widget, [ViewCollection]
+/// widget, and [RootWidget].
+///
+/// A non-rendering zone is a part of the element tree that is not backed by a
+/// render tree. For elements in this zone, [Element.renderObject] returns null
+/// because the elements are not associated with any [RenderObject]s. Only
+/// widgets that do not produce a [RenderObject] can be used in this zone
+/// because there is no render tree to attach the render object to. In other
+/// words, [RenderObjectWidget]s cannot be used in this zone. Typically, one
+/// would find [InheritedWidget]s, [View]s, and [ViewCollection]s in this zone
+/// to inject data across rendering zones into the tree and to organize the
+/// rendering zones (and by extension their associated render trees) into a
+/// unified element tree.
+///
+/// The root of the element tree at [rootElement] starts a non-rendering zone.
+/// Within a non-rendering zone, the [View] widget is used to start a rendering
+/// zone by bootstrapping a render tree. Within a rendering zone, the
+/// [ViewAnchor] can be used to start a new non-rendering zone.
+///
+///
+/// To figure out if an element is in a rendering zone it may walk up the tree
+/// calling [Element.debugExpectsRenderObjectForSlot] on its ancestors. If it
+/// reaches an element that returns false, it is in a non-rendering zone. If it
+/// reaches a [RenderObjectElement] ancestor it is in a rendering zone.   À‹À‹
+À’  À’À’—À„Œ/// Inflate the given widget and attach it to the view.
+///
+/// The [runApp] method renders the provided `app` widget into the
+/// [PlatformDispatcher.implicitView] by wrapping it in a [View] widget, which
+/// will bootstrap the render tree for the app. Apps that want to control which
+/// [FlutterView] they render into can use [runWidget] instead.
+///
+/// The widget is given constraints during layout that force it to fill the
+/// entire view. If you wish to align your widget to one side of the view
+/// (e.g., the top), consider using the [Align] widget. If you wish to center
+/// your widget, you can also use the [Center] widget.
+///
+/// Calling [runApp] again will detach the previous root widget from the view
+/// and attach the given widget in its place. The new widget tree is compared
+/// against the previous widget tree and any differences are applied to the
+/// underlying render tree, similar to what happens when a [StatefulWidget]
+/// rebuilds after calling [State.setState].
+///
+/// Initializes the binding using [WidgetsFlutterBinding] if necessary.
+///
+/// {@template flutter.widgets.runApp.shutdown}
+/// ## Application shutdown
+///
+/// This widget tree is not torn down when the application shuts down, because
+/// there is no way to predict when that will happen. For example, a user could
+/// physically remove power from their device, or the application could crash
+/// unexpectedly, or the malware on the device could forcibly terminate the
+/// process.
+///
+/// Applications are responsible for ensuring that they are well-behaved
+/// even in the face of a rapid unscheduled termination.
+///
+/// To listen for platform shutdown messages (and other lifecycle changes),
+/// consider the [AppLifecycleListener] API.
+/// {@endtemplate}
+///
+/// To artificially cause the entire widget tree to be disposed, consider
+/// calling [runApp] with a widget such as [SizedBox.shrink].
+///
+/// {@template flutter.widgets.runApp.dismissal}
+/// ## Dismissing Flutter UI via platform native methods
+///
+/// An application may have both Flutter and non-Flutter UI in it. If the
+/// application calls non-Flutter methods to remove Flutter based UI such as
+/// platform native API to manipulate the platform native navigation stack,
+/// the framework does not know if the developer intends to eagerly free
+/// resources or not. The widget tree remains mounted and ready to render
+/// as soon as it is displayed again.
+/// {@endtemplate}
+///
+/// To release resources more eagerly, establish a [platform channel](https://flutter.dev/to/platform-channels)
+/// and use it to call [runApp] with a widget such as [SizedBox.shrink] when
+/// the framework should dispose of the active widget tree.
+///
+/// See also:
+///
+///  * [runWidget], which bootstraps a widget tree without assuming the
+///    [FlutterView] into which it will be rendered.
+///  * [WidgetsBinding.attachRootWidget], which creates the root widget for the
+///    widget hierarchy.
+///  * [RenderObjectToWidgetAdapter.attachToRenderTree], which creates the root
+///    element for the element hierarchy.
+///  * [WidgetsBinding.handleBeginFrame], which pumps the widget pipeline to
+///    ensure the widget, element, and render trees are all built.   À#½À#½
+À#Ä  À+À+ŠÀ#³‰#/// Inflate the given widget and bootstrap the widget tree.
+///
+/// Unlike [runApp], this method does not define a [FlutterView] into which the
+/// provided `app` widget is rendered into. It is up to the caller to include at
+/// least one [View] widget in the provided `app` widget that will bootstrap a
+/// render tree and define the [FlutterView] into which content is rendered.
+/// [RenderObjectWidget]s without an ancestor [View] widget will result in an
+/// exception. Apps that want to render into the default view without dealing
+/// with view management should consider calling [runApp] instead.
+///
+/// {@tool snippet}
+/// The sample shows how to utilize [runWidget] to specify the [FlutterView]
+/// into which the `MyApp` widget will be drawn:
+///
+/// ```dart
+/// runWidget(
+///   View(
+///     view: myFlutterView,
+///     child: const MyApp(),
+///   ),
+/// );
+/// ```
+/// {@end-tool}
+///
+/// Calling [runWidget] again will detach the previous root widget and attach
+/// the given widget in its place. The new widget tree is compared against the
+/// previous widget tree and any differences are applied to the underlying
+/// render tree, similar to what happens when a [StatefulWidget] rebuilds after
+/// calling [State.setState].
+///
+/// Initializes the binding using [WidgetsFlutterBinding] if necessary.
+///
+/// {@macro flutter.widgets.runApp.shutdown}
+///
+/// To artificially cause the entire widget tree to be disposed, consider
+/// calling [runWidget] with a [ViewCollection] that does not specify any
+/// [ViewCollection.views].
+///
+/// {@macro flutter.widgets.runApp.dismissal}
+///
+/// To release resources more eagerly, establish a [platform channel](https://flutter.dev/to/platform-channels)
+/// and use it to remove the [View] whose widget resources should be released
+/// from the `app` widget tree provided to [runWidget].
+///
+/// See also:
+///
+///  * [runApp], which bootstraps a widget tree and renders it into a default
+///    [FlutterView].
+///  * [WidgetsBinding.attachRootWidget], which creates the root widget for the
+///    widget hierarchy.
+///  * [RenderObjectToWidgetAdapter.attachToRenderTree], which creates the root
+///    element for the element hierarchy.
+///  * [WidgetsBinding.handleBeginFrame], which pumps the widget pipeline to
+///    ensure the widget, element, and render trees are all built.   À$SÀ$S
+À$Z   À$_À$_À$n   À$wÀ$wÀ$~  À$CÀ$C€ÍÀ$H    À%À%ÔÀ%    À&èÀ&è|À'-?/// Print a string representation of the currently running app.       €®  dart:ui  €È  package:flutter/animation.dart  €ù  package:flutter/cupertino.dart  *  package:flutter/material.dart  Z  &package:flutter_test/flutter_test.dart  —  adapter.dart  ¶  app_lifecycle_listener.dart  ä  
+basic.dart  ‚  focus_scope.dart  ‚$  media_query.dart  ‚G  navigator.dart  ‚h  pop_scope.dart ˆz <€†€¤€¥€¿€ğ!QŠ­Ûø‚‚>‚_‚€‚‰‚Š‚Ÿ‚Å‚Ö‚ß‚şƒƒ2ƒGƒWƒsƒŒƒ¤ƒ¥ƒÏƒ÷„ „I„q„r„™„Ã„Ú………)…F…_…€…–…¸…Ì…ì…í†††7†Z†ä†å‡-‡1‡‡µ‡ıˆEˆŠˆˆİ‰ ‰m‰¬‰°ŠŠNŠyŠÇŠíŠñ‹‹E‹‹È‹ÌŒŒ[Œ_ŒµŒÅŒó@x~ÃûB‰Ë4:u˜ÓGMè‘9‘ˆ‘‘Ú’'’o’§’­’ø“6“„“““™“à“ÿ”F”G”z”€”Ñ”ÿ••L•k•´•µ––5–;–Œ–Ó—!—'—n——±—²—ş˜˜#˜t˜¢˜¨˜ï™™2™3™}™”™š™éš5šišošÁšîšô››
+›_›{›š›››é›úœ œAœ‡œ«œ±œíK…‰ÑÒSYšàŸŸ
+ŸQŸtŸzŸË  k y Å ï¡¡#¡0¡c¡¾¡ş¢¢¢$¢(¢)¢m¢Œ¢’¢¿¢ô¢ú£££Z£©£Ú£à£î¤"¤O¤U¤g¤®¤¶¤¼¥¥6¥<¥N¥i¥†¥»¥Å¥Ë¥İ¦¦-¦¦»¦ğ¦ú§ §§+§c§~§ˆ§§ §Â¨	¨¨¨+¨X¨‹¨•¨¨§¨¹¨¿©©V©j©p©€©†©Ï©åªªª?ªEªŒªÑªäªê««T«Z«p«v«„«À«ó«ù¬¬b¬j¬p¬¿¬ç­­U­[­m­ˆ­¥­Ú­ä­ê­ü®®M®h®r®x®Š®´®Ì®ï¯;¯I¯S¯Y¯k¯˜¯Ş¯è¯ğ¯ú°°°"°(°|°’°·°¸°ë°ñ±±^±d±t±z±Ë±å²²²T²˜²¨²®²Û³³A³B³‰³ª³°³ü´8´>´‡´´´£´éµµOµPµ µÉµÏ¶¶'¶-¶y¶Ê··2·e·f···½¸¸F¸L¸“¸™¸©¸¯¹¹&¹\¹}¹¹‚¹¹¹¿º ººAºBº‘º¡º§ºÔ»»B»D»E»„»ˆ»Ú¼+¼=¼A¼e¼i¼¶¼ç¼ë½:½S½W½¥½ô¾B¾“¾ä¿¿¿U¿¥¿ğÀ @:À @‡À @ÔÀ A#À AoÀ A»À AÕÀ AÙÀ B(À BxÀ B¾À BşÀ CÀ CPÀ CTÀ C£À CñÀ DAÀ D‰À DÀ D¥À DºÀ DÓÀ DíÀ EÀ EÀ E9À EEÀ E^À EyÀ EÀ EÀ E À E¿À EÒÀ EÜÀ EİÀ FÀ FeÀ F¢À FÂÀ FüÀ G:À G‹À GŞÀ H*À H:À HŒÀ HŸÀ H©À HãÀ IÀ IÀ IÀ IZÀ I`À I®À IÿÀ J<À JŠÀ J®À J¯À JéÀ JïÀ K9À K?À KÀ K‡À KÙÀ L*À LxÀ L¹À LçÀ M"À M&À M'À M\À M˜À MœÀ MÀ MÔÀ NÀ NpÀ N¸À N¹À OÀ O?À OEÀ OÀ OŞÀ P%À PƒÀ PÔÀ PÕÀ Q"À Q5À Q;À Q…À QÓÀ R#À R2À R8À R†À R×À RğÀ S@À SAÀ SuÀ S£À S§À S¨À SÙÀ SÚÀ SïÀ SûÀ TÀ TÀ T¡À TáÀ UÀ UfÀ U«À U¯À U°À UÑÀ VÀ VBÀ V^À V}À V„À V¶À VóÀ WÀ W,À W3À WaÀ WÀ WºÀ WÓÀ WÚÀ XÀ XUÀ XzÀ XšÀ X¡À XÛÀ YÀ Y=À YZÀ YaÀ Y–À YÓÀ YøÀ ZÀ ZÀ ZOÀ ZŒÀ Z°À ZÍÀ ZÔÀ [À [AÀ [tÀ [‹À [’À [ÈÀ \À \)À \IÀ \PÀ \QÀ \’À \“À \¶À \ŞÀ ]À ]+À ]KÀ ]iÀ ]“À ]­À ]ÓÀ ]ôÀ ]ÿÀ ^'À ^0À ^7À ^_À ^‡À ^¬À ^ÊÀ ^ôÀ _À _4À _UÀ _`À _ˆÀ _‘À _˜À _™À _»À _ãÀ `À `0À `PÀ `nÀ `˜À `ºÀ `ÔÀ `úÀ aÀ a@À aKÀ asÀ a|À aƒÀ a«À aÓÀ aøÀ bÀ b@À bbÀ b|À b¢À bÇÀ bèÀ bóÀ cÀ c$À c+À c,À c]À c…À c­À dÀ d6À d?À dFÀ dnÀ d–À dáÀ e	À eÀ eÀ eÀ eÀ e*À eKÀ enÀ eoÀ eˆÀ e¨À eâÀ fÀ fRÀ fƒÀ fÀ f—À f˜À f¸À føÀ g3À gnÀ gŸÀ gªÀ g³À g´À gÉÀ gïÀ h5À hŒÀ h­À hóÀ iÀ i,À ikÀ iÀ iœÀ i§À i¯À i°À iĞÀ jÀ j2À jVÀ j˜À jæÀ k!À kdÀ kqÀ k|À k…À k†À k¦À kôÀ lÀ l6À lxÀ lÆÀ mÀ mAÀ mNÀ mYÀ mbÀ mcÀ m­À mÑÀ nÀ nIÀ nnÀ n›À n¦À n¯À nÓÀ oÀ oZÀ oÀ o·À oÂÀ oËÀ oÌÀ oìÀ p2À pmÀ p À p¾À pùÀ qÀ qÀ qgÀ q¯À qËÀ qÌÀ qğÀ r2À rVÀ r­À sÀ sÀ sjÀ sÂÀ tÀ t:À t}À tÀ tÁÀ u À uMÀ uŸÀ uŞÀ v À vCÀ vSÀ v‡À vÆÀ w'À w=À wNÀ wÀ wÔÀ xÀ xHÀ x_À x•À x¡À x¬À xµÀ x»À x¼À xÌÀ xğÀ y.À y}À yœÀ yÚÀ zÀ zÀ zFÀ zhÀ zsÀ z|À zÓÀ {*À {+À {>À {HÀ {LÀ {MÀ {¬À {ÜÀ |À |4À |fÀ |À |˜À |«À |²À |¶À |·À |ØÀ |÷À }#À }<À }BÀ }cÀ }gÀ }hÀ }±À }ÛÀ ~À ~WÀ ~›À ~ÃÀ ~ŞÀ ~ßÀ À À aÀ ˜À À ÉÀ €À €À €VÀ €ŸÀ €¥À €ñÀ À :À ;À ‰À ŠÀ ÊÀ ‚À ‚OÀ ‚À ‚ÓÀ ‚ÙÀ ƒÀ ƒ^À ƒ¢À ƒßÀ „$À „[À „aÀ „qÀ „wÀ „ÄÀ …À …cÀ …dÀ …«À …îÀ † À †À †À †À †kÀ †¹À †òÀ ‡À ‡À ‡GÀ ‡KÀ ‡LÀ ‡XÀ ‡‘À ‡¬À ‡öÀ ˆ"À ˆ4À ˆ<À ˆHÀ ˆ–À ˆ²À ‰ À ‰IÀ ‰À ‰šÀ ‰½À ‰ßÀ ‰şÀ Š À Š:À ŠbÀ Š‰À ŠçÀ ŠöÀ ‹À ‹À ‹À ‹À ‹bÀ ‹fÀ ‹gÀ ‹sÀ ‹“À ‹µÀ ‹ÿÀ ŒÀ Œ0À ŒSÀ ŒuÀ Œ”À Œ¶À ŒĞÀ ŒøÀ À |À ‹À ˜À £À «À ±À µÀ ¶À ÂÀ êÀ À ^À jÀ —À ºÀ ÜÀ ûÀ À 7À _À †À ëÀ úÀ À À À  À $À %À 1À \À ‰À ÓÀ ßÀ ‘À ‘2À ‘TÀ ‘sÀ ‘•À ‘¯À ‘×À ‘şÀ ’fÀ ’uÀ ’‚À ’À ’•À ’›À ’ŸÀ ’ À ’¬À ’ÚÀ “
+À “TÀ “`À ““À “¶À “ØÀ “÷À ”À ”3À ”[À ”‚À ”íÀ ”üÀ •	À •À •À •"À •&À •'À •TÀ •ZÀ • À •¦À •ŞÀ •ëÀ •üÀ –À –0À –hÀ –lÀ –mÀ –¯À –ñÀ —À —À —HÀ —À —šÀ —«À —âÀ ˜,À ˜8À ˜dÀ ˜‡À ˜©À ˜ÈÀ ˜êÀ ™À ™,À ™SÀ ™°À ™¿À ™ÌÀ ™×À ™ßÀ ™åÀ ™éÀ ™êÀ š8À š‹À š¶À š¼À ›À ›VÀ ›cÀ ›tÀ ›¤À ›îÀ œÀ œ%À œ)À œ*À œjÀ œšÀ œäÀ œğÀ À :À gÀ ‡À ŸÀ ÅÀ À À >À •À À £À §À ¨À İÀ ãÀ ŸÀ ŸhÀ Ÿ´À  À  0À  6À  xÀ  ½À  ØÀ  ŞÀ ¡À ¡<À ¡BÀ ¡zÀ ¡ À ¡¦À ¡ğÀ ¢>À ¢DÀ ¢”À ¢åÀ £6À £ƒÀ £ÔÀ ¤À ¤À ¤\À ¤£À ¤íÀ ¥6À ¥‚À ¥¨À ¥½À ¥ÊÀ ¥ßÀ ¦À ¦QÀ ¦]À ¦‰À ¦ À ¦ªÀ ¦ÍÀ ¦ïÀ §À §0À §JÀ §rÀ §™À §ñÀ ¨ À ¨À ¨À ¨ À ¨&À ¨5À ¨ƒÀ ¨¥À ¨ÄÀ ¨æÀ © À ©(À ©fÀ ©sÀ ©~À ©ˆÀ ©À ©¡À ©¥À ©¦À ©øÀ ªQÀ ªRÀ ª”À ª·À ªõÀ «?À «KÀ «…À «´À «¾À «áÀ ¬À ¬"À ¬DÀ ¬^À ¬†À ¬­À ­À ­À ­,À ­7À ­?À ­EÀ ­rÀ ­vÀ ­wÀ ­ÂÀ ­ëÀ ­ùÀ ­ÿÀ ® À ®>À ®‰À ®•À ®ÒÀ ®õÀ ¯À ¯6À ¯XÀ ¯rÀ ¯šÀ ¯ÁÀ °-À °<À °IÀ °TÀ °\À °bÀ °fÀ °gÀ °™À °ÂÀ ±À ±cÀ ±²À ² À ²0À ²NÀ ²\À ²bÀ ²­À ²¹À ²åÀ ³À ³*À ³IÀ ³kÀ ³…À ³­À ³ÔÀ ´8À ´GÀ ´TÀ ´_À ´gÀ ´mÀ ´qÀ ´rÀ ´–À ´áÀ ´íÀ µÀ µ<À µ^À µ}À µŸÀ µ¹À µáÀ ¶À ¶lÀ ¶{À ¶ˆÀ ¶“À ¶›À ¶¡À ¶¥À ¶¦À ¶ìÀ ¶ıÀ ·À ·4À ·ƒÀ ·ÏÀ ¸À ¸À ¸YÀ ¸|À ¸‰À ¸šÀ ¸¯À ¸äÀ ¹*À ¹tÀ ¹€À ¹ÈÀ ¹ßÀ ¹éÀ ºÀ º.À ºMÀ ºoÀ º‰À º±À ºØÀ »<À »KÀ »XÀ »cÀ »kÀ »qÀ »ƒÀ »‡À »ˆÀ »áÀ ¼À ¼LÀ ¼}À ¼„À ¼ÎÀ ¼ÚÀ ½"À ½9À ½CÀ ½fÀ ½ˆÀ ½§À ½ÉÀ ½ãÀ ¾À ¾2À ¾–À ¾¥À ¾²À ¾½À ¾ÅÀ ¾ËÀ ¾İÀ ¾áÀ ¾âÀ ¿&À ¿NÀ ¿tÀ ¿ºÀ ¿÷À À.À À7À ÀcÀ À‰À ÀÀ À”À À•À ÀãÀ ÁAÀ ÁeÀ ÁÀ ÁÎÀ Â!À ÂZÀ Â“À Â¾À ÂÅÀ ÂÉÀ ÂÊÀ ÂÖÀ ÃÀ ÃHÀ Ã’À ÃÀ ÃÒÀ ÃõÀ ÄÀ Ä6À ÄXÀ ÄrÀ ÄšÀ ÄÁÀ Å(À Å7À ÅDÀ ÅOÀ ÅWÀ Å]À ÅaÀ ÅbÀ ÅnÀ Å¤À ÅÍÀ ÆÀ Æ#À ÆOÀ ÆrÀ Æ”À Æ³À ÆÕÀ ÆïÀ ÇÀ Ç>À ÇÀ Ç¬À Ç¹À ÇÄÀ ÇÌÀ ÇÒÀ ÇÖÀ Ç×À ÇãÀ ÈÀ È%À ÈoÀ È{À È¥À ÈÈÀ ÈêÀ É	À É+À ÉEÀ ÉmÀ É”À ÉöÀ ÊÀ ÊÀ ÊÀ Ê%À Ê+À Ê/À Ê0À ÊWÀ ÊXÀ ÊšÀ Ê›À ÊÜÀ ÊâÀ Ë4À Ë„À ËÈÀ ËÎÀ ËŞÀ ËäÀ Ì5À ÌLÀ Ì‘À Ì’À ÌáÀ ÌîÀ ÌôÀ ÍFÀ Í–À ÍÚÀ ÍàÀ ÍğÀ ÍöÀ ÎAÀ Î’À Î“À ÎÈÀ ÎÎÀ ÏÀ Ï@À ÏFÀ ÏVÀ Ï\À Ï­À ÏñÀ ÏòÀ ĞÀ Ğ[À Ğ‚À Ğ’À ĞºÀ ĞòÀ Ñ+À ÑGÀ Ñ”À ÑÙÀ ÑæÀ ÑûÀ ÒGÀ ÒfÀ Ò´À ÓÀ ÓZÀ Ó­À ÔÀ ÔWÀ ÔœÀ ÔíÀ Õ+À ÕqÀ Õ~À ÕŠÀ Õ’À Õ¥À Õ¯À ÕÉÀ ÕÍÀ ÕÎÀ ÖÀ ÖAÀ ÖGÀ ÖƒÀ Ö‰À Ö¸À ÖÅÀ ÖğÀ ÖñÀ ×2À ×8À ×À ×ÊÀ ××À ×İÀ ØÀ ØÀ ØgÀ ØµÀ ÙÀ ÙEÀ Ù”À Ù¶À Ù¼À ÚÀ Ú\À Ú§À ÚÃÀ ÚÉÀ ÛÀ Û^À ÛªÀ ÛØÀ ÛŞÀ Ü(À ÜwÀ ÜÈÀ ÜÜÀ ÜâÀ İ2À İƒÀ İÄÀ İÊÀ ŞÀ Ş?À ŞtÀ ŞzÀ ŞÄÀ ßÀ ßbÀ ßyÀ ßÀ ßËÀ ßâÀ ßèÀ à7À à†À à´À áÀ á&À á,À áfÀ álÀ á¶À âÀ â>À âpÀ âvÀ âÁÀ ãÀ ã4À ã9À ãÀ ãÀ ã¢À ãËÀ ãÛÀ äÀ äÀ ä!À ä"À äKÀ ävÀ ä™À äÊÀ äËÀ åÀ å/À åLÀ åÀ åìÀ æ:À æqÀ æ§À æòÀ ç<À çFÀ ç”À ç·À çàÀ çéÀ è3À è€À èÀÀ é	À éÀ éÀ éÀ é;À éiÀ éqÀ éŠÀ éœÀ éÔÀ ééÀ éõÀ êÀ ê'À ê9À êeÀ êzÀ ê†À êŒÀ ê¥À êàÀ ë,À ë4À ë:À ë_À ëœÀ ëìÀ ì	À ì/À ì{À ìÀ ì…À ì†À ìÍÀ ìÓÀ íÀ í<À íUÀ íVÀ í˜À íÀ í¿À íÎÀ íîÀ î(À î,À î]À î^À î„À î…À î‘À îÛÀ îÜÀ ï,À ï2À ï€À ïÕÀ ğ*À ğ9À ğ?À ğ‰À ğ¤À ğÖÀ ñ	À ñ!À ñmÀ ñºÀ òÀ ò4À ò„À ò¹À óÀ óRÀ ólÀ óÀÀ óÉÀ óÏÀ óĞÀ óáÀ ôÀ ô_À ô©À ôÂÀ ôÉÀ ôÍÀ ôÎÀ õÀ õÀ õ[À õ¨À õµÀ õêÀ õıÀ ö!À ö)À ö-À ö.À öxÀ ö‰À öÀ öÎÀ öÔÀ öäÀ öêÀ ÷6À ÷jÀ ÷—À ÷ïÀ ÷óÀ ÷ôÀ øBÀ øVÀ ø\À ø¬À ø²À ù À ùFÀ ù–À ù±À ùàÀ úÀ ú4À ú€À úœÀ úÒÀ úØÀ úÜÀ úİÀ ûÀ ûÀ ûiÀ û«À ûäÀ ûåÀ ûñÀ üÀ ü&À üaÀ ütÀ ü~À üÀ üÀ üÊÀ üĞÀ üöÀ üúÀ üûÀ ı<À ıBÀ ıuÀ ıÃÀ şÀ ş\À ş‚À şˆÀ şÖÀ ÿÀ ÿÀ ÿqÀ ÿ”À ÿšÀ ÿÉÀ ÿÏÀ ÿüÀ LÀ À ïÀÀ	À\ÀtÀîÀÀÀoÀµÀ»À
+ÀVÀqÀwÀÊÀÀ.ÀwÀÆÀÊÀËÀ(À.ÀuÀ{ÀºÀÀÀşÀLÀ™À©À¯ÀüÀ.À4ÀpÀ…À‘À·ÀÖÀ÷ÀÀÀ`À™ÀšÀ¾ÀëÀ	À	À	IÀ	OÀ	UÀ	qÀ	uÀ	vÀ	—À	À	äÀ	êÀ
+.À
+4À
+oÀ
+{À
+¨À
+ÇÀ
+èÀÀ	ÀQÀŠÀ‹À¯ÀÜÀÀÀ:À@ÀFÀcÀgÀhÀÀ‘À’ÀÊÀÎÀ-ÀpÀ¿ÀÀOÀSÀŸÀéÀ7ÀnÀrÀÀÀÀZÀ¦ÀÓÀ×ÀÀ#ÀSÀoÀsÀÂÀÀ`À¬À¹À½ÀÀ?ÀCÀÀ¼ÀÏÀÓÀÀ[À_ÀÀÉÀÍÀÀdÀ°ÀùÀCÀiÀ|À€ÀğÀ=ÀyÀ}À‹ÀÀ×ÀÀ\ÀuÀÅÀïÀ<ÀÀ™ÀåÀ(À*À+ÀgÀkÀÊÀÀkÀºÀÀUÀ£ÀæÀêÀşÀKÀ|À€ÀŒÀ›À§ÀÄÀâÀëÀòÀúÀ
+ÀÀ\À«ÀöÀFÀdÀhÀ°À´ÀáÀåÀ /À yÀ •À ™À ÇÀ ËÀ!;À!‰À!ÁÀ!ÅÀ!ÓÀ!×À"%À";À"‹À"¤À"ôÀ#À#kÀ#®À#ËÀ$À$@À$BÀ$CÀ$‘À$ÄÀ$ÎÀ$òÀ%À%À%À%1À%KÀ%`À%uÀ%ŒÀ%¤À%ÅÀ&	À&>À&‡À&’À&ÅÀ&ÉÀ&åÀ&çÀ&èÀ'(À'>À'cÀ'eÀ'fÀ'”À'˜À'éÀ(À(À(gÀ(À(²À(ĞÀ)À)À)JÀ)PÀ)À)˜À)™À)ÚÀ*À*À*À*BÀ*CÀ*‹À*‘À*áÀ+1À+7À+ˆÀ+³À+ôÀ,À,*À,MÀ,nÀ,“À,À,ÃÀ,ÿÀ-	À-À-7À-WÀ-]À-rÀ-vÀ-wÀ-ƒÀ-ÏÀ-ÑÀ-ÒÀ-ôÀ-øÀ.FÀ.“À.¼À.ÀÀ/À/WÀ/£À/±À/ëÀ0(À0PÀ0QÀ0dÀ0eÀ0qÀ0 À0ºÀ0ÒÀ0ØÀ0ÜÀ0İÀ0éÀ1À1*À1=À1[À1_À1`À1lÀ1À1ÍÀ1ïÀ1ÿÀ2À2RÀ2VÀ2WÀ2cÀ2‰À2¦À2ÇÀ2×À2ÛÀ2ÜÀ3À3>À3XÀ3YÀ3eÀ3À3À3ßÀ3ıÀ4-À4FÀ4_À4eÀ4À4¡À4¥À4¦À4ºÀ4ÄÀ5À58À5cÀ5À5—À5»À5şÀ6À60À6…À6šÀ6 À6¤À6¥À6±À7À7À7À7jÀ7©À7«À7¬À7ôÀ7øÀ8=À8AÀ8À8ÁÀ8ğÀ8ôÀ98À9{À9ÃÀ9ûÀ:3À:kÀ:¢À:ÒÀ:ÛÀ:óÀ;À;&À;?À;YÀ;rÀ;‹À;ÄÀ<À<MÀ<XÀ<^À<¤À<ÏÀ<ÕÀ=À=YÀ=|À=±À=ßÀ>À>*À>0À>TÀ>XÀ>Z   
+WidgetsBindingObserverWidgetsBindingrunApp	runWidget
+_runWidget_debugDumpAppStringdebugDumpApp
+RootWidgetRootElementWidgetsFlutterBinding%flutter.widgets.AndroidPredictiveBackƒÄ## Handling backs ahead of time
+
+Not all system backs will result in a call to this method. Some are
+handled entirely by the system without informing the Flutter framework.
+
+Android API 33+ introduced a feature called predictive back, which allows
+the user to peek behind the current app or route during a back gesture and
+then decide to cancel or commit the back. Flutter enables or disables this
+feature ahead of time, before a back gesture occurs, and back gestures
+that trigger predictive back are handled entirely by the system and do not
+trigger this method here in the framework.
+
+By default, the framework communicates when it would like to handle system
+back gestures using [SystemNavigator.setFrameworkHandlesBack] in
+[WidgetsApp]. This is done automatically based on the status of the
+[Navigator] stack and the state of any [PopScope] widgets present.
+Developers can manually set this by calling the method directly or by
+using [NavigationNotification].+flutter.widgets.binding.window.experimentalEDo not use this API in production applications or packages published to
+pub.dev. Flutter will make breaking changes to this API, even in patch
+versions.
+
+This API throws an [UnsupportedError] error unless Flutterâ€™s windowing
+feature is enabled by [isWindowingEnabled].
+
+See: https://github.com/flutter/flutter/issues/30701.flutter.widgets.runApp.shutdown‚7## Application shutdown
+
+This widget tree is not torn down when the application shuts down, because
+there is no way to predict when that will happen. For example, a user could
+physically remove power from their device, or the application could crash
+unexpectedly, or the malware on the device could forcibly terminate the
+process.
+
+Applications are responsible for ensuring that they are well-behaved
+even in the face of a rapid unscheduled termination.
+
+To listen for platform shutdown messages (and other lifecycle changes),
+consider the [AppLifecycleListener] API. flutter.widgets.runApp.dismissal¹## Dismissing Flutter UI via platform native methods
+
+An application may have both Flutter and non-Flutter UI in it. If the
+application calls non-Flutter methods to remove Flutter based UI such as
+platform native API to manipulate the platform native navigation stack,
+the framework does not know if the developer intends to eagerly free
+resources or not. The widget tree remains mounted and ready to render
+as soon as it is displayed again. g€

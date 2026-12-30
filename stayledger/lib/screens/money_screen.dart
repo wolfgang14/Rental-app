@@ -1,0 +1,1197 @@
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../models/models.dart';
+import '../services/app_store.dart';
+import '../services/local_io.dart';
+import '../widgets/common.dart';
+
+class MoneyScreen extends StatefulWidget {
+  final AppStore store;
+  const MoneyScreen({super.key, required this.store});
+
+  @override
+  State<MoneyScreen> createState() => _MoneyScreenState();
+}
+
+class _MoneyScreenState extends State<MoneyScreen>
+    with SingleTickerProviderStateMixin {
+  late final TabController _tabs = TabController(length: 5, vsync: this);
+  String _dueFilter = 'pending'; // pending, overdue, paid, all
+  String _modeFilter = 'All';
+
+  @override
+  void dispose() {
+    _tabs.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final store = widget.store;
+    return Column(
+      children: [
+        Container(
+          color: Colors.white,
+          child: TabBar(
+            controller: _tabs,
+            isScrollable: true,
+            tabAlignment: TabAlignment.start,
+            tabs: const [
+              Tab(text: 'Dues'),
+              Tab(text: 'Receipts'),
+              Tab(text: 'Electricity'),
+              Tab(text: 'Expenses'),
+              Tab(text: 'Deposits'),
+            ],
+          ),
+        ),
+        Expanded(
+          child: TabBarView(
+            controller: _tabs,
+            children: [
+              _duesTab(store),
+              _paymentsTab(store),
+              _electricityTab(store),
+              _expensesTab(store),
+              _depositsTab(store),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _duesTab(AppStore store) {
+    final today = todayIso();
+    final all = store.visibleDues;
+    final filtered = all.where((d) {
+      final st = d.statusAt(today);
+      if (_dueFilter == 'pending') return st != 'paid';
+      if (_dueFilter == 'overdue') return st == 'overdue';
+      if (_dueFilter == 'paid') return st == 'paid';
+      return true;
+    }).toList();
+
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(14, 10, 14, 90),
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              FilledButton.tonalIcon(
+                onPressed: () {
+                  final mk = currentMonthKey();
+                  final n = store.generateMonthlyRentCycle(mk);
+                  showSnack(
+                      context,
+                      n > 0
+                          ? 'Generated $n due(s) for ${monthLabel(mk)}'
+                          : 'All rent dues already exist for ${monthLabel(mk)}');
+                },
+                icon: const Icon(Icons.autorenew, size: 18),
+                label: Text('Run ${monthLabel(currentMonthKey())} Cycle'),
+              ),
+              OutlinedButton.icon(
+                onPressed: () {
+                  final n = store.applyLateFees();
+                  showSnack(
+                      context,
+                      n > 0
+                          ? 'Applied late fees to $n overdue due(s)'
+                          : 'No new late fees due per policy');
+                },
+                icon: const Icon(Icons.gavel_outlined, size: 18),
+                label: const Text('Apply Late Fees'),
+              ),
+              OutlinedButton.icon(
+                onPressed: () => _showAddDueDialog(context, store),
+                icon: const Icon(Icons.add, size: 18),
+                label: const Text('Add Charge'),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                for (final f in [
+                  ('pending', 'Unpaid / Partial'),
+                  ('overdue', 'Overdue'),
+                  ('paid', 'Paid'),
+                  ('all', 'All'),
+                ])
+                  Padding(
+                    padding: const EdgeInsets.only(right: 6),
+                    child: ChoiceChip(
+                      label: Text(f.$2, style: const TextStyle(fontSize: 12)),
+                      selected: _dueFilter == f.$1,
+                      onSelected: (_) => setState(() => _dueFilter = f.$1),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+          if (filtered.isEmpty)
+            const EmptyState(
+              icon: Icons.check_circle_outline,
+              title: 'No matching dues',
+              subtitle: 'Run the monthly rent cycle or adjust filters.',
+            )
+          else
+            for (final d in filtered) ...[
+              _dueCard(context, store, d, today),
+              const SizedBox(height: 8),
+            ],
+        ],
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        heroTag: 'collect_fab',
+        onPressed: () => showCollectPaymentSheet(context, store),
+        icon: const Icon(Icons.currency_rupee),
+        label: const Text('Collect'),
+      ),
+    );
+  }
+
+  Widget _dueCard(
+      BuildContext context, AppStore store, DueItem d, String today) {
+    final t = store.tenantById(d.tenantId);
+    final st = d.statusAt(today);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        t?.fullName ?? 'Tenant',
+                        style: const TextStyle(
+                            fontSize: 14.5, fontWeight: FontWeight.w700),
+                      ),
+                      Text(
+                        '${d.title} • ${store.bedFullLabel(t?.roomId, t?.bedId)}',
+                        style: const TextStyle(
+                            fontSize: 12, color: AppTheme.slate),
+                      ),
+                    ],
+                  ),
+                ),
+                StatusBadge(label: st.toUpperCase(), color: statusColor(st)),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Due: ${shortDate(d.dueDate)} • Billed: ${fmtMoney(d.amount)}'
+                    '${d.lateFeeApplied > 0 ? ' + ${fmtMoney(d.lateFeeApplied)} fine' : ''}'
+                    ' • Paid: ${fmtMoney(d.paidAmount)}',
+                    style: const TextStyle(fontSize: 11.5, color: AppTheme.slate),
+                  ),
+                ),
+                Text(
+                  fmtMoney(d.balance),
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                    color: d.balance > 0 ? AppTheme.danger : AppTheme.success,
+                  ),
+                ),
+              ],
+            ),
+            if (d.notes.isNotEmpty) ...[
+              const SizedBox(height: 3),
+              Text(d.notes,
+                  style: const TextStyle(fontSize: 11.5, color: AppTheme.slate)),
+            ],
+            if (d.balance > 0.01 && t != null) ...[
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  OutlinedButton.icon(
+                    onPressed: () {
+                      Clipboard.setData(
+                          ClipboardData(text: store.buildReminderText(t)));
+                      showSnack(context, 'Reminder text copied (offline)');
+                    },
+                    icon: const Icon(Icons.copy, size: 15),
+                    label: const Text('Copy Reminder'),
+                  ),
+                  const SizedBox(width: 8),
+                  FilledButton.icon(
+                    onPressed: () => showCollectPaymentSheet(
+                      context,
+                      store,
+                      preselectedTenantId: t.id,
+                      preselectedDue: d,
+                    ),
+                    icon: const Icon(Icons.payments_outlined, size: 15),
+                    label: const Text('Record Paid'),
+                  ),
+                ],
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _paymentsTab(AppStore store) {
+    final payments = store.visiblePayments.where((p) {
+      if (_modeFilter == 'All') return true;
+      return p.mode == _modeFilter;
+    }).toList();
+
+    final total = payments.fold(0.0, (a, b) => a + b.amount);
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 24),
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text('Total Shown',
+                          style:
+                              TextStyle(fontSize: 12, color: AppTheme.slate)),
+                      Text(fmtMoney(total),
+                          style: const TextStyle(
+                              fontSize: 20, fontWeight: FontWeight.w800)),
+                    ],
+                  ),
+                ),
+                Text('${payments.length} receipt(s)',
+                    style: const TextStyle(color: AppTheme.slate)),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              for (final m in [
+                'All',
+                'UPI (Manual)',
+                'Cash',
+                'Bank/NEFT',
+                'Cheque',
+                'Card'
+              ])
+                Padding(
+                  padding: const EdgeInsets.only(right: 6),
+                  child: ChoiceChip(
+                    label: Text(m, style: const TextStyle(fontSize: 11.5)),
+                    selected: _modeFilter == m,
+                    onSelected: (_) => setState(() => _modeFilter = m),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 10),
+        if (payments.isEmpty)
+          const EmptyState(
+            icon: Icons.receipt_long_outlined,
+            title: 'No receipts yet',
+            subtitle: 'Collected payments generate offline numbered receipts.',
+          )
+        else
+          for (final p in payments) ...[
+            Card(
+              child: ListTile(
+                leading: const CircleAvatar(
+                  backgroundColor: Color(0xFFDCFCE7),
+                  child: Icon(Icons.receipt, color: AppTheme.success),
+                ),
+                title: Text(
+                  '${store.tenantById(p.tenantId)?.fullName ?? 'Tenant'} • ${fmtMoney(p.amount)}',
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                subtitle: Text(
+                  '${p.receiptNo} • ${shortDate(p.paidDate)} • ${p.mode}\n'
+                  'By: ${p.collectedBy}${p.utrRef.isNotEmpty ? ' • UTR: ${p.utrRef}' : ''}',
+                ),
+                isThreeLine: true,
+                trailing: IconButton(
+                  icon: const Icon(Icons.print_outlined),
+                  onPressed: () => showReceiptDialog(
+                      context, p.receiptNo, store.buildReceiptText(p)),
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
+      ],
+    );
+  }
+
+  Widget _electricityTab(AppStore store) {
+    final readings = store.visibleReadings;
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: readings.isEmpty
+          ? EmptyState(
+              icon: Icons.electric_bolt_outlined,
+              title: 'No meter readings',
+              subtitle:
+                  'Log room sub-meter readings to auto-split bills across roommates.',
+              buttonLabel: 'Add Reading',
+              onPressed: () => showElectricityDialog(context, store),
+            )
+          : ListView.separated(
+              padding: const EdgeInsets.fromLTRB(14, 10, 14, 90),
+              itemCount: readings.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 8),
+              itemBuilder: (ctx, i) {
+                final r = readings[i];
+                final room = store.roomById(r.roomId);
+                return Card(
+                  child: ListTile(
+                    leading: CircleAvatar(
+                      backgroundColor: const Color(0xFFFEF3C7),
+                      child: Icon(Icons.electric_meter_outlined,
+                          color: r.billed ? AppTheme.success : AppTheme.warning),
+                    ),
+                    title: Text(
+                      'Rm ${room?.roomNumber ?? ''} — ${r.units.toStringAsFixed(1)} kWh (${fmtMoney(r.totalAmount)})',
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: Text(
+                      '${r.openingReading.toStringAsFixed(0)} → ${r.closingReading.toStringAsFixed(0)} @ ₹${r.ratePerUnit}/unit • ${monthLabel(r.monthKey)}',
+                    ),
+                    trailing: r.billed
+                        ? StatusBadge(
+                            label: 'Billed (${r.splitCount})',
+                            color: AppTheme.success)
+                        : FilledButton.tonal(
+                            onPressed: () {
+                              final cnt = store.billExistingReading(r.id);
+                              showSnack(
+                                  context,
+                                  cnt > 0
+                                      ? 'Posted split electricity due to $cnt tenant(s)'
+                                      : 'No active occupants in this room');
+                            },
+                            child: const Text('Bill Room'),
+                          ),
+                  ),
+                );
+              },
+            ),
+      floatingActionButton: FloatingActionButton.extended(
+        heroTag: 'elec_fab',
+        onPressed: () => showElectricityDialog(context, store),
+        icon: const Icon(Icons.electric_bolt),
+        label: const Text('Add Reading'),
+      ),
+    );
+  }
+
+  Widget _expensesTab(AppStore store) {
+    final expenses = store.visibleExpenses;
+    final total = expenses.fold(0.0, (a, b) => a + b.amount);
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(14, 10, 14, 90),
+        children: [
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text('Total Expenses',
+                            style: TextStyle(
+                                fontSize: 12, color: AppTheme.slate)),
+                        Text(fmtMoney(total),
+                            style: const TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.w800,
+                                color: AppTheme.danger)),
+                      ],
+                    ),
+                  ),
+                  Text('${expenses.length} item(s)',
+                      style: const TextStyle(color: AppTheme.slate)),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          if (expenses.isEmpty)
+            const EmptyState(
+              icon: Icons.account_balance_wallet_outlined,
+              title: 'No expenses logged',
+              subtitle: 'Track groceries, power, maintenance, and vendor bills.',
+            )
+          else
+            for (final e in expenses) ...[
+              Card(
+                child: ListTile(
+                  leading: const CircleAvatar(
+                    backgroundColor: Color(0xFFFEE2E2),
+                    child: Icon(Icons.receipt_long, color: AppTheme.danger),
+                  ),
+                  title: Text('${e.title} • ${fmtMoney(e.amount)}',
+                      style: const TextStyle(fontWeight: FontWeight.w700)),
+                  subtitle: Text(
+                    '${e.category} • ${shortDate(e.date)} • ${e.vendor.isEmpty ? e.mode : e.vendor}\n'
+                    'Paid by: ${e.paidBy}${e.attachmentName.isNotEmpty ? ' • 📎 ${e.attachmentName}' : ''}',
+                  ),
+                  isThreeLine: true,
+                  trailing: IconButton(
+                    icon: const Icon(Icons.delete_outline,
+                        size: 20, color: AppTheme.slate),
+                    onPressed: () async {
+                      final ok = await showConfirmDialog(
+                        context,
+                        title: 'Delete Expense?',
+                        message: 'Remove "${e.title}" (${fmtMoney(e.amount)})?',
+                        destructive: true,
+                        confirmLabel: 'Delete',
+                      );
+                      if (ok) store.deleteExpense(e.id);
+                    },
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+            ],
+        ],
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        heroTag: 'exp_fab',
+        onPressed: () => showAddExpenseSheet(context, store),
+        icon: const Icon(Icons.add),
+        label: const Text('Add Expense'),
+      ),
+    );
+  }
+
+  Widget _depositsTab(AppStore store) {
+    final activeTenants = store.visibleTenants
+        .where((t) => t.status == 'active' || t.status == 'notice')
+        .toList();
+    final totalHeld =
+        activeTenants.fold(0.0, (a, b) => a + b.securityDeposit);
+    final settlements = store.data.settlements
+        .where((s) =>
+            store.selectedPropertyId == null ||
+            s.propertyId == store.selectedPropertyId)
+        .toList();
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 24),
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text('Total Deposits Held',
+                          style:
+                              TextStyle(fontSize: 12, color: AppTheme.slate)),
+                      Text(fmtMoney(totalHeld),
+                          style: const TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w800,
+                              color: AppTheme.secondary)),
+                    ],
+                  ),
+                ),
+                Text('${activeTenants.length} active',
+                    style: const TextStyle(color: AppTheme.slate)),
+              ],
+            ),
+          ),
+        ),
+        const SectionHeader(title: 'Held Deposits'),
+        for (final t in activeTenants) ...[
+          Card(
+            child: ListTile(
+              dense: true,
+              title: Text(t.fullName,
+                  style: const TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: Text(
+                  '${store.propertyName(t.propertyId)} • ${store.bedFullLabel(t.roomId, t.bedId)}'),
+              trailing: Text(fmtMoney(t.securityDeposit),
+                  style: const TextStyle(
+                      fontSize: 14.5, fontWeight: FontWeight.w800)),
+            ),
+          ),
+          const SizedBox(height: 6),
+        ],
+        const SectionHeader(title: 'Completed Move-Out Settlements'),
+        if (settlements.isEmpty)
+          const Card(
+              child: Padding(
+                  padding: EdgeInsets.all(12),
+                  child: Text('No settled deposits yet.')))
+        else
+          for (final s in settlements) ...[
+            Card(
+              child: ListTile(
+                title: Text(store.tenantById(s.tenantId)?.fullName ?? 'Tenant',
+                    style: const TextStyle(fontWeight: FontWeight.w700)),
+                subtitle: Text(
+                    'Held ${fmtMoney(s.depositHeld)} − Deductions ${fmtMoney(s.totalDeductions)} • ${shortDate(s.settledDate)}'
+                    '${s.notes.isNotEmpty ? '\n${s.notes}' : ''}'),
+                trailing: Text('Refund\n${fmtMoney(s.refundAmount)}',
+                    textAlign: TextAlign.end,
+                    style: const TextStyle(
+                        fontWeight: FontWeight.w800, color: AppTheme.success)),
+              ),
+            ),
+            const SizedBox(height: 6),
+          ],
+      ],
+    );
+  }
+
+  void _showAddDueDialog(BuildContext context, AppStore store) {
+    final active = store.visibleTenants
+        .where((t) => t.status == 'active' || t.status == 'notice')
+        .toList();
+    if (active.isEmpty) {
+      showSnack(context, 'Add a tenant first', isError: true);
+      return;
+    }
+    String tenantId = active.first.id;
+    String category = 'Other';
+    final titleCtrl = TextEditingController();
+    final amtCtrl = TextEditingController();
+    final dueCtrl = TextEditingController(text: todayIso());
+
+    showDialog(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setS) => AlertDialog(
+          title: const Text('Add Custom Charge / Due'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                DropdownButtonFormField<String>(
+                  initialValue: tenantId,
+                  decoration: const InputDecoration(labelText: 'Tenant'),
+                  items: [
+                    for (final t in active)
+                      DropdownMenuItem(value: t.id, child: Text(t.fullName))
+                  ],
+                  onChanged: (v) => setS(() => tenantId = v ?? tenantId),
+                ),
+                const SizedBox(height: 8),
+                DropdownButtonFormField<String>(
+                  initialValue: category,
+                  decoration: const InputDecoration(labelText: 'Category'),
+                  items: const [
+                    'Rent',
+                    'Electricity',
+                    'Security Deposit',
+                    'Food',
+                    'Late Fee',
+                    'Damage',
+                    'Other'
+                  ]
+                      .map((e) => DropdownMenuItem(value: e, child: Text(e)))
+                      .toList(),
+                  onChanged: (v) => setS(() => category = v ?? category),
+                ),
+                const SizedBox(height: 8),
+                TextField(
+                    controller: titleCtrl,
+                    decoration: const InputDecoration(labelText: 'Description')),
+                const SizedBox(height: 8),
+                TextField(
+                    controller: amtCtrl,
+                    keyboardType: TextInputType.number,
+                    decoration: const InputDecoration(labelText: 'Amount (₹)')),
+                const SizedBox(height: 8),
+                TextField(
+                    controller: dueCtrl,
+                    decoration:
+                        const InputDecoration(labelText: 'Due Date (YYYY-MM-DD)')),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('Cancel')),
+            FilledButton(
+              onPressed: () {
+                final amt = double.tryParse(amtCtrl.text) ?? 0;
+                if (amt <= 0) return;
+                final t = store.tenantById(tenantId)!;
+                store.addCustomDue(DueItem(
+                  id: newId('due'),
+                  propertyId: t.propertyId,
+                  tenantId: t.id,
+                  monthKey: currentMonthKey(),
+                  category: category,
+                  title: titleCtrl.text.trim().isEmpty
+                      ? category
+                      : titleCtrl.text.trim(),
+                  amount: amt,
+                  dueDate: dueCtrl.text.trim(),
+                ));
+                Navigator.pop(ctx);
+                showSnack(context, 'Due added');
+              },
+              child: const Text('Save'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+void showCollectPaymentSheet(
+  BuildContext context,
+  AppStore store, {
+  String? preselectedTenantId,
+  DueItem? preselectedDue,
+}) {
+  final active = store.data.tenants
+      .where((t) => t.status == 'active' || t.status == 'notice')
+      .toList();
+  if (active.isEmpty) {
+    showSnack(context, 'Add an active tenant first', isError: true);
+    return;
+  }
+  String tenantId = preselectedTenantId ?? active.first.id;
+  String? dueId = preselectedDue?.id;
+  String mode = 'UPI (Manual)';
+  final amtCtrl = TextEditingController(
+      text: preselectedDue != null
+          ? preselectedDue.balance.toStringAsFixed(0)
+          : store.pendingForTenant(tenantId).toStringAsFixed(0));
+  final utrCtrl = TextEditingController();
+  final byCtrl = TextEditingController(text: 'Owner');
+  final notesCtrl = TextEditingController();
+
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, setS) {
+        final tenantDues = store.data.dues
+            .where((d) => d.tenantId == tenantId && d.balance > 0.01)
+            .toList();
+        return Padding(
+          padding: EdgeInsets.fromLTRB(
+              16, 0, 16, MediaQuery.of(ctx).viewInsets.bottom + 18),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('Record Payment & Issue Receipt',
+                    style:
+                        TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+                const SizedBox(height: 10),
+                DropdownButtonFormField<String>(
+                  initialValue: tenantId,
+                  decoration: const InputDecoration(labelText: 'Tenant'),
+                  items: [
+                    for (final t in active)
+                      DropdownMenuItem(
+                        value: t.id,
+                        child: Text(
+                            '${t.fullName} (${store.bedFullLabel(t.roomId, t.bedId)})'),
+                      )
+                  ],
+                  onChanged: (v) {
+                    if (v == null) return;
+                    setS(() {
+                      tenantId = v;
+                      dueId = null;
+                      amtCtrl.text =
+                          store.pendingForTenant(tenantId).toStringAsFixed(0);
+                    });
+                  },
+                ),
+                if (tenantDues.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  DropdownButtonFormField<String?>(
+                    initialValue:
+                        tenantDues.any((d) => d.id == dueId) ? dueId : null,
+                    decoration:
+                        const InputDecoration(labelText: 'Link to Due (Optional)'),
+                    items: [
+                      const DropdownMenuItem(
+                          value: null, child: Text('General / Advance')),
+                      for (final d in tenantDues)
+                        DropdownMenuItem(
+                          value: d.id,
+                          child: Text(
+                              '${d.title} (Bal ${fmtMoney(d.balance)})'),
+                        ),
+                    ],
+                    onChanged: (v) {
+                      setS(() {
+                        dueId = v;
+                        final d =
+                            tenantDues.where((e) => e.id == v).firstOrNull;
+                        if (d != null) {
+                          amtCtrl.text = d.balance.toStringAsFixed(0);
+                        }
+                      });
+                    },
+                  ),
+                ],
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                          controller: amtCtrl,
+                          keyboardType: TextInputType.number,
+                          decoration:
+                              const InputDecoration(labelText: 'Amount (₹)')),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: DropdownButtonFormField<String>(
+                        initialValue: mode,
+                        decoration:
+                            const InputDecoration(labelText: 'Payment Mode'),
+                        items: const [
+                          'UPI (Manual)',
+                          'Cash',
+                          'Bank/NEFT',
+                          'Cheque',
+                          'Card'
+                        ]
+                            .map((e) =>
+                                DropdownMenuItem(value: e, child: Text(e)))
+                            .toList(),
+                        onChanged: (v) => setS(() => mode = v ?? mode),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                          controller: utrCtrl,
+                          decoration: const InputDecoration(
+                              labelText: 'UTR / Ref No')),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: TextField(
+                          controller: byCtrl,
+                          decoration: const InputDecoration(
+                              labelText: 'Collected By')),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                TextField(
+                    controller: notesCtrl,
+                    decoration: const InputDecoration(labelText: 'Notes')),
+                const SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: () {
+                      final amt = double.tryParse(amtCtrl.text) ?? 0;
+                      if (amt <= 0) return;
+                      final linkedDue = tenantDues
+                          .where((e) => e.id == dueId)
+                          .firstOrNull;
+                      final rec = store.recordPayment(
+                        tenantId: tenantId,
+                        dueId: dueId,
+                        category: linkedDue?.category ?? 'Rent',
+                        amount: amt,
+                        mode: mode,
+                        utrRef: utrCtrl.text.trim(),
+                        collectedBy: byCtrl.text.trim().isEmpty
+                            ? 'Owner'
+                            : byCtrl.text.trim(),
+                        notes: notesCtrl.text.trim(),
+                      );
+                      Navigator.pop(ctx);
+                      showReceiptDialog(
+                          context, rec.receiptNo, store.buildReceiptText(rec));
+                    },
+                    icon: const Icon(Icons.check),
+                    label: const Text('Save & Generate Receipt'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    ),
+  );
+}
+
+void showElectricityDialog(BuildContext context, AppStore store) {
+  final rooms = store.visibleRooms;
+  if (rooms.isEmpty) {
+    showSnack(context, 'Add a room first', isError: true);
+    return;
+  }
+  String roomId = rooms.first.id;
+  final prop = store.propertyById(rooms.first.propertyId);
+  final openCtrl = TextEditingController(text: '1000');
+  final closeCtrl = TextEditingController(text: '1080');
+  final rateCtrl =
+      TextEditingController(text: '${prop?.electricityRate ?? 9.0}');
+  bool autoBill = true;
+
+  showDialog(
+    context: context,
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, setS) {
+        final o = double.tryParse(openCtrl.text) ?? 0;
+        final c = double.tryParse(closeCtrl.text) ?? 0;
+        final r = double.tryParse(rateCtrl.text) ?? 0;
+        final units = (c - o).clamp(0, 1e9);
+        return AlertDialog(
+          title: const Text('Log Sub-Meter Reading'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                DropdownButtonFormField<String>(
+                  initialValue: roomId,
+                  decoration: const InputDecoration(labelText: 'Room'),
+                  items: [
+                    for (final rm in rooms)
+                      DropdownMenuItem(
+                        value: rm.id,
+                        child: Text(
+                            '${store.propertyName(rm.propertyId)} • Rm ${rm.roomNumber}'),
+                      )
+                  ],
+                  onChanged: (v) {
+                    if (v == null) return;
+                    final rm = store.roomById(v)!;
+                    final last = store.data.readings
+                        .where((e) => e.roomId == v)
+                        .firstOrNull;
+                    setS(() {
+                      roomId = v;
+                      if (last != null) {
+                        openCtrl.text = last.closingReading.toStringAsFixed(0);
+                      }
+                      rateCtrl.text =
+                          '${store.propertyById(rm.propertyId)?.electricityRate ?? 9.0}';
+                    });
+                  },
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                          controller: openCtrl,
+                          keyboardType: TextInputType.number,
+                          onChanged: (_) => setS(() {}),
+                          decoration:
+                              const InputDecoration(labelText: 'Opening')),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: TextField(
+                          controller: closeCtrl,
+                          keyboardType: TextInputType.number,
+                          onChanged: (_) => setS(() {}),
+                          decoration:
+                              const InputDecoration(labelText: 'Closing')),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                TextField(
+                    controller: rateCtrl,
+                    keyboardType: TextInputType.number,
+                    onChanged: (_) => setS(() {}),
+                    decoration:
+                        const InputDecoration(labelText: 'Rate (₹ / kWh)')),
+                const SizedBox(height: 8),
+                Text(
+                  '${units.toStringAsFixed(1)} units = ${fmtMoney(units * r)}',
+                  style: const TextStyle(
+                      fontWeight: FontWeight.w800, color: AppTheme.primary),
+                ),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  value: autoBill,
+                  onChanged: (v) => setS(() => autoBill = v),
+                  title: const Text('Split & bill occupants now',
+                      style: TextStyle(fontSize: 13)),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('Cancel')),
+            FilledButton(
+              onPressed: () {
+                final rm = store.roomById(roomId)!;
+                final cnt = store.addElectricityReading(
+                  propertyId: rm.propertyId,
+                  roomId: rm.id,
+                  monthKey: currentMonthKey(),
+                  opening: o,
+                  closing: c,
+                  rate: r,
+                  autoBillOccupants: autoBill,
+                );
+                Navigator.pop(ctx);
+                showSnack(
+                    context,
+                    autoBill
+                        ? 'Reading saved & billed to $cnt occupant(s)'
+                        : 'Reading saved');
+              },
+              child: const Text('Save'),
+            ),
+          ],
+        );
+      },
+    ),
+  );
+}
+
+void showAddExpenseSheet(BuildContext context, AppStore store) {
+  if (store.data.properties.isEmpty) {
+    showSnack(context, 'Add a property first', isError: true);
+    return;
+  }
+  String propId = store.selectedPropertyId ?? store.data.properties.first.id;
+  String category = 'Maintenance';
+  String mode = 'UPI (Manual)';
+  final titleCtrl = TextEditingController();
+  final amtCtrl = TextEditingController();
+  final vendorCtrl = TextEditingController();
+  final paidByCtrl = TextEditingController(text: 'Owner');
+  final dateCtrl = TextEditingController(text: todayIso());
+  String attachPath = '';
+  String attachName = '';
+
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, setS) => Padding(
+        padding: EdgeInsets.fromLTRB(
+            16, 0, 16, MediaQuery.of(ctx).viewInsets.bottom + 18),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('Add Expense',
+                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+              const SizedBox(height: 10),
+              DropdownButtonFormField<String>(
+                initialValue: propId,
+                decoration: const InputDecoration(labelText: 'Property'),
+                items: [
+                  for (final p in store.data.properties)
+                    DropdownMenuItem(value: p.id, child: Text(p.name))
+                ],
+                onChanged: (v) => setS(() => propId = v ?? propId),
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: DropdownButtonFormField<String>(
+                      initialValue: category,
+                      decoration: const InputDecoration(labelText: 'Category'),
+                      items: const [
+                        'Electricity',
+                        'Water',
+                        'Food/Groceries',
+                        'Staff Salary',
+                        'Maintenance',
+                        'Internet',
+                        'Lease',
+                        'Cleaning',
+                        'Misc'
+                      ]
+                          .map((e) =>
+                              DropdownMenuItem(value: e, child: Text(e)))
+                          .toList(),
+                      onChanged: (v) => setS(() => category = v ?? category),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: TextField(
+                        controller: amtCtrl,
+                        keyboardType: TextInputType.number,
+                        decoration:
+                            const InputDecoration(labelText: 'Amount (₹)')),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                  controller: titleCtrl,
+                  decoration: const InputDecoration(labelText: 'Title')),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                        controller: vendorCtrl,
+                        decoration:
+                            const InputDecoration(labelText: 'Vendor')),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: TextField(
+                        controller: paidByCtrl,
+                        decoration:
+                            const InputDecoration(labelText: 'Paid By')),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                        controller: dateCtrl,
+                        decoration: const InputDecoration(labelText: 'Date')),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: DropdownButtonFormField<String>(
+                      initialValue: mode,
+                      decoration: const InputDecoration(labelText: 'Mode'),
+                      items: const ['UPI (Manual)', 'Cash', 'Bank/NEFT', 'Card']
+                          .map((e) =>
+                              DropdownMenuItem(value: e, child: Text(e)))
+                          .toList(),
+                      onChanged: (v) => setS(() => mode = v ?? mode),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: () async {
+                  final picked = await LocalIo.pickAttachment('bill');
+                  if (picked != null) {
+                    setS(() {
+                      attachPath = picked.path;
+                      attachName = picked.name;
+                    });
+                  }
+                },
+                icon: const Icon(Icons.camera_alt_outlined),
+                label: Text(
+                    attachName.isEmpty ? 'Attach Bill Photo (Local)' : attachName),
+              ),
+              const SizedBox(height: 10),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: () {
+                    final amt = double.tryParse(amtCtrl.text) ?? 0;
+                    if (amt <= 0 || titleCtrl.text.trim().isEmpty) return;
+                    store.addExpense(ExpenseRecord(
+                      id: newId('exp'),
+                      propertyId: propId,
+                      category: category,
+                      title: titleCtrl.text.trim(),
+                      amount: amt,
+                      vendor: vendorCtrl.text.trim(),
+                      paidBy: paidByCtrl.text.trim(),
+                      mode: mode,
+                      date: dateCtrl.text.trim(),
+                      attachmentPath: attachPath,
+                      attachmentName: attachName,
+                    ));
+                    Navigator.pop(ctx);
+                    showSnack(context, 'Expense saved');
+                  },
+                  child: const Text('Save Expense'),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+void showReceiptDialog(BuildContext context, String receiptNo, String text) {
+  showDialog(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text('Receipt $receiptNo'),
+      content: SingleChildScrollView(
+        child: SelectableText(
+          text,
+          style: const TextStyle(fontFamily: 'monospace', fontSize: 11),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () {
+            Clipboard.setData(ClipboardData(text: text));
+            showSnack(context, 'Receipt copied');
+          },
+          child: const Text('Copy'),
+        ),
+        FilledButton.icon(
+          onPressed: () async {
+            await LocalIo.printDocument(
+              title: 'Receipt $receiptNo',
+              body: text,
+            );
+          },
+          icon: const Icon(Icons.print, size: 17),
+          label: const Text('Print PDF'),
+        ),
+      ],
+    ),
+  );
+}

@@ -1,0 +1,11 @@
+.gradle/
+.cache/
+.npm/
+.android/
+.local/
+.config/
+.gemini/
+build/
+**/build/
+*.apk
+*.aab
