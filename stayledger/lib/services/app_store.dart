@@ -233,8 +233,126 @@ class AppStore extends ChangeNotifier {
       .where((g) => g.lateFlag && g.approvalStatus == 'pending')
       .length;
 
-  // ---------- Property & Room & Bed CRUD ----------
+  // ---------- Property, Floor, Room & Bed CRUD ----------
+  static List<String> generateRoomNumbers({
+    String prefix = '',
+    required int startNumber,
+    required int count,
+    int padWidth = 0,
+  }) {
+    final safeCount = count.clamp(0, 100);
+    final cleanPrefix = prefix.trim();
+    return [
+      for (var i = 0; i < safeCount; i++)
+        '$cleanPrefix${(startNumber + i).toString().padLeft(padWidth, '0')}',
+    ];
+  }
+
+  /// Returns an ordered list of floors for [propertyId], combining configured
+  /// [Property.floors] with any legacy [Room.floor] numbers for backward
+  /// compatibility.
+  List<FloorConfig> floorsForProperty(String propertyId) {
+    final p = propertyById(propertyId);
+    final byNum = <int, FloorConfig>{};
+    if (p != null) {
+      for (final f in p.floors) {
+        byNum[f.number] = f.copy();
+      }
+    }
+    for (final r in data.rooms) {
+      if (r.propertyId == propertyId && !byNum.containsKey(r.floor)) {
+        byNum[r.floor] = FloorConfig(
+          number: r.floor,
+          label: defaultFloorLabel(r.floor),
+        );
+      }
+    }
+    final list = byNum.values.toList()
+      ..sort((a, b) => a.number.compareTo(b.number));
+    return list;
+  }
+
+  String floorLabelFor(String propertyId, int floorNumber) =>
+      propertyById(propertyId)?.floorLabel(floorNumber) ??
+      defaultFloorLabel(floorNumber);
+
+  int nextFloorNumber(String propertyId) {
+    final existing = floorsForProperty(propertyId);
+    if (existing.isEmpty) return 0;
+    return existing.last.number + 1;
+  }
+
+  int roomCountOnFloor(String propertyId, int floorNumber) => data.rooms
+      .where((r) => r.propertyId == propertyId && r.floor == floorNumber)
+      .length;
+
+  Set<String> existingRoomNumbers(String propertyId) => data.rooms
+      .where((r) => r.propertyId == propertyId)
+      .map((r) => r.roomNumber.trim().toLowerCase())
+      .toSet();
+
+  void _materializeFloors(Property p) {
+    final byNum = <int, FloorConfig>{
+      for (final f in p.floors) f.number: f,
+    };
+    for (final r in data.rooms) {
+      if (r.propertyId == p.id && !byNum.containsKey(r.floor)) {
+        byNum[r.floor] = FloorConfig(
+          number: r.floor,
+          label: defaultFloorLabel(r.floor),
+        );
+      }
+    }
+    p.floors = byNum.values.toList()
+      ..sort((a, b) => a.number.compareTo(b.number));
+  }
+
+  /// Adds a floor to [propertyId]. Returns false if property is missing or
+  /// the floor number already exists.
+  bool addFloor(String propertyId, {int? number, String? label}) {
+    final p = propertyById(propertyId);
+    if (p == null) return false;
+    _materializeFloors(p);
+    final floorNum = number ?? (p.floors.isEmpty ? 0 : p.floors.last.number + 1);
+    if (p.floors.any((f) => f.number == floorNum)) return false;
+    final cleanLabel = (label ?? '').trim();
+    p.floors.add(FloorConfig(
+      number: floorNum,
+      label: cleanLabel.isEmpty ? defaultFloorLabel(floorNum) : cleanLabel,
+    ));
+    p.floors.sort((a, b) => a.number.compareTo(b.number));
+    _commit();
+    return true;
+  }
+
+  /// Renames an existing floor label on [propertyId].
+  bool renameFloor(String propertyId, int floorNumber, String newLabel) {
+    final p = propertyById(propertyId);
+    final cleanLabel = newLabel.trim();
+    if (p == null || cleanLabel.isEmpty) return false;
+    _materializeFloors(p);
+    final target = p.floors.where((f) => f.number == floorNumber).firstOrNull;
+    if (target == null) return false;
+    target.label = cleanLabel;
+    _commit();
+    return true;
+  }
+
+  /// Removes a floor from [propertyId] only if no rooms exist on it.
+  bool removeFloor(String propertyId, int floorNumber) {
+    final p = propertyById(propertyId);
+    if (p == null) return false;
+    if (roomCountOnFloor(propertyId, floorNumber) > 0) return false;
+    _materializeFloors(p);
+    final before = p.floors.length;
+    p.floors.removeWhere((f) => f.number == floorNumber);
+    if (p.floors.length == before) return false;
+    _commit();
+    return true;
+  }
+
   void saveProperty(Property p) {
+    p.floors.sort((a, b) => a.number.compareTo(b.number));
     final idx = data.properties.indexWhere((e) => e.id == p.id);
     if (idx >= 0) {
       data.properties[idx] = p;
@@ -291,6 +409,86 @@ class AppStore extends ChangeNotifier {
       ));
     }
     _commit();
+  }
+
+  /// Bulk-creates multiple rooms (and their beds) on a single floor in one
+  /// atomic commit. Skips duplicate room numbers on the same property when
+  /// [skipDuplicates] is true. Returns the newly created rooms.
+  List<Room> bulkAddRooms({
+    required String propertyId,
+    required int floor,
+    required int count,
+    String prefix = '',
+    int startNumber = 1,
+    int padWidth = 0,
+    required String sharingType,
+    required int bedCount,
+    required double defaultRent,
+    required double defaultDeposit,
+    bool isAc = false,
+    bool hasAttachedBath = true,
+    String meterPrefix = '',
+    double flatElectricityPerBed = 0,
+    List<String> amenities = const ['Wi-Fi', 'Wardrobe'],
+    bool skipDuplicates = true,
+  }) {
+    final p = propertyById(propertyId);
+    if (p == null) return const [];
+    final safeCount = count.clamp(0, 100);
+    if (safeCount == 0) return const [];
+    final safeBeds = bedCount.clamp(1, 12);
+
+    _materializeFloors(p);
+    if (!p.floors.any((f) => f.number == floor)) {
+      p.floors.add(FloorConfig(number: floor, label: defaultFloorLabel(floor)));
+      p.floors.sort((a, b) => a.number.compareTo(b.number));
+    }
+
+    final existing = existingRoomNumbers(propertyId);
+    final numbers = generateRoomNumbers(
+      prefix: prefix,
+      startNumber: startNumber,
+      count: safeCount,
+      padWidth: padWidth,
+    );
+    final cleanMeterPrefix = meterPrefix.trim();
+    final created = <Room>[];
+
+    for (final numStr in numbers) {
+      final key = numStr.trim().toLowerCase();
+      if (skipDuplicates && existing.contains(key)) continue;
+      existing.add(key);
+
+      final room = Room(
+        id: newId('rm'),
+        propertyId: propertyId,
+        floor: floor,
+        roomNumber: numStr,
+        sharingType: sharingType,
+        defaultRent: defaultRent,
+        defaultDeposit: defaultDeposit,
+        isAc: isAc,
+        hasAttachedBath: hasAttachedBath,
+        meterId: cleanMeterPrefix.isEmpty ? '' : '$cleanMeterPrefix$numStr',
+        flatElectricityPerBed: flatElectricityPerBed,
+        amenities: List<String>.from(amenities),
+      );
+      data.rooms.add(room);
+      created.add(room);
+      for (var i = 0; i < safeBeds; i++) {
+        data.beds.add(Bed(
+          id: newId('bed'),
+          propertyId: propertyId,
+          roomId: room.id,
+          label: String.fromCharCode(65 + i),
+        ));
+      }
+    }
+
+    if (created.isNotEmpty) {
+      _commit();
+    }
+    return created;
   }
 
   void toggleBlockBed(String bedId, {String reason = ''}) {

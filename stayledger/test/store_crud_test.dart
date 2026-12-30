@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -282,5 +283,190 @@ void main() {
       tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
       ThemeMode.dark,
     );
+  });
+
+  test('Multi-floor add, rename, duplicate guard, and non-empty removal block',
+      () {
+    final prop = Property(
+      id: 'p_mf',
+      name: 'Skyline PG',
+      floors: [
+        FloorConfig(number: 0, label: 'Ground Floor'),
+        FloorConfig(number: 1, label: 'Floor 1'),
+      ],
+    );
+    final store = AppStore(initialData: AppData(properties: [prop]))
+      ..loaded = true;
+
+    expect(store.nextFloorNumber('p_mf'), 2);
+    expect(store.addFloor('p_mf', number: 2, label: 'Executive Wing'), isTrue);
+    expect(store.addFloor('p_mf', number: 2, label: 'Duplicate'), isFalse);
+    expect(store.floorsForProperty('p_mf').map((f) => f.label).toList(),
+        ['Ground Floor', 'Floor 1', 'Executive Wing']);
+
+    expect(store.renameFloor('p_mf', 0, 'Lobby & Ground'), isTrue);
+    expect(store.floorLabelFor('p_mf', 0), 'Lobby & Ground');
+
+    store.addRoomWithBeds(
+      propertyId: 'p_mf',
+      floor: 1,
+      roomNumber: '101',
+      sharingType: 'Double',
+      bedCount: 2,
+      defaultRent: 8000,
+      defaultDeposit: 16000,
+    );
+    // Floor 1 has a room — removal must be blocked
+    expect(store.roomCountOnFloor('p_mf', 1), 1);
+    expect(store.removeFloor('p_mf', 1), isFalse);
+    // Empty floor 0 can be removed without shifting floor 1 rooms
+    expect(store.removeFloor('p_mf', 0), isTrue);
+    expect(store.data.rooms.first.floor, 1);
+    expect(store.floorsForProperty('p_mf').map((f) => f.number).toList(),
+        [1, 2]);
+  });
+
+  test('Bulk room and bed creation generates numbered rooms and skips duplicates',
+      () {
+    expect(
+      AppStore.generateRoomNumbers(startNumber: 101, count: 3),
+      ['101', '102', '103'],
+    );
+    expect(
+      AppStore.generateRoomNumbers(
+          prefix: 'F2-', startNumber: 1, count: 3, padWidth: 2),
+      ['F2-01', 'F2-02', 'F2-03'],
+    );
+
+    final prop = Property(
+      id: 'p_bulk',
+      name: 'Crest Hostel',
+      floors: [FloorConfig(number: 1, label: 'Floor 1')],
+    );
+    final store = AppStore(initialData: AppData(properties: [prop]))
+      ..loaded = true;
+
+    // Bulk add onto Floor 2 (auto-registers Floor 2)
+    final created = store.bulkAddRooms(
+      propertyId: 'p_bulk',
+      floor: 2,
+      prefix: 'F2-',
+      startNumber: 1,
+      padWidth: 2,
+      count: 4,
+      sharingType: 'Triple',
+      bedCount: 3,
+      defaultRent: 7500,
+      defaultDeposit: 15000,
+      isAc: true,
+      meterPrefix: 'M-',
+    );
+    expect(created.length, 4);
+    expect(created.map((r) => r.roomNumber).toList(),
+        ['F2-01', 'F2-02', 'F2-03', 'F2-04']);
+    expect(created.first.meterId, 'M-F2-01');
+    expect(created.first.isAc, isTrue);
+    expect(store.data.beds.length, 12);
+    expect(store.floorsForProperty('p_bulk').map((f) => f.number).toList(),
+        [1, 2]);
+
+    // Overlapping bulk add skips existing F2-03 & F2-04 and only adds F2-05
+    final more = store.bulkAddRooms(
+      propertyId: 'p_bulk',
+      floor: 2,
+      prefix: 'F2-',
+      startNumber: 3,
+      padWidth: 2,
+      count: 3,
+      sharingType: 'Triple',
+      bedCount: 3,
+      defaultRent: 7500,
+      defaultDeposit: 15000,
+    );
+    expect(more.length, 1);
+    expect(more.single.roomNumber, 'F2-05');
+    expect(store.data.rooms.length, 5);
+    expect(store.data.beds.length, 15);
+  });
+
+  test('Legacy JSON backup without Property.floors loads and round-trips cleanly',
+      () {
+    final legacyJson = jsonEncode({
+      'schemaVersion': 1,
+      'properties': [
+        {
+          'id': 'p_old',
+          'name': 'Legacy Residency',
+        },
+        {
+          'id': 'p_str',
+          'name': 'String Floors PG',
+          'floors': ['Ground', 'First'],
+        },
+      ],
+      'rooms': [
+        {
+          'id': 'r0',
+          'propertyId': 'p_old',
+          'floor': 0,
+          'roomNumber': 'G-01',
+        },
+        {
+          'id': 'r2',
+          'propertyId': 'p_old',
+          'floor': 2,
+          'roomNumber': '201',
+        },
+      ],
+    });
+
+    final store = AppStore();
+    expect(store.importFromJsonString(legacyJson), isTrue);
+    expect(store.floorsForProperty('p_old').map((f) => f.label).toList(),
+        ['Ground Floor', 'Floor 2']);
+    expect(store.floorsForProperty('p_str').map((f) => f.label).toList(),
+        ['Ground', 'First']);
+
+    // Renaming materializes inferred floors and persists them on round-trip
+    expect(store.renameFloor('p_old', 2, 'Penthouse Floor'), isTrue);
+    final reimported = AppStore();
+    expect(reimported.importFromJsonString(store.data.toPrettyJson()), isTrue);
+    expect(reimported.floorsForProperty('p_old').map((f) => f.label).toList(),
+        ['Ground Floor', 'Penthouse Floor']);
+  });
+
+  testWidgets('Rooms tab supports Add Floor and Bulk Add Rooms live preview',
+      (WidgetTester tester) async {
+    final prop = Property(
+      id: 'p_ui',
+      name: 'Demo PG',
+      floors: [FloorConfig(number: 1, label: 'Floor 1')],
+    );
+    final store = AppStore(initialData: AppData(properties: [prop]))
+      ..loaded = true;
+
+    await tester.pumpWidget(StayLedgerApp(store: store));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Rooms'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Add Floor'), findsOneWidget);
+    expect(find.text('+ Add Multiple Rooms'), findsOneWidget);
+
+    await tester.tap(find.text('+ Add Multiple Rooms'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Bulk Add Rooms'), findsNWidgets(2)); // button + dialog title
+    expect(find.textContaining('Preview: 4 rooms • 8 beds'), findsOneWidget);
+    expect(find.text('101 • 2B'), findsOneWidget);
+    expect(find.text('104 • 2B'), findsOneWidget);
+
+    await tester.tap(find.text('Add 4 Rooms'));
+    await tester.pumpAndSettle();
+
+    expect(store.data.rooms.length, 4);
+    expect(store.data.beds.length, 8);
+    expect(find.text('Rm 101'), findsOneWidget);
   });
 }

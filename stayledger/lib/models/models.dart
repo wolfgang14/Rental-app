@@ -7,6 +7,35 @@ String _id(String prefix) =>
 
 String newId(String prefix) => _id(prefix);
 
+String defaultFloorLabel(int floor) {
+  if (floor == 0) return 'Ground Floor';
+  if (floor < 0) return 'Basement ${floor.abs()}';
+  return 'Floor $floor';
+}
+
+class FloorConfig {
+  int number;
+  String label;
+
+  FloorConfig({required this.number, required this.label});
+
+  FloorConfig copy() => FloorConfig(number: number, label: label);
+
+  Map<String, dynamic> toJson() => {
+        'number': number,
+        'label': label,
+      };
+
+  factory FloorConfig.fromJson(Map<String, dynamic> j) {
+    final number = ((j['number'] ?? 0) as num).toInt();
+    final label = (j['label'] ?? defaultFloorLabel(number)).toString().trim();
+    return FloorConfig(
+      number: number,
+      label: label.isEmpty ? defaultFloorLabel(number) : label,
+    );
+  }
+}
+
 class Property {
   String id;
   String name;
@@ -27,6 +56,7 @@ class Property {
   String curfewTime; // HH:mm e.g. "22:30"
   String femaleCurfewTime;
   bool foodIncludedByDefault;
+  List<FloorConfig> floors;
 
   Property({
     required this.id,
@@ -48,7 +78,17 @@ class Property {
     this.curfewTime = '23:00',
     this.femaleCurfewTime = '22:00',
     this.foodIncludedByDefault = true,
-  });
+    List<FloorConfig>? floors,
+  }) : floors = floors != null
+            ? floors.map((f) => f.copy()).toList()
+            : <FloorConfig>[];
+
+  String floorLabel(int floorNumber) {
+    for (final f in floors) {
+      if (f.number == floorNumber) return f.label;
+    }
+    return defaultFloorLabel(floorNumber);
+  }
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -70,7 +110,28 @@ class Property {
         'curfewTime': curfewTime,
         'femaleCurfewTime': femaleCurfewTime,
         'foodIncludedByDefault': foodIncludedByDefault,
+        'floors': floors.map((e) => e.toJson()).toList(),
       };
+
+  static List<FloorConfig> _parseFloors(dynamic raw) {
+    if (raw is! List) return <FloorConfig>[];
+    final parsed = <FloorConfig>[];
+    final seen = <int>{};
+    for (var i = 0; i < raw.length; i++) {
+      final item = raw[i];
+      FloorConfig? fc;
+      if (item is Map) {
+        fc = FloorConfig.fromJson(Map<String, dynamic>.from(item));
+      } else if (item is String && item.trim().isNotEmpty) {
+        fc = FloorConfig(number: i, label: item.trim());
+      }
+      if (fc != null && seen.add(fc.number)) {
+        parsed.add(fc);
+      }
+    }
+    parsed.sort((a, b) => a.number.compareTo(b.number));
+    return parsed;
+  }
 
   factory Property.fromJson(Map<String, dynamic> j) => Property(
         id: j['id'] as String,
@@ -92,6 +153,7 @@ class Property {
         curfewTime: (j['curfewTime'] ?? '23:00') as String,
         femaleCurfewTime: (j['femaleCurfewTime'] ?? '22:00') as String,
         foodIncludedByDefault: (j['foodIncludedByDefault'] ?? true) as bool,
+        floors: _parseFloors(j['floors']),
       );
 }
 

@@ -39,6 +39,10 @@ AppData buildSampleData() {
     curfewTime: '23:00',
     femaleCurfewTime: '22:00',
     foodIncludedByDefault: true,
+    floors: [
+      FloorConfig(number: 1, label: 'Floor 1'),
+      FloorConfig(number: 2, label: 'Floor 2'),
+    ],
   );
 
   final p2 = Property(
@@ -61,6 +65,9 @@ AppData buildSampleData() {
     curfewTime: '22:30',
     femaleCurfewTime: '22:00',
     foodIncludedByDefault: true,
+    floors: [
+      FloorConfig(number: 1, label: 'Floor 1'),
+    ],
   );
 
   final rooms = [
