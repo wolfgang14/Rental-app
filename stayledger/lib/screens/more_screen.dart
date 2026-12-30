@@ -72,7 +72,7 @@ class MoreScreen extends StatelessWidget {
                   leading: const Icon(Icons.person_outline),
                   title: Text(t.fullName),
                   subtitle: Text(
-                      '${store.propertyName(t.propertyId)} • ${store.bedFullLabel(t.roomId, t.bedId)}'),
+                      '${store.propertyName(t.propertyId)} • ${store.roomLabel(t.roomId)}'),
                   onTap: () {
                     Navigator.pop(ctx);
                     store.enterTenantMode(t.id);

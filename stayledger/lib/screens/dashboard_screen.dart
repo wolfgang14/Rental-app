@@ -49,6 +49,9 @@ class DashboardScreen extends StatelessWidget {
     final chartMax = [collected, expenses, prevCol, prevExp, 1000.0]
         .reduce((a, b) => a > b ? a : b);
 
+    final upcomingAlerts = store.upcomingDueAlerts(withinDays: 7);
+    final soonAlerts = upcomingAlerts.where((a) => !a.isOverdue).toList();
+
     final alerts = <_AlertItem>[
       if (overdue > 0)
         _AlertItem(
@@ -56,6 +59,14 @@ class DashboardScreen extends StatelessWidget {
           AppTheme.danger,
           'Overdue Dues',
           '${fmtMoney(overdue)} past due date',
+          () => onNavigateTab(3),
+        ),
+      if (soonAlerts.isNotEmpty)
+        _AlertItem(
+          Icons.event_note_outlined,
+          AppTheme.primary,
+          'Upcoming Dues',
+          '${soonAlerts.length} tenant(s) due within 7 days (next: ${shortDate(soonAlerts.first.dueDate)})',
           () => onNavigateTab(3),
         ),
       if (store.kycPendingCount > 0)
@@ -66,12 +77,12 @@ class DashboardScreen extends StatelessWidget {
           '${store.kycPendingCount} tenant(s) awaiting verification',
           () => onNavigateTab(2),
         ),
-      if (store.noticeBeds > 0)
+      if (store.noticeRooms > 0)
         _AlertItem(
           Icons.logout_rounded,
           AppTheme.warning,
           'Under Notice',
-          '${store.noticeBeds} bed(s) freeing up soon',
+          '${store.noticeRooms} room(s) freeing up soon',
           () => onNavigateTab(1),
         ),
       if (store.openComplaintsCount > 0)
@@ -182,28 +193,28 @@ class DashboardScreen extends StatelessWidget {
                     height: 10,
                     child: Row(
                       children: [
-                        if (store.totalBeds == 0)
+                        if (store.totalRooms == 0)
                           Expanded(child: Container(color: const Color(0xFFE2E8F0)))
                         else ...[
-                          if (store.occupiedBeds > 0)
+                          if (store.occupiedRooms > 0)
                             Expanded(
-                                flex: store.occupiedBeds,
+                                flex: store.occupiedRooms,
                                 child: Container(color: AppTheme.primary)),
-                          if (store.noticeBeds > 0)
+                          if (store.noticeRooms > 0)
                             Expanded(
-                                flex: store.noticeBeds,
+                                flex: store.noticeRooms,
                                 child: Container(color: AppTheme.warning)),
-                          if (store.reservedBeds > 0)
+                          if (store.reservedRooms > 0)
                             Expanded(
-                                flex: store.reservedBeds,
+                                flex: store.reservedRooms,
                                 child: Container(color: AppTheme.reserved)),
-                          if (store.vacantBeds > 0)
+                          if (store.vacantRooms > 0)
                             Expanded(
-                                flex: store.vacantBeds,
+                                flex: store.vacantRooms,
                                 child: Container(color: AppTheme.success)),
-                          if (store.blockedBeds > 0)
+                          if (store.blockedRooms > 0)
                             Expanded(
-                                flex: store.blockedBeds,
+                                flex: store.blockedRooms,
                                 child: Container(color: AppTheme.slate)),
                         ],
                       ],
@@ -215,11 +226,11 @@ class DashboardScreen extends StatelessWidget {
                   spacing: 12,
                   runSpacing: 6,
                   children: [
-                    _dotStat(AppTheme.primary, '${store.occupiedBeds} Filled'),
-                    _dotStat(AppTheme.success, '${store.vacantBeds} Vacant'),
-                    _dotStat(AppTheme.warning, '${store.noticeBeds} Notice'),
-                    _dotStat(AppTheme.reserved, '${store.reservedBeds} Booked'),
-                    _dotStat(AppTheme.slate, '${store.blockedBeds} Blocked'),
+                    _dotStat(AppTheme.primary, '${store.occupiedRooms} Occupied'),
+                    _dotStat(AppTheme.success, '${store.vacantRooms} Vacant'),
+                    _dotStat(AppTheme.warning, '${store.noticeRooms} Notice'),
+                    _dotStat(AppTheme.reserved, '${store.reservedRooms} Booked'),
+                    _dotStat(AppTheme.slate, '${store.blockedRooms} Blocked'),
                   ],
                 ),
               ],

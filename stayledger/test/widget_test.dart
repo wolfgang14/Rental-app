@@ -53,7 +53,7 @@ void main() {
 
     // CSV exports are non-empty and properly escaped
     final csv = store.buildCsvReport('dues_all');
-    expect(csv, contains('Tenant,Property'));
+    expect(csv, contains('Tenant,Property,Room'));
     expect(csv.split('\n').length, greaterThan(5));
 
     // Full backup / restore JSON round-trip
@@ -88,7 +88,7 @@ void main() {
   test('Late fee engine applies capped per-day fines after grace period', () {
     final prop = Property(
       id: 'p1',
-      name: 'Test PG',
+      name: 'Test Building',
       graceDays: 2,
       lateFeeType: 'per_day_capped',
       lateFeeAmount: 50,
@@ -119,7 +119,7 @@ void main() {
     expect(store.data.dues.first.lateFeeApplied, 300);
   });
 
-  testWidgets('StayLedgerApp renders Dashboard and navigates tabs',
+  testWidgets('StayLedgerApp renders Dashboard, Rooms, and navigates tabs',
       (WidgetTester tester) async {
     final store = AppStore(initialData: buildSampleData())..loaded = true;
     await tester.pumpWidget(StayLedgerApp(store: store));
@@ -131,6 +131,8 @@ void main() {
     await tester.tap(find.text('Rooms'));
     await tester.pumpAndSettle();
     expect(find.text('Floor Plan'), findsOneWidget);
+    expect(find.text('Record Rent'), findsWidgets);
+    expect(find.text('Manage'), findsWidgets);
 
     await tester.tap(find.text('Money'));
     await tester.pumpAndSettle();
@@ -145,5 +147,45 @@ void main() {
       scrollable: find.byType(Scrollable).last,
     );
     expect(find.text('Settings & Privacy Audit'), findsOneWidget);
+  });
+
+  test('Move-in date anchors tenant rent cycle day and receipt omits PG/Bed labels', () {
+    final prop = Property(id: 'pb', name: 'Oak Building', type: 'Building');
+    final room = Room(
+      id: 'rb1',
+      propertyId: prop.id,
+      floor: 0,
+      roomNumber: 'G-01',
+      defaultRent: 8000,
+      defaultDeposit: 16000,
+    );
+    final store = AppStore(initialData: AppData(properties: [prop], rooms: [room]))
+      ..loaded = true;
+    final t = Tenant(
+      id: 't1',
+      propertyId: prop.id,
+      roomId: room.id,
+      fullName: 'Riya Sen',
+      phone: '9988776655',
+      joinDate: '2026-12-10',
+      monthlyRent: 8500,
+      securityDeposit: 17000,
+    );
+    store.addTenant(t, generateFirstMonthRent: true);
+    expect(t.effectiveDueDay, 10);
+    expect(t.firstDueDate, '2027-01-10');
+
+    final pay = store.recordPayment(
+      tenantId: t.id,
+      category: 'Rent',
+      amount: 8500,
+      mode: 'UPI (Manual)',
+    );
+    final receipt = store.buildReceiptText(pay);
+    expect(receipt, contains('Room       : Rm G-01'));
+    expect(receipt, isNot(contains('Room / Bed')));
+    final agreement = store.buildAgreementText(t);
+    expect(agreement, contains('10th of every month'));
+    expect(agreement, isNot(contains('Room / Bed')));
   });
 }

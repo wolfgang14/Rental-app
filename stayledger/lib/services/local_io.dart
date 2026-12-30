@@ -1,6 +1,12 @@
 import 'dart:io';
 import 'package:flutter/services.dart';
 
+class PickedContact {
+  final String name;
+  final String phone;
+  const PickedContact({required this.name, required this.phone});
+}
+
 class PickedAttachment {
   final String path;
   final String name;
@@ -174,6 +180,21 @@ class LocalIo {
   static Future<String?> importFile() async {
     try {
       return await _channel.invokeMethod<String>('importFile');
+    } on MissingPluginException {
+      return null;
+    } on PlatformException {
+      return null;
+    }
+  }
+
+  static Future<PickedContact?> pickPhoneContact() async {
+    try {
+      final res = await _channel.invokeMethod<Map>('pickPhoneContact');
+      if (res == null) return null;
+      final name = (res['name'] ?? '').toString().trim();
+      final phone = (res['phone'] ?? '').toString().trim();
+      if (name.isEmpty && phone.isEmpty) return null;
+      return PickedContact(name: name, phone: phone);
     } on MissingPluginException {
       return null;
     } on PlatformException {

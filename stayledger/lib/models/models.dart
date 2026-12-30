@@ -36,25 +36,100 @@ class FloorConfig {
   }
 }
 
+/// Number of days in a Gregorian calendar month (handles leap years).
+int daysInMonth(int year, int month) => DateTime(year, month + 1, 0).day;
+
+/// Clamps [dueDay] (1..31) safely to the last valid day of [year]-[month].
+DateTime clampedDateInMonth(int year, int month, int dueDay) {
+  final maxDay = daysInMonth(year, month);
+  return DateTime(year, month, dueDay.clamp(1, maxDay));
+}
+
+String formatIsoDate(DateTime dt) =>
+    '${dt.year.toString().padLeft(4, '0')}-${dt.month.toString().padLeft(2, '0')}-${dt.day.toString().padLeft(2, '0')}';
+
+String formatMonthKey(DateTime dt) =>
+    '${dt.year.toString().padLeft(4, '0')}-${dt.month.toString().padLeft(2, '0')}';
+
+/// Extracts day-of-month (1..31) from an ISO date string (YYYY-MM-DD).
+int dayOfMonthFromIso(String iso, {int fallback = 1}) {
+  final dt = DateTime.tryParse(iso);
+  return dt?.day ?? fallback.clamp(1, 31);
+}
+
+/// Returns the due date (YYYY-MM-DD) for [monthKey] (YYYY-MM) and [dueDay] (1..31),
+/// clamping cleanly to the last day of shorter months (e.g. Feb 28/29, Apr 30).
+String dueDateForMonth(String monthKey, int dueDay) {
+  final parts = monthKey.split('-');
+  if (parts.length != 2) {
+    return '$monthKey-${dueDay.clamp(1, 28).toString().padLeft(2, '0')}';
+  }
+  final year = int.tryParse(parts[0]) ?? DateTime.now().year;
+  final month = (int.tryParse(parts[1]) ?? DateTime.now().month).clamp(1, 12);
+  return formatIsoDate(clampedDateInMonth(year, month, dueDay));
+}
+
+/// Returns the month key (YYYY-MM) immediately following the month of [isoDate].
+String nextMonthKeyFromIso(String isoDate) {
+  final dt = DateTime.tryParse(isoDate) ?? DateTime.now();
+  return formatMonthKey(DateTime(dt.year, dt.month + 1, 1));
+}
+
+/// Returns the first monthly rent due date (YYYY-MM-DD) anchored to [moveInIso]
+/// and [dueDay]. E.g. move-in 2026-12-10 -> 2027-01-10; 2026-01-31 -> 2026-02-28.
+String firstDueDateAfterMoveIn(String moveInIso, int dueDay) {
+  return dueDateForMonth(nextMonthKeyFromIso(moveInIso), dueDay);
+}
+
+/// Formats a day-of-month with English ordinal suffix (e.g. 1st, 10th, 22nd, 31st).
+String ordinalDay(int day) {
+  final d = day.clamp(1, 31);
+  if (d >= 11 && d <= 13) return '${d}th';
+  return switch (d % 10) {
+    1 => '${d}st',
+    2 => '${d}nd',
+    3 => '${d}rd',
+    _ => '${d}th',
+  };
+}
+
 const List<String> kPropertyTypes = [
-  'PG',
+  'Building',
   'Hostel',
   'Co-Living',
   'Flat',
   'Studio',
-  'Building',
 ];
+
+const List<String> kRoomTypes = [
+  'Single',
+  'Double',
+  'Triple',
+  'Quad',
+  'Flat',
+  'Studio',
+];
+
+/// Migrates legacy 'PG' or blank property types cleanly to 'Building'.
+String normalizePropertyType(dynamic raw) {
+  final s = (raw ?? '').toString().trim();
+  if (s.isEmpty || s.toLowerCase() == 'pg') return 'Building';
+  for (final t in kPropertyTypes) {
+    if (t.toLowerCase() == s.toLowerCase()) return t;
+  }
+  return s;
+}
 
 class Property {
   String id;
   String name;
-  String type; // PG, Hostel, Co-Living, Flat, Studio, Building
+  String type; // Building, Hostel, Co-Living, Flat, Studio
   String genderType; // Boys, Girls, Co-ed
   String address;
   String ownerName;
   String ownerPhone;
   String upiId;
-  int defaultDueDay; // 1..28
+  int defaultDueDay; // 1..31
   int graceDays;
   String lateFeeType; // none, flat, per_day, per_day_capped
   double lateFeeAmount;
@@ -70,7 +145,7 @@ class Property {
   Property({
     required this.id,
     required this.name,
-    this.type = 'PG',
+    String type = 'Building',
     this.genderType = 'Co-ed',
     this.address = '',
     this.ownerName = '',
@@ -88,7 +163,8 @@ class Property {
     this.femaleCurfewTime = '22:00',
     this.foodIncludedByDefault = true,
     List<FloorConfig>? floors,
-  }) : floors = floors != null
+  })  : type = normalizePropertyType(type),
+        floors = floors != null
             ? floors.map((f) => f.copy()).toList()
             : <FloorConfig>[];
 
@@ -145,7 +221,7 @@ class Property {
   factory Property.fromJson(Map<String, dynamic> j) => Property(
         id: j['id'] as String,
         name: j['name'] as String,
-        type: (j['type'] ?? 'PG') as String,
+        type: normalizePropertyType(j['type']),
         genderType: (j['genderType'] ?? 'Co-ed') as String,
         address: (j['address'] ?? '') as String,
         ownerName: (j['ownerName'] ?? '') as String,
@@ -359,7 +435,7 @@ class Tenant {
     required this.id,
     required this.propertyId,
     required this.roomId,
-    required this.bedId,
+    this.bedId = '',
     required this.fullName,
     required this.phone,
     this.email = '',
@@ -372,7 +448,7 @@ class Tenant {
     this.emergencyContact = '',
     this.permanentAddress = '',
     required this.joinDate,
-    this.rentCycleDay = 1,
+    int? rentCycleDay,
     required this.monthlyRent,
     required this.securityDeposit,
     this.foodIncluded = true,
@@ -393,8 +469,14 @@ class Tenant {
     this.keyHandoverDone = false,
     this.blacklistReason = '',
     List<String>? transferHistory,
-  })  : kycDocs = kycDocs ?? [],
+  })  : rentCycleDay =
+            (rentCycleDay ?? dayOfMonthFromIso(joinDate)).clamp(1, 31),
+        kycDocs = kycDocs ?? [],
         transferHistory = transferHistory ?? [];
+
+  int get effectiveDueDay => rentCycleDay.clamp(1, 31);
+
+  String get firstDueDate => firstDueDateAfterMoveIn(joinDate, effectiveDueDay);
 
   String get overallKycStatus {
     if (kycDocs.isEmpty) return 'pending';
@@ -443,11 +525,17 @@ class Tenant {
         'transferHistory': transferHistory,
       };
 
-  factory Tenant.fromJson(Map<String, dynamic> j) => Tenant(
+  factory Tenant.fromJson(Map<String, dynamic> j) {
+    final joinDate = (j['joinDate'] ?? '') as String;
+    final rawDueDay = j['rentCycleDay'];
+    final parsedDueDay = rawDueDay is num
+        ? rawDueDay.toInt()
+        : dayOfMonthFromIso(joinDate);
+    return Tenant(
         id: j['id'] as String,
         propertyId: j['propertyId'] as String,
         roomId: j['roomId'] as String,
-        bedId: j['bedId'] as String,
+        bedId: (j['bedId'] ?? '') as String,
         fullName: j['fullName'] as String,
         phone: (j['phone'] ?? '') as String,
         email: (j['email'] ?? '') as String,
@@ -459,8 +547,8 @@ class Tenant {
         guardianPhone: (j['guardianPhone'] ?? '') as String,
         emergencyContact: (j['emergencyContact'] ?? '') as String,
         permanentAddress: (j['permanentAddress'] ?? '') as String,
-        joinDate: j['joinDate'] as String,
-        rentCycleDay: (j['rentCycleDay'] ?? 1) as int,
+        joinDate: joinDate,
+        rentCycleDay: parsedDueDay.clamp(1, 31),
         monthlyRent: ((j['monthlyRent'] ?? 0) as num).toDouble(),
         securityDeposit: ((j['securityDeposit'] ?? 0) as num).toDouble(),
         foodIncluded: (j['foodIncluded'] ?? true) as bool,
@@ -489,6 +577,7 @@ class Tenant {
                 .toList() ??
             [],
       );
+  }
 }
 
 class Booking {
@@ -510,7 +599,7 @@ class Booking {
     required this.id,
     required this.propertyId,
     required this.roomId,
-    required this.bedId,
+    this.bedId = '',
     required this.prospectName,
     required this.phone,
     this.tokenAmount = 0,
@@ -542,7 +631,7 @@ class Booking {
         id: j['id'] as String,
         propertyId: j['propertyId'] as String,
         roomId: j['roomId'] as String,
-        bedId: j['bedId'] as String,
+        bedId: (j['bedId'] ?? '') as String,
         prospectName: j['prospectName'] as String,
         phone: (j['phone'] ?? '') as String,
         tokenAmount: ((j['tokenAmount'] ?? 0) as num).toDouble(),

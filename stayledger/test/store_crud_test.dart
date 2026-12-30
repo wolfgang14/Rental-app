@@ -1,14 +1,18 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:stayledger/main.dart';
 import 'package:stayledger/models/models.dart';
+import 'package:stayledger/screens/leads_screen.dart';
+import 'package:stayledger/screens/people_screen.dart';
 import 'package:stayledger/screens/reports_screen.dart';
 import 'package:stayledger/screens/rooms_screen.dart';
 import 'package:stayledger/services/app_store.dart';
 import 'package:stayledger/services/cloud_backup_service.dart';
+import 'package:stayledger/services/local_io.dart';
 import 'package:stayledger/services/sample_data.dart';
 import 'package:stayledger/widgets/common.dart';
 
@@ -170,7 +174,7 @@ void main() {
       bedId: vacant.id,
       fullName: 'Confirmed Tenant',
       phone: '9999990002',
-      joinDate: todayIso(),
+      joinDate: '2026-12-10',
       monthlyRent: 9000,
       securityDeposit: 18000,
     );
@@ -184,6 +188,8 @@ void main() {
     expect(store.bedById(vacant.id)!.status, 'occupied');
     expect(store.bedById(vacant.id)!.tenantId, t.id);
     final due = store.data.dues.firstWhere((d) => d.tenantId == t.id);
+    expect(due.dueDate, '2027-01-10');
+    expect(due.monthKey, '2027-01');
     expect(due.paidAmount, 3000);
     expect(due.balance, 6000);
   });
@@ -368,7 +374,7 @@ void main() {
       () {
     final prop = Property(
       id: 'p_mf',
-      name: 'Skyline PG',
+      name: 'Skyline Residency',
       floors: [
         FloorConfig(number: 0, label: 'Ground Floor'),
         FloorConfig(number: 1, label: 'Floor 1'),
@@ -476,10 +482,12 @@ void main() {
         {
           'id': 'p_old',
           'name': 'Legacy Residency',
+          'type': 'PG',
         },
         {
           'id': 'p_str',
-          'name': 'String Floors PG',
+          'name': 'String Floors Building',
+          'type': 'pg',
           'floors': ['Ground', 'First'],
         },
       ],
@@ -501,6 +509,8 @@ void main() {
 
     final store = AppStore();
     expect(store.importFromJsonString(legacyJson), isTrue);
+    expect(store.propertyById('p_old')?.type, 'Building');
+    expect(store.propertyById('p_str')?.type, 'Building');
     expect(store.floorsForProperty('p_old').map((f) => f.label).toList(),
         ['Ground Floor', 'Floor 2']);
     expect(store.floorsForProperty('p_str').map((f) => f.label).toList(),
@@ -510,6 +520,7 @@ void main() {
     expect(store.renameFloor('p_old', 2, 'Penthouse Floor'), isTrue);
     final reimported = AppStore();
     expect(reimported.importFromJsonString(store.data.toPrettyJson()), isTrue);
+    expect(reimported.propertyById('p_old')?.type, 'Building');
     expect(reimported.floorsForProperty('p_old').map((f) => f.label).toList(),
         ['Ground Floor', 'Penthouse Floor']);
   });
@@ -518,7 +529,8 @@ void main() {
       (WidgetTester tester) async {
     final prop = Property(
       id: 'p_ui',
-      name: 'Demo PG',
+      name: 'Demo Building',
+      type: 'Building',
       floors: [FloorConfig(number: 1, label: 'Floor 1')],
     );
     final store = AppStore(initialData: AppData(properties: [prop]))
@@ -537,21 +549,28 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Bulk Add Rooms'), findsNWidgets(2)); // button + dialog title
-    expect(find.textContaining('Preview: 4 rooms • 8 beds'), findsOneWidget);
-    expect(find.text('101 • 2B'), findsOneWidget);
-    expect(find.text('104 • 2B'), findsOneWidget);
+    expect(find.textContaining('Preview: 2 rooms ready for tenants'), findsOneWidget);
+    expect(find.text('Rm 101'), findsOneWidget);
+    expect(find.text('Rm 102'), findsOneWidget);
 
-    await tester.tap(find.text('Add 4 Rooms'));
+    await tester.tap(find.text('Add 2 Rooms'));
     await tester.pumpAndSettle();
 
-    expect(store.data.rooms.length, 4);
-    expect(store.data.beds.length, 8);
+    expect(store.data.rooms.length, 2);
+    expect(store.data.beds.length, 2);
     expect(find.text('Rm 101'), findsOneWidget);
+    expect(find.text('+ Add Tenant'), findsWidgets);
   });
 
-  test('Property types include Building alongside existing options and round-trip JSON',
-      () {
-    expect(kPropertyTypes, containsAll(['PG', 'Hostel', 'Co-Living', 'Flat', 'Studio', 'Building']));
+  test('PG is removed from kPropertyTypes and legacy PG migrates to Building', () {
+    expect(kPropertyTypes, ['Building', 'Hostel', 'Co-Living', 'Flat', 'Studio']);
+    expect(kPropertyTypes.contains('PG'), isFalse);
+
+    final direct = Property(id: 'p_dir', name: 'Direct', type: 'PG');
+    expect(direct.type, 'Building');
+
+    final defaultProp = Property(id: 'p_def', name: 'Default');
+    expect(defaultProp.type, 'Building');
 
     final prop = Property(
       id: 'p_bldg',
@@ -566,7 +585,7 @@ void main() {
     expect(restored.data.properties.single.type, 'Building');
   });
 
-  testWidgets('Property editor dropdown lists Building option',
+  testWidgets('Property editor defaults to Building and omits PG option',
       (WidgetTester tester) async {
     final store = AppStore(initialData: AppData())..loaded = true;
     await tester.pumpWidget(
@@ -584,12 +603,253 @@ void main() {
     await tester.tap(find.text('Open Editor'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('PG'));
-    await tester.pumpAndSettle();
     expect(find.text('Building'), findsOneWidget);
-    await tester.tap(find.text('Building').last);
+    expect(find.text('PG'), findsNothing);
+    await tester.tap(find.text('Building'));
     await tester.pumpAndSettle();
-    expect(find.text('Building'), findsOneWidget);
+    expect(find.text('PG'), findsNothing);
+    expect(find.text('Hostel'), findsOneWidget);
+    expect(find.text('Co-Living'), findsOneWidget);
+    expect(find.text('Flat'), findsOneWidget);
+    expect(find.text('Studio'), findsOneWidget);
+  });
+
+  test('5-floor building with independent room tenants and move-in anniversary billing',
+      () {
+    final building = Property(
+      id: 'p_tower',
+      name: 'Apex Tower',
+      type: 'Building',
+      graceDays: 2,
+      lateFeeType: 'per_day_capped',
+      lateFeeAmount: 100,
+      lateFeeCap: 500,
+      floors: [
+        FloorConfig(number: 0, label: 'Ground Floor'),
+        for (var f = 1; f <= 5; f++)
+          FloorConfig(number: f, label: 'Floor $f'),
+      ],
+    );
+    final store = AppStore(initialData: AppData(properties: [building]))
+      ..loaded = true;
+
+    // 2 rooms per floor across Ground..Floor 5 (12 rooms total)
+    for (var f = 0; f <= 5; f++) {
+      store.bulkAddRooms(
+        propertyId: building.id,
+        floor: f,
+        startNumber: f == 0 ? 1 : f * 100 + 1,
+        prefix: f == 0 ? 'G-' : '',
+        padWidth: f == 0 ? 2 : 0,
+        count: 2,
+        sharingType: 'Single',
+        bedCount: 1,
+        defaultRent: 10000,
+        defaultDeposit: 20000,
+      );
+    }
+    expect(store.totalRooms, 12);
+    expect(store.vacantRooms, 12);
+
+    final rm101 = store.data.rooms.firstWhere((r) => r.roomNumber == '101');
+    final rm102 = store.data.rooms.firstWhere((r) => r.roomNumber == '102');
+    final rm201 = store.data.rooms.firstWhere((r) => r.roomNumber == '201');
+    final rm301 = store.data.rooms.firstWhere((r) => r.roomNumber == '301');
+
+    // Tenant A moves in 10 Dec 2026 -> due 10 Jan 2027, rent ₹12,000
+    final tA = Tenant(
+      id: 't_a',
+      propertyId: building.id,
+      roomId: rm101.id,
+      fullName: 'Aarav Rao',
+      phone: '9800000001',
+      joinDate: '2026-12-10',
+      monthlyRent: 12000,
+      securityDeposit: 24000,
+    );
+    // Co-tenant B in SAME room 101 moves in 22 Dec 2026 -> due 22 Jan 2027, rent ₹9,500
+    final tB = Tenant(
+      id: 't_b',
+      propertyId: building.id,
+      roomId: rm101.id,
+      fullName: 'Bala Singh',
+      phone: '9800000002',
+      joinDate: '2026-12-22',
+      monthlyRent: 9500,
+      securityDeposit: 19000,
+    );
+    // Tenant C moves in 31 Jan 2026 -> due day 31 clamps cleanly in Feb/Apr
+    final tC = Tenant(
+      id: 't_c',
+      propertyId: building.id,
+      roomId: rm102.id,
+      fullName: 'Charu Nair',
+      phone: '9800000003',
+      joinDate: '2026-01-31',
+      monthlyRent: 11000,
+      securityDeposit: 22000,
+    );
+    // Tenant D overrides due day to 5 despite moving in on 15 Dec 2026
+    final tD = Tenant(
+      id: 't_d',
+      propertyId: building.id,
+      roomId: rm201.id,
+      fullName: 'Dev Patel',
+      phone: '9800000004',
+      joinDate: '2026-12-15',
+      rentCycleDay: 5,
+      monthlyRent: 14000,
+      securityDeposit: 28000,
+    );
+
+    store.addTenant(tA, generateFirstMonthRent: true);
+    store.addTenant(tB, generateFirstMonthRent: true);
+    store.addTenant(tC, generateFirstMonthRent: false);
+    store.addTenant(tD, generateFirstMonthRent: true);
+
+    expect(tA.effectiveDueDay, 10);
+    expect(tB.effectiveDueDay, 22);
+    expect(tC.effectiveDueDay, 31);
+    expect(tD.effectiveDueDay, 5);
+    expect(store.tenantsInRoom(rm101.id).length, 2);
+    expect(store.roomOccupancyStatus(rm101.id), 'occupied');
+    expect(store.roomOccupancyStatus(rm301.id), 'vacant');
+
+    // First rent dues created for next month on each tenant's own day
+    expect(store.data.dues.firstWhere((d) => d.tenantId == 't_a').dueDate, '2027-01-10');
+    expect(store.data.dues.firstWhere((d) => d.tenantId == 't_b').dueDate, '2027-01-22');
+    expect(store.data.dues.firstWhere((d) => d.tenantId == 't_d').dueDate, '2027-01-05');
+
+    // Short month clamping for move-in on 31st
+    expect(dueDateForMonth('2026-02', 31), '2026-02-28');
+    expect(dueDateForMonth('2028-02', 31), '2028-02-29'); // leap year
+    expect(dueDateForMonth('2026-04', 31), '2026-04-30');
+    expect(dueDateForMonth('2026-03', 31), '2026-03-31');
+
+    // Rent cycle for 2026-12 skips Dec move-ins (A, B, D) and bills C on 2026-12-31
+    final decCount = store.generateMonthlyRentCycle('2026-12');
+    expect(decCount, 1);
+    expect(
+      store.data.dues.singleWhere((d) => d.monthKey == '2026-12').dueDate,
+      '2026-12-31',
+    );
+
+    // Upcoming alerts as of 2027-01-06 flags D (overdue) and A (due in 4 days), not B (16 days away)
+    final alerts = store.upcomingDueAlerts(withinDays: 7, asOfIso: '2027-01-06');
+    expect(alerts.map((a) => a.tenant.id).toSet(), {'t_d', 't_a', 't_c'});
+    expect(alerts.firstWhere((a) => a.tenant.id == 't_d').isOverdue, isTrue);
+    expect(alerts.firstWhere((a) => a.tenant.id == 't_a').isOverdue, isFalse);
+
+    // Late fee engine applies strictly past each tenant's own due date + graceDays (2)
+    final updated = store.applyLateFees(asOfIso: '2027-01-12');
+    expect(updated, 2); // t_c (due 2026-12-31) and t_d (due 2027-01-05)
+    expect(store.data.dues.firstWhere((d) => d.tenantId == 't_a').lateFeeApplied, 0);
+    expect(store.data.dues.firstWhere((d) => d.tenantId == 't_b').lateFeeApplied, 0);
+    expect(store.data.dues.firstWhere((d) => d.tenantId == 't_d').lateFeeApplied, 500);
+  });
+
+  test('LocalIo.pickPhoneContact handles contact, cancel, and error responses',
+      () async {
+    const channel = MethodChannel('com.stayledger.app/local_io');
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      if (call.method == 'pickPhoneContact') {
+        return {'name': 'Kiran Desai', 'phone': '+91 98765 43210'};
+      }
+      return null;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+
+    final contact = await LocalIo.pickPhoneContact();
+    expect(contact, isNotNull);
+    expect(contact!.name, 'Kiran Desai');
+    expect(contact.phone, '+91 98765 43210');
+
+    // Cancelled picker returns null
+    messenger.setMockMethodCallHandler(channel, (call) async => null);
+    expect(await LocalIo.pickPhoneContact(), isNull);
+
+    // Platform exception degrades gracefully to null
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      throw PlatformException(code: 'CONTACT_ERR', message: 'Unavailable');
+    });
+    expect(await LocalIo.pickPhoneContact(), isNull);
+  });
+
+  testWidgets('Add Tenant and Add Lead forms auto-fill from Load from Contacts',
+      (WidgetTester tester) async {
+    const channel = MethodChannel('com.stayledger.app/local_io');
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      if (call.method == 'pickPhoneContact') {
+        return {'name': 'Sneha Kapoor', 'phone': '9812345678'};
+      }
+      return null;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+
+    final prop = Property(
+      id: 'p_c',
+      name: 'Emerald Residency',
+      floors: [FloorConfig(number: 1, label: 'Floor 1')],
+    );
+    final room = Room(
+      id: 'r_c1',
+      propertyId: prop.id,
+      floor: 1,
+      roomNumber: '101',
+      defaultRent: 10000,
+      defaultDeposit: 20000,
+    );
+    final store = AppStore(initialData: AppData(properties: [prop], rooms: [room]))
+      ..loaded = true;
+
+    // 1. Add Tenant sheet auto-fill
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Builder(
+            builder: (context) => ElevatedButton(
+              onPressed: () => showTenantOnboardingSheet(
+                context,
+                store,
+                preselectedRoomId: room.id,
+              ),
+              child: const Text('Open Tenant Form'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Open Tenant Form'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('load_contact_tenant_btn')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Sneha Kapoor'), findsOneWidget);
+    expect(find.text('9812345678'), findsOneWidget);
+
+    // 2. Add Lead dialog auto-fill
+    if (store.data.properties.isEmpty) { store.saveProperty(Property(id: 'p_test', name: 'Test Building')); }
+    await tester.pumpWidget(MaterialApp(home: LeadsScreen(store: store)));
+    await tester.pumpAndSettle();
+    await tester.pumpAndSettle(const Duration(seconds: 5));
+    final addLeadBtn = find.text('Add Lead').first;
+    await tester.ensureVisible(addLeadBtn);
+    await tester.tap(addLeadBtn);
+    await tester.pumpAndSettle();
+
+    final leadContactBtn = find.byKey(const Key('load_contact_lead_btn'));
+    await tester.ensureVisible(leadContactBtn);
+    await tester.tap(leadContactBtn);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Sneha Kapoor'), findsOneWidget);
+    expect(find.text('9812345678'), findsOneWidget);
   });
 
   test('Google Drive backup settings, auto-sync, app-pause trigger, offline state, and restore',

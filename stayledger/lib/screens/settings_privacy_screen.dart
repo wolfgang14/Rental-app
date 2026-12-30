@@ -163,7 +163,7 @@ class _SettingsPrivacyScreenState extends State<SettingsPrivacyScreen> {
                                   context,
                                   title: 'Delete ${p.name}?',
                                   message:
-                                      'This deletes the property along with all its rooms, beds, tenants, dues, payments, and logs.',
+                                      'This deletes the property along with all its rooms, tenants, dues, payments, and logs.',
                                   confirmLabel: 'Delete',
                                   destructive: true,
                                 );
@@ -200,7 +200,7 @@ class _SettingsPrivacyScreenState extends State<SettingsPrivacyScreen> {
                           color: AppTheme.primary),
                       title: const Text('Load Sample Demo Data'),
                       subtitle: const Text(
-                          'Replaces current local records with demo PG & hostel data'),
+                          'Replaces current local records with demo building & hostel data'),
                       onTap: () async {
                         final ok = await showConfirmDialog(
                           context,
@@ -250,7 +250,7 @@ class _SettingsPrivacyScreenState extends State<SettingsPrivacyScreen> {
                 child: Padding(
                   padding: const EdgeInsets.all(14),
                   child: Text(
-                    'StayLedger is an original, clean-room, open-source (MIT License) local-first property & PG management app. '
+                    'StayLedger is an original, clean-room, open-source (MIT License) local-first building & rental property management app. '
                     'It contains no proprietary code, no third-party tracking plugins, no ads, and no paid tiers. '
                     'All core data stays fast and accessible offline on this device, with optional Google Drive cloud backup '
                     '(via in-app sync and Android Auto Backup) and manual local JSON/CSV export.',

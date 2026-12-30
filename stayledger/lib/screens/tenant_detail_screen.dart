@@ -69,7 +69,7 @@ class TenantDetailScreen extends StatelessWidget {
                     context,
                     title: 'Delete ${t.fullName}?',
                     message:
-                        'Releases their bed and deletes their dues, receipts, attendance, gate logs, and vehicles.',
+                        'Releases their room and deletes their dues, receipts, attendance, gate logs, and vehicles.',
                     confirmLabel: 'Delete',
                     destructive: true,
                   );
@@ -116,7 +116,7 @@ class TenantDetailScreen extends StatelessWidget {
                                         fontSize: 17,
                                         fontWeight: FontWeight.w800)),
                                 Text(
-                                    '${store.propertyName(t.propertyId)} • ${store.bedFullLabel(t.roomId, t.bedId)}',
+                                    '${store.propertyName(t.propertyId)} • ${store.roomLabel(t.roomId)}',
                                     style: const TextStyle(
                                         fontSize: 13, color: AppTheme.slate)),
                                 Text('${t.phone} • ${t.occupation}',
@@ -143,6 +143,21 @@ class TenantDetailScreen extends StatelessWidget {
                             'Pending Dues',
                             fmtMoney(pending),
                             pending > 0 ? AppTheme.danger : AppTheme.success,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: [
+                          _statCol('Move-In', shortDate(t.joinDate),
+                              AppTheme.slate),
+                          _statCol('Due Day', ordinalDay(t.effectiveDueDay),
+                              AppTheme.primary),
+                          _statCol(
+                            'Next Due',
+                            shortDate(store.nextDueDateForTenant(t)),
+                            AppTheme.warning,
                           ),
                         ],
                       ),
@@ -185,7 +200,7 @@ class TenantDetailScreen extends StatelessWidget {
                     OutlinedButton.icon(
                       onPressed: () => _showTransferBedDialog(context, t),
                       icon: const Icon(Icons.swap_horiz, size: 17),
-                      label: const Text('Transfer Bed'),
+                      label: const Text('Transfer Room'),
                     ),
                     if (t.status == 'active')
                       OutlinedButton.icon(
@@ -202,7 +217,7 @@ class TenantDetailScreen extends StatelessWidget {
                                   .add(const Duration(days: 180))
                                   .toIso8601String()
                                   .substring(0, 10));
-                          showSnack(context, 'Stay extended; bed back to Occupied');
+                          showSnack(context, 'Stay extended; room back to Occupied');
                         },
                         icon: const Icon(Icons.event_repeat, size: 17),
                         label: const Text('Extend Stay'),
@@ -333,7 +348,9 @@ class TenantDetailScreen extends StatelessWidget {
                       _infoRow('Organization', t.organization),
                       _infoRow('Food Pref',
                           '${t.foodPref} (${t.foodIncluded ? 'Included' : 'Excluded'})'),
-                      _infoRow('Join Date', shortDate(t.joinDate)),
+                      _infoRow('Move-In Date', shortDate(t.joinDate)),
+                      _infoRow('Monthly Due Day',
+                          '${ordinalDay(t.effectiveDueDay)} of every month'),
                       _infoRow('Agreement End', shortDate(t.agreementEndDate)),
                       _infoRow('Guardian',
                           '${t.guardianName} ${t.guardianPhone.isNotEmpty ? '(${t.guardianPhone})' : ''}'),
@@ -538,25 +555,33 @@ class TenantDetailScreen extends StatelessWidget {
   }
 
   void _showTransferBedDialog(BuildContext context, Tenant t) {
-    final vacant = store.data.beds.where((b) => b.status == 'vacant').toList();
-    if (vacant.isEmpty) {
-      showSnack(context, 'No vacant beds to transfer into', isError: true);
+    final targetRooms = store.data.rooms.where((r) => r.id != t.roomId).toList()
+      ..sort((a, b) {
+        final p = a.propertyId.compareTo(b.propertyId);
+        if (p != 0) return p;
+        final f = a.floor.compareTo(b.floor);
+        if (f != 0) return f;
+        return a.roomNumber.compareTo(b.roomNumber);
+      });
+    if (targetRooms.isEmpty) {
+      showSnack(context, 'No other rooms available to transfer into',
+          isError: true);
       return;
     }
-    String selected = vacant.first.id;
+    String selected = targetRooms.first.id;
     showDialog(
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setS) => AlertDialog(
-          title: const Text('Transfer Room / Bed'),
+          title: const Text('Transfer Room'),
           content: DropdownButtonFormField<String>(
             initialValue: selected,
             items: [
-              for (final b in vacant)
+              for (final r in targetRooms)
                 DropdownMenuItem(
-                  value: b.id,
+                  value: r.id,
                   child: Text(
-                      '${store.propertyName(b.propertyId)} • ${store.bedFullLabel(b.roomId, b.id)}'),
+                      '${store.propertyName(r.propertyId)} • Rm ${r.roomNumber} (${bedStatusLabel(store.roomOccupancyStatus(r.id))})'),
                 )
             ],
             onChanged: (v) => setS(() => selected = v ?? selected),
@@ -567,7 +592,7 @@ class TenantDetailScreen extends StatelessWidget {
                 child: const Text('Cancel')),
             FilledButton(
               onPressed: () {
-                store.transferTenantBed(t.id, selected);
+                store.transferTenantRoom(t.id, selected);
                 Navigator.pop(ctx);
                 showSnack(context, 'Tenant transferred successfully');
               },
@@ -730,7 +755,7 @@ class TenantDetailScreen extends StatelessWidget {
                     notes: notesCtrl.text.trim(),
                   );
                   Navigator.pop(ctx);
-                  showSnack(context, 'Move-out completed; bed released');
+                  showSnack(context, 'Move-out completed; room released');
                 },
                 child: const Text('Complete Move-Out'),
               ),
@@ -797,6 +822,8 @@ class TenantDetailScreen extends StatelessWidget {
     final guardianNameCtrl = TextEditingController(text: t.guardianName);
     final guardianPhoneCtrl = TextEditingController(text: t.guardianPhone);
     final addrCtrl = TextEditingController(text: t.permanentAddress);
+    final joinCtrl = TextEditingController(text: t.joinDate);
+    final dueDayCtrl = TextEditingController(text: '${t.effectiveDueDay}');
     final rentCtrl =
         TextEditingController(text: t.monthlyRent.toStringAsFixed(0));
     final depCtrl =
@@ -821,6 +848,29 @@ class TenantDetailScreen extends StatelessWidget {
                     controller: phoneCtrl,
                     keyboardType: TextInputType.phone,
                     decoration: const InputDecoration(labelText: 'Phone')),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 3,
+                      child: TextField(
+                        controller: joinCtrl,
+                        decoration: const InputDecoration(
+                            labelText: 'Move-In Date'),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      flex: 2,
+                      child: TextField(
+                        controller: dueDayCtrl,
+                        keyboardType: TextInputType.number,
+                        decoration: const InputDecoration(
+                            labelText: 'Due Day (1-31)'),
+                      ),
+                    ),
+                  ],
+                ),
                 const SizedBox(height: 8),
                 TextField(
                     controller: emailCtrl,
@@ -896,6 +946,13 @@ class TenantDetailScreen extends StatelessWidget {
                 t.phone = phoneCtrl.text.trim();
                 t.email = emailCtrl.text.trim();
                 t.organization = orgCtrl.text.trim();
+                final nextJoin = joinCtrl.text.trim();
+                if (DateTime.tryParse(nextJoin) != null) {
+                  t.joinDate = nextJoin;
+                }
+                t.rentCycleDay = (int.tryParse(dueDayCtrl.text.trim()) ??
+                        t.effectiveDueDay)
+                    .clamp(1, 31);
                 t.monthlyRent =
                     double.tryParse(rentCtrl.text) ?? t.monthlyRent;
                 t.securityDeposit =

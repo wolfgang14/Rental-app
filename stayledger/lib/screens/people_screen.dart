@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/models.dart';
 import '../services/app_store.dart';
+import '../services/local_io.dart';
 import '../widgets/common.dart';
 
 class PeopleScreen extends StatefulWidget {
@@ -41,7 +42,7 @@ class _PeopleScreenState extends State<PeopleScreen>
         if (t.status != status) return false;
         if (q.isNotEmpty) {
           final hay =
-              '${t.fullName} ${t.phone} ${store.bedFullLabel(t.roomId, t.bedId)}'
+              '${t.fullName} ${t.phone} ${store.roomLabel(t.roomId)}'
                   .toLowerCase();
           if (!hay.contains(q)) return false;
         }
@@ -177,7 +178,7 @@ class _PeopleScreenState extends State<PeopleScreen>
       return EmptyState(
         icon: Icons.people_outline,
         title: emptyMsg,
-        subtitle: 'Tap Add Tenant to onboard someone to a vacant bed.',
+        subtitle: 'Tap Add Tenant to onboard someone to a room.',
       );
     }
     final store = widget.store;
@@ -188,6 +189,7 @@ class _PeopleScreenState extends State<PeopleScreen>
       itemBuilder: (ctx, i) {
         final t = list[i];
         final pending = store.pendingForTenant(t.id);
+        final nextDue = store.nextDueDateForTenant(t);
         return Card(
           child: InkWell(
             borderRadius: BorderRadius.circular(14),
@@ -220,9 +222,14 @@ class _PeopleScreenState extends State<PeopleScreen>
                                 fontSize: 14.5, fontWeight: FontWeight.w700)),
                         const SizedBox(height: 2),
                         Text(
-                          '${store.propertyName(t.propertyId)} • ${store.bedFullLabel(t.roomId, t.bedId)} • ${fmtMoney(t.monthlyRent)}/mo',
+                          '${store.propertyName(t.propertyId)} • ${store.roomLabel(t.roomId)} • ${fmtMoney(t.monthlyRent)}/mo',
                           style: const TextStyle(
                               fontSize: 12, color: AppTheme.slate),
+                        ),
+                        Text(
+                          'Move-in: ${shortDate(t.joinDate)} • Next due: ${shortDate(nextDue)}',
+                          style: const TextStyle(
+                              fontSize: 11.2, color: AppTheme.slate),
                         ),
                         const SizedBox(height: 6),
                         Wrap(
@@ -264,7 +271,7 @@ class _PeopleScreenState extends State<PeopleScreen>
       return const EmptyState(
         icon: Icons.bookmark_border,
         title: 'No active bookings',
-        subtitle: 'Reserve a vacant bed from the Floor Plan tab.',
+        subtitle: 'Reserve a vacant room from the Floor Plan tab.',
       );
     }
     final store = widget.store;
@@ -294,7 +301,7 @@ class _PeopleScreenState extends State<PeopleScreen>
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '${store.propertyName(b.propertyId)} • ${store.bedFullLabel(b.roomId, b.bedId)} • ${b.phone}',
+                  '${store.propertyName(b.propertyId)} • ${store.roomLabel(b.roomId)} • ${b.phone}',
                   style: const TextStyle(fontSize: 12, color: AppTheme.slate),
                 ),
                 Text(
@@ -320,7 +327,8 @@ class _PeopleScreenState extends State<PeopleScreen>
                       onPressed: () => showTenantOnboardingSheet(
                         context,
                         store,
-                        preselectedBedId: b.bedId,
+                        preselectedRoomId: b.roomId,
+                        preselectedBedId: b.bedId.isEmpty ? null : b.bedId,
                         fromBooking: b,
                       ),
                       icon: const Icon(Icons.check),
@@ -340,27 +348,36 @@ class _PeopleScreenState extends State<PeopleScreen>
 void showTenantOnboardingSheet(
   BuildContext context,
   AppStore store, {
+  String? preselectedRoomId,
   String? preselectedBedId,
   Booking? fromBooking,
   Lead? fromLead,
 }) {
-  final eligibleBeds = store.data.beds
-      .where((b) =>
-          b.status == 'vacant' ||
-          (preselectedBedId != null && b.id == preselectedBedId))
-      .toList();
+  final allRooms = store.data.rooms.toList()
+    ..sort((a, b) {
+      final pCmp = a.propertyId.compareTo(b.propertyId);
+      if (pCmp != 0) return pCmp;
+      final fCmp = a.floor.compareTo(b.floor);
+      if (fCmp != 0) return fCmp;
+      return a.roomNumber.compareTo(b.roomNumber);
+    });
 
-  if (eligibleBeds.isEmpty) {
-    showSnack(context, 'No vacant beds available. Add a room/bed first.',
-        isError: true);
+  if (allRooms.isEmpty) {
+    showSnack(context, 'No rooms available. Add a room first.', isError: true);
     return;
   }
 
-  Bed selectedBed = eligibleBeds.firstWhere(
-    (b) => b.id == preselectedBedId,
-    orElse: () => eligibleBeds.first,
+  String? initialRoomId = preselectedRoomId ?? fromBooking?.roomId;
+  if (initialRoomId == null && preselectedBedId != null) {
+    initialRoomId = store.bedById(preselectedBedId)?.roomId;
+  }
+  Room selectedRoom = allRooms.firstWhere(
+    (r) => r.id == initialRoomId,
+    orElse: () => allRooms.firstWhere(
+      (r) => store.roomOccupancyStatus(r.id) == 'vacant',
+      orElse: () => allRooms.first,
+    ),
   );
-  Room? room = store.roomById(selectedBed.roomId);
 
   final nameCtrl = TextEditingController(
       text: fromBooking?.prospectName ?? fromLead?.name ?? '');
@@ -372,13 +389,20 @@ void showTenantOnboardingSheet(
   final guardianPhoneCtrl = TextEditingController();
   final addrCtrl = TextEditingController();
   final rentCtrl = TextEditingController(
-      text: (fromBooking?.agreedRent ?? room?.defaultRent ?? 8000)
+      text: (fromBooking?.agreedRent ?? selectedRoom.defaultRent)
           .toStringAsFixed(0));
   final depCtrl = TextEditingController(
-      text: (fromBooking?.agreedDeposit ?? room?.defaultDeposit ?? 16000)
+      text: (fromBooking?.agreedDeposit ?? selectedRoom.defaultDeposit)
           .toStringAsFixed(0));
   final kycNoCtrl = TextEditingController();
-  final joinCtrl = TextEditingController(text: todayIso());
+  final initialJoin = (fromBooking != null &&
+          fromBooking.expectedMoveInDate.isNotEmpty)
+      ? fromBooking.expectedMoveInDate
+      : todayIso();
+  final joinCtrl = TextEditingController(text: initialJoin);
+  final dueDayCtrl = TextEditingController(
+      text: '${dayOfMonthFromIso(initialJoin)}');
+  bool dueDayOverridden = false;
   String gender = 'Male';
   String occupation = 'Working';
   String foodPref = 'Veg';
@@ -386,285 +410,392 @@ void showTenantOnboardingSheet(
   bool genFirstRent = true;
   bool foodIncluded = true;
 
+  void syncDueDayFromJoinDate() {
+    if (dueDayOverridden) return;
+    final dt = DateTime.tryParse(joinCtrl.text.trim());
+    if (dt != null) {
+      dueDayCtrl.text = '${dt.day}';
+    }
+  }
+
   showModalBottomSheet(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
     builder: (ctx) => StatefulBuilder(
-      builder: (ctx, setS) => Padding(
-        padding: EdgeInsets.fromLTRB(
-            16, 0, 16, MediaQuery.of(ctx).viewInsets.bottom + 18),
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                fromBooking != null
-                    ? 'Check-In Booking: ${fromBooking.prospectName}'
-                    : 'Onboard New Tenant',
-                style:
-                    const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
-              ),
-              const SizedBox(height: 10),
-              DropdownButtonFormField<String>(
-                initialValue: selectedBed.id,
-                decoration: const InputDecoration(labelText: 'Select Bed'),
-                items: [
-                  for (final b in eligibleBeds)
-                    DropdownMenuItem(
-                      value: b.id,
-                      child: Text(
-                          '${store.propertyName(b.propertyId)} • ${store.bedFullLabel(b.roomId, b.id)}'),
-                    ),
-                ],
-                onChanged: (v) {
-                  if (v == null) return;
-                  setS(() {
-                    selectedBed = eligibleBeds.firstWhere((e) => e.id == v);
-                    final r = store.roomById(selectedBed.roomId);
-                    if (r != null) {
-                      rentCtrl.text = r.defaultRent.toStringAsFixed(0);
-                      depCtrl.text = r.defaultDeposit.toStringAsFixed(0);
-                    }
-                  });
-                },
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                  controller: nameCtrl,
-                  decoration: const InputDecoration(labelText: 'Full Name *')),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                        controller: phoneCtrl,
-                        keyboardType: TextInputType.phone,
+      builder: (ctx, setS) {
+        final previewJoin =
+            joinCtrl.text.trim().isEmpty ? todayIso() : joinCtrl.text.trim();
+        final previewDueDay = (int.tryParse(dueDayCtrl.text.trim()) ??
+                dayOfMonthFromIso(previewJoin))
+            .clamp(1, 31);
+        final firstDuePreview =
+            firstDueDateAfterMoveIn(previewJoin, previewDueDay);
+        final roomCount = store.tenantsInRoom(selectedRoom.id).length;
+
+        return Padding(
+          padding: EdgeInsets.fromLTRB(
+              16, 0, 16, MediaQuery.of(ctx).viewInsets.bottom + 18),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  fromBooking != null
+                      ? 'Check-In Booking: ${fromBooking.prospectName}'
+                      : (roomCount > 0
+                          ? 'Add Co-Tenant to Rm ${selectedRoom.roomNumber}'
+                          : 'Add New Tenant'),
+                  style: const TextStyle(
+                      fontSize: 17, fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 10),
+                DropdownButtonFormField<String>(
+                  initialValue: selectedRoom.id,
+                  decoration: const InputDecoration(labelText: 'Select Room'),
+                  items: [
+                    for (final r in allRooms)
+                      DropdownMenuItem(
+                        value: r.id,
+                        child: Text(
+                          '${store.propertyName(r.propertyId)} • ${store.floorLabelFor(r.propertyId, r.floor)} • Rm ${r.roomNumber} (${bedStatusLabel(store.roomOccupancyStatus(r.id))})',
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                  ],
+                  onChanged: (v) {
+                    if (v == null) return;
+                    setS(() {
+                      selectedRoom = allRooms.firstWhere((e) => e.id == v);
+                      rentCtrl.text =
+                          selectedRoom.defaultRent.toStringAsFixed(0);
+                      depCtrl.text =
+                          selectedRoom.defaultDeposit.toStringAsFixed(0);
+                    });
+                  },
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: nameCtrl,
                         decoration:
-                            const InputDecoration(labelText: 'Phone *')),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: TextField(
+                            const InputDecoration(labelText: 'Full Name *'),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    OutlinedButton.icon(
+                      key: const Key('load_contact_tenant_btn'),
+                      onPressed: () async {
+                        final picked = await LocalIo.pickPhoneContact();
+                        if (picked == null || !ctx.mounted) return;
+                        setS(() {
+                          if (picked.name.isNotEmpty) {
+                            nameCtrl.text = picked.name;
+                          }
+                          if (picked.phone.isNotEmpty) {
+                            phoneCtrl.text = picked.phone;
+                          }
+                        });
+                      },
+                      icon: const Icon(Icons.contacts_outlined, size: 17),
+                      label: const Text('Load from Contacts'),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                TextField(
+                  controller: phoneCtrl,
+                  keyboardType: TextInputType.phone,
+                  decoration: const InputDecoration(labelText: 'Phone *'),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 3,
+                      child: TextField(
                         controller: joinCtrl,
+                        onChanged: (_) => setS(syncDueDayFromJoinDate),
+                        decoration: InputDecoration(
+                          labelText: 'Move-In Date (YYYY-MM-DD)',
+                          suffixIcon: IconButton(
+                            tooltip: 'Pick Move-In Date',
+                            icon: const Icon(Icons.calendar_today, size: 17),
+                            onPressed: () async {
+                              final initial = DateTime.tryParse(
+                                      joinCtrl.text.trim()) ??
+                                  DateTime.now();
+                              final picked = await showDatePicker(
+                                context: ctx,
+                                initialDate: initial,
+                                firstDate: DateTime(2020),
+                                lastDate: DateTime(2035),
+                              );
+                              if (picked == null || !ctx.mounted) return;
+                              setS(() {
+                                joinCtrl.text = formatIsoDate(picked);
+                                syncDueDayFromJoinDate();
+                              });
+                            },
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      flex: 2,
+                      child: TextField(
+                        controller: dueDayCtrl,
+                        keyboardType: TextInputType.number,
+                        onChanged: (_) => setS(() => dueDayOverridden = true),
                         decoration: const InputDecoration(
-                            labelText: 'Join Date (YYYY-MM-DD)')),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Expanded(
-                    child: DropdownButtonFormField<String>(
-                      initialValue: gender,
-                      decoration: const InputDecoration(labelText: 'Gender'),
-                      items: const ['Male', 'Female', 'Other']
-                          .map((e) =>
-                              DropdownMenuItem(value: e, child: Text(e)))
-                          .toList(),
-                      onChanged: (v) => setS(() => gender = v ?? gender),
+                          labelText: 'Due Day (1-31)',
+                        ),
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: DropdownButtonFormField<String>(
-                      initialValue: foodPref,
-                      decoration: const InputDecoration(labelText: 'Food'),
-                      items: const ['Veg', 'Non-Veg', 'Jain', 'Eggetarian']
-                          .map((e) =>
-                              DropdownMenuItem(value: e, child: Text(e)))
-                          .toList(),
-                      onChanged: (v) => setS(() => foodPref = v ?? foodPref),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'First rent cycle due: ${shortDate(firstDuePreview)} (repeats on ${ordinalDay(previewDueDay)} monthly, clamps for short months)',
+                  style: const TextStyle(fontSize: 11, color: AppTheme.slate),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: DropdownButtonFormField<String>(
+                        initialValue: gender,
+                        decoration:
+                            const InputDecoration(labelText: 'Gender'),
+                        items: const ['Male', 'Female', 'Other']
+                            .map((e) =>
+                                DropdownMenuItem(value: e, child: Text(e)))
+                            .toList(),
+                        onChanged: (v) => setS(() => gender = v ?? gender),
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Expanded(
-                    child: TextField(
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: DropdownButtonFormField<String>(
+                        initialValue: foodPref,
+                        decoration: const InputDecoration(labelText: 'Food'),
+                        items: const ['Veg', 'Non-Veg', 'Jain', 'Eggetarian']
+                            .map((e) =>
+                                DropdownMenuItem(value: e, child: Text(e)))
+                            .toList(),
+                        onChanged: (v) =>
+                            setS(() => foodPref = v ?? foodPref),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
                         controller: rentCtrl,
                         keyboardType: TextInputType.number,
-                        decoration:
-                            const InputDecoration(labelText: 'Monthly Rent (₹)')),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: TextField(
+                        decoration: const InputDecoration(
+                            labelText: 'Monthly Rent (₹)'),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: TextField(
                         controller: depCtrl,
                         keyboardType: TextInputType.number,
                         decoration: const InputDecoration(
-                            labelText: 'Security Deposit (₹)')),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Expanded(
-                    child: DropdownButtonFormField<String>(
-                      initialValue: occupation,
-                      decoration:
-                          const InputDecoration(labelText: 'Occupation'),
-                      items: const ['Working', 'Student', 'Other']
-                          .map((e) =>
-                              DropdownMenuItem(value: e, child: Text(e)))
-                          .toList(),
-                      onChanged: (v) =>
-                          setS(() => occupation = v ?? occupation),
+                            labelText: 'Security Deposit (₹)'),
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: TextField(
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: DropdownButtonFormField<String>(
+                        initialValue: occupation,
+                        decoration:
+                            const InputDecoration(labelText: 'Occupation'),
+                        items: const ['Working', 'Student', 'Other']
+                            .map((e) =>
+                                DropdownMenuItem(value: e, child: Text(e)))
+                            .toList(),
+                        onChanged: (v) =>
+                            setS(() => occupation = v ?? occupation),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: TextField(
                         controller: orgCtrl,
                         decoration: const InputDecoration(
-                            labelText: 'Company / College')),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Expanded(
-                    child: TextField(
+                            labelText: 'Company / College'),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
                         controller: guardianNameCtrl,
-                        decoration:
-                            const InputDecoration(labelText: 'Guardian Name')),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: TextField(
+                        decoration: const InputDecoration(
+                            labelText: 'Guardian Name'),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: TextField(
                         controller: guardianPhoneCtrl,
                         keyboardType: TextInputType.phone,
-                        decoration:
-                            const InputDecoration(labelText: 'Guardian Phone')),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                  controller: addrCtrl,
-                  decoration:
-                      const InputDecoration(labelText: 'Permanent Address')),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Expanded(
-                    child: DropdownButtonFormField<String>(
-                      initialValue: kycType,
-                      decoration:
-                          const InputDecoration(labelText: 'ID Type (Local)'),
-                      items: const [
-                        'Aadhaar (Last 4/Ref)',
-                        'PAN',
-                        'Voter ID',
-                        'Passport',
-                        'College/Office ID'
-                      ]
-                          .map((e) =>
-                              DropdownMenuItem(value: e, child: Text(e)))
-                          .toList(),
-                      onChanged: (v) => setS(() => kycType = v ?? kycType),
+                        decoration: const InputDecoration(
+                            labelText: 'Guardian Phone'),
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: TextField(
-                        controller: kycNoCtrl,
-                        decoration:
-                            const InputDecoration(labelText: 'ID Ref / Last 4')),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 6),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Food included in rent'),
-                value: foodIncluded,
-                onChanged: (v) => setS(() => foodIncluded = v),
-              ),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Generate first month rent due'),
-                value: genFirstRent,
-                onChanged: (v) => setS(() => genFirstRent = v),
-              ),
-              const SizedBox(height: 8),
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton.icon(
-                  onPressed: () {
-                    if (nameCtrl.text.trim().isEmpty ||
-                        phoneCtrl.text.trim().isEmpty) {
-                      return;
-                    }
-                    final prop = store.propertyById(selectedBed.propertyId);
-                    final join = joinCtrl.text.trim().isEmpty
-                        ? todayIso()
-                        : joinCtrl.text.trim();
-                    final endDt = (DateTime.tryParse(join) ?? DateTime.now())
-                        .add(const Duration(days: 330));
-                    final endIso =
-                        '${endDt.year.toString().padLeft(4, '0')}-${endDt.month.toString().padLeft(2, '0')}-${endDt.day.toString().padLeft(2, '0')}';
-
-                    final tenant = Tenant(
-                      id: newId('ten'),
-                      propertyId: selectedBed.propertyId,
-                      roomId: selectedBed.roomId,
-                      bedId: selectedBed.id,
-                      fullName: nameCtrl.text.trim(),
-                      phone: phoneCtrl.text.trim(),
-                      email: emailCtrl.text.trim(),
-                      gender: gender,
-                      occupation: occupation,
-                      organization: orgCtrl.text.trim(),
-                      foodPref: foodPref,
-                      guardianName: guardianNameCtrl.text.trim(),
-                      guardianPhone: guardianPhoneCtrl.text.trim(),
-                      permanentAddress: addrCtrl.text.trim(),
-                      joinDate: join,
-                      rentCycleDay: prop?.defaultDueDay ?? 1,
-                      monthlyRent: double.tryParse(rentCtrl.text) ?? 8000,
-                      securityDeposit: double.tryParse(depCtrl.text) ?? 16000,
-                      foodIncluded: foodIncluded,
-                      lockInMonths: prop?.defaultLockInMonths ?? 3,
-                      noticeDays: prop?.defaultNoticeDays ?? 30,
-                      agreementStartDate: join,
-                      agreementEndDate: endIso,
-                      kycDocs: kycNoCtrl.text.trim().isEmpty
-                          ? []
-                          : [
-                              KycDocument(
-                                id: newId('kyc'),
-                                docType: kycType,
-                                docNumber: kycNoCtrl.text.trim(),
-                                status: 'pending',
-                              )
-                            ],
-                    );
-
-                    store.addTenant(
-                      tenant,
-                      generateFirstMonthRent: genFirstRent,
-                      tokenPaid: fromBooking?.tokenAmount ?? 0,
-                      convertBookingId: fromBooking?.id,
-                      convertLeadId: fromLead?.id,
-                    );
-                    Navigator.pop(ctx);
-                    showSnack(context, '${tenant.fullName} checked in!');
-                  },
-                  icon: const Icon(Icons.check),
-                  label: const Text('Complete Check-In'),
+                  ],
                 ),
-              ),
-            ],
+                const SizedBox(height: 8),
+                TextField(
+                  controller: addrCtrl,
+                  decoration: const InputDecoration(
+                      labelText: 'Permanent Address'),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: DropdownButtonFormField<String>(
+                        initialValue: kycType,
+                        decoration: const InputDecoration(
+                            labelText: 'ID Type (Local)'),
+                        items: const [
+                          'Aadhaar (Last 4/Ref)',
+                          'PAN',
+                          'Voter ID',
+                          'Passport',
+                          'College/Office ID'
+                        ]
+                            .map((e) =>
+                                DropdownMenuItem(value: e, child: Text(e)))
+                            .toList(),
+                        onChanged: (v) => setS(() => kycType = v ?? kycType),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: TextField(
+                        controller: kycNoCtrl,
+                        decoration: const InputDecoration(
+                            labelText: 'ID Ref / Last 4'),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('Food included in rent'),
+                  value: foodIncluded,
+                  onChanged: (v) => setS(() => foodIncluded = v),
+                ),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                      'Create first rent cycle due (${shortDate(firstDuePreview)})'),
+                  value: genFirstRent,
+                  onChanged: (v) => setS(() => genFirstRent = v),
+                ),
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: () {
+                      if (nameCtrl.text.trim().isEmpty ||
+                          phoneCtrl.text.trim().isEmpty) {
+                        return;
+                      }
+                      final prop =
+                          store.propertyById(selectedRoom.propertyId);
+                      final join = joinCtrl.text.trim().isEmpty
+                          ? todayIso()
+                          : joinCtrl.text.trim();
+                      final dueDay = (int.tryParse(dueDayCtrl.text.trim()) ??
+                              dayOfMonthFromIso(join))
+                          .clamp(1, 31);
+                      final endDt =
+                          (DateTime.tryParse(join) ?? DateTime.now())
+                              .add(const Duration(days: 330));
+                      final endIso = formatIsoDate(endDt);
+
+                      final tenant = Tenant(
+                        id: newId('ten'),
+                        propertyId: selectedRoom.propertyId,
+                        roomId: selectedRoom.id,
+                        bedId: (preselectedBedId != null &&
+                                store.bedById(preselectedBedId)?.roomId ==
+                                    selectedRoom.id)
+                            ? preselectedBedId
+                            : '',
+                        fullName: nameCtrl.text.trim(),
+                        phone: phoneCtrl.text.trim(),
+                        email: emailCtrl.text.trim(),
+                        gender: gender,
+                        occupation: occupation,
+                        organization: orgCtrl.text.trim(),
+                        foodPref: foodPref,
+                        guardianName: guardianNameCtrl.text.trim(),
+                        guardianPhone: guardianPhoneCtrl.text.trim(),
+                        permanentAddress: addrCtrl.text.trim(),
+                        joinDate: join,
+                        rentCycleDay: dueDay,
+                        monthlyRent: double.tryParse(rentCtrl.text) ??
+                            selectedRoom.defaultRent,
+                        securityDeposit: double.tryParse(depCtrl.text) ??
+                            selectedRoom.defaultDeposit,
+                        foodIncluded: foodIncluded,
+                        lockInMonths: prop?.defaultLockInMonths ?? 3,
+                        noticeDays: prop?.defaultNoticeDays ?? 30,
+                        agreementStartDate: join,
+                        agreementEndDate: endIso,
+                        kycDocs: kycNoCtrl.text.trim().isEmpty
+                            ? []
+                            : [
+                                KycDocument(
+                                  id: newId('kyc'),
+                                  docType: kycType,
+                                  docNumber: kycNoCtrl.text.trim(),
+                                  status: 'pending',
+                                )
+                              ],
+                      );
+
+                      store.addTenant(
+                        tenant,
+                        generateFirstMonthRent: genFirstRent,
+                        tokenPaid: fromBooking?.tokenAmount ?? 0,
+                        convertBookingId: fromBooking?.id,
+                        convertLeadId: fromLead?.id,
+                      );
+                      Navigator.pop(ctx);
+                      showSnack(context, '${tenant.fullName} checked in!');
+                    },
+                    icon: const Icon(Icons.check),
+                    label: const Text('Complete Check-In'),
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     ),
   );
 }

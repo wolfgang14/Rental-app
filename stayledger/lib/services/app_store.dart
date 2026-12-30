@@ -214,10 +214,55 @@ class AppStore extends ChangeNotifier {
     final r = roomById(roomId);
     final b = bedById(bedId);
     if (r == null && b == null) return '—';
-    return '${r?.roomNumber ?? ''}${b != null ? '-${b.label}' : ''}';
+    if (r != null) {
+      final roomBeds = data.beds.where((e) => e.roomId == r.id).length;
+      if (roomBeds <= 1 || b == null) return r.roomNumber;
+      return '${r.roomNumber}-${b.label}';
+    }
+    return b?.label ?? '—';
+  }
+
+  List<Tenant> tenantsInRoom(String roomId, {bool activeOnly = true}) =>
+      data.tenants
+          .where((t) =>
+              t.roomId == roomId &&
+              (!activeOnly || t.status == 'active' || t.status == 'notice'))
+          .toList();
+
+  List<Booking> bookingsInRoom(String roomId, {bool activeOnly = true}) =>
+      data.bookings
+          .where((b) =>
+              b.roomId == roomId && (!activeOnly || b.status == 'reserved'))
+          .toList();
+
+  String roomOccupancyStatus(String roomId) {
+    final tenants = tenantsInRoom(roomId);
+    if (tenants.any((t) => t.status == 'active')) return 'occupied';
+    if (tenants.any((t) => t.status == 'notice')) return 'notice';
+    if (bookingsInRoom(roomId).isNotEmpty) return 'reserved';
+    final beds = data.beds.where((b) => b.roomId == roomId).toList();
+    if (beds.isNotEmpty && beds.every((b) => b.status == 'blocked')) {
+      return 'blocked';
+    }
+    return 'vacant';
   }
 
   // ---------- KPI Calculations ----------
+  int get totalRooms => visibleRooms.length;
+  int get occupiedRooms =>
+      visibleRooms.where((r) => roomOccupancyStatus(r.id) == 'occupied').length;
+  int get noticeRooms =>
+      visibleRooms.where((r) => roomOccupancyStatus(r.id) == 'notice').length;
+  int get vacantRooms =>
+      visibleRooms.where((r) => roomOccupancyStatus(r.id) == 'vacant').length;
+  int get reservedRooms =>
+      visibleRooms.where((r) => roomOccupancyStatus(r.id) == 'reserved').length;
+  int get blockedRooms =>
+      visibleRooms.where((r) => roomOccupancyStatus(r.id) == 'blocked').length;
+  double get roomOccupancyRate => totalRooms == 0
+      ? 0
+      : ((occupiedRooms + noticeRooms) / totalRooms * 100).clamp(0, 100);
+
   int get totalBeds => visibleBeds.length;
   int get occupiedBeds =>
       visibleBeds.where((b) => b.status == 'occupied').length;
@@ -227,9 +272,137 @@ class AppStore extends ChangeNotifier {
       visibleBeds.where((b) => b.status == 'reserved').length;
   int get blockedBeds => visibleBeds.where((b) => b.status == 'blocked').length;
 
-  double get occupancyRate => totalBeds == 0
-      ? 0
-      : ((occupiedBeds + noticeBeds) / totalBeds * 100).clamp(0, 100);
+  double get occupancyRate => totalRooms == 0 ? 0 : roomOccupancyRate;
+
+  /// Returns the tenant's next due date (YYYY-MM-DD), preferring the earliest
+  /// unpaid/partial due item, or computing the next move-in anniversary due date.
+  String nextDueDateForTenant(Tenant t, {String? asOfIso}) {
+    final todayStr = asOfIso ?? todayIso();
+    final todayDt = DateTime.tryParse(todayStr) ?? DateTime.now();
+    final today = DateTime(todayDt.year, todayDt.month, todayDt.day);
+
+    final unpaid = data.dues
+        .where((d) => d.tenantId == t.id && d.balance > 0.01)
+        .toList()
+      ..sort((a, b) => a.dueDate.compareTo(b.dueDate));
+    if (unpaid.isNotEmpty) return unpaid.first.dueDate;
+
+    final firstDueStr = t.firstDueDate;
+    final firstDueDt = DateTime.tryParse(firstDueStr);
+    if (firstDueDt != null && !today.isAfter(firstDueDt)) {
+      return firstDueStr;
+    }
+
+    final thisMonthDue = clampedDateInMonth(
+      today.year,
+      today.month,
+      t.effectiveDueDay,
+    );
+    final thisMonthKey = formatMonthKey(today);
+    final thisMonthPaid = data.dues.any((d) =>
+        d.tenantId == t.id &&
+        d.monthKey == thisMonthKey &&
+        d.category == 'Rent' &&
+        d.balance <= 0.01);
+
+    if (!thisMonthPaid && !thisMonthDue.isBefore(today)) {
+      return formatIsoDate(thisMonthDue);
+    }
+    return formatIsoDate(
+      clampedDateInMonth(today.year, today.month + 1, t.effectiveDueDay),
+    );
+  }
+
+  /// Summarizes a tenant's current payment status for room cards and alerts.
+  ({String status, String label, String dueDate, double amount})
+      tenantPaymentSummary(Tenant t, {String? asOfIso}) {
+    final todayStr = asOfIso ?? todayIso();
+    final todayDt = DateTime.tryParse(todayStr) ?? DateTime.now();
+    final today = DateTime(todayDt.year, todayDt.month, todayDt.day);
+
+    final unpaid = data.dues
+        .where((d) => d.tenantId == t.id && d.balance > 0.01)
+        .toList()
+      ..sort((a, b) => a.dueDate.compareTo(b.dueDate));
+
+    if (unpaid.isNotEmpty) {
+      final earliest = unpaid.first;
+      final totalBal = unpaid.fold(0.0, (a, b) => a + b.balance);
+      final dueDt = DateTime.tryParse(earliest.dueDate);
+      final st = earliest.statusAt(todayStr);
+      if (st == 'overdue') {
+        return (
+          status: 'overdue',
+          label: 'Overdue',
+          dueDate: earliest.dueDate,
+          amount: totalBal,
+        );
+      }
+      if (st == 'partial') {
+        return (
+          status: 'partial',
+          label: 'Partial',
+          dueDate: earliest.dueDate,
+          amount: totalBal,
+        );
+      }
+      if (dueDt != null && dueDt.difference(today).inDays <= 7) {
+        return (
+          status: 'pending',
+          label: 'Due Soon',
+          dueDate: earliest.dueDate,
+          amount: totalBal,
+        );
+      }
+      return (
+        status: 'upcoming',
+        label: 'Upcoming',
+        dueDate: earliest.dueDate,
+        amount: totalBal,
+      );
+    }
+
+    final nextDue = nextDueDateForTenant(t, asOfIso: todayStr);
+    final hasAnyPaid = data.dues
+        .any((d) => d.tenantId == t.id && d.category == 'Rent' && d.balance <= 0.01);
+    return (
+      status: hasAnyPaid ? 'paid' : 'upcoming',
+      label: hasAnyPaid ? 'Paid' : 'Upcoming',
+      dueDate: nextDue,
+      amount: t.monthlyRent,
+    );
+  }
+
+  /// Active/notice tenants with rent due within [withinDays] days (excluding already overdue).
+  List<({Tenant tenant, String dueDate, double amount, int daysUntil, bool isOverdue})>
+      upcomingDueAlerts({int withinDays = 7, String? asOfIso}) {
+    final todayStr = asOfIso ?? todayIso();
+    final todayDt = DateTime.tryParse(todayStr) ?? DateTime.now();
+    final today = DateTime(todayDt.year, todayDt.month, todayDt.day);
+    final alerts =
+        <({Tenant tenant, String dueDate, double amount, int daysUntil, bool isOverdue})>[];
+
+    for (final t in visibleTenants) {
+      if (t.status != 'active' && t.status != 'notice') continue;
+      final summary = tenantPaymentSummary(t, asOfIso: todayStr);
+      if (summary.status == 'paid') continue;
+      final dueDt = DateTime.tryParse(summary.dueDate);
+      if (dueDt == null) continue;
+      final normalizedDue = DateTime(dueDt.year, dueDt.month, dueDt.day);
+      final diff = normalizedDue.difference(today).inDays;
+      if (diff <= withinDays) {
+        alerts.add((
+          tenant: t,
+          dueDate: summary.dueDate,
+          amount: summary.amount,
+          daysUntil: diff,
+          isOverdue: diff < 0,
+        ));
+      }
+    }
+    alerts.sort((a, b) => a.dueDate.compareTo(b.dueDate));
+    return alerts;
+  }
 
   double expectedForMonth(String monthKey) => visibleDues
       .where((d) => d.monthKey == monthKey)
@@ -553,6 +726,53 @@ class AppStore extends ChangeNotifier {
     _commit();
   }
 
+  void toggleBlockRoom(String roomId, {String reason = ''}) {
+    final beds = data.beds.where((b) => b.roomId == roomId).toList();
+    if (beds.isEmpty) {
+      final b = _allocateBedForRoom(roomId);
+      if (b == null) return;
+      b.status = 'blocked';
+      b.blockReason = reason.isEmpty ? 'Maintenance' : reason;
+      _commit();
+      return;
+    }
+    final allBlocked = beds.every((b) => b.status == 'blocked');
+    if (allBlocked) {
+      for (final b in beds) {
+        b.status = 'vacant';
+        b.blockReason = '';
+      }
+      _commit();
+    } else if (tenantsInRoom(roomId).isEmpty && bookingsInRoom(roomId).isEmpty) {
+      for (final b in beds) {
+        b.status = 'blocked';
+        b.blockReason = reason.isEmpty ? 'Maintenance' : reason;
+      }
+      _commit();
+    }
+  }
+
+  /// Finds a vacant internal Bed slot in [roomId], or creates one automatically
+  /// so rooms can host 1 primary tenant or multiple co-tenants effortlessly.
+  Bed? _allocateBedForRoom(String roomId) {
+    final r = roomById(roomId);
+    if (r == null) return null;
+    final vacant = data.beds
+        .where((b) => b.roomId == roomId && b.status == 'vacant')
+        .firstOrNull;
+    if (vacant != null) return vacant;
+    final existing = data.beds.where((b) => b.roomId == roomId).length;
+    final label = String.fromCharCode(65 + existing);
+    final created = Bed(
+      id: newId('bed'),
+      propertyId: r.propertyId,
+      roomId: roomId,
+      label: label,
+    );
+    data.beds.add(created);
+    return created;
+  }
+
   void addBedToRoom(String roomId) {
     final r = roomById(roomId);
     if (r == null) return;
@@ -648,12 +868,24 @@ class AppStore extends ChangeNotifier {
     String? convertBookingId,
     String? convertLeadId,
   }) {
-    final b = bedById(tenant.bedId);
+    if (tenant.rentCycleDay < 1 || tenant.rentCycleDay > 31) {
+      tenant.rentCycleDay = dayOfMonthFromIso(tenant.joinDate);
+    }
+    Bed? b = tenant.bedId.isEmpty ? null : bedById(tenant.bedId);
+    if (b == null && convertBookingId != null) {
+      final bk =
+          data.bookings.where((e) => e.id == convertBookingId).firstOrNull;
+      if (bk != null && bk.bedId.isNotEmpty) {
+        b = bedById(bk.bedId);
+      }
+    }
+    b ??= _allocateBedForRoom(tenant.roomId);
     if (b != null) {
       b.status = 'occupied';
       b.tenantId = tenant.id;
       b.bookingId = null;
       b.blockReason = '';
+      tenant.bedId = b.id;
     }
     data.tenants.add(tenant);
 
@@ -668,19 +900,19 @@ class AppStore extends ChangeNotifier {
     }
 
     if (generateFirstMonthRent) {
-      final prop = propertyById(tenant.propertyId);
-      final dueDay = (prop?.defaultDueDay ?? 5).toString().padLeft(2, '0');
-      final mk = currentMonthKey();
+      final firstDueIso =
+          firstDueDateAfterMoveIn(tenant.joinDate, tenant.effectiveDueDay);
+      final firstMk = firstDueIso.substring(0, 7);
       final rentDue = DueItem(
         id: newId('due'),
         propertyId: tenant.propertyId,
         tenantId: tenant.id,
-        monthKey: mk,
+        monthKey: firstMk,
         category: 'Rent',
-        title: 'Rent - ${monthLabel(mk)}',
+        title: 'Rent - ${monthLabel(firstMk)}',
         amount: tenant.monthlyRent,
         paidAmount: tokenPaid.clamp(0, tenant.monthlyRent),
-        dueDate: '$mk-$dueDay',
+        dueDate: firstDueIso,
         notes: tokenPaid > 0 ? 'Adjusted from booking token' : '',
       );
       data.dues.add(rentDue);
@@ -708,6 +940,12 @@ class AppStore extends ChangeNotifier {
       data.tenants[idx] = t;
       _commit();
     }
+  }
+
+  void transferTenantRoom(String tenantId, String newRoomId) {
+    final targetBed = _allocateBedForRoom(newRoomId);
+    if (targetBed == null) return;
+    transferTenantBed(tenantId, targetBed.id);
   }
 
   void transferTenantBed(String tenantId, String newBedId) {
@@ -854,10 +1092,15 @@ class AppStore extends ChangeNotifier {
 
   // ---------- Bookings ----------
   void addBooking(Booking booking, {String? convertLeadId}) {
-    final b = bedById(booking.bedId);
-    if (b != null && b.status == 'vacant') {
-      b.status = 'reserved';
-      b.bookingId = booking.id;
+    final b = booking.bedId.isEmpty
+        ? _allocateBedForRoom(booking.roomId)
+        : bedById(booking.bedId);
+    if (b != null) {
+      if (b.status == 'vacant') {
+        b.status = 'reserved';
+        b.bookingId = booking.id;
+      }
+      booking.bedId = b.id;
     }
     data.bookings.add(booking);
     if (convertLeadId != null) {
@@ -887,17 +1130,22 @@ class AppStore extends ChangeNotifier {
     return 'SL-$year-$seq';
   }
 
-  /// Generates rent dues for active/notice tenants for [monthKey] (idempotent).
-  /// Returns count of newly generated dues.
+  /// Generates rent dues for active/notice tenants for [monthKey] (idempotent),
+  /// honoring each tenant's individual move-in date, due day (with month-end
+  /// clamping), and monthly rent amount. Returns count of newly generated dues.
   int generateMonthlyRentCycle(String monthKey, {bool includeFlatElec = true}) {
     int created = 0;
     for (final t in visibleTenants) {
       if (t.status != 'active' && t.status != 'notice') continue;
+      // First monthly rent cycle begins in the month immediately after move-in.
+      if (t.joinDate.isNotEmpty && DateTime.tryParse(t.joinDate) != null) {
+        final firstCycleMk = nextMonthKeyFromIso(t.joinDate);
+        if (monthKey.compareTo(firstCycleMk) < 0) continue;
+      }
+      final dueDate = dueDateForMonth(monthKey, t.effectiveDueDay);
       final exists = data.dues.any((d) =>
           d.tenantId == t.id && d.monthKey == monthKey && d.category == 'Rent');
       if (!exists) {
-        final prop = propertyById(t.propertyId);
-        final dueDay = (prop?.defaultDueDay ?? 5).toString().padLeft(2, '0');
         data.dues.add(DueItem(
           id: newId('due'),
           propertyId: t.propertyId,
@@ -906,7 +1154,7 @@ class AppStore extends ChangeNotifier {
           category: 'Rent',
           title: 'Rent - ${monthLabel(monthKey)}',
           amount: t.monthlyRent,
-          dueDate: '$monthKey-$dueDay',
+          dueDate: dueDate,
         ));
         created++;
       }
@@ -918,9 +1166,6 @@ class AppStore extends ChangeNotifier {
               d.monthKey == monthKey &&
               d.category == 'Electricity');
           if (!eExists) {
-            final prop = propertyById(t.propertyId);
-            final dueDay =
-                (prop?.defaultDueDay ?? 5).toString().padLeft(2, '0');
             data.dues.add(DueItem(
               id: newId('due'),
               propertyId: t.propertyId,
@@ -929,7 +1174,7 @@ class AppStore extends ChangeNotifier {
               category: 'Electricity',
               title: 'Flat Electricity - ${monthLabel(monthKey)}',
               amount: room.flatElectricityPerBed,
-              dueDate: '$monthKey-$dueDay',
+              dueDate: dueDate,
             ));
             created++;
           }
@@ -940,16 +1185,20 @@ class AppStore extends ChangeNotifier {
     return created;
   }
 
-  /// Calculates and applies late fees according to each property's rules.
-  int applyLateFees() {
-    final today = DateTime.now();
+  /// Calculates and applies late fees according to each property's rules and
+  /// each due's tenant-specific due date.
+  int applyLateFees({String? asOfIso}) {
+    final rawToday = asOfIso != null ? DateTime.tryParse(asOfIso) : null;
+    final now = rawToday ?? DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
     int updated = 0;
     for (final d in visibleDues) {
       if (d.category != 'Rent' || d.balance <= 0.01) continue;
       final prop = propertyById(d.propertyId);
       if (prop == null || prop.lateFeeType == 'none') continue;
-      final dueDt = DateTime.tryParse(d.dueDate);
-      if (dueDt == null) continue;
+      final parsedDue = DateTime.tryParse(d.dueDate);
+      if (parsedDue == null) continue;
+      final dueDt = DateTime(parsedDue.year, parsedDue.month, parsedDue.day);
       final graceEnd = dueDt.add(Duration(days: prop.graceDays));
       if (!today.isAfter(graceEnd)) continue;
       final lateDays = today.difference(graceEnd).inDays;
@@ -1062,7 +1311,7 @@ class AppStore extends ChangeNotifier {
       ..writeln('Receipt No : ${p.receiptNo}')
       ..writeln('Date       : ${shortDate(p.paidDate)}')
       ..writeln('Tenant     : ${t?.fullName ?? ''}')
-      ..writeln('Room / Bed : ${bedFullLabel(t?.roomId, t?.bedId)}')
+      ..writeln('Room       : ${roomLabel(t?.roomId)}')
       ..writeln('Category   : ${p.category}')
       ..writeln('Amount Paid: ${fmtMoney(p.amount)}')
       ..writeln('Mode       : ${p.mode}');
@@ -1090,11 +1339,12 @@ Tenant Name  : ${t.fullName}
 Phone        : ${t.phone}
 Guardian     : ${t.guardianName} (${t.guardianPhone})
 Permanent Ad.: ${t.permanentAddress}
-Room / Bed   : ${bedFullLabel(t.roomId, t.bedId)}
+Room         : ${roomLabel(t.roomId)}
 ----------------------------------------
+Move-In Date : ${shortDate(t.joinDate)}
 Start Date   : ${shortDate(t.agreementStartDate.isEmpty ? t.joinDate : t.agreementStartDate)}
 End Date     : ${shortDate(t.agreementEndDate)}
-Monthly Rent : ${fmtMoney(t.monthlyRent)} (Due on ${prop?.defaultDueDay ?? 5}th)
+Monthly Rent : ${fmtMoney(t.monthlyRent)} (Due on ${ordinalDay(t.effectiveDueDay)} of every month)
 Deposit Held : ${fmtMoney(t.securityDeposit)}
 Lock-in      : ${t.lockInMonths} months
 Notice Period: ${t.noticeDays} days
@@ -1124,7 +1374,7 @@ Prepared offline with StayLedger (Open Source)
         .map((d) => '- ${d.title}: ${fmtMoney(d.balance)} (Due ${shortDate(d.dueDate)})')
         .join('\n');
     return 'Hello ${t.fullName},\n'
-        'This is a friendly reminder from ${prop?.name ?? 'StayLedger'} regarding pending dues for ${bedFullLabel(t.roomId, t.bedId)}:\n'
+        'This is a friendly reminder from ${prop?.name ?? 'StayLedger'} regarding pending dues for ${roomLabel(t.roomId)}:\n'
         '$lines\n'
         'Total Pending: ${fmtMoney(total)}\n'
         '${prop?.upiId.isNotEmpty == true ? 'UPI ID: ${prop!.upiId}\n' : ''}'
@@ -1176,7 +1426,7 @@ Prepared offline with StayLedger (Open Source)
             amount: share,
             dueDate: todayIso(),
             notes:
-                '${reading.units.toStringAsFixed(1)} kWh (${opening.toStringAsFixed(0)}→${closing.toStringAsFixed(0)}) @ ₹$rate / ${occupants.length} beds',
+                '${reading.units.toStringAsFixed(1)} kWh (${opening.toStringAsFixed(0)}→${closing.toStringAsFixed(0)}) @ ₹$rate / ${occupants.length} tenant(s)',
           ),
         );
         billedCount++;
@@ -1813,55 +2063,55 @@ Prepared offline with StayLedger (Open Source)
 
     switch (reportKey) {
       case 'tenants_active':
-        rows.add(['Name', 'Phone', 'Property', 'Room/Bed', 'Join Date', 'Rent', 'Deposit', 'Food', 'KYC', 'Police Verif.', 'Pending Dues']);
+        rows.add(['Name', 'Phone', 'Property', 'Room', 'Move-In Date', 'Due Day', 'Rent', 'Deposit', 'Food', 'KYC', 'Police Verif.', 'Pending Dues']);
         for (final t in visibleTenants.where((e) => e.status == 'active' || e.status == 'notice')) {
-          rows.add([t.fullName, t.phone, propertyName(t.propertyId), bedFullLabel(t.roomId, t.bedId), t.joinDate, t.monthlyRent.toStringAsFixed(0), t.securityDeposit.toStringAsFixed(0), t.foodPref, t.overallKycStatus, t.policeVerificationStatus, pendingForTenant(t.id).toStringAsFixed(0)]);
+          rows.add([t.fullName, t.phone, propertyName(t.propertyId), roomLabel(t.roomId), t.joinDate, '${t.effectiveDueDay}', t.monthlyRent.toStringAsFixed(0), t.securityDeposit.toStringAsFixed(0), t.foodPref, t.overallKycStatus, t.policeVerificationStatus, pendingForTenant(t.id).toStringAsFixed(0)]);
         }
         break;
       case 'tenants_kyc_pending':
-        rows.add(['Name', 'Phone', 'Property', 'Room/Bed', 'KYC Status', 'Police Status']);
+        rows.add(['Name', 'Phone', 'Property', 'Room', 'KYC Status', 'Police Status']);
         for (final t in visibleTenants.where((e) => (e.status == 'active' || e.status == 'notice') && e.overallKycStatus != 'verified')) {
-          rows.add([t.fullName, t.phone, propertyName(t.propertyId), bedFullLabel(t.roomId, t.bedId), t.overallKycStatus, t.policeVerificationStatus]);
+          rows.add([t.fullName, t.phone, propertyName(t.propertyId), roomLabel(t.roomId), t.overallKycStatus, t.policeVerificationStatus]);
         }
         break;
       case 'tenants_police_pending':
-        rows.add(['Name', 'Phone', 'Property', 'Room/Bed', 'Police Verification Status', 'Guardian Phone']);
+        rows.add(['Name', 'Phone', 'Property', 'Room', 'Police Verification Status', 'Guardian Phone']);
         for (final t in visibleTenants.where((e) => (e.status == 'active' || e.status == 'notice') && e.policeVerificationStatus != 'verified')) {
-          rows.add([t.fullName, t.phone, propertyName(t.propertyId), bedFullLabel(t.roomId, t.bedId), t.policeVerificationStatus, t.guardianPhone]);
+          rows.add([t.fullName, t.phone, propertyName(t.propertyId), roomLabel(t.roomId), t.policeVerificationStatus, t.guardianPhone]);
         }
         break;
       case 'tenants_notice':
-        rows.add(['Name', 'Phone', 'Property', 'Room/Bed', 'Notice Date', 'Expected Exit', 'Reason', 'Deposit']);
+        rows.add(['Name', 'Phone', 'Property', 'Room', 'Notice Date', 'Expected Exit', 'Reason', 'Deposit']);
         for (final t in visibleTenants.where((e) => e.status == 'notice')) {
-          rows.add([t.fullName, t.phone, propertyName(t.propertyId), bedFullLabel(t.roomId, t.bedId), t.noticeDate ?? '', t.expectedMoveOutDate ?? '', t.noticeReason, t.securityDeposit.toStringAsFixed(0)]);
+          rows.add([t.fullName, t.phone, propertyName(t.propertyId), roomLabel(t.roomId), t.noticeDate ?? '', t.expectedMoveOutDate ?? '', t.noticeReason, t.securityDeposit.toStringAsFixed(0)]);
         }
         break;
       case 'tenants_old':
-        rows.add(['Name', 'Phone', 'Property', 'Join Date', 'Move-Out Date', 'Status', 'Blacklist Reason']);
+        rows.add(['Name', 'Phone', 'Property', 'Move-In Date', 'Move-Out Date', 'Status', 'Blacklist Reason']);
         for (final t in visibleTenants.where((e) => e.status == 'old' || e.status == 'blacklisted')) {
           rows.add([t.fullName, t.phone, propertyName(t.propertyId), t.joinDate, t.actualMoveOutDate ?? '', t.status, t.blacklistReason]);
         }
         break;
       case 'beds_vacancy':
-        rows.add(['Property', 'Floor', 'Room', 'Bed', 'Status', 'Tenant/Note', 'Default Rent']);
-        for (final b in visibleBeds) {
-          final r = roomById(b.roomId);
-          final t = tenantById(b.tenantId);
-          rows.add([propertyName(b.propertyId), '${r?.floor ?? ''}', r?.roomNumber ?? '', b.label, b.status, t?.fullName ?? b.blockReason, (r?.defaultRent ?? 0).toStringAsFixed(0)]);
+        rows.add(['Property', 'Floor', 'Room', 'Status', 'Tenant(s)', 'Default Rent']);
+        for (final r in visibleRooms) {
+          final occupants = tenantsInRoom(r.id);
+          final names = occupants.map((t) => t.fullName).join('; ');
+          rows.add([propertyName(r.propertyId), floorLabelFor(r.propertyId, r.floor), r.roomNumber, roomOccupancyStatus(r.id), names, r.defaultRent.toStringAsFixed(0)]);
         }
         break;
       case 'dues_all':
-        rows.add(['Month', 'Tenant', 'Property', 'Room/Bed', 'Category', 'Title', 'Amount', 'Late Fee', 'Paid', 'Balance', 'Due Date', 'Status']);
+        rows.add(['Month', 'Tenant', 'Property', 'Room', 'Category', 'Title', 'Amount', 'Late Fee', 'Paid', 'Balance', 'Due Date', 'Status']);
         for (final d in visibleDues) {
           final t = tenantById(d.tenantId);
-          rows.add([d.monthKey, t?.fullName ?? '', propertyName(d.propertyId), bedFullLabel(t?.roomId, t?.bedId), d.category, d.title, d.amount.toStringAsFixed(0), d.lateFeeApplied.toStringAsFixed(0), d.paidAmount.toStringAsFixed(0), d.balance.toStringAsFixed(0), d.dueDate, d.statusAt(today)]);
+          rows.add([d.monthKey, t?.fullName ?? '', propertyName(d.propertyId), roomLabel(t?.roomId), d.category, d.title, d.amount.toStringAsFixed(0), d.lateFeeApplied.toStringAsFixed(0), d.paidAmount.toStringAsFixed(0), d.balance.toStringAsFixed(0), d.dueDate, d.statusAt(today)]);
         }
         break;
       case 'dues_overdue':
-        rows.add(['Tenant', 'Phone', 'Property', 'Room/Bed', 'Title', 'Balance', 'Due Date', 'Late Fee']);
+        rows.add(['Tenant', 'Phone', 'Property', 'Room', 'Title', 'Balance', 'Due Date', 'Late Fee']);
         for (final d in visibleDues.where((e) => e.statusAt(today) == 'overdue')) {
           final t = tenantById(d.tenantId);
-          rows.add([t?.fullName ?? '', t?.phone ?? '', propertyName(d.propertyId), bedFullLabel(t?.roomId, t?.bedId), d.title, d.balance.toStringAsFixed(0), d.dueDate, d.lateFeeApplied.toStringAsFixed(0)]);
+          rows.add([t?.fullName ?? '', t?.phone ?? '', propertyName(d.propertyId), roomLabel(t?.roomId), d.title, d.balance.toStringAsFixed(0), d.dueDate, d.lateFeeApplied.toStringAsFixed(0)]);
         }
         break;
       case 'collections':
@@ -1905,13 +2155,13 @@ Prepared offline with StayLedger (Open Source)
         }
         break;
       case 'bookings':
-        rows.add(['Prospect', 'Phone', 'Property', 'Room/Bed', 'Token', 'Expected Move-in', 'Status']);
+        rows.add(['Prospect', 'Phone', 'Property', 'Room', 'Token', 'Expected Move-in', 'Status']);
         for (final b in visibleBookings) {
-          rows.add([b.prospectName, b.phone, propertyName(b.propertyId), bedFullLabel(b.roomId, b.bedId), b.tokenAmount.toStringAsFixed(0), b.expectedMoveInDate, b.status]);
+          rows.add([b.prospectName, b.phone, propertyName(b.propertyId), roomLabel(b.roomId), b.tokenAmount.toStringAsFixed(0), b.expectedMoveInDate, b.status]);
         }
         break;
       case 'leads':
-        rows.add(['Name', 'Phone', 'Source', 'Property', 'Sharing', 'Budget', 'Status', 'Follow-Up', 'Notes']);
+        rows.add(['Name', 'Phone', 'Source', 'Property', 'Room Type', 'Budget', 'Status', 'Follow-Up', 'Notes']);
         for (final l in visibleLeads) {
           rows.add([l.name, l.phone, l.source, propertyName(l.propertyId), l.sharingPref, l.budget.toStringAsFixed(0), l.status, l.followUpDate, l.notes]);
         }
@@ -1955,15 +2205,15 @@ Prepared offline with StayLedger (Open Source)
         }
         break;
       case 'agreements':
-        rows.add(['Tenant', 'Property', 'Room/Bed', 'Start', 'End', 'Signed', 'Lock-in Months', 'Notice Days']);
+        rows.add(['Tenant', 'Property', 'Room', 'Start', 'End', 'Signed', 'Lock-in Months', 'Notice Days']);
         for (final t in visibleTenants) {
-          rows.add([t.fullName, propertyName(t.propertyId), bedFullLabel(t.roomId, t.bedId), t.agreementStartDate, t.agreementEndDate, t.agreementSigned ? 'Yes' : 'No', '${t.lockInMonths}', '${t.noticeDays}']);
+          rows.add([t.fullName, propertyName(t.propertyId), roomLabel(t.roomId), t.agreementStartDate, t.agreementEndDate, t.agreementSigned ? 'Yes' : 'No', '${t.lockInMonths}', '${t.noticeDays}']);
         }
         break;
       case 'food_prefs':
-        rows.add(['Tenant', 'Property', 'Room/Bed', 'Food Included', 'Preference']);
+        rows.add(['Tenant', 'Property', 'Room', 'Food Included', 'Preference']);
         for (final t in visibleTenants.where((e) => e.status == 'active' || e.status == 'notice')) {
-          rows.add([t.fullName, propertyName(t.propertyId), bedFullLabel(t.roomId, t.bedId), t.foodIncluded ? 'Yes' : 'No', t.foodPref]);
+          rows.add([t.fullName, propertyName(t.propertyId), roomLabel(t.roomId), t.foodIncluded ? 'Yes' : 'No', t.foodPref]);
         }
         break;
     }

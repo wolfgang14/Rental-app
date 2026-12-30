@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/models.dart';
 import '../services/app_store.dart';
+import '../services/local_io.dart';
 import '../widgets/common.dart';
 import 'people_screen.dart';
 
@@ -99,7 +100,7 @@ class _LeadsScreenState extends State<LeadsScreen> {
                         icon: Icons.person_search_outlined,
                         title: 'No leads match',
                         subtitle:
-                            'Capture walk-in or call enquiries to fill vacant beds.',
+                            'Capture walk-in or call enquiries to fill vacant rooms.',
                         buttonLabel: 'Add Lead',
                         onPressed: () => _showLeadDialog(context, store),
                       )
@@ -272,7 +273,28 @@ class _LeadsScreenState extends State<LeadsScreen> {
                     controller: phoneCtrl,
                     keyboardType: TextInputType.phone,
                     decoration: const InputDecoration(labelText: 'Phone')),
-                const SizedBox(height: 8),
+                const SizedBox(height: 6),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: OutlinedButton.icon(
+                    key: const Key('load_contact_lead_btn'),
+                    onPressed: () async {
+                      final picked = await LocalIo.pickPhoneContact();
+                      if (picked == null || !ctx.mounted) return;
+                      setS(() {
+                        if (picked.name.isNotEmpty) {
+                          nameCtrl.text = picked.name;
+                        }
+                        if (picked.phone.isNotEmpty) {
+                          phoneCtrl.text = picked.phone;
+                        }
+                      });
+                    },
+                    icon: const Icon(Icons.contacts_outlined, size: 17),
+                    label: const Text('Load from Contacts'),
+                  ),
+                ),
+                const SizedBox(height: 4),
                 DropdownButtonFormField<String>(
                   initialValue: store.data.properties.any((p) => p.id == propId)
                       ? propId
@@ -307,9 +329,12 @@ class _LeadsScreenState extends State<LeadsScreen> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: DropdownButtonFormField<String>(
-                        initialValue: sharing,
-                        decoration: const InputDecoration(labelText: 'Sharing'),
-                        items: const ['Single', 'Double', 'Triple', 'Quad', 'Flat']
+                        initialValue: kRoomTypes.contains(sharing)
+                            ? sharing
+                            : kRoomTypes.first,
+                        decoration:
+                            const InputDecoration(labelText: 'Room Type'),
+                        items: kRoomTypes
                             .map((e) =>
                                 DropdownMenuItem(value: e, child: Text(e)))
                             .toList(),

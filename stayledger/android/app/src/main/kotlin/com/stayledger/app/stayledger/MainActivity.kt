@@ -22,6 +22,7 @@ import android.print.PrintAttributes
 import android.print.PrintDocumentAdapter
 import android.print.PrintDocumentInfo
 import android.print.PrintManager
+import android.provider.ContactsContract
 import android.provider.OpenableColumns
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -45,6 +46,7 @@ class MainActivity : FlutterActivity() {
     private val reqPickAttachment = 4103
     private val reqPickCloudTarget = 4104
     private val reqPickCloudRestore = 4105
+    private val reqPickContact = 4106
 
     private val ioExecutor = Executors.newSingleThreadExecutor()
 
@@ -254,6 +256,23 @@ class MainActivity : FlutterActivity() {
                             putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("image/*", "application/pdf"))
                         }
                         startActivityForResult(intent, reqPickAttachment)
+                    }
+                    "pickPhoneContact" -> {
+                        if (pendingResult != null) {
+                            result.error("BUSY", "Another picker operation is active", null)
+                            return@setMethodCallHandler
+                        }
+                        pendingResult = result
+                        try {
+                            val intent = Intent(
+                                Intent.ACTION_PICK,
+                                ContactsContract.CommonDataKinds.Phone.CONTENT_URI
+                            )
+                            startActivityForResult(intent, reqPickContact)
+                        } catch (e: Exception) {
+                            pendingResult = null
+                            result.error("CONTACT_ERR", e.message ?: "Unable to open contacts picker", null)
+                        }
                     }
                     "printDocument" -> {
                         val title = call.argument<String>("title") ?: "StayLedger Document"
@@ -517,6 +536,28 @@ class MainActivity : FlutterActivity() {
                     res.success(mapOf("path" to target.absolutePath, "name" to originalName))
                 } catch (e: Exception) {
                     res.error("ATTACH_ERR", e.message, null)
+                }
+            }
+            reqPickContact -> {
+                try {
+                    val projection = arrayOf(
+                        ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME,
+                        ContactsContract.CommonDataKinds.Phone.NUMBER
+                    )
+                    val contact = contentResolver.query(uri, projection, null, null, null)?.use { c ->
+                        if (c.moveToFirst()) {
+                            val nameIdx = c.getColumnIndex(ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME)
+                            val phoneIdx = c.getColumnIndex(ContactsContract.CommonDataKinds.Phone.NUMBER)
+                            val name = if (nameIdx >= 0) (c.getString(nameIdx) ?: "").trim() else ""
+                            val phone = if (phoneIdx >= 0) (c.getString(phoneIdx) ?: "").trim() else ""
+                            mapOf("name" to name, "phone" to phone)
+                        } else {
+                            null
+                        }
+                    }
+                    res.success(contact)
+                } catch (e: Exception) {
+                    res.error("CONTACT_ERR", e.message ?: "Failed to read contact", null)
                 }
             }
             else -> res.success(null)

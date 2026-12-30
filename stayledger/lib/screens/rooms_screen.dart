@@ -2,7 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/models.dart';
 import '../services/app_store.dart';
+import '../services/local_io.dart';
 import '../widgets/common.dart';
+import 'money_screen.dart';
+import 'people_screen.dart';
 
 class RoomsScreen extends StatefulWidget {
   final AppStore store;
@@ -69,18 +72,17 @@ class _RoomsScreenState extends State<RoomsScreen>
 
     bool roomMatches(Room r) {
       if (_acOnly && !r.isAc) return false;
-      final roomBeds = store.data.beds.where((b) => b.roomId == r.id);
-      if (_statusFilter != 'all' &&
-          !roomBeds.any((b) => b.status == _statusFilter)) {
+      final roomStatus = store.roomOccupancyStatus(r.id);
+      if (_statusFilter != 'all' && roomStatus != _statusFilter) {
         return false;
       }
       if (q.isNotEmpty) {
-        final tenantNames = roomBeds
-            .map((b) => store.tenantById(b.tenantId)?.fullName ?? '')
-            .join(' ');
+        final tenants = store.tenantsInRoom(r.id);
+        final tenantText =
+            tenants.map((t) => '${t.fullName} ${t.phone}').join(' ');
         final fLabel = store.floorLabelFor(r.propertyId, r.floor);
         final hay =
-            '${r.roomNumber} ${r.sharingType} ${r.meterId} $fLabel $tenantNames'
+            '${r.roomNumber} ${r.sharingType} ${r.meterId} $fLabel $tenantText'
                 .toLowerCase();
         if (!hay.contains(q)) return false;
       }
@@ -96,7 +98,8 @@ class _RoomsScreenState extends State<RoomsScreen>
         final floorRooms = store.data.rooms
             .where((r) => r.propertyId == p.id && r.floor == f.number)
             .where(roomMatches)
-            .toList();
+            .toList()
+          ..sort((a, b) => a.roomNumber.compareTo(b.roomNumber));
         if (hasActiveFilter && floorRooms.isEmpty) continue;
         final totalOnFloor = store.roomCountOnFloor(p.id, f.number);
         floorSections.add(_floorSection(
@@ -120,7 +123,7 @@ class _RoomsScreenState extends State<RoomsScreen>
               controller: _searchCtrl,
               onChanged: (_) => setState(() {}),
               decoration: InputDecoration(
-                hintText: 'Search room no., floor, sharing, meter, or tenant...',
+                hintText: 'Search room no., floor, tenant, phone, or meter...',
                 prefixIcon: const Icon(Icons.search, size: 19),
                 suffixIcon: q.isNotEmpty
                     ? IconButton(
@@ -140,12 +143,12 @@ class _RoomsScreenState extends State<RoomsScreen>
               child: Row(
                 children: [
                   for (final item in [
-                    ('all', 'All (${store.totalBeds})'),
-                    ('vacant', 'Vacant (${store.vacantBeds})'),
-                    ('occupied', 'Filled (${store.occupiedBeds})'),
-                    ('notice', 'Notice (${store.noticeBeds})'),
-                    ('reserved', 'Booked (${store.reservedBeds})'),
-                    ('blocked', 'Blocked (${store.blockedBeds})'),
+                    ('all', 'All (${store.totalRooms})'),
+                    ('vacant', 'Vacant (${store.vacantRooms})'),
+                    ('occupied', 'Occupied (${store.occupiedRooms})'),
+                    ('notice', 'Notice (${store.noticeRooms})'),
+                    ('reserved', 'Booked (${store.reservedRooms})'),
+                    ('blocked', 'Blocked (${store.blockedRooms})'),
                   ])
                     Padding(
                       padding: const EdgeInsets.only(right: 6),
@@ -188,7 +191,7 @@ class _RoomsScreenState extends State<RoomsScreen>
                 title: hasActiveFilter ? 'No rooms match' : 'No floors or rooms yet',
                 subtitle: hasActiveFilter
                     ? 'Add a room or adjust search/filter criteria.'
-                    : 'Add a floor, then bulk-create rooms and beds in seconds.',
+                    : 'Add floors to your building, then create rooms and onboard tenants.',
                 buttonLabel: 'Add Room',
                 onPressed: () => _showRoomSheet(context, store),
               )
@@ -236,11 +239,24 @@ class _RoomsScreenState extends State<RoomsScreen>
   }) {
     final title =
         showPropertyName ? '${property.name} • ${floor.label}' : floor.label;
+    final allFloorRooms = store.data.rooms
+        .where((r) => r.propertyId == property.id && r.floor == floor.number)
+        .toList();
+    final occCount = allFloorRooms
+        .where((r) {
+          final st = store.roomOccupancyStatus(r.id);
+          return st == 'occupied' || st == 'notice';
+        })
+        .length;
+    final vacCount = allFloorRooms
+        .where((r) => store.roomOccupancyStatus(r.id) == 'vacant')
+        .length;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: 10, bottom: 6),
+          padding: const EdgeInsets.only(top: 12, bottom: 6),
           child: Row(
             children: [
               Expanded(
@@ -256,7 +272,7 @@ class _RoomsScreenState extends State<RoomsScreen>
                     Text(
                       totalRoomsOnFloor == 0
                           ? 'Empty floor'
-                          : '$totalRoomsOnFloor room${totalRoomsOnFloor == 1 ? '' : 's'}',
+                          : '$totalRoomsOnFloor room${totalRoomsOnFloor == 1 ? '' : 's'} • $occCount occupied • $vacCount vacant',
                       style: const TextStyle(
                           fontSize: 11.5, color: AppTheme.slate),
                     ),
@@ -363,11 +379,13 @@ class _RoomsScreenState extends State<RoomsScreen>
   }
 
   Widget _roomCard(BuildContext context, AppStore store, Room room) {
-    final allBeds = store.data.beds.where((b) => b.roomId == room.id).toList();
-    final beds = _statusFilter == 'all'
-        ? allBeds
-        : allBeds.where((b) => b.status == _statusFilter).toList();
-    if (_statusFilter != 'all' && beds.isEmpty) return const SizedBox.shrink();
+    final status = store.roomOccupancyStatus(room.id);
+    final stColor = bedStatusColor(status);
+    final tenants = store.tenantsInRoom(room.id);
+    final booking = store.bookingsInRoom(room.id).firstOrNull;
+    final blockedBed = store.data.beds
+        .where((b) => b.roomId == room.id && b.status == 'blocked')
+        .firstOrNull;
 
     return Card(
       child: Padding(
@@ -375,20 +393,22 @@ class _RoomsScreenState extends State<RoomsScreen>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Room Header Row
             Row(
               children: [
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                   decoration: BoxDecoration(
-                    color: AppTheme.primary.withValues(alpha: 0.1),
+                    color: stColor.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: stColor.withValues(alpha: 0.35)),
                   ),
                   child: Text(
                     'Rm ${room.roomNumber}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.w800,
-                      color: AppTheme.primary,
+                      color: stColor,
                     ),
                   ),
                 ),
@@ -398,12 +418,12 @@ class _RoomsScreenState extends State<RoomsScreen>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '${room.sharingType} • ${fmtMoney(room.defaultRent)}/bed',
+                        '${room.sharingType} • ${fmtMoney(room.defaultRent)}/mo',
                         style: const TextStyle(
                             fontSize: 13, fontWeight: FontWeight.w700),
                       ),
                       Text(
-                        '${store.propertyName(room.propertyId)}'
+                        '${store.floorLabelFor(room.propertyId, room.floor)}'
                         '${room.isAc ? ' • AC' : ''}'
                         '${room.meterId.isNotEmpty ? ' • Meter ${room.meterId}' : ''}',
                         style: const TextStyle(
@@ -412,26 +432,37 @@ class _RoomsScreenState extends State<RoomsScreen>
                     ],
                   ),
                 ),
-                IconButton(
-                  tooltip: 'Add bed',
-                  visualDensity: VisualDensity.compact,
-                  onPressed: () {
-                    store.addBedToRoom(room.id);
-                    showSnack(context, 'Added bed to Room ${room.roomNumber}');
-                  },
-                  icon: const Icon(Icons.add_circle_outline, size: 20),
+                StatusBadge(
+                  label: bedStatusLabel(status),
+                  color: stColor,
                 ),
                 PopupMenuButton<String>(
                   tooltip: 'Room options',
                   onSelected: (v) async {
-                    if (v == 'edit') {
+                    if (v == 'add_tenant') {
+                      showTenantOnboardingSheet(
+                        context,
+                        store,
+                        preselectedRoomId: room.id,
+                      );
+                    } else if (v == 'reserve') {
+                      _showReserveRoomDialog(context, store, room);
+                    } else if (v == 'block') {
+                      store.toggleBlockRoom(room.id, reason: 'Maintenance');
+                      showSnack(
+                        context,
+                        status == 'blocked'
+                            ? 'Room ${room.roomNumber} unblocked'
+                            : 'Room ${room.roomNumber} marked blocked',
+                      );
+                    } else if (v == 'edit') {
                       _showRoomSheet(context, store, existing: room);
                     } else if (v == 'delete') {
                       final ok = await showConfirmDialog(
                         context,
                         title: 'Delete Room ${room.roomNumber}?',
                         message:
-                            'Deletes this room and all its beds (only allowed if no beds are occupied or booked).',
+                            'Deletes this room (only allowed if no tenants or active bookings exist).',
                         confirmLabel: 'Delete',
                         destructive: true,
                       );
@@ -446,148 +477,103 @@ class _RoomsScreenState extends State<RoomsScreen>
                       );
                     }
                   },
-                  itemBuilder: (_) => const [
-                    PopupMenuItem(value: 'edit', child: Text('Edit Room')),
-                    PopupMenuItem(value: 'delete', child: Text('Delete Room')),
+                  itemBuilder: (_) => [
+                    const PopupMenuItem(
+                      value: 'add_tenant',
+                      child: Text('Add Tenant / Co-Tenant'),
+                    ),
+                    if (status == 'vacant')
+                      const PopupMenuItem(
+                        value: 'reserve',
+                        child: Text('Reserve Room (Token)'),
+                      ),
+                    if (status == 'vacant' || status == 'blocked')
+                      PopupMenuItem(
+                        value: 'block',
+                        child: Text(
+                            status == 'blocked' ? 'Unblock Room' : 'Block Room'),
+                      ),
+                    const PopupMenuItem(value: 'edit', child: Text('Edit Room')),
+                    const PopupMenuItem(
+                        value: 'delete', child: Text('Delete Room')),
                   ],
                 ),
               ],
             ),
             const SizedBox(height: 10),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final b in beds) _bedTile(context, store, room, b),
+
+            // Room Body: Occupied / Notice / Reserved / Blocked / Vacant
+            if (tenants.isNotEmpty) ...[
+              for (var i = 0; i < tenants.length; i++) ...[
+                if (i > 0) const SizedBox(height: 8),
+                _tenantInRoomRow(context, store, tenants[i]),
               ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _bedTile(
-      BuildContext context, AppStore store, Room room, Bed bed) {
-    final c = bedStatusColor(bed.status);
-    final tenant = store.tenantById(bed.tenantId);
-    final booking = store.data.bookings
-        .where((e) => e.id == bed.bookingId && e.status == 'reserved')
-        .firstOrNull;
-    final sub = tenant?.fullName.split(' ').first ??
-        booking?.prospectName.split(' ').first ??
-        (bed.status == 'blocked' ? bed.blockReason : bedStatusLabel(bed.status));
-
-    return InkWell(
-      onTap: () => _showBedActions(context, store, room, bed),
-      borderRadius: BorderRadius.circular(11),
-      child: Container(
-        width: 102,
-        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 8),
-        decoration: BoxDecoration(
-          color: c.withValues(alpha: 0.08),
-          borderRadius: BorderRadius.circular(11),
-          border: Border.all(color: c.withValues(alpha: 0.45)),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(Icons.bed_outlined, size: 15, color: c),
-                const SizedBox(width: 4),
-                Text(
-                  'Bed ${bed.label}',
-                  style: TextStyle(
-                      fontSize: 12, fontWeight: FontWeight.w800, color: c),
-                ),
-              ],
-            ),
-            const SizedBox(height: 3),
-            Text(
-              sub.isEmpty ? bedStatusLabel(bed.status) : sub,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w600,
-                  color: Theme.of(context).colorScheme.onSurface),
-            ),
-            Text(
-              bedStatusLabel(bed.status),
-              style: TextStyle(fontSize: 10, color: c),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  void _showBedActions(
-      BuildContext context, AppStore store, Room room, Bed bed) {
-    final tenant = store.tenantById(bed.tenantId);
-    final booking = store.data.bookings
-        .where((e) => e.id == bed.bookingId && e.status == 'reserved')
-        .firstOrNull;
-    showModalBottomSheet(
-      context: context,
-      showDragHandle: true,
-      builder: (ctx) => Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    'Room ${room.roomNumber} — Bed ${bed.label}',
-                    style: const TextStyle(
-                        fontSize: 17, fontWeight: FontWeight.w800),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: [
+                  FilledButton.icon(
+                    onPressed: () {
+                      final primary = tenants.first;
+                      showCollectPaymentSheet(
+                        context,
+                        store,
+                        preselectedTenantId: primary.id,
+                      );
+                    },
+                    icon: const Icon(Icons.currency_rupee, size: 16),
+                    label: const Text('Record Rent'),
                   ),
-                ),
-                StatusBadge(
-                    label: bedStatusLabel(bed.status),
-                    color: bedStatusColor(bed.status)),
-              ],
-            ),
-            const SizedBox(height: 6),
-            Text(
-              '${store.propertyName(room.propertyId)} • ${fmtMoney(room.defaultRent)}/mo',
-              style: const TextStyle(fontSize: 13, color: AppTheme.slate),
-            ),
-            const SizedBox(height: 14),
-            if (tenant != null) ...[
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const CircleAvatar(child: Icon(Icons.person)),
-                title: Text(tenant.fullName,
-                    style: const TextStyle(fontWeight: FontWeight.w700)),
-                subtitle: Text(
-                    'Pending: ${fmtMoney(store.pendingForTenant(tenant.id))} • ${tenant.phone}'),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () {
-                  Navigator.pop(ctx);
-                  widget.onOpenTenant(tenant);
-                },
+                  OutlinedButton.icon(
+                    onPressed: () => widget.onOpenTenant(tenants.first),
+                    icon: const Icon(Icons.manage_accounts_outlined, size: 16),
+                    label: const Text('Manage'),
+                  ),
+                  TextButton.icon(
+                    onPressed: () => showTenantOnboardingSheet(
+                      context,
+                      store,
+                      preselectedRoomId: room.id,
+                    ),
+                    icon: const Icon(Icons.person_add_alt_1, size: 16),
+                    label: const Text('+ Co-Tenant'),
+                  ),
+                ],
               ),
             ] else if (booking != null) ...[
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const CircleAvatar(child: Icon(Icons.bookmark)),
-                title: Text('Reserved: ${booking.prospectName}'),
-                subtitle: Text(
-                    'Token ${fmtMoney(booking.tokenAmount)} • Move-in ${shortDate(booking.expectedMoveInDate)}'),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: AppTheme.reserved.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                      color: AppTheme.reserved.withValues(alpha: 0.3)),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Reserved: ${booking.prospectName}',
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    Text(
+                      '${booking.phone} • Token ${fmtMoney(booking.tokenAmount)} • Move-in ${shortDate(booking.expectedMoveInDate)}',
+                      style:
+                          const TextStyle(fontSize: 11.5, color: AppTheme.slate),
+                    ),
+                  ],
+                ),
               ),
+              const SizedBox(height: 8),
               Row(
                 children: [
                   Expanded(
                     child: OutlinedButton(
                       onPressed: () {
                         store.cancelBooking(booking.id);
-                        Navigator.pop(ctx);
-                        showSnack(context, 'Booking cancelled; bed is vacant');
+                        showSnack(context, 'Booking cancelled; room is vacant');
                       },
                       child: const Text('Cancel Booking'),
                     ),
@@ -595,119 +581,55 @@ class _RoomsScreenState extends State<RoomsScreen>
                   const SizedBox(width: 8),
                   Expanded(
                     child: FilledButton(
-                      onPressed: () {
-                        Navigator.pop(ctx);
-                        widget.onAllotBed(bed.id);
-                      },
+                      onPressed: () => showTenantOnboardingSheet(
+                        context,
+                        store,
+                        preselectedRoomId: room.id,
+                        fromBooking: booking,
+                      ),
                       child: const Text('Check-In'),
                     ),
                   ),
                 ],
               ),
-            ] else if (bed.status == 'vacant') ...[
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton.icon(
-                  onPressed: () {
-                    Navigator.pop(ctx);
-                    widget.onAllotBed(bed.id);
-                  },
-                  icon: const Icon(Icons.person_add_alt_1),
-                  label: const Text('Allot Tenant to Bed'),
-                ),
-              ),
-              const SizedBox(height: 8),
+            ] else if (status == 'blocked') ...[
               Row(
                 children: [
                   Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: () {
-                        Navigator.pop(ctx);
-                        _showReserveBedDialog(context, store, room, bed);
-                      },
-                      icon: const Icon(Icons.bookmark_add_outlined),
-                      label: const Text('Reserve Token'),
+                    child: Text(
+                      'Blocked: ${blockedBed?.blockReason.isNotEmpty == true ? blockedBed!.blockReason : 'Maintenance'}',
+                      style:
+                          const TextStyle(fontSize: 12.5, color: AppTheme.slate),
                     ),
                   ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: () {
-                        store.toggleBlockBed(bed.id, reason: 'Maintenance');
-                        Navigator.pop(ctx);
-                        showSnack(context, 'Bed marked blocked');
-                      },
-                      icon: const Icon(Icons.block),
-                      label: const Text('Block Bed'),
-                    ),
+                  OutlinedButton.icon(
+                    onPressed: () {
+                      store.toggleBlockRoom(room.id);
+                      showSnack(
+                          context, 'Room ${room.roomNumber} unblocked and ready');
+                    },
+                    icon: const Icon(Icons.check_circle_outline, size: 16),
+                    label: const Text('Unblock'),
                   ),
                 ],
               ),
-              const SizedBox(height: 8),
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton.icon(
-                  style: TextButton.styleFrom(foregroundColor: AppTheme.danger),
-                  onPressed: () async {
-                    final ok = await showConfirmDialog(
-                      ctx,
-                      title: 'Delete Bed ${bed.label}?',
-                      message:
-                          'Remove vacant Bed ${bed.label} from Room ${room.roomNumber}?',
-                      confirmLabel: 'Delete',
-                      destructive: true,
-                    );
-                    if (ok) {
-                      store.deleteBed(bed.id);
-                      if (ctx.mounted) Navigator.pop(ctx);
-                      if (context.mounted) {
-                        showSnack(context, 'Bed ${bed.label} deleted');
-                      }
-                    }
-                  },
-                  icon: const Icon(Icons.delete_outline, size: 17),
-                  label: const Text('Delete Bed'),
-                ),
-              ),
-            ] else if (bed.status == 'blocked') ...[
-              Text('Reason: ${bed.blockReason}'),
-              const SizedBox(height: 10),
+            ] else ...[
               Row(
                 children: [
-                  OutlinedButton.icon(
-                    style:
-                        OutlinedButton.styleFrom(foregroundColor: AppTheme.danger),
-                    onPressed: () async {
-                      final ok = await showConfirmDialog(
-                        ctx,
-                        title: 'Delete Bed ${bed.label}?',
-                        message:
-                            'Remove blocked Bed ${bed.label} from Room ${room.roomNumber}?',
-                        confirmLabel: 'Delete',
-                        destructive: true,
-                      );
-                      if (ok) {
-                        store.deleteBed(bed.id);
-                        if (ctx.mounted) Navigator.pop(ctx);
-                        if (context.mounted) {
-                          showSnack(context, 'Bed ${bed.label} deleted');
-                        }
-                      }
-                    },
-                    icon: const Icon(Icons.delete_outline, size: 17),
-                    label: const Text('Delete'),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: FilledButton.icon(
-                      onPressed: () {
-                        store.toggleBlockBed(bed.id);
-                        Navigator.pop(ctx);
-                        showSnack(context, 'Bed unblocked and ready');
-                      },
-                      icon: const Icon(Icons.check_circle_outline),
-                      label: const Text('Unblock Bed'),
+                  const Expanded(
+                    child: Text(
+                      'Vacant • Ready for move-in',
+                      style: TextStyle(fontSize: 12.5, color: AppTheme.slate),
                     ),
+                  ),
+                  FilledButton.icon(
+                    onPressed: () => showTenantOnboardingSheet(
+                      context,
+                      store,
+                      preselectedRoomId: room.id,
+                    ),
+                    icon: const Icon(Icons.person_add_alt_1, size: 16),
+                    label: const Text('+ Add Tenant'),
                   ),
                 ],
               ),
@@ -718,8 +640,66 @@ class _RoomsScreenState extends State<RoomsScreen>
     );
   }
 
+  Widget _tenantInRoomRow(
+    BuildContext context,
+    AppStore store,
+    Tenant tenant,
+  ) {
+    final summary = store.tenantPaymentSummary(tenant);
+    final payColor = statusColor(summary.status);
+    return InkWell(
+      onTap: () => widget.onOpenTenant(tenant),
+      borderRadius: BorderRadius.circular(10),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: Theme.of(context)
+              .colorScheme
+              .surfaceContainerHighest
+              .withValues(alpha: 0.45),
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(
+            color: Theme.of(context).colorScheme.outlineVariant,
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.person_outline, size: 17),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    tenant.fullName,
+                    style: const TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                StatusBadge(label: summary.label, color: payColor),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(
+              '${tenant.phone} • Move-in: ${shortDate(tenant.joinDate)}',
+              style: const TextStyle(fontSize: 11.5, color: AppTheme.slate),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              'Rent: ${fmtMoney(tenant.monthlyRent)}/mo • Next due: ${shortDate(summary.dueDate)} (${ordinalDay(tenant.effectiveDueDay)})',
+              style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _buildOccupancyCalendar(AppStore store) {
-    final beds = store.visibleBeds;
+    final rooms = store.visibleRooms;
     final bookings = store.visibleBookings
         .where((b) => b.status == 'reserved')
         .toList();
@@ -737,12 +717,12 @@ class _RoomsScreenState extends State<RoomsScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'Bed Availability Forecast',
+                  'Room Availability Forecast',
                   style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '${store.vacantBeds} available immediately • '
+                  '${store.vacantRooms} available immediately • '
                   '${noticeTenants.length} freeing up soon • '
                   '${bookings.length} upcoming check-in(s)',
                   style: const TextStyle(fontSize: 12.5, color: AppTheme.slate),
@@ -771,7 +751,7 @@ class _RoomsScreenState extends State<RoomsScreen>
                     child: Icon(Icons.event_busy, color: AppTheme.warning),
                   ),
                   title: Text(
-                      '${store.bedFullLabel(t.roomId, t.bedId)} — ${t.fullName}',
+                      '${store.roomLabel(t.roomId)} — ${t.fullName}',
                       style: const TextStyle(fontWeight: FontWeight.w700)),
                   subtitle: Text(
                       'Frees up: ${shortDate(t.expectedMoveOutDate ?? '')}\nReason: ${t.noticeReason}'),
@@ -801,28 +781,28 @@ class _RoomsScreenState extends State<RoomsScreen>
                     child: Icon(Icons.event_available, color: AppTheme.reserved),
                   ),
                   title: Text(
-                      '${store.bedFullLabel(b.roomId, b.bedId)} — ${b.prospectName}',
+                      '${store.roomLabel(b.roomId)} — ${b.prospectName}',
                       style: const TextStyle(fontWeight: FontWeight.w700)),
                   subtitle: Text(
                       'Move-in: ${shortDate(b.expectedMoveInDate)} • Token ${fmtMoney(b.tokenAmount)}'),
                 ),
               ),
             ),
-        const SectionHeader(title: 'All Beds Timeline Snapshot'),
-        for (final bed in beds)
+        const SectionHeader(title: 'All Rooms Timeline Snapshot'),
+        for (final room in rooms)
           Padding(
             padding: const EdgeInsets.only(bottom: 6),
             child: Card(
               child: ListTile(
                 dense: true,
                 leading: StatusBadge(
-                  label: bedStatusLabel(bed.status),
-                  color: bedStatusColor(bed.status),
+                  label: bedStatusLabel(store.roomOccupancyStatus(room.id)),
+                  color: bedStatusColor(store.roomOccupancyStatus(room.id)),
                 ),
                 title: Text(
-                    '${store.propertyName(bed.propertyId)} • ${store.bedFullLabel(bed.roomId, bed.id)}',
+                    '${store.propertyName(room.propertyId)} • Rm ${room.roomNumber}',
                     style: const TextStyle(fontWeight: FontWeight.w600)),
-                subtitle: Text(_calendarDetail(store, bed),
+                subtitle: Text(_calendarDetail(store, room),
                     style: const TextStyle(fontSize: 12)),
               ),
             ),
@@ -831,87 +811,115 @@ class _RoomsScreenState extends State<RoomsScreen>
     );
   }
 
-  String _calendarDetail(AppStore store, Bed bed) {
-    final t = store.tenantById(bed.tenantId);
-    if (t != null) {
-      if (t.status == 'notice') {
-        return '${t.fullName} • Exit ${shortDate(t.expectedMoveOutDate ?? '')}';
-      }
-      return '${t.fullName} • Since ${shortDate(t.joinDate)}';
+  String _calendarDetail(AppStore store, Room room) {
+    final tenants = store.tenantsInRoom(room.id);
+    if (tenants.isNotEmpty) {
+      return tenants.map((t) {
+        if (t.status == 'notice') {
+          return '${t.fullName} • Exit ${shortDate(t.expectedMoveOutDate ?? '')}';
+        }
+        return '${t.fullName} • Since ${shortDate(t.joinDate)}';
+      }).join(' | ');
     }
-    if (bed.status == 'reserved') {
-      final b = store.data.bookings
-          .where((e) => e.id == bed.bookingId)
+    final booking = store.bookingsInRoom(room.id).firstOrNull;
+    if (booking != null) {
+      return '${booking.prospectName} • Arriving ${shortDate(booking.expectedMoveInDate)}';
+    }
+    final status = store.roomOccupancyStatus(room.id);
+    if (status == 'blocked') {
+      final b = store.data.beds
+          .where((e) => e.roomId == room.id && e.status == 'blocked')
           .firstOrNull;
-      return b == null
-          ? 'Reserved'
-          : '${b.prospectName} • Arriving ${shortDate(b.expectedMoveInDate)}';
+      return 'Blocked: ${b?.blockReason ?? 'Maintenance'}';
     }
-    if (bed.status == 'blocked') return 'Blocked: ${bed.blockReason}';
     return 'Available immediately';
   }
 
-  void _showReserveBedDialog(
-      BuildContext context, AppStore store, Room room, Bed bed) {
+  void _showReserveRoomDialog(
+      BuildContext context, AppStore store, Room room) {
     final nameCtrl = TextEditingController();
     final phoneCtrl = TextEditingController();
     final tokenCtrl = TextEditingController(text: '2000');
     final dateCtrl = TextEditingController(text: todayIso());
     showDialog(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text('Reserve Bed ${room.roomNumber}-${bed.label}'),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                  controller: nameCtrl,
-                  decoration: const InputDecoration(labelText: 'Prospect Name')),
-              const SizedBox(height: 8),
-              TextField(
-                  controller: phoneCtrl,
-                  keyboardType: TextInputType.phone,
-                  decoration: const InputDecoration(labelText: 'Phone')),
-              const SizedBox(height: 8),
-              TextField(
-                  controller: tokenCtrl,
-                  keyboardType: TextInputType.number,
-                  decoration:
-                      const InputDecoration(labelText: 'Token Amount (₹)')),
-              const SizedBox(height: 8),
-              TextField(
-                  controller: dateCtrl,
-                  decoration: const InputDecoration(
-                      labelText: 'Expected Move-in (YYYY-MM-DD)')),
-            ],
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setS) => AlertDialog(
+          title: Text('Reserve Room ${room.roomNumber}'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                    controller: nameCtrl,
+                    decoration:
+                        const InputDecoration(labelText: 'Prospect Name')),
+                const SizedBox(height: 8),
+                TextField(
+                    controller: phoneCtrl,
+                    keyboardType: TextInputType.phone,
+                    decoration: const InputDecoration(labelText: 'Phone')),
+                const SizedBox(height: 6),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: OutlinedButton.icon(
+                    key: const Key('load_contact_booking_btn'),
+                    onPressed: () async {
+                      final picked = await LocalIo.pickPhoneContact();
+                      if (picked == null || !ctx.mounted) return;
+                      setS(() {
+                        if (picked.name.isNotEmpty) {
+                          nameCtrl.text = picked.name;
+                        }
+                        if (picked.phone.isNotEmpty) {
+                          phoneCtrl.text = picked.phone;
+                        }
+                      });
+                    },
+                    icon: const Icon(Icons.contacts_outlined, size: 17),
+                    label: const Text('Load from Contacts'),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                TextField(
+                    controller: tokenCtrl,
+                    keyboardType: TextInputType.number,
+                    decoration:
+                        const InputDecoration(labelText: 'Token Amount (₹)')),
+                const SizedBox(height: 8),
+                TextField(
+                    controller: dateCtrl,
+                    decoration: const InputDecoration(
+                        labelText: 'Expected Move-in (YYYY-MM-DD)')),
+              ],
+            ),
           ),
+          actions: [
+            TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('Cancel')),
+            FilledButton(
+              onPressed: () {
+                if (nameCtrl.text.trim().isEmpty) return;
+                store.addBooking(Booking(
+                  id: newId('bk'),
+                  propertyId: room.propertyId,
+                  roomId: room.id,
+                  prospectName: nameCtrl.text.trim(),
+                  phone: phoneCtrl.text.trim(),
+                  tokenAmount: double.tryParse(tokenCtrl.text) ?? 0,
+                  agreedRent: room.defaultRent,
+                  agreedDeposit: room.defaultDeposit,
+                  expectedMoveInDate: dateCtrl.text.trim(),
+                  createdAt: todayIso(),
+                ));
+                Navigator.pop(ctx);
+                showSnack(context, 'Room reserved!');
+              },
+              child: const Text('Reserve'),
+            ),
+          ],
         ),
-        actions: [
-          TextButton(
-              onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
-          FilledButton(
-            onPressed: () {
-              if (nameCtrl.text.trim().isEmpty) return;
-              store.addBooking(Booking(
-                id: newId('bk'),
-                propertyId: room.propertyId,
-                roomId: room.id,
-                bedId: bed.id,
-                prospectName: nameCtrl.text.trim(),
-                phone: phoneCtrl.text.trim(),
-                tokenAmount: double.tryParse(tokenCtrl.text) ?? 0,
-                agreedRent: room.defaultRent,
-                agreedDeposit: room.defaultDeposit,
-                expectedMoveInDate: dateCtrl.text.trim(),
-                createdAt: todayIso(),
-              ));
-              Navigator.pop(ctx);
-              showSnack(context, 'Bed reserved!');
-            },
-            child: const Text('Reserve'),
-          ),
-        ],
       ),
     );
   }
@@ -1097,9 +1105,9 @@ class _RoomsScreenState extends State<RoomsScreen>
     bool editedNumbering = false;
     final prefixCtrl = TextEditingController(text: suggestPrefix(selectedFloor));
     final startCtrl = TextEditingController(text: suggestStart(selectedFloor));
-    final countCtrl = TextEditingController(text: '4');
-    String sharing = 'Double';
-    final bedsCtrl = TextEditingController(text: '2');
+    final countCtrl = TextEditingController(text: '2');
+    String sharing = 'Single';
+    final bedsCtrl = TextEditingController(text: '1');
     final rentCtrl = TextEditingController(text: '8500');
     final depCtrl = TextEditingController(text: '17000');
     final meterPrefixCtrl = TextEditingController();
@@ -1115,7 +1123,7 @@ class _RoomsScreenState extends State<RoomsScreen>
               rawStart.startsWith('0') && rawStart.length > 1 ? rawStart.length : 0;
           final rawCount = int.tryParse(countCtrl.text.trim()) ?? 0;
           final safeCount = rawCount.clamp(0, 50);
-          final bedsPerRoom = (int.tryParse(bedsCtrl.text.trim()) ?? 1).clamp(1, 12);
+          final capacity = (int.tryParse(bedsCtrl.text.trim()) ?? 1).clamp(1, 12);
           final prefix = prefixCtrl.text.trim();
           final existingNums = store.existingRoomNumbers(propId);
 
@@ -1131,7 +1139,6 @@ class _RoomsScreenState extends State<RoomsScreen>
               .where((n) => existingNums.contains(n.trim().toLowerCase()))
               .toSet();
           final toCreateCount = previewNums.length - duplicateNums.length;
-          final totalBeds = toCreateCount * bedsPerRoom;
 
           return AlertDialog(
             title: const Text('Bulk Add Rooms'),
@@ -1239,14 +1246,8 @@ class _RoomsScreenState extends State<RoomsScreen>
                           child: DropdownButtonFormField<String>(
                             initialValue: sharing,
                             decoration:
-                                const InputDecoration(labelText: 'Sharing'),
-                            items: const [
-                              'Single',
-                              'Double',
-                              'Triple',
-                              'Quad',
-                              'Flat'
-                            ]
+                                const InputDecoration(labelText: 'Room Type'),
+                            items: kRoomTypes
                                 .map((s) =>
                                     DropdownMenuItem(value: s, child: Text(s)))
                                 .toList(),
@@ -1254,13 +1255,6 @@ class _RoomsScreenState extends State<RoomsScreen>
                               if (v == null) return;
                               setS(() {
                                 sharing = v;
-                                bedsCtrl.text = switch (v) {
-                                  'Single' => '1',
-                                  'Double' => '2',
-                                  'Triple' => '3',
-                                  'Quad' => '4',
-                                  _ => '1',
-                                };
                               });
                             },
                           ),
@@ -1272,7 +1266,7 @@ class _RoomsScreenState extends State<RoomsScreen>
                             keyboardType: TextInputType.number,
                             onChanged: (_) => setS(() {}),
                             decoration: const InputDecoration(
-                              labelText: 'Beds/Room',
+                              labelText: 'Default Slots',
                             ),
                           ),
                         ),
@@ -1286,7 +1280,7 @@ class _RoomsScreenState extends State<RoomsScreen>
                             controller: rentCtrl,
                             keyboardType: TextInputType.number,
                             decoration: const InputDecoration(
-                              labelText: 'Rent/Bed (₹)',
+                              labelText: 'Default Rent/mo (₹)',
                             ),
                           ),
                         ),
@@ -1341,7 +1335,7 @@ class _RoomsScreenState extends State<RoomsScreen>
                           Text(
                             previewNums.isEmpty
                                 ? 'Preview: Enter a valid start number and room count'
-                                : 'Preview: $toCreateCount room${toCreateCount == 1 ? '' : 's'} • $totalBeds bed${totalBeds == 1 ? '' : 's'}',
+                                : 'Preview: $toCreateCount room${toCreateCount == 1 ? '' : 's'} ready for tenants',
                             style: const TextStyle(
                               fontSize: 12.5,
                               fontWeight: FontWeight.w700,
@@ -1367,7 +1361,6 @@ class _RoomsScreenState extends State<RoomsScreen>
                                   _previewRoomChip(
                                     ctx,
                                     roomNumber: numStr,
-                                    bedCount: bedsPerRoom,
                                     isDuplicate: duplicateNums.contains(numStr),
                                   ),
                                 if (previewNums.length > 12)
@@ -1405,7 +1398,7 @@ class _RoomsScreenState extends State<RoomsScreen>
                           startNumber: parsedStart!,
                           padWidth: padWidth,
                           sharingType: sharing,
-                          bedCount: bedsPerRoom,
+                          bedCount: capacity,
                           defaultRent: double.tryParse(rentCtrl.text) ?? 8500,
                           defaultDeposit:
                               double.tryParse(depCtrl.text) ?? 17000,
@@ -1418,7 +1411,7 @@ class _RoomsScreenState extends State<RoomsScreen>
                             skipped > 0 ? ' ($skipped skipped)' : '';
                         showSnack(
                           context,
-                          'Added ${created.length} room(s) (${created.length * bedsPerRoom} beds)$skipMsg',
+                          'Added ${created.length} room(s)$skipMsg',
                         );
                       },
                 child: Text(
@@ -1437,7 +1430,6 @@ class _RoomsScreenState extends State<RoomsScreen>
   Widget _previewRoomChip(
     BuildContext context, {
     required String roomNumber,
-    required int bedCount,
     required bool isDuplicate,
   }) {
     final fg = isDuplicate
@@ -1457,7 +1449,7 @@ class _RoomsScreenState extends State<RoomsScreen>
         ),
       ),
       child: Text(
-        isDuplicate ? '$roomNumber (exists)' : '$roomNumber • ${bedCount}B',
+        isDuplicate ? '$roomNumber (exists)' : 'Rm $roomNumber',
         style: TextStyle(
           fontSize: 11,
           fontWeight: FontWeight.w600,
@@ -1498,10 +1490,10 @@ class _RoomsScreenState extends State<RoomsScreen>
       ]..sort((a, b) => a.number.compareTo(b.number));
     }
 
-    String sharing = existing?.sharingType ?? 'Double';
+    String sharing = existing?.sharingType ?? 'Single';
     final roomNoCtrl =
         TextEditingController(text: existing?.roomNumber ?? '');
-    final bedsCtrl = TextEditingController(text: '2');
+    final bedsCtrl = TextEditingController(text: '1');
     final rentCtrl = TextEditingController(
         text: (existing?.defaultRent ?? 8500).toStringAsFixed(0));
     final depCtrl = TextEditingController(
@@ -1524,7 +1516,7 @@ class _RoomsScreenState extends State<RoomsScreen>
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(existing == null ? 'Add Room & Beds' : 'Edit Room ${existing.roomNumber}',
+                Text(existing == null ? 'Add Room' : 'Edit Room ${existing.roomNumber}',
                     style: const TextStyle(
                         fontSize: 17, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 12),
@@ -1581,10 +1573,12 @@ class _RoomsScreenState extends State<RoomsScreen>
                   children: [
                     Expanded(
                       child: DropdownButtonFormField<String>(
-                        initialValue: sharing,
+                        initialValue: kRoomTypes.contains(sharing)
+                            ? sharing
+                            : kRoomTypes.first,
                         decoration:
-                            const InputDecoration(labelText: 'Sharing'),
-                        items: const ['Single', 'Double', 'Triple', 'Quad', 'Flat']
+                            const InputDecoration(labelText: 'Room Type'),
+                        items: kRoomTypes
                             .map((s) =>
                                 DropdownMenuItem(value: s, child: Text(s)))
                             .toList(),
@@ -1592,15 +1586,6 @@ class _RoomsScreenState extends State<RoomsScreen>
                           if (v == null) return;
                           setS(() {
                             sharing = v;
-                            if (existing == null) {
-                              bedsCtrl.text = switch (v) {
-                                'Single' => '1',
-                                'Double' => '2',
-                                'Triple' => '3',
-                                'Quad' => '4',
-                                _ => '1',
-                              };
-                            }
                           });
                         },
                       ),
@@ -1611,8 +1596,8 @@ class _RoomsScreenState extends State<RoomsScreen>
                         child: TextField(
                             controller: bedsCtrl,
                             keyboardType: TextInputType.number,
-                            decoration:
-                                const InputDecoration(labelText: 'Bed Count')),
+                            decoration: const InputDecoration(
+                                labelText: 'Default Slots')),
                       ),
                     ],
                   ],
@@ -1624,8 +1609,8 @@ class _RoomsScreenState extends State<RoomsScreen>
                       child: TextField(
                           controller: rentCtrl,
                           keyboardType: TextInputType.number,
-                          decoration:
-                              const InputDecoration(labelText: 'Rent/Bed (₹)')),
+                          decoration: const InputDecoration(
+                              labelText: 'Default Rent/mo (₹)')),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
@@ -1652,7 +1637,7 @@ class _RoomsScreenState extends State<RoomsScreen>
                           controller: flatElecCtrl,
                           keyboardType: TextInputType.number,
                           decoration: const InputDecoration(
-                              labelText: 'Flat Elec/Bed (0=meter)')),
+                              labelText: 'Flat Elec/mo (0=meter)')),
                     ),
                   ],
                 ),
@@ -1736,7 +1721,7 @@ void showPropertyEditorSheet(BuildContext context, AppStore store,
       TextEditingController(text: '${existing?.electricityRate ?? 9.0}');
   final curfewCtrl =
       TextEditingController(text: existing?.curfewTime ?? '23:00');
-  String type = existing?.type ?? 'PG';
+  String type = normalizePropertyType(existing?.type);
   String gender = existing?.genderType ?? 'Co-ed';
   String lateFeeType = existing?.lateFeeType ?? 'per_day_capped';
 
@@ -1793,12 +1778,10 @@ void showPropertyEditorSheet(BuildContext context, AppStore store,
                 children: [
                   Expanded(
                     child: DropdownButtonFormField<String>(
-                      initialValue: type,
+                      initialValue:
+                          kPropertyTypes.contains(type) ? type : 'Building',
                       decoration: const InputDecoration(labelText: 'Type'),
-                      items: [
-                        ...kPropertyTypes,
-                        if (!kPropertyTypes.contains(type)) type,
-                      ]
+                      items: kPropertyTypes
                           .map((e) =>
                               DropdownMenuItem(value: e, child: Text(e)))
                           .toList(),
@@ -2051,7 +2034,7 @@ void showPropertyEditorSheet(BuildContext context, AppStore store,
                       ownerPhone: phoneCtrl.text.trim(),
                       upiId: upiCtrl.text.trim(),
                       defaultDueDay:
-                          (int.tryParse(dueDayCtrl.text) ?? 5).clamp(1, 28),
+                          (int.tryParse(dueDayCtrl.text) ?? 5).clamp(1, 31),
                       graceDays: (int.tryParse(graceCtrl.text) ?? 2).clamp(0, 15),
                       lateFeeType: lateFeeType,
                       lateFeeAmount: double.tryParse(lateAmtCtrl.text) ?? 50,

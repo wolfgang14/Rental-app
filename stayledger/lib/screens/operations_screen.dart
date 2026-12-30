@@ -461,7 +461,7 @@ class _OperationsScreenState extends State<OperationsScreen>
                     children: [
                       Text(t.fullName,
                           style: const TextStyle(fontWeight: FontWeight.w700)),
-                      Text(store.bedFullLabel(t.roomId, t.bedId),
+                      Text(store.roomLabel(t.roomId),
                           style: const TextStyle(
                               fontSize: 12, color: AppTheme.slate)),
                     ],

@@ -59,7 +59,7 @@ class TenantModeScreen extends StatelessWidget {
                           fontWeight: FontWeight.w700,
                           color: AppTheme.secondary)),
                   Text(
-                    'Room & Bed: ${store.bedFullLabel(tenant.roomId, tenant.bedId)}',
+                    'Room: ${store.roomLabel(tenant.roomId)}',
                     style: const TextStyle(
                         fontSize: 19, fontWeight: FontWeight.w800),
                   ),

@@ -224,7 +224,7 @@ class _MoneyScreenState extends State<MoneyScreen>
                             fontSize: 14.5, fontWeight: FontWeight.w700),
                       ),
                       Text(
-                        '${d.title} • ${store.bedFullLabel(t?.roomId, t?.bedId)}',
+                        '${d.title} • ${store.roomLabel(t?.roomId)}',
                         style: const TextStyle(
                             fontSize: 12, color: AppTheme.slate),
                       ),
@@ -467,7 +467,7 @@ class _MoneyScreenState extends State<MoneyScreen>
               icon: Icons.electric_bolt_outlined,
               title: 'No meter readings',
               subtitle:
-                  'Log room sub-meter readings to auto-split bills across roommates.',
+                  'Log room sub-meter readings to auto-split bills across room occupants.',
               buttonLabel: 'Add Reading',
               onPressed: () => showElectricityDialog(context, store),
             )
@@ -743,7 +743,7 @@ class _MoneyScreenState extends State<MoneyScreen>
               title: Text(t.fullName,
                   style: const TextStyle(fontWeight: FontWeight.w700)),
               subtitle: Text(
-                  '${store.propertyName(t.propertyId)} • ${store.bedFullLabel(t.roomId, t.bedId)}'),
+                  '${store.propertyName(t.propertyId)} • ${store.roomLabel(t.roomId)}'),
               trailing: Text(fmtMoney(t.securityDeposit),
                   style: const TextStyle(
                       fontSize: 14.5, fontWeight: FontWeight.w800)),
@@ -930,7 +930,7 @@ void showCollectPaymentSheet(
                       DropdownMenuItem(
                         value: t.id,
                         child: Text(
-                            '${t.fullName} (${store.bedFullLabel(t.roomId, t.bedId)})'),
+                            '${t.fullName} (${store.roomLabel(t.roomId)})'),
                       )
                   ],
                   onChanged: (v) {
