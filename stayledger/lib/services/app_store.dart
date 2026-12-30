@@ -54,8 +54,19 @@ class AppStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> _persist() async {
-    if (dbPath.isEmpty) return;
+  Future<void> _persistQueue = Future<void>.value();
+
+  Future<void> _persist() {
+    if (dbPath.isEmpty) return Future<void>.value();
+    final next = _persistQueue.then((_) => _writeDbAtomically());
+    _persistQueue = next.catchError((_) {});
+    return next;
+  }
+
+  /// Waits for any queued atomic database writes to finish.
+  Future<void> flush() => _persistQueue;
+
+  Future<void> _writeDbAtomically() async {
     try {
       final file = File(dbPath);
       await file.parent.create(recursive: true);

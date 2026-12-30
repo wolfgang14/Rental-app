@@ -442,7 +442,7 @@ class _MoneyScreenState extends State<MoneyScreen>
                         );
                         if (ok) {
                           store.deletePayment(p.id);
-                          if (context.mounted) {
+                          if (mounted) {
                             showSnack(context, 'Payment voided');
                           }
                         }

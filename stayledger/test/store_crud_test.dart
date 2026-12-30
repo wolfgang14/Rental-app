@@ -33,9 +33,9 @@ void main() {
     final originalName = store.data.properties.first.name;
     // Save once (writes dbFile) and a second time (writes .bak + swaps dbFile)
     store.toggleDarkMode(true);
-    await Future<void>.delayed(const Duration(milliseconds: 50));
+    await store.flush();
     store.toggleDarkMode(false);
-    await Future<void>.delayed(const Duration(milliseconds: 50));
+    await store.flush();
 
     expect(dbFile.existsSync(), isTrue);
     expect(bakFile.existsSync(), isTrue);
@@ -47,6 +47,7 @@ void main() {
     // Mirror AppStore.init fallback logic directly using the .bak copy
     final raw = bakFile.readAsStringSync();
     expect(recovered.importFromJsonString(raw), isTrue);
+    await recovered.flush();
     expect(recovered.data.properties.first.name, originalName);
   });
 
