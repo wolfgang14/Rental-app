@@ -833,10 +833,20 @@ void main() {
     expect(find.text('Sneha Kapoor'), findsOneWidget);
     expect(find.text('9812345678'), findsOneWidget);
 
-    // 2. Add Lead dialog auto-fill
-    if (store.data.properties.isEmpty) { store.saveProperty(Property(id: 'p_test', name: 'Test Building')); }
-    await tester.pumpWidget(MaterialApp(home: LeadsScreen(store: store)));
+    // 2. Close tenant onboarding sheet, then test Add Lead dialog auto-fill
+    Navigator.of(tester.element(find.byKey(const Key('load_contact_tenant_btn'))))
+        .pop();
     await tester.pumpAndSettle();
+
+    if (store.data.properties.isEmpty) {
+      store.saveProperty(Property(id: 'p_test', name: 'Test Building'));
+    }
+    await tester.pumpWidget(
+      MaterialApp(
+        key: const ValueKey('leads_app'),
+        home: LeadsScreen(store: store),
+      ),
+    );
     await tester.pumpAndSettle(const Duration(seconds: 5));
     final addLeadBtn = find.text('Add Lead').first;
     await tester.ensureVisible(addLeadBtn);

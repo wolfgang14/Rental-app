@@ -453,6 +453,7 @@ void showTenantOnboardingSheet(
                 const SizedBox(height: 10),
                 DropdownButtonFormField<String>(
                   initialValue: selectedRoom.id,
+                  isExpanded: true,
                   decoration: const InputDecoration(labelText: 'Select Room'),
                   items: [
                     for (final r in allRooms)
@@ -674,6 +675,7 @@ void showTenantOnboardingSheet(
                     Expanded(
                       child: DropdownButtonFormField<String>(
                         initialValue: kycType,
+                        isExpanded: true,
                         decoration: const InputDecoration(
                             labelText: 'ID Type (Local)'),
                         items: const [
@@ -683,8 +685,10 @@ void showTenantOnboardingSheet(
                           'Passport',
                           'College/Office ID'
                         ]
-                            .map((e) =>
-                                DropdownMenuItem(value: e, child: Text(e)))
+                            .map((e) => DropdownMenuItem(
+                                value: e,
+                                child: Text(e,
+                                    overflow: TextOverflow.ellipsis)))
                             .toList(),
                         onChanged: (v) => setS(() => kycType = v ?? kycType),
                       ),
