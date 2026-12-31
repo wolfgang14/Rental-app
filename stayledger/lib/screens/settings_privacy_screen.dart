@@ -43,7 +43,8 @@ class _SettingsPrivacyScreenState extends State<SettingsPrivacyScreen> {
         return Scaffold(
           appBar: AppBar(title: const Text('Settings & Privacy Audit')),
           body: ListView(
-            padding: const EdgeInsets.fromLTRB(14, 10, 14, 28),
+            padding: EdgeInsets.fromLTRB(
+                14, 10, 14, MediaQuery.paddingOf(context).bottom + 24),
             children: [
               // Live Privacy & Storage Audit Card
               Card(

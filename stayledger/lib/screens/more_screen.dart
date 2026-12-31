@@ -68,7 +68,8 @@ class MoreScreen extends StatelessWidget {
     ];
 
     return ListView.separated(
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 24),
+      padding: EdgeInsets.fromLTRB(
+          14, 12, 14, MediaQuery.paddingOf(context).bottom + 24),
       itemCount: tiles.length,
       separatorBuilder: (_, _) => const SizedBox(height: 8),
       itemBuilder: (ctx, i) {

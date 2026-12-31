@@ -11,7 +11,6 @@ class ReportsScreen extends StatelessWidget {
 
   static const List<(String key, String label, String desc)> _reports = [
     ('tenants_active', 'Active Tenants', 'All staying & notice tenants with dues'),
-    ('tenants_police_pending', 'Police Verification Pending', 'Unverified resident list'),
     ('tenants_notice', 'Under Notice', 'Upcoming exits & deposits'),
     ('tenants_old', 'Old & Blacklisted', 'Archived resident history'),
     ('beds_vacancy', 'Rooms & Vacancy', 'Complete room-level inventory'),
@@ -48,7 +47,8 @@ class ReportsScreen extends StatelessWidget {
         return Scaffold(
           appBar: AppBar(title: const Text('Reports & Backups')),
           body: ListView(
-            padding: const EdgeInsets.fromLTRB(14, 10, 14, 28),
+            padding: EdgeInsets.fromLTRB(
+                14, 10, 14, MediaQuery.paddingOf(context).bottom + 24),
             children: [
               // Google Drive Automatic Backup & Sync Card
               CloudBackupCard(store: store),

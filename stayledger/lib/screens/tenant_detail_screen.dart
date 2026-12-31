@@ -69,7 +69,7 @@ class TenantDetailScreen extends StatelessWidget {
                     context,
                     title: 'Delete ${t.fullName}?',
                     message:
-                        'Releases their room and deletes their dues, receipts, attendance, gate logs, and vehicles.',
+                        'Releases their room and deletes their dues and payment receipts.',
                     confirmLabel: 'Delete',
                     destructive: true,
                   );
@@ -82,7 +82,8 @@ class TenantDetailScreen extends StatelessWidget {
             ],
           ),
           body: ListView(
-            padding: const EdgeInsets.fromLTRB(14, 10, 14, 28),
+            padding: EdgeInsets.fromLTRB(
+                14, 10, 14, MediaQuery.paddingOf(context).bottom + 24),
             children: [
               // Profile Summary Card
               Card(
@@ -152,7 +153,8 @@ class TenantDetailScreen extends StatelessWidget {
                         children: [
                           _statCol('Move-In', shortDate(t.joinDate),
                               AppTheme.slate),
-                          _statCol('Due Day', ordinalDay(t.effectiveDueDay),
+                          _statCol('Rent Start',
+                              shortDate(t.effectiveRentStartDate),
                               AppTheme.primary),
                           _statCol(
                             'Next Due',
@@ -253,91 +255,6 @@ class TenantDetailScreen extends StatelessWidget {
                 ],
               ),
 
-              // KYC & Police Verification Vault (Strictly Local)
-              SectionHeader(
-                title: 'Offline KYC & Police Verification',
-                actionLabel: 'Add Doc',
-                onAction: () => _showAddKycDialog(context, t),
-              ),
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          const Expanded(
-                            child: Text('Police Verification',
-                                style: TextStyle(fontWeight: FontWeight.w700)),
-                          ),
-                          DropdownButton<String>(
-                            value: t.policeVerificationStatus,
-                            underline: const SizedBox.shrink(),
-                            items: const [
-                              DropdownMenuItem(
-                                  value: 'not_started',
-                                  child: Text('Not Started')),
-                              DropdownMenuItem(
-                                  value: 'submitted', child: Text('Submitted')),
-                              DropdownMenuItem(
-                                  value: 'verified', child: Text('Verified')),
-                            ],
-                            onChanged: (v) {
-                              if (v == null) return;
-                              t.policeVerificationStatus = v;
-                              store.updateTenant(t);
-                            },
-                          ),
-                        ],
-                      ),
-                      const Divider(),
-                      if (t.kycDocs.isEmpty)
-                        const Text(
-                          'No ID documents recorded yet. Stored strictly on this device.',
-                          style:
-                              TextStyle(fontSize: 12.5, color: AppTheme.slate),
-                        )
-                      else
-                        for (final doc in t.kycDocs)
-                          ListTile(
-                            dense: true,
-                            contentPadding: EdgeInsets.zero,
-                            leading: Icon(Icons.badge_outlined,
-                                color: statusColor(doc.status)),
-                            title: Text('${doc.docType}: ${doc.docNumber}',
-                                style: const TextStyle(
-                                    fontWeight: FontWeight.w600)),
-                            subtitle: Text(doc.fileName.isNotEmpty
-                                ? 'Local file: ${doc.fileName}'
-                                : 'No file attached (tap to verify)'),
-                            trailing: PopupMenuButton<String>(
-                              onSelected: (v) {
-                                doc.status = v;
-                                if (v == 'verified') doc.verifiedAt = todayIso();
-                                store.updateTenant(t);
-                              },
-                              itemBuilder: (_) => const [
-                                PopupMenuItem(
-                                    value: 'verified',
-                                    child: Text('Mark Verified')),
-                                PopupMenuItem(
-                                    value: 'pending',
-                                    child: Text('Mark Pending')),
-                                PopupMenuItem(
-                                    value: 'rejected',
-                                    child: Text('Mark Rejected')),
-                              ],
-                              child: StatusBadge(
-                                  label: doc.status,
-                                  color: statusColor(doc.status)),
-                            ),
-                          ),
-                    ],
-                  ),
-                ),
-              ),
-
               // Personal & Guardian Info
               const SectionHeader(title: 'Personal & Guardian Details'),
               Card(
@@ -346,9 +263,9 @@ class TenantDetailScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       _infoRow('Organization', t.organization),
-                      _infoRow('Food Pref',
-                          '${t.foodPref} (${t.foodIncluded ? 'Included' : 'Excluded'})'),
                       _infoRow('Move-In Date', shortDate(t.joinDate)),
+                      _infoRow('Rent Start Date',
+                          shortDate(t.effectiveRentStartDate)),
                       _infoRow('Monthly Due Day',
                           '${ordinalDay(t.effectiveDueDay)} of every month'),
                       _infoRow('Agreement End', shortDate(t.agreementEndDate)),
@@ -471,88 +388,6 @@ class TenantDetailScreen extends StatelessWidget {
           ],
         ),
       );
-
-  void _showAddKycDialog(BuildContext context, Tenant t) {
-    String docType = 'Aadhaar (Last 4/Ref)';
-    final numCtrl = TextEditingController();
-    String localPath = '';
-    String fileName = '';
-
-    showDialog(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setS) => AlertDialog(
-          title: const Text('Add Offline KYC Document'),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              DropdownButtonFormField<String>(
-                initialValue: docType,
-                decoration: const InputDecoration(labelText: 'Document Type'),
-                items: const [
-                  'Aadhaar (Last 4/Ref)',
-                  'PAN',
-                  'Voter ID',
-                  'Passport',
-                  'College/Office ID',
-                ]
-                    .map((e) => DropdownMenuItem(value: e, child: Text(e)))
-                    .toList(),
-                onChanged: (v) => setS(() => docType = v ?? docType),
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                  controller: numCtrl,
-                  decoration: const InputDecoration(
-                      labelText: 'ID Reference / Last 4 Digits')),
-              const SizedBox(height: 10),
-              OutlinedButton.icon(
-                onPressed: () async {
-                  final picked = await LocalIo.pickAttachment('kyc_${t.id}');
-                  if (picked != null) {
-                    setS(() {
-                      localPath = picked.path;
-                      fileName = picked.name;
-                    });
-                  }
-                },
-                icon: const Icon(Icons.attach_file),
-                label: Text(fileName.isEmpty
-                    ? 'Attach Local Photo / PDF'
-                    : fileName),
-              ),
-              const SizedBox(height: 4),
-              const Text(
-                'Copied only into private on-device storage.',
-                style: TextStyle(fontSize: 11, color: AppTheme.slate),
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(
-                onPressed: () => Navigator.pop(ctx),
-                child: const Text('Cancel')),
-            FilledButton(
-              onPressed: () {
-                if (numCtrl.text.trim().isEmpty && fileName.isEmpty) return;
-                t.kycDocs.add(KycDocument(
-                  id: newId('kyc'),
-                  docType: docType,
-                  docNumber: numCtrl.text.trim(),
-                  localPath: localPath,
-                  fileName: fileName,
-                ));
-                store.updateTenant(t);
-                Navigator.pop(ctx);
-                showSnack(context, 'KYC document saved locally');
-              },
-              child: const Text('Save'),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 
   void _showTransferBedDialog(BuildContext context, Tenant t) {
     final targetRooms = store.data.rooms.where((r) => r.id != t.roomId).toList()
@@ -823,13 +658,13 @@ class TenantDetailScreen extends StatelessWidget {
     final guardianPhoneCtrl = TextEditingController(text: t.guardianPhone);
     final addrCtrl = TextEditingController(text: t.permanentAddress);
     final joinCtrl = TextEditingController(text: t.joinDate);
+    final rentStartCtrl =
+        TextEditingController(text: t.effectiveRentStartDate);
     final dueDayCtrl = TextEditingController(text: '${t.effectiveDueDay}');
     final rentCtrl =
         TextEditingController(text: t.monthlyRent.toStringAsFixed(0));
     final depCtrl =
         TextEditingController(text: t.securityDeposit.toStringAsFixed(0));
-    String foodPref = t.foodPref;
-    bool foodIncluded = t.foodIncluded;
 
     showDialog(
       context: context,
@@ -852,24 +687,68 @@ class TenantDetailScreen extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      flex: 3,
                       child: TextField(
                         controller: joinCtrl,
-                        decoration: const InputDecoration(
-                            labelText: 'Move-In Date'),
+                        decoration: InputDecoration(
+                          labelText: 'Move-In Date',
+                          suffixIcon: IconButton(
+                            tooltip: 'Pick Move-In Date',
+                            icon: const Icon(Icons.calendar_today, size: 17),
+                            onPressed: () async {
+                              final initial =
+                                  DateTime.tryParse(joinCtrl.text.trim()) ??
+                                      DateTime.now();
+                              final picked = await showDatePicker(
+                                context: ctx,
+                                initialDate: initial,
+                                firstDate: DateTime(2020),
+                                lastDate: DateTime(2035),
+                              );
+                              if (picked == null || !ctx.mounted) return;
+                              setS(() {
+                                joinCtrl.text = formatIsoDate(picked);
+                              });
+                            },
+                          ),
+                        ),
                       ),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
-                      flex: 2,
                       child: TextField(
-                        controller: dueDayCtrl,
-                        keyboardType: TextInputType.number,
-                        decoration: const InputDecoration(
-                            labelText: 'Due Day (1-31)'),
+                        controller: rentStartCtrl,
+                        decoration: InputDecoration(
+                          labelText: 'Rent Start Date',
+                          suffixIcon: IconButton(
+                            tooltip: 'Pick Rent Start Date',
+                            icon: const Icon(Icons.event_available, size: 17),
+                            onPressed: () async {
+                              final initial = DateTime.tryParse(
+                                      rentStartCtrl.text.trim()) ??
+                                  DateTime.now();
+                              final picked = await showDatePicker(
+                                context: ctx,
+                                initialDate: initial,
+                                firstDate: DateTime(2020),
+                                lastDate: DateTime(2035),
+                              );
+                              if (picked == null || !ctx.mounted) return;
+                              setS(() {
+                                rentStartCtrl.text = formatIsoDate(picked);
+                              });
+                            },
+                          ),
+                        ),
                       ),
                     ),
                   ],
+                ),
+                const SizedBox(height: 8),
+                TextField(
+                  controller: dueDayCtrl,
+                  keyboardType: TextInputType.number,
+                  decoration: const InputDecoration(
+                      labelText: 'Due Day (1-31)'),
                 ),
                 const SizedBox(height: 8),
                 TextField(
@@ -901,21 +780,6 @@ class TenantDetailScreen extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 8),
-                DropdownButtonFormField<String>(
-                  initialValue: foodPref,
-                  decoration:
-                      const InputDecoration(labelText: 'Food Preference'),
-                  items: const ['Veg', 'Non-Veg', 'Jain', 'Eggetarian']
-                      .map((e) => DropdownMenuItem(value: e, child: Text(e)))
-                      .toList(),
-                  onChanged: (v) => setS(() => foodPref = v ?? foodPref),
-                ),
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: const Text('Food included in rent'),
-                  value: foodIncluded,
-                  onChanged: (v) => setS(() => foodIncluded = v),
-                ),
                 TextField(
                     controller: guardianNameCtrl,
                     decoration:
@@ -950,6 +814,12 @@ class TenantDetailScreen extends StatelessWidget {
                 if (DateTime.tryParse(nextJoin) != null) {
                   t.joinDate = nextJoin;
                 }
+                final nextRentStart = rentStartCtrl.text.trim();
+                if (DateTime.tryParse(nextRentStart) != null) {
+                  t.rentStartDate = nextRentStart;
+                } else {
+                  t.rentStartDate = t.joinDate;
+                }
                 t.rentCycleDay = (int.tryParse(dueDayCtrl.text.trim()) ??
                         t.effectiveDueDay)
                     .clamp(1, 31);
@@ -957,8 +827,6 @@ class TenantDetailScreen extends StatelessWidget {
                     double.tryParse(rentCtrl.text) ?? t.monthlyRent;
                 t.securityDeposit =
                     double.tryParse(depCtrl.text) ?? t.securityDeposit;
-                t.foodPref = foodPref;
-                t.foodIncluded = foodIncluded;
                 t.guardianName = guardianNameCtrl.text.trim();
                 t.guardianPhone = guardianPhoneCtrl.text.trim();
                 t.permanentAddress = addrCtrl.text.trim();

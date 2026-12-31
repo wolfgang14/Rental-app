@@ -46,17 +46,7 @@ class _PeopleScreenState extends State<PeopleScreen>
                   .toLowerCase();
           if (!hay.contains(q)) return false;
         }
-        if (_filter == 'kyc_pending' && t.overallKycStatus == 'verified') {
-          return false;
-        }
-        if (_filter == 'police_pending' &&
-            t.policeVerificationStatus == 'verified') {
-          return false;
-        }
         if (_filter == 'dues' && store.pendingForTenant(t.id) <= 0.01) {
-          return false;
-        }
-        if (_filter == 'veg' && t.foodPref != 'Veg' && t.foodPref != 'Jain') {
           return false;
         }
         return true;
@@ -124,9 +114,6 @@ class _PeopleScreenState extends State<PeopleScreen>
                             for (final f in [
                               ('all', 'All'),
                               ('dues', 'Has Dues'),
-                              ('kyc_pending', 'KYC Pending'),
-                              ('police_pending', 'Police Pending'),
-                              ('veg', 'Veg/Jain'),
                             ])
                               Padding(
                                 padding: const EdgeInsets.only(right: 6),
@@ -183,13 +170,16 @@ class _PeopleScreenState extends State<PeopleScreen>
     }
     final store = widget.store;
     return ListView.separated(
-      padding: const EdgeInsets.fromLTRB(14, 10, 14, 88),
+      padding: EdgeInsets.fromLTRB(
+          14, 10, 14, MediaQuery.paddingOf(context).bottom + 88),
       itemCount: list.length,
       separatorBuilder: (_, _) => const SizedBox(height: 8),
       itemBuilder: (ctx, i) {
         final t = list[i];
         final pending = store.pendingForTenant(t.id);
         final nextDue = store.nextDueDateForTenant(t);
+        final hasDistinctRentStart =
+            t.effectiveRentStartDate != t.joinDate.trim();
         return Card(
           child: InkWell(
             borderRadius: BorderRadius.circular(14),
@@ -227,32 +217,25 @@ class _PeopleScreenState extends State<PeopleScreen>
                               fontSize: 12, color: AppTheme.slate),
                         ),
                         Text(
-                          'Move-in: ${shortDate(t.joinDate)} • Next due: ${shortDate(nextDue)}',
+                          'Move-in: ${shortDate(t.joinDate)}'
+                          '${hasDistinctRentStart ? ' • Rent start: ${shortDate(t.effectiveRentStartDate)}' : ''}'
+                          ' • Next due: ${shortDate(nextDue)}',
                           style: const TextStyle(
                               fontSize: 11.2, color: AppTheme.slate),
                         ),
-                        const SizedBox(height: 6),
-                        Wrap(
-                          spacing: 6,
-                          runSpacing: 4,
-                          children: [
-                            StatusBadge(
-                              label: 'KYC: ${t.overallKycStatus}',
-                              color: statusColor(t.overallKycStatus),
-                            ),
-                            StatusBadge(
-                              label: t.foodPref,
-                              color: t.foodPref == 'Veg' || t.foodPref == 'Jain'
-                                  ? AppTheme.success
-                                  : AppTheme.warning,
-                            ),
-                            if (pending > 0.01)
+                        if (pending > 0.01) ...[
+                          const SizedBox(height: 6),
+                          Wrap(
+                            spacing: 6,
+                            runSpacing: 4,
+                            children: [
                               StatusBadge(
                                 label: 'Due ${fmtMoney(pending)}',
                                 color: AppTheme.danger,
                               ),
-                          ],
-                        ),
+                            ],
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -276,7 +259,8 @@ class _PeopleScreenState extends State<PeopleScreen>
     }
     final store = widget.store;
     return ListView.separated(
-      padding: const EdgeInsets.fromLTRB(14, 10, 14, 88),
+      padding: EdgeInsets.fromLTRB(
+          14, 10, 14, MediaQuery.paddingOf(context).bottom + 88),
       itemCount: bookings.length,
       separatorBuilder: (_, _) => const SizedBox(height: 8),
       itemBuilder: (ctx, i) {
@@ -351,7 +335,6 @@ void showTenantOnboardingSheet(
   String? preselectedRoomId,
   String? preselectedBedId,
   Booking? fromBooking,
-  Lead? fromLead,
 }) {
   final allRooms = store.data.rooms.toList()
     ..sort((a, b) {
@@ -379,10 +362,9 @@ void showTenantOnboardingSheet(
     ),
   );
 
-  final nameCtrl = TextEditingController(
-      text: fromBooking?.prospectName ?? fromLead?.name ?? '');
-  final phoneCtrl = TextEditingController(
-      text: fromBooking?.phone ?? fromLead?.phone ?? '');
+  final nameCtrl =
+      TextEditingController(text: fromBooking?.prospectName ?? '');
+  final phoneCtrl = TextEditingController(text: fromBooking?.phone ?? '');
   final emailCtrl = TextEditingController();
   final orgCtrl = TextEditingController();
   final guardianNameCtrl = TextEditingController();
@@ -394,28 +376,33 @@ void showTenantOnboardingSheet(
   final depCtrl = TextEditingController(
       text: (fromBooking?.agreedDeposit ?? selectedRoom.defaultDeposit)
           .toStringAsFixed(0));
-  final kycNoCtrl = TextEditingController();
   final initialJoin = (fromBooking != null &&
           fromBooking.expectedMoveInDate.isNotEmpty)
       ? fromBooking.expectedMoveInDate
       : todayIso();
   final joinCtrl = TextEditingController(text: initialJoin);
-  final dueDayCtrl = TextEditingController(
-      text: '${dayOfMonthFromIso(initialJoin)}');
+  final rentStartCtrl = TextEditingController(text: initialJoin);
+  final dueDayCtrl =
+      TextEditingController(text: '${dayOfMonthFromIso(initialJoin)}');
+  bool rentStartOverridden = false;
   bool dueDayOverridden = false;
   String gender = 'Male';
   String occupation = 'Working';
-  String foodPref = 'Veg';
-  String kycType = 'Aadhaar (Last 4/Ref)';
   bool genFirstRent = true;
-  bool foodIncluded = true;
 
-  void syncDueDayFromJoinDate() {
+  void syncDueDayFromRentStart() {
     if (dueDayOverridden) return;
-    final dt = DateTime.tryParse(joinCtrl.text.trim());
+    final dt = DateTime.tryParse(rentStartCtrl.text.trim());
     if (dt != null) {
       dueDayCtrl.text = '${dt.day}';
     }
+  }
+
+  void syncRentStartFromJoinDate() {
+    if (!rentStartOverridden) {
+      rentStartCtrl.text = joinCtrl.text.trim();
+    }
+    syncDueDayFromRentStart();
   }
 
   showModalBottomSheet(
@@ -426,11 +413,14 @@ void showTenantOnboardingSheet(
       builder: (ctx, setS) {
         final previewJoin =
             joinCtrl.text.trim().isEmpty ? todayIso() : joinCtrl.text.trim();
+        final previewRentStart = rentStartCtrl.text.trim().isEmpty
+            ? previewJoin
+            : rentStartCtrl.text.trim();
         final previewDueDay = (int.tryParse(dueDayCtrl.text.trim()) ??
-                dayOfMonthFromIso(previewJoin))
+                dayOfMonthFromIso(previewRentStart))
             .clamp(1, 31);
         final firstDuePreview =
-            firstDueDateAfterMoveIn(previewJoin, previewDueDay);
+            firstRentDueDate(previewJoin, previewRentStart, previewDueDay);
         final roomCount = store.tenantsInRoom(selectedRoom.id).length;
 
         return SafeArea(
@@ -518,12 +508,11 @@ void showTenantOnboardingSheet(
                 Row(
                   children: [
                     Expanded(
-                      flex: 3,
                       child: TextField(
                         controller: joinCtrl,
-                        onChanged: (_) => setS(syncDueDayFromJoinDate),
+                        onChanged: (_) => setS(syncRentStartFromJoinDate),
                         decoration: InputDecoration(
-                          labelText: 'Move-In Date (YYYY-MM-DD)',
+                          labelText: 'Move-In Date',
                           suffixIcon: IconButton(
                             tooltip: 'Pick Move-In Date',
                             icon: const Icon(Icons.calendar_today, size: 17),
@@ -540,7 +529,7 @@ void showTenantOnboardingSheet(
                               if (picked == null || !ctx.mounted) return;
                               setS(() {
                                 joinCtrl.text = formatIsoDate(picked);
-                                syncDueDayFromJoinDate();
+                                syncRentStartFromJoinDate();
                               });
                             },
                           ),
@@ -549,7 +538,44 @@ void showTenantOnboardingSheet(
                     ),
                     const SizedBox(width: 8),
                     Expanded(
-                      flex: 2,
+                      child: TextField(
+                        controller: rentStartCtrl,
+                        onChanged: (_) => setS(() {
+                          rentStartOverridden = true;
+                          syncDueDayFromRentStart();
+                        }),
+                        decoration: InputDecoration(
+                          labelText: 'Rent Start Date',
+                          suffixIcon: IconButton(
+                            tooltip: 'Pick Rent Start Date',
+                            icon: const Icon(Icons.event_available, size: 17),
+                            onPressed: () async {
+                              final initial = DateTime.tryParse(
+                                      rentStartCtrl.text.trim()) ??
+                                  DateTime.now();
+                              final picked = await showDatePicker(
+                                context: ctx,
+                                initialDate: initial,
+                                firstDate: DateTime(2020),
+                                lastDate: DateTime(2035),
+                              );
+                              if (picked == null || !ctx.mounted) return;
+                              setS(() {
+                                rentStartOverridden = true;
+                                rentStartCtrl.text = formatIsoDate(picked);
+                                syncDueDayFromRentStart();
+                              });
+                            },
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
                       child: TextField(
                         controller: dueDayCtrl,
                         keyboardType: TextInputType.number,
@@ -559,16 +585,7 @@ void showTenantOnboardingSheet(
                         ),
                       ),
                     ),
-                  ],
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  'First rent cycle due: ${shortDate(firstDuePreview)} (repeats on ${ordinalDay(previewDueDay)} monthly, clamps for short months)',
-                  style: const TextStyle(fontSize: 11, color: AppTheme.slate),
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
+                    const SizedBox(width: 8),
                     Expanded(
                       child: DropdownButtonFormField<String>(
                         initialValue: gender,
@@ -581,20 +598,12 @@ void showTenantOnboardingSheet(
                         onChanged: (v) => setS(() => gender = v ?? gender),
                       ),
                     ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: DropdownButtonFormField<String>(
-                        initialValue: foodPref,
-                        decoration: const InputDecoration(labelText: 'Food'),
-                        items: const ['Veg', 'Non-Veg', 'Jain', 'Eggetarian']
-                            .map((e) =>
-                                DropdownMenuItem(value: e, child: Text(e)))
-                            .toList(),
-                        onChanged: (v) =>
-                            setS(() => foodPref = v ?? foodPref),
-                      ),
-                    ),
                   ],
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'First rent cycle due: ${shortDate(firstDuePreview)} (repeats on ${ordinalDay(previewDueDay)} monthly, clamps for short months)',
+                  style: const TextStyle(fontSize: 11, color: AppTheme.slate),
                 ),
                 const SizedBox(height: 8),
                 Row(
@@ -671,47 +680,7 @@ void showTenantOnboardingSheet(
                   decoration: const InputDecoration(
                       labelText: 'Permanent Address'),
                 ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    Expanded(
-                      child: DropdownButtonFormField<String>(
-                        initialValue: kycType,
-                        isExpanded: true,
-                        decoration: const InputDecoration(
-                            labelText: 'ID Type (Local)'),
-                        items: const [
-                          'Aadhaar (Last 4/Ref)',
-                          'PAN',
-                          'Voter ID',
-                          'Passport',
-                          'College/Office ID'
-                        ]
-                            .map((e) => DropdownMenuItem(
-                                value: e,
-                                child: Text(e,
-                                    overflow: TextOverflow.ellipsis)))
-                            .toList(),
-                        onChanged: (v) => setS(() => kycType = v ?? kycType),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: TextField(
-                        controller: kycNoCtrl,
-                        decoration: const InputDecoration(
-                            labelText: 'ID Ref / Last 4'),
-                      ),
-                    ),
-                  ],
-                ),
                 const SizedBox(height: 6),
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: const Text('Food included in rent'),
-                  value: foodIncluded,
-                  onChanged: (v) => setS(() => foodIncluded = v),
-                ),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
                   title: Text(
@@ -733,11 +702,14 @@ void showTenantOnboardingSheet(
                       final join = joinCtrl.text.trim().isEmpty
                           ? todayIso()
                           : joinCtrl.text.trim();
+                      final rentStart = rentStartCtrl.text.trim().isEmpty
+                          ? join
+                          : rentStartCtrl.text.trim();
                       final dueDay = (int.tryParse(dueDayCtrl.text.trim()) ??
-                              dayOfMonthFromIso(join))
+                              dayOfMonthFromIso(rentStart))
                           .clamp(1, 31);
                       final endDt =
-                          (DateTime.tryParse(join) ?? DateTime.now())
+                          (DateTime.tryParse(rentStart) ?? DateTime.now())
                               .add(const Duration(days: 330));
                       final endIso = formatIsoDate(endDt);
 
@@ -756,31 +728,20 @@ void showTenantOnboardingSheet(
                         gender: gender,
                         occupation: occupation,
                         organization: orgCtrl.text.trim(),
-                        foodPref: foodPref,
                         guardianName: guardianNameCtrl.text.trim(),
                         guardianPhone: guardianPhoneCtrl.text.trim(),
                         permanentAddress: addrCtrl.text.trim(),
                         joinDate: join,
+                        rentStartDate: rentStart,
                         rentCycleDay: dueDay,
                         monthlyRent: double.tryParse(rentCtrl.text) ??
                             selectedRoom.defaultRent,
                         securityDeposit: double.tryParse(depCtrl.text) ??
                             selectedRoom.defaultDeposit,
-                        foodIncluded: foodIncluded,
                         lockInMonths: prop?.defaultLockInMonths ?? 3,
                         noticeDays: prop?.defaultNoticeDays ?? 30,
-                        agreementStartDate: join,
+                        agreementStartDate: rentStart,
                         agreementEndDate: endIso,
-                        kycDocs: kycNoCtrl.text.trim().isEmpty
-                            ? []
-                            : [
-                                KycDocument(
-                                  id: newId('kyc'),
-                                  docType: kycType,
-                                  docNumber: kycNoCtrl.text.trim(),
-                                  status: 'pending',
-                                )
-                              ],
                       );
 
                       store.addTenant(
@@ -788,7 +749,6 @@ void showTenantOnboardingSheet(
                         generateFirstMonthRent: genFirstRent,
                         tokenPaid: fromBooking?.tokenAmount ?? 0,
                         convertBookingId: fromBooking?.id,
-                        convertLeadId: fromLead?.id,
                       );
                       Navigator.pop(ctx);
                       showSnack(context, '${tenant.fullName} checked in!');

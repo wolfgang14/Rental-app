@@ -117,7 +117,8 @@ class _RoomsScreenState extends State<RoomsScreen>
     return Stack(
       children: [
         ListView(
-          padding: const EdgeInsets.fromLTRB(14, 10, 14, 96),
+          padding: EdgeInsets.fromLTRB(
+              14, 10, 14, MediaQuery.paddingOf(context).bottom + 96),
           children: [
             TextField(
               controller: _searchCtrl,
@@ -708,7 +709,8 @@ class _RoomsScreenState extends State<RoomsScreen>
         .toList();
 
     return ListView(
-      padding: const EdgeInsets.all(14),
+      padding: EdgeInsets.fromLTRB(
+          14, 14, 14, MediaQuery.paddingOf(context).bottom + 24),
       children: [
         Card(
           child: Padding(

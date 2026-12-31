@@ -6,7 +6,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:stayledger/main.dart';
 import 'package:stayledger/models/models.dart';
-import 'package:stayledger/screens/leads_screen.dart';
 import 'package:stayledger/screens/people_screen.dart';
 import 'package:stayledger/screens/reports_screen.dart';
 import 'package:stayledger/screens/rooms_screen.dart';
@@ -345,7 +344,7 @@ void main() {
       ThemeMode.light,
     );
 
-    await tester.tap(find.text('More'));
+    await tester.tap(find.byTooltip('Settings & More'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.text('Settings & Privacy Audit'),
@@ -778,7 +777,7 @@ void main() {
     expect(await LocalIo.pickPhoneContact(), isNull);
   });
 
-  testWidgets('Add Tenant and Add Lead forms auto-fill from Load from Contacts',
+  testWidgets('Add Tenant form auto-fills from Load from Contacts',
       (WidgetTester tester) async {
     const channel = MethodChannel('com.stayledger.app/local_io');
     final messenger =
@@ -807,7 +806,7 @@ void main() {
     final store = AppStore(initialData: AppData(properties: [prop], rooms: [room]))
       ..loaded = true;
 
-    // 1. Add Tenant sheet auto-fill
+    // Add Tenant sheet auto-fill
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
@@ -828,34 +827,6 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.tap(find.byKey(const Key('load_contact_tenant_btn')));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Sneha Kapoor'), findsOneWidget);
-    expect(find.text('9812345678'), findsOneWidget);
-
-    // 2. Close tenant onboarding sheet, then test Add Lead dialog auto-fill
-    Navigator.of(tester.element(find.byKey(const Key('load_contact_tenant_btn'))))
-        .pop();
-    await tester.pumpAndSettle();
-
-    if (store.data.properties.isEmpty) {
-      store.saveProperty(Property(id: 'p_test', name: 'Test Building'));
-    }
-    await tester.pumpWidget(
-      MaterialApp(
-        key: const ValueKey('leads_app'),
-        home: LeadsScreen(store: store),
-      ),
-    );
-    await tester.pumpAndSettle(const Duration(seconds: 5));
-    final addLeadBtn = find.text('Add Lead').first;
-    await tester.ensureVisible(addLeadBtn);
-    await tester.tap(addLeadBtn);
-    await tester.pumpAndSettle();
-
-    final leadContactBtn = find.byKey(const Key('load_contact_lead_btn'));
-    await tester.ensureVisible(leadContactBtn);
-    await tester.tap(leadContactBtn);
     await tester.pumpAndSettle();
 
     expect(find.text('Sneha Kapoor'), findsOneWidget);

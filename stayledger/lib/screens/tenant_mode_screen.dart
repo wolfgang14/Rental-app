@@ -33,7 +33,8 @@ class TenantModeScreen extends StatelessWidget {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 24),
+        padding: EdgeInsets.fromLTRB(
+            14, 12, 14, MediaQuery.paddingOf(context).bottom + 24),
         children: [
           Card(
             child: Padding(

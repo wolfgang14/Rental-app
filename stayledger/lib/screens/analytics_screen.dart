@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../models/models.dart';
 import '../services/app_store.dart';
 import '../widgets/common.dart';
 
@@ -82,7 +83,8 @@ class AnalyticsScreen extends StatelessWidget {
     final totalColAll = colByMode.values.fold(0.0, (a, b) => a + b);
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(14, 10, 14, 28),
+      padding: EdgeInsets.fromLTRB(
+          14, 10, 14, MediaQuery.paddingOf(context).bottom + 24),
       children: [
         // Property quick-filter chips
         if (store.data.properties.length > 1)

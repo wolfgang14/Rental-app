@@ -17,7 +17,7 @@ class MoneyScreen extends StatefulWidget {
 class _MoneyScreenState extends State<MoneyScreen>
     with SingleTickerProviderStateMixin {
   late final TabController _tabs = TabController(length: 5, vsync: this);
-  String _dueFilter = 'pending'; // pending, overdue, paid, all
+  String _dueFilter = 'overdue'; // overdue, pending, paid, all
   String _dueCatFilter = 'All';
   String _modeFilter = 'All';
   String _expCatFilter = 'All';
@@ -91,7 +91,8 @@ class _MoneyScreenState extends State<MoneyScreen>
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(14, 10, 14, 90),
+        padding: EdgeInsets.fromLTRB(
+            14, 10, 14, MediaQuery.paddingOf(context).bottom + 90),
         children: [
           Wrap(
             spacing: 8,
@@ -153,8 +154,8 @@ class _MoneyScreenState extends State<MoneyScreen>
             child: Row(
               children: [
                 for (final f in [
-                  ('pending', 'Unpaid / Partial'),
                   ('overdue', 'Overdue'),
+                  ('pending', 'Unpaid / Partial'),
                   ('paid', 'Paid'),
                   ('all', 'All'),
                 ])
@@ -195,7 +196,17 @@ class _MoneyScreenState extends State<MoneyScreen>
       ),
       floatingActionButton: FloatingActionButton.extended(
         heroTag: 'collect_fab',
-        onPressed: () => showCollectPaymentSheet(context, store),
+        onPressed: () {
+          final targetDue =
+              filtered.where((d) => d.balance > 0.01).firstOrNull ??
+                  filtered.firstOrNull;
+          showCollectPaymentSheet(
+            context,
+            store,
+            preselectedTenantId: targetDue?.tenantId,
+            preselectedDue: targetDue,
+          );
+        },
         icon: const Icon(Icons.currency_rupee),
         label: const Text('Collect'),
       ),
@@ -326,7 +337,8 @@ class _MoneyScreenState extends State<MoneyScreen>
 
     final total = payments.fold(0.0, (a, b) => a + b.amount);
     return ListView(
-      padding: const EdgeInsets.fromLTRB(14, 10, 14, 24),
+      padding: EdgeInsets.fromLTRB(
+          14, 10, 14, MediaQuery.paddingOf(context).bottom + 24),
       children: [
         Card(
           child: Padding(
@@ -472,7 +484,8 @@ class _MoneyScreenState extends State<MoneyScreen>
               onPressed: () => showElectricityDialog(context, store),
             )
           : ListView.separated(
-              padding: const EdgeInsets.fromLTRB(14, 10, 14, 90),
+              padding: EdgeInsets.fromLTRB(
+                  14, 10, 14, MediaQuery.paddingOf(context).bottom + 90),
               itemCount: readings.length,
               separatorBuilder: (_, _) => const SizedBox(height: 8),
               itemBuilder: (ctx, i) {
@@ -557,7 +570,8 @@ class _MoneyScreenState extends State<MoneyScreen>
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(14, 10, 14, 90),
+        padding: EdgeInsets.fromLTRB(
+            14, 10, 14, MediaQuery.paddingOf(context).bottom + 90),
         children: [
           Card(
             child: Padding(
@@ -612,7 +626,6 @@ class _MoneyScreenState extends State<MoneyScreen>
                   'All',
                   'Maintenance',
                   'Electricity',
-                  'Food/Groceries',
                   'Staff Salary',
                   'Water',
                   'Internet',
@@ -707,7 +720,8 @@ class _MoneyScreenState extends State<MoneyScreen>
         .toList();
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(14, 10, 14, 24),
+      padding: EdgeInsets.fromLTRB(
+          14, 10, 14, MediaQuery.paddingOf(context).bottom + 24),
       children: [
         Card(
           child: Padding(
@@ -818,7 +832,6 @@ class _MoneyScreenState extends State<MoneyScreen>
                     'Rent',
                     'Electricity',
                     'Security Deposit',
-                    'Food',
                     'Late Fee',
                     'Damage',
                     'Other'
@@ -899,6 +912,7 @@ void showCollectPaymentSheet(
           : store.pendingForTenant(tenantId).toStringAsFixed(0));
   final utrCtrl = TextEditingController();
   final byCtrl = TextEditingController(text: 'Owner');
+  final paidDateCtrl = TextEditingController(text: todayIso());
   final notesCtrl = TextEditingController();
 
   showModalBottomSheet(
@@ -1006,6 +1020,44 @@ void showCollectPaymentSheet(
                   ],
                 ),
                 const SizedBox(height: 8),
+                TextField(
+                  controller: paidDateCtrl,
+                  readOnly: true,
+                  decoration: InputDecoration(
+                    labelText: 'Payment Date (YYYY-MM-DD)',
+                    suffixIcon: IconButton(
+                      tooltip: 'Pick Payment Date',
+                      icon: const Icon(Icons.calendar_today, size: 17),
+                      onPressed: () async {
+                        final initial =
+                            DateTime.tryParse(paidDateCtrl.text.trim()) ??
+                                DateTime.now();
+                        final picked = await showDatePicker(
+                          context: ctx,
+                          initialDate: initial,
+                          firstDate: DateTime(2020),
+                          lastDate: DateTime(2035),
+                        );
+                        if (picked == null || !ctx.mounted) return;
+                        setS(() => paidDateCtrl.text = formatIsoDate(picked));
+                      },
+                    ),
+                  ),
+                  onTap: () async {
+                    final initial =
+                        DateTime.tryParse(paidDateCtrl.text.trim()) ??
+                            DateTime.now();
+                    final picked = await showDatePicker(
+                      context: ctx,
+                      initialDate: initial,
+                      firstDate: DateTime(2020),
+                      lastDate: DateTime(2035),
+                    );
+                    if (picked == null || !ctx.mounted) return;
+                    setS(() => paidDateCtrl.text = formatIsoDate(picked));
+                  },
+                ),
+                const SizedBox(height: 8),
                 Row(
                   children: [
                     Expanded(
@@ -1037,6 +1089,9 @@ void showCollectPaymentSheet(
                       final linkedDue = tenantDues
                           .where((e) => e.id == dueId)
                           .firstOrNull;
+                      final chosenDate = paidDateCtrl.text.trim().isEmpty
+                          ? todayIso()
+                          : paidDateCtrl.text.trim();
                       final rec = store.recordPayment(
                         tenantId: tenantId,
                         dueId: dueId,
@@ -1047,6 +1102,7 @@ void showCollectPaymentSheet(
                         collectedBy: byCtrl.text.trim().isEmpty
                             ? 'Owner'
                             : byCtrl.text.trim(),
+                        paidDate: chosenDate,
                         notes: notesCtrl.text.trim(),
                       );
                       Navigator.pop(ctx);
@@ -1075,10 +1131,18 @@ void showElectricityDialog(BuildContext context, AppStore store) {
   }
   String roomId = rooms.first.id;
   final prop = store.propertyById(rooms.first.propertyId);
-  final openCtrl = TextEditingController(text: '1000');
-  final closeCtrl = TextEditingController(text: '1080');
+  final lastFirst =
+      store.data.readings.where((e) => e.roomId == roomId).firstOrNull;
+  final openCtrl = TextEditingController(
+      text: lastFirst != null ? lastFirst.closingReading.toStringAsFixed(0) : '0');
+  final closeCtrl = TextEditingController(
+      text: lastFirst != null ? lastFirst.closingReading.toStringAsFixed(0) : '0');
   final rateCtrl =
       TextEditingController(text: '${prop?.electricityRate ?? 9.0}');
+  final flatCtrl = TextEditingController(text: '');
+  final dateCtrl = TextEditingController(text: todayIso());
+  bool isFlat = false;
+  bool logAsExpense = false;
   bool autoBill = true;
 
   showDialog(
@@ -1088,12 +1152,15 @@ void showElectricityDialog(BuildContext context, AppStore store) {
         final o = double.tryParse(openCtrl.text) ?? 0;
         final c = double.tryParse(closeCtrl.text) ?? 0;
         final r = double.tryParse(rateCtrl.text) ?? 0;
+        final flat = double.tryParse(flatCtrl.text) ?? 0;
         final units = (c - o).clamp(0, 1e9);
+        final totalBill = isFlat ? flat : units * r;
         return AlertDialog(
-          title: const Text('Log Sub-Meter Reading'),
+          title: const Text('Log Electricity Bill'),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 DropdownButtonFormField<String>(
                   initialValue: roomId,
@@ -1122,48 +1189,107 @@ void showElectricityDialog(BuildContext context, AppStore store) {
                     });
                   },
                 ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    Expanded(
-                      child: TextField(
+                const SizedBox(height: 10),
+                SegmentedButton<bool>(
+                  segments: const [
+                    ButtonSegment(value: false, label: Text('Sub-Meter')),
+                    ButtonSegment(value: true, label: Text('Flat Amount')),
+                  ],
+                  selected: {isFlat},
+                  onSelectionChanged: (sel) => setS(() => isFlat = sel.first),
+                ),
+                const SizedBox(height: 10),
+                if (isFlat)
+                  TextField(
+                    controller: flatCtrl,
+                    keyboardType: TextInputType.number,
+                    onChanged: (_) => setS(() {}),
+                    decoration: const InputDecoration(
+                        labelText: 'Flat Electricity Amount (₹)'),
+                  )
+                else ...[
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
                           controller: openCtrl,
                           keyboardType: TextInputType.number,
                           onChanged: (_) => setS(() {}),
                           decoration:
-                              const InputDecoration(labelText: 'Opening')),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: TextField(
+                              const InputDecoration(labelText: 'Previous'),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: TextField(
                           controller: closeCtrl,
                           keyboardType: TextInputType.number,
                           onChanged: (_) => setS(() {}),
                           decoration:
-                              const InputDecoration(labelText: 'Closing')),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                TextField(
+                              const InputDecoration(labelText: 'Current'),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  TextField(
                     controller: rateCtrl,
                     keyboardType: TextInputType.number,
                     onChanged: (_) => setS(() {}),
                     decoration:
-                        const InputDecoration(labelText: 'Rate (₹ / kWh)')),
+                        const InputDecoration(labelText: 'Rate per Unit (₹)'),
+                  ),
+                ],
+                const SizedBox(height: 8),
+                TextField(
+                  controller: dateCtrl,
+                  readOnly: true,
+                  decoration: InputDecoration(
+                    labelText: 'Reading Date (YYYY-MM-DD)',
+                    suffixIcon: IconButton(
+                      icon: const Icon(Icons.calendar_today, size: 17),
+                      onPressed: () async {
+                        final initial =
+                            DateTime.tryParse(dateCtrl.text.trim()) ??
+                                DateTime.now();
+                        final picked = await showDatePicker(
+                          context: ctx,
+                          initialDate: initial,
+                          firstDate: DateTime(2020),
+                          lastDate: DateTime(2035),
+                        );
+                        if (picked == null || !ctx.mounted) return;
+                        setS(() => dateCtrl.text = formatIsoDate(picked));
+                      },
+                    ),
+                  ),
+                ),
                 const SizedBox(height: 8),
                 Text(
-                  '${units.toStringAsFixed(1)} units = ${fmtMoney(units * r)}',
+                  isFlat
+                      ? 'Total: ${fmtMoney(totalBill)}'
+                      : '${units.toStringAsFixed(1)} units × ₹$r = ${fmtMoney(totalBill)}',
                   style: const TextStyle(
                       fontWeight: FontWeight.w800, color: AppTheme.primary),
                 ),
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  value: autoBill,
-                  onChanged: (v) => setS(() => autoBill = v),
-                  title: const Text('Split & bill occupants now',
-                      style: TextStyle(fontSize: 13)),
+                const SizedBox(height: 8),
+                SegmentedButton<bool>(
+                  segments: const [
+                    ButtonSegment(value: false, label: Text('Bill Tenant')),
+                    ButtonSegment(value: true, label: Text('Expense')),
+                  ],
+                  selected: {logAsExpense},
+                  onSelectionChanged: (sel) =>
+                      setS(() => logAsExpense = sel.first),
                 ),
+                if (!logAsExpense)
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    value: autoBill,
+                    onChanged: (v) => setS(() => autoBill = v),
+                    title: const Text('Split & bill occupants now',
+                        style: TextStyle(fontSize: 13)),
+                  ),
               ],
             ),
           ),
@@ -1173,22 +1299,34 @@ void showElectricityDialog(BuildContext context, AppStore store) {
                 child: const Text('Cancel')),
             FilledButton(
               onPressed: () {
+                if (isFlat && flat <= 0) return;
                 final rm = store.roomById(roomId)!;
+                final chosenDate = dateCtrl.text.trim().isEmpty
+                    ? todayIso()
+                    : dateCtrl.text.trim();
                 final cnt = store.addElectricityReading(
                   propertyId: rm.propertyId,
                   roomId: rm.id,
-                  monthKey: currentMonthKey(),
-                  opening: o,
-                  closing: c,
-                  rate: r,
-                  autoBillOccupants: autoBill,
+                  monthKey: chosenDate.length >= 7
+                      ? chosenDate.substring(0, 7)
+                      : currentMonthKey(),
+                  opening: isFlat ? 0 : o,
+                  closing: isFlat ? 0 : c,
+                  rate: isFlat ? 0 : r,
+                  flatAmount: isFlat ? flat : null,
+                  logAsPropertyExpense: logAsExpense,
+                  autoBillOccupants: !logAsExpense && autoBill,
+                  readingDate: chosenDate,
                 );
                 Navigator.pop(ctx);
                 showSnack(
-                    context,
-                    autoBill
-                        ? 'Reading saved & billed to $cnt occupant(s)'
-                        : 'Reading saved');
+                  context,
+                  logAsExpense
+                      ? 'Electricity logged as landlord expense'
+                      : (autoBill
+                          ? 'Saved & billed to $cnt occupant(s)'
+                          : 'Reading saved'),
+                );
               },
               child: const Text('Save'),
             ),
@@ -1259,7 +1397,6 @@ void showAddExpenseSheet(BuildContext context, AppStore store,
                       items: const [
                         'Electricity',
                         'Water',
-                        'Food/Groceries',
                         'Staff Salary',
                         'Maintenance',
                         'Internet',

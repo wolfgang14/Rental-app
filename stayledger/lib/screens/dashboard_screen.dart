@@ -74,7 +74,8 @@ class DashboardScreen extends StatelessWidget {
     ];
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(14, 10, 14, 24),
+      padding: EdgeInsets.fromLTRB(
+          14, 10, 14, MediaQuery.paddingOf(context).bottom + 24),
       children: [
         // Offline & Free Banner
         InkWell(
@@ -258,10 +259,6 @@ class DashboardScreen extends StatelessWidget {
                   AppTheme.warning, onQuickElectricity),
               _quickChip(Icons.remove_circle_outline, 'Add Expense',
                   AppTheme.danger, onQuickExpense),
-              _quickChip(Icons.build_outlined, 'Complaint', AppTheme.secondary,
-                  onOpenComplaints),
-              _quickChip(Icons.person_search_outlined, 'Leads',
-                  AppTheme.reserved, onOpenLeads),
             ],
           ),
         ),

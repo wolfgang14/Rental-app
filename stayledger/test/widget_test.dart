@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:stayledger/main.dart';
 import 'package:stayledger/models/models.dart';
 import 'package:stayledger/services/app_store.dart';
@@ -137,16 +136,16 @@ void main() {
     await tester.tap(find.text('Money'));
     await tester.pumpAndSettle();
     expect(find.text('Dues'), findsOneWidget);
+    expect(find.text('Overdue'), findsOneWidget);
 
-    await tester.tap(find.text('More'));
+    await tester.tap(find.text('Analytics'));
     await tester.pumpAndSettle();
-    expect(find.text('Leads & Enquiries'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.text('Settings & Privacy Audit'),
-      300,
-      scrollable: find.byType(Scrollable).last,
-    );
+    expect(find.text('Occupancy Metrics'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Settings & More'));
+    await tester.pumpAndSettle();
     expect(find.text('Settings & Privacy Audit'), findsOneWidget);
+    expect(find.text('Leads & Enquiries'), findsNothing);
   });
 
   test('Move-in date anchors tenant rent cycle day and receipt omits PG/Bed labels', () {
@@ -187,5 +186,66 @@ void main() {
     final agreement = store.buildAgreementText(t);
     expect(agreement, contains('10th of every month'));
     expect(agreement, isNot(contains('Room / Bed')));
+  });
+
+  test('v1.2.2 rentStartDate fallback, electricity modes, and custom paidDate', () {
+    // JSON fallback when rentStartDate is omitted
+    final legacyTenant = Tenant.fromJson({
+      'id': 't_leg',
+      'propertyId': 'p1',
+      'roomId': 'r1',
+      'fullName': 'Legacy User',
+      'joinDate': '2026-10-15',
+      'monthlyRent': 7000,
+      'securityDeposit': 14000,
+    });
+    expect(legacyTenant.rentStartDate, '2026-10-15');
+    expect(legacyTenant.effectiveRentStartDate, '2026-10-15');
+
+    // Distinct rentStartDate anchors first due date
+    final prop = Property(id: 'p_v', name: 'Villa', type: 'Building');
+    final room = Room(id: 'r_v1', propertyId: prop.id, floor: 0, roomNumber: '101');
+    final store = AppStore(initialData: AppData(properties: [prop], rooms: [room]))
+      ..loaded = true;
+    final t = Tenant(
+      id: 't_v',
+      propertyId: prop.id,
+      roomId: room.id,
+      fullName: 'Vikram Das',
+      phone: '9000000001',
+      joinDate: '2026-12-25',
+      rentStartDate: '2027-01-01',
+      rentCycleDay: 5,
+      monthlyRent: 10000,
+      securityDeposit: 20000,
+    );
+    store.addTenant(t, generateFirstMonthRent: true);
+    expect(t.firstDueDate, '2027-01-05');
+
+    // Flat electricity logged as landlord expense
+    store.addElectricityReading(
+      propertyId: prop.id,
+      roomId: room.id,
+      monthKey: '2027-01',
+      opening: 0,
+      closing: 0,
+      rate: 0,
+      flatAmount: 1500,
+      logAsPropertyExpense: true,
+      readingDate: '2027-01-10',
+    );
+    expect(store.data.expenses.first.category, 'Electricity');
+    expect(store.data.expenses.first.amount, 1500);
+
+    // Custom payment date saved and shown on receipt
+    final pay = store.recordPayment(
+      tenantId: t.id,
+      category: 'Rent',
+      amount: 10000,
+      mode: 'Cash',
+      paidDate: '2027-01-03',
+    );
+    expect(pay.paidDate, '2027-01-03');
+    expect(store.buildReceiptText(pay), contains('03 Jan 2027'));
   });
 }

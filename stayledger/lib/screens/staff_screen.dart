@@ -64,7 +64,8 @@ class _StaffScreenState extends State<StaffScreen>
               subtitle: 'Manage wardens, caretakers, cooks, and permissions.',
             )
           : ListView.separated(
-              padding: const EdgeInsets.fromLTRB(14, 10, 14, 88),
+              padding: EdgeInsets.fromLTRB(
+                  14, 10, 14, MediaQuery.paddingOf(context).bottom + 88),
               itemCount: store.data.staff.length,
               separatorBuilder: (_, _) => const SizedBox(height: 8),
               itemBuilder: (ctx, i) {
@@ -167,7 +168,8 @@ class _StaffScreenState extends State<StaffScreen>
     final mk = currentMonthKey();
     final salaries = store.data.staffSalaries;
     return ListView(
-      padding: const EdgeInsets.all(14),
+      padding: EdgeInsets.fromLTRB(
+          14, 14, 14, MediaQuery.paddingOf(context).bottom + 24),
       children: [
         FilledButton.tonalIcon(
           onPressed: () {
@@ -227,7 +229,8 @@ class _StaffScreenState extends State<StaffScreen>
               subtitle: 'Assign routine daily or weekly tasks to staff.',
             )
           : ListView.separated(
-              padding: const EdgeInsets.fromLTRB(14, 10, 14, 88),
+              padding: EdgeInsets.fromLTRB(
+                  14, 10, 14, MediaQuery.paddingOf(context).bottom + 88),
               itemCount: tasks.length,
               separatorBuilder: (_, _) => const SizedBox(height: 6),
               itemBuilder: (ctx, i) {
