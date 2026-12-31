@@ -3,12 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import '../models/models.dart';
 import '../services/app_store.dart';
 import '../widgets/common.dart';
-import 'complaints_screen.dart';
+import 'analytics_screen.dart';
 import 'dashboard_screen.dart';
-import 'leads_screen.dart';
 import 'money_screen.dart';
 import 'more_screen.dart';
-import 'operations_screen.dart';
 import 'people_screen.dart';
 import 'reports_screen.dart';
 import 'rooms_screen.dart';
@@ -80,19 +78,6 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
           DashboardScreen(
             store: store,
             onNavigateTab: (i) => setState(() => _index = i),
-            onOpenLeads: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => LeadsScreen(store: store)),
-            ),
-            onOpenComplaints: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => ComplaintsScreen(store: store)),
-            ),
-            onOpenOperations: () => Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (_) => OperationsScreen(store: store, initialTab: 1)),
-            ),
             onOpenReports: () => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => ReportsScreen(store: store)),
@@ -121,7 +106,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
             onOpenTenant: openTenant,
           ),
           MoneyScreen(store: store),
-          MoreScreen(store: store),
+          AnalyticsScreen(store: store),
         ];
 
         final selectedPropLabel = store.selectedPropertyId == null
@@ -152,7 +137,8 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
             actions: [
               PopupMenuButton<String?>(
                 tooltip: 'Switch Property',
-                onSelected: (v) => store.selectProperty(v == '__all__' ? null : v),
+                onSelected: (v) =>
+                    store.selectProperty(v == '__all__' ? null : v),
                 itemBuilder: (_) => [
                   const PopupMenuItem(
                     value: '__all__',
@@ -162,7 +148,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                     PopupMenuItem(value: p.id, child: Text(p.name)),
                 ],
                 child: Container(
-                  margin: const EdgeInsets.only(right: 10),
+                  margin: const EdgeInsets.only(right: 4),
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   decoration: BoxDecoration(
@@ -173,7 +159,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 120),
+                        constraints: const BoxConstraints(maxWidth: 112),
                         child: Text(
                           selectedPropLabel,
                           maxLines: 1,
@@ -188,6 +174,19 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                       const Icon(Icons.arrow_drop_down,
                           size: 18, color: AppTheme.primary),
                     ],
+                  ),
+                ),
+              ),
+              IconButton(
+                tooltip: 'Settings & More',
+                icon: const Icon(Icons.settings_outlined),
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => Scaffold(
+                      appBar: AppBar(title: const Text('Settings & Tools')),
+                      body: MoreScreen(store: store),
+                    ),
                   ),
                 ),
               ),
@@ -219,9 +218,9 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                 label: 'Money',
               ),
               NavigationDestination(
-                icon: Icon(Icons.apps_outlined),
-                selectedIcon: Icon(Icons.apps),
-                label: 'More',
+                icon: Icon(Icons.analytics_outlined),
+                selectedIcon: Icon(Icons.analytics),
+                label: 'Analytics',
               ),
             ],
           ),

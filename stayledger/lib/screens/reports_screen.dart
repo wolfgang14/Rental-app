@@ -11,7 +11,6 @@ class ReportsScreen extends StatelessWidget {
 
   static const List<(String key, String label, String desc)> _reports = [
     ('tenants_active', 'Active Tenants', 'All staying & notice tenants with dues'),
-    ('tenants_kyc_pending', 'KYC Pending', 'Tenants missing verified local ID'),
     ('tenants_police_pending', 'Police Verification Pending', 'Unverified resident list'),
     ('tenants_notice', 'Under Notice', 'Upcoming exits & deposits'),
     ('tenants_old', 'Old & Blacklisted', 'Archived resident history'),
@@ -24,14 +23,8 @@ class ReportsScreen extends StatelessWidget {
     ('deposits', 'Security Deposits', 'Held deposits & settlements'),
     ('electricity', 'Electricity Readings', 'Sub-meter logs & billed units'),
     ('bookings', 'Bookings & Tokens', 'Reserved rooms & token amounts'),
-    ('leads', 'Leads / Enquiries', 'CRM pipeline & follow-ups'),
-    ('complaints', 'Complaints & Tickets', 'Status, category, staff & cost'),
-    ('gate_logs', 'Gate Entry / Exit', 'Tenant, visitor & late logs'),
-    ('attendance', 'Tenant Attendance', 'Daily roll-call records'),
     ('staff_salaries', 'Staff Salaries', 'Advances, deductions & net pay'),
-    ('vehicles', 'Vehicle Register', 'Bikes, cars & parking slots'),
     ('agreements', 'Rent Agreements', 'Dates, signed status & terms'),
-    ('food_prefs', 'Food Preferences', 'Veg / Non-Veg / Jain meal tally'),
   ];
 
   @override

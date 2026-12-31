@@ -81,6 +81,28 @@ String firstDueDateAfterMoveIn(String moveInIso, int dueDay) {
   return dueDateForMonth(nextMonthKeyFromIso(moveInIso), dueDay);
 }
 
+/// Returns the first monthly rent due date (YYYY-MM-DD) anchored to [rentStartIso]
+/// when explicitly different from [moveInIso] (e.g. move-in 25th, rent start 1st),
+/// or falls back to [firstDueDateAfterMoveIn] when they match.
+String firstRentDueDate(String moveInIso, String rentStartIso, int dueDay) {
+  final effectiveStart = rentStartIso.trim().isEmpty ? moveInIso : rentStartIso.trim();
+  if (effectiveStart != moveInIso.trim()) {
+    final startDt = DateTime.tryParse(effectiveStart);
+    if (startDt != null) {
+      final mk = startDt.day <= dueDay
+          ? formatMonthKey(startDt)
+          : nextMonthKeyFromIso(effectiveStart);
+      return dueDateForMonth(mk, dueDay);
+    }
+  }
+  return firstDueDateAfterMoveIn(effectiveStart, dueDay);
+}
+
+/// Returns the first billing month key (YYYY-MM) for a tenant.
+String firstRentCycleMonthKey(String moveInIso, String rentStartIso, int dueDay) {
+  return firstRentDueDate(moveInIso, rentStartIso, dueDay).substring(0, 7);
+}
+
 /// Formats a day-of-month with English ordinal suffix (e.g. 1st, 10th, 22nd, 31st).
 String ordinalDay(int day) {
   final d = day.clamp(1, 31);
@@ -348,50 +370,6 @@ class Bed {
       );
 }
 
-class KycDocument {
-  String id;
-  String docType; // Aadhaar (Last 4/Ref), PAN, Voter ID, Passport, College/Office ID
-  String docNumber;
-  String status; // pending, verified, rejected
-  String localPath;
-  String fileName;
-  String notes;
-  String? verifiedAt;
-
-  KycDocument({
-    required this.id,
-    required this.docType,
-    this.docNumber = '',
-    this.status = 'pending',
-    this.localPath = '',
-    this.fileName = '',
-    this.notes = '',
-    this.verifiedAt,
-  });
-
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'docType': docType,
-        'docNumber': docNumber,
-        'status': status,
-        'localPath': localPath,
-        'fileName': fileName,
-        'notes': notes,
-        'verifiedAt': verifiedAt,
-      };
-
-  factory KycDocument.fromJson(Map<String, dynamic> j) => KycDocument(
-        id: j['id'] as String,
-        docType: j['docType'] as String,
-        docNumber: (j['docNumber'] ?? '') as String,
-        status: (j['status'] ?? 'pending') as String,
-        localPath: (j['localPath'] ?? '') as String,
-        fileName: (j['fileName'] ?? '') as String,
-        notes: (j['notes'] ?? '') as String,
-        verifiedAt: j['verifiedAt'] as String?,
-      );
-}
-
 class Tenant {
   String id;
   String propertyId;
@@ -408,7 +386,8 @@ class Tenant {
   String guardianPhone;
   String emergencyContact;
   String permanentAddress;
-  String joinDate; // YYYY-MM-DD
+  String joinDate; // YYYY-MM-DD (move-in date)
+  String rentStartDate; // YYYY-MM-DD (rent cycle start date; defaults to joinDate)
   int rentCycleDay;
   double monthlyRent;
   double securityDeposit;
@@ -421,7 +400,6 @@ class Tenant {
   String agreementEndDate;
   bool agreementSigned;
   String agreementNotes;
-  List<KycDocument> kycDocs;
   String? noticeDate;
   String? expectedMoveOutDate;
   String? actualMoveOutDate;
@@ -448,10 +426,11 @@ class Tenant {
     this.emergencyContact = '',
     this.permanentAddress = '',
     required this.joinDate,
+    String? rentStartDate,
     int? rentCycleDay,
     required this.monthlyRent,
     required this.securityDeposit,
-    this.foodIncluded = true,
+    this.foodIncluded = false,
     this.lockInMonths = 3,
     this.noticeDays = 30,
     this.status = 'active',
@@ -460,7 +439,6 @@ class Tenant {
     this.agreementEndDate = '',
     this.agreementSigned = false,
     this.agreementNotes = '',
-    List<KycDocument>? kycDocs,
     this.noticeDate,
     this.expectedMoveOutDate,
     this.actualMoveOutDate,
@@ -469,21 +447,25 @@ class Tenant {
     this.keyHandoverDone = false,
     this.blacklistReason = '',
     List<String>? transferHistory,
-  })  : rentCycleDay =
-            (rentCycleDay ?? dayOfMonthFromIso(joinDate)).clamp(1, 31),
-        kycDocs = kycDocs ?? [],
+  })  : rentStartDate = (rentStartDate == null || rentStartDate.trim().isEmpty)
+            ? joinDate
+            : rentStartDate.trim(),
+        rentCycleDay = (rentCycleDay ??
+                dayOfMonthFromIso(
+                  (rentStartDate == null || rentStartDate.trim().isEmpty)
+                      ? joinDate
+                      : rentStartDate.trim(),
+                ))
+            .clamp(1, 31),
         transferHistory = transferHistory ?? [];
+
+  String get effectiveRentStartDate =>
+      rentStartDate.trim().isEmpty ? joinDate : rentStartDate.trim();
 
   int get effectiveDueDay => rentCycleDay.clamp(1, 31);
 
-  String get firstDueDate => firstDueDateAfterMoveIn(joinDate, effectiveDueDay);
-
-  String get overallKycStatus {
-    if (kycDocs.isEmpty) return 'pending';
-    if (kycDocs.any((d) => d.status == 'verified')) return 'verified';
-    if (kycDocs.any((d) => d.status == 'rejected')) return 'rejected';
-    return 'pending';
-  }
+  String get firstDueDate =>
+      firstRentDueDate(joinDate, effectiveRentStartDate, effectiveDueDay);
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -502,6 +484,7 @@ class Tenant {
         'emergencyContact': emergencyContact,
         'permanentAddress': permanentAddress,
         'joinDate': joinDate,
+        'rentStartDate': effectiveRentStartDate,
         'rentCycleDay': rentCycleDay,
         'monthlyRent': monthlyRent,
         'securityDeposit': securityDeposit,
@@ -514,7 +497,6 @@ class Tenant {
         'agreementEndDate': agreementEndDate,
         'agreementSigned': agreementSigned,
         'agreementNotes': agreementNotes,
-        'kycDocs': kycDocs.map((e) => e.toJson()).toList(),
         'noticeDate': noticeDate,
         'expectedMoveOutDate': expectedMoveOutDate,
         'actualMoveOutDate': actualMoveOutDate,
@@ -527,10 +509,12 @@ class Tenant {
 
   factory Tenant.fromJson(Map<String, dynamic> j) {
     final joinDate = (j['joinDate'] ?? '') as String;
+    final rawRentStart = (j['rentStartDate'] ?? '').toString().trim();
+    final rentStartDate = rawRentStart.isEmpty ? joinDate : rawRentStart;
     final rawDueDay = j['rentCycleDay'];
     final parsedDueDay = rawDueDay is num
         ? rawDueDay.toInt()
-        : dayOfMonthFromIso(joinDate);
+        : dayOfMonthFromIso(rentStartDate);
     return Tenant(
         id: j['id'] as String,
         propertyId: j['propertyId'] as String,
@@ -548,10 +532,11 @@ class Tenant {
         emergencyContact: (j['emergencyContact'] ?? '') as String,
         permanentAddress: (j['permanentAddress'] ?? '') as String,
         joinDate: joinDate,
+        rentStartDate: rentStartDate,
         rentCycleDay: parsedDueDay.clamp(1, 31),
         monthlyRent: ((j['monthlyRent'] ?? 0) as num).toDouble(),
         securityDeposit: ((j['securityDeposit'] ?? 0) as num).toDouble(),
-        foodIncluded: (j['foodIncluded'] ?? true) as bool,
+        foodIncluded: (j['foodIncluded'] ?? false) as bool,
         lockInMonths: (j['lockInMonths'] ?? 3) as int,
         noticeDays: (j['noticeDays'] ?? 30) as int,
         status: (j['status'] ?? 'active') as String,
@@ -561,10 +546,6 @@ class Tenant {
         agreementEndDate: (j['agreementEndDate'] ?? '') as String,
         agreementSigned: (j['agreementSigned'] ?? false) as bool,
         agreementNotes: (j['agreementNotes'] ?? '') as String,
-        kycDocs: (j['kycDocs'] as List?)
-                ?.map((e) => KycDocument.fromJson(e as Map<String, dynamic>))
-                .toList() ??
-            [],
         noticeDate: j['noticeDate'] as String?,
         expectedMoveOutDate: j['expectedMoveOutDate'] as String?,
         actualMoveOutDate: j['actualMoveOutDate'] as String?,
@@ -886,366 +867,11 @@ class ExpenseRecord {
       );
 }
 
-class Lead {
-  String id;
-  String propertyId;
-  String name;
-  String phone;
-  String source; // Walk-in, Call, Referral, Poster, Other
-  String sharingPref;
-  double budget;
-  String expectedMoveIn;
-  String? assignedStaffId;
-  String status; // new, visited, follow_up, booked, converted, lost
-  String followUpDate;
-  String notes;
-  String createdAt;
-
-  Lead({
-    required this.id,
-    required this.propertyId,
-    required this.name,
-    required this.phone,
-    this.source = 'Walk-in',
-    this.sharingPref = 'Double',
-    this.budget = 8000,
-    this.expectedMoveIn = '',
-    this.assignedStaffId,
-    this.status = 'new',
-    this.followUpDate = '',
-    this.notes = '',
-    required this.createdAt,
-  });
-
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'propertyId': propertyId,
-        'name': name,
-        'phone': phone,
-        'source': source,
-        'sharingPref': sharingPref,
-        'budget': budget,
-        'expectedMoveIn': expectedMoveIn,
-        'assignedStaffId': assignedStaffId,
-        'status': status,
-        'followUpDate': followUpDate,
-        'notes': notes,
-        'createdAt': createdAt,
-      };
-
-  factory Lead.fromJson(Map<String, dynamic> j) => Lead(
-        id: j['id'] as String,
-        propertyId: j['propertyId'] as String,
-        name: j['name'] as String,
-        phone: (j['phone'] ?? '') as String,
-        source: (j['source'] ?? 'Walk-in') as String,
-        sharingPref: (j['sharingPref'] ?? 'Double') as String,
-        budget: ((j['budget'] ?? 0) as num).toDouble(),
-        expectedMoveIn: (j['expectedMoveIn'] ?? '') as String,
-        assignedStaffId: j['assignedStaffId'] as String?,
-        status: (j['status'] ?? 'new') as String,
-        followUpDate: (j['followUpDate'] ?? '') as String,
-        notes: (j['notes'] ?? '') as String,
-        createdAt: j['createdAt'] as String,
-      );
-}
-
-class Complaint {
-  String id;
-  String propertyId;
-  String? roomId;
-  String? tenantId;
-  String title;
-  String description;
-  String category; // Electrical, Plumbing, Wi-Fi, Cleaning, Food, Furniture, Security, Other
-  String priority; // low, medium, high, urgent
-  String? assignedStaffId;
-  String status; // open, in_progress, resolved, closed
-  double cost;
-  String createdAt;
-  String? resolvedAt;
-  List<String> activityLog;
-
-  Complaint({
-    required this.id,
-    required this.propertyId,
-    this.roomId,
-    this.tenantId,
-    required this.title,
-    this.description = '',
-    this.category = 'Maintenance',
-    this.priority = 'medium',
-    this.assignedStaffId,
-    this.status = 'open',
-    this.cost = 0,
-    required this.createdAt,
-    this.resolvedAt,
-    List<String>? activityLog,
-  }) : activityLog = activityLog ?? [];
-
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'propertyId': propertyId,
-        'roomId': roomId,
-        'tenantId': tenantId,
-        'title': title,
-        'description': description,
-        'category': category,
-        'priority': priority,
-        'assignedStaffId': assignedStaffId,
-        'status': status,
-        'cost': cost,
-        'createdAt': createdAt,
-        'resolvedAt': resolvedAt,
-        'activityLog': activityLog,
-      };
-
-  factory Complaint.fromJson(Map<String, dynamic> j) => Complaint(
-        id: j['id'] as String,
-        propertyId: j['propertyId'] as String,
-        roomId: j['roomId'] as String?,
-        tenantId: j['tenantId'] as String?,
-        title: j['title'] as String,
-        description: (j['description'] ?? '') as String,
-        category: (j['category'] ?? 'Other') as String,
-        priority: (j['priority'] ?? 'medium') as String,
-        assignedStaffId: j['assignedStaffId'] as String?,
-        status: (j['status'] ?? 'open') as String,
-        cost: ((j['cost'] ?? 0) as num).toDouble(),
-        createdAt: j['createdAt'] as String,
-        resolvedAt: j['resolvedAt'] as String?,
-        activityLog: (j['activityLog'] as List?)
-                ?.map((e) => e.toString())
-                .toList() ??
-            [],
-      );
-}
-
-class MenuDay {
-  String id;
-  String propertyId;
-  int dayOfWeek; // 1=Mon .. 7=Sun
-  String breakfast;
-  String lunch;
-  String snacks;
-  String dinner;
-  String notes;
-
-  MenuDay({
-    required this.id,
-    required this.propertyId,
-    required this.dayOfWeek,
-    this.breakfast = '',
-    this.lunch = '',
-    this.snacks = '',
-    this.dinner = '',
-    this.notes = '',
-  });
-
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'propertyId': propertyId,
-        'dayOfWeek': dayOfWeek,
-        'breakfast': breakfast,
-        'lunch': lunch,
-        'snacks': snacks,
-        'dinner': dinner,
-        'notes': notes,
-      };
-
-  factory MenuDay.fromJson(Map<String, dynamic> j) => MenuDay(
-        id: j['id'] as String,
-        propertyId: j['propertyId'] as String,
-        dayOfWeek: (j['dayOfWeek'] ?? 1) as int,
-        breakfast: (j['breakfast'] ?? '') as String,
-        lunch: (j['lunch'] ?? '') as String,
-        snacks: (j['snacks'] ?? '') as String,
-        dinner: (j['dinner'] ?? '') as String,
-        notes: (j['notes'] ?? '') as String,
-      );
-}
-
-class AttendanceEntry {
-  String id;
-  String propertyId;
-  String tenantId;
-  String dateKey; // YYYY-MM-DD
-  String status; // present, absent, leave
-
-  AttendanceEntry({
-    required this.id,
-    required this.propertyId,
-    required this.tenantId,
-    required this.dateKey,
-    this.status = 'present',
-  });
-
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'propertyId': propertyId,
-        'tenantId': tenantId,
-        'dateKey': dateKey,
-        'status': status,
-      };
-
-  factory AttendanceEntry.fromJson(Map<String, dynamic> j) => AttendanceEntry(
-        id: j['id'] as String,
-        propertyId: j['propertyId'] as String,
-        tenantId: j['tenantId'] as String,
-        dateKey: j['dateKey'] as String,
-        status: (j['status'] ?? 'present') as String,
-      );
-}
-
-class GateLog {
-  String id;
-  String propertyId;
-  String entryType; // tenant, visitor, delivery
-  String personName;
-  String? tenantId;
-  String phone;
-  String roomNumber;
-  String direction; // in, out
-  String timestamp; // ISO or YYYY-MM-DD HH:mm
-  String purpose;
-  bool lateFlag;
-  String approvalStatus; // none, pending, approved, rejected
-  String approvedBy;
-
-  GateLog({
-    required this.id,
-    required this.propertyId,
-    required this.entryType,
-    required this.personName,
-    this.tenantId,
-    this.phone = '',
-    this.roomNumber = '',
-    required this.direction,
-    required this.timestamp,
-    this.purpose = '',
-    this.lateFlag = false,
-    this.approvalStatus = 'none',
-    this.approvedBy = '',
-  });
-
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'propertyId': propertyId,
-        'entryType': entryType,
-        'personName': personName,
-        'tenantId': tenantId,
-        'phone': phone,
-        'roomNumber': roomNumber,
-        'direction': direction,
-        'timestamp': timestamp,
-        'purpose': purpose,
-        'lateFlag': lateFlag,
-        'approvalStatus': approvalStatus,
-        'approvedBy': approvedBy,
-      };
-
-  factory GateLog.fromJson(Map<String, dynamic> j) => GateLog(
-        id: j['id'] as String,
-        propertyId: j['propertyId'] as String,
-        entryType: (j['entryType'] ?? 'tenant') as String,
-        personName: j['personName'] as String,
-        tenantId: j['tenantId'] as String?,
-        phone: (j['phone'] ?? '') as String,
-        roomNumber: (j['roomNumber'] ?? '') as String,
-        direction: (j['direction'] ?? 'in') as String,
-        timestamp: j['timestamp'] as String,
-        purpose: (j['purpose'] ?? '') as String,
-        lateFlag: (j['lateFlag'] ?? false) as bool,
-        approvalStatus: (j['approvalStatus'] ?? 'none') as String,
-        approvedBy: (j['approvedBy'] ?? '') as String,
-      );
-}
-
-class NoticeItem {
-  String id;
-  String propertyId; // empty = all properties
-  String title;
-  String body;
-  String priority; // normal, important, urgent
-  bool pinned;
-  String createdAt;
-
-  NoticeItem({
-    required this.id,
-    this.propertyId = '',
-    required this.title,
-    required this.body,
-    this.priority = 'normal',
-    this.pinned = false,
-    required this.createdAt,
-  });
-
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'propertyId': propertyId,
-        'title': title,
-        'body': body,
-        'priority': priority,
-        'pinned': pinned,
-        'createdAt': createdAt,
-      };
-
-  factory NoticeItem.fromJson(Map<String, dynamic> j) => NoticeItem(
-        id: j['id'] as String,
-        propertyId: (j['propertyId'] ?? '') as String,
-        title: j['title'] as String,
-        body: (j['body'] ?? '') as String,
-        priority: (j['priority'] ?? 'normal') as String,
-        pinned: (j['pinned'] ?? false) as bool,
-        createdAt: j['createdAt'] as String,
-      );
-}
-
-class VehicleRecord {
-  String id;
-  String propertyId;
-  String tenantId;
-  String type; // 2-Wheeler, 4-Wheeler, Bicycle
-  String regNumber;
-  String model;
-  String parkingSlot;
-
-  VehicleRecord({
-    required this.id,
-    required this.propertyId,
-    required this.tenantId,
-    this.type = '2-Wheeler',
-    required this.regNumber,
-    this.model = '',
-    this.parkingSlot = '',
-  });
-
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'propertyId': propertyId,
-        'tenantId': tenantId,
-        'type': type,
-        'regNumber': regNumber,
-        'model': model,
-        'parkingSlot': parkingSlot,
-      };
-
-  factory VehicleRecord.fromJson(Map<String, dynamic> j) => VehicleRecord(
-        id: j['id'] as String,
-        propertyId: j['propertyId'] as String,
-        tenantId: j['tenantId'] as String,
-        type: (j['type'] ?? '2-Wheeler') as String,
-        regNumber: j['regNumber'] as String,
-        model: (j['model'] ?? '') as String,
-        parkingSlot: (j['parkingSlot'] ?? '') as String,
-      );
-}
-
 class StaffMember {
   String id;
   String name;
   String phone;
-  String role; // Manager, Warden, Caretaker, Cook, Cleaner, Guard
+  String role; // Manager, Warden, Caretaker, Cleaner, Guard
   List<String> assignedPropertyIds;
   double monthlySalary;
   bool active;
@@ -1261,7 +887,7 @@ class StaffMember {
     this.active = true,
     List<String>? permissions,
   })  : assignedPropertyIds = assignedPropertyIds ?? [],
-        permissions = permissions ?? ['Rooms', 'Complaints'];
+        permissions = permissions ?? ['Rooms', 'Tenants'];
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -1288,7 +914,7 @@ class StaffMember {
         permissions: (j['permissions'] as List?)
                 ?.map((e) => e.toString())
                 .toList() ??
-            ['Rooms', 'Complaints'],
+            ['Rooms', 'Tenants'],
       );
 }
 
@@ -1498,13 +1124,6 @@ class AppData {
   List<PaymentRecord> payments;
   List<ElectricityReading> readings;
   List<ExpenseRecord> expenses;
-  List<Lead> leads;
-  List<Complaint> complaints;
-  List<MenuDay> menuDays;
-  List<AttendanceEntry> attendance;
-  List<GateLog> gateLogs;
-  List<NoticeItem> notices;
-  List<VehicleRecord> vehicles;
   List<StaffMember> staff;
   List<StaffAttendance> staffAttendance;
   List<StaffSalaryRecord> staffSalaries;
@@ -1533,13 +1152,6 @@ class AppData {
     List<PaymentRecord>? payments,
     List<ElectricityReading>? readings,
     List<ExpenseRecord>? expenses,
-    List<Lead>? leads,
-    List<Complaint>? complaints,
-    List<MenuDay>? menuDays,
-    List<AttendanceEntry>? attendance,
-    List<GateLog>? gateLogs,
-    List<NoticeItem>? notices,
-    List<VehicleRecord>? vehicles,
     List<StaffMember>? staff,
     List<StaffAttendance>? staffAttendance,
     List<StaffSalaryRecord>? staffSalaries,
@@ -1554,13 +1166,6 @@ class AppData {
         payments = payments ?? [],
         readings = readings ?? [],
         expenses = expenses ?? [],
-        leads = leads ?? [],
-        complaints = complaints ?? [],
-        menuDays = menuDays ?? [],
-        attendance = attendance ?? [],
-        gateLogs = gateLogs ?? [],
-        notices = notices ?? [],
-        vehicles = vehicles ?? [],
         staff = staff ?? [],
         staffAttendance = staffAttendance ?? [],
         staffSalaries = staffSalaries ?? [],
@@ -1589,13 +1194,6 @@ class AppData {
         'payments': payments.map((e) => e.toJson()).toList(),
         'readings': readings.map((e) => e.toJson()).toList(),
         'expenses': expenses.map((e) => e.toJson()).toList(),
-        'leads': leads.map((e) => e.toJson()).toList(),
-        'complaints': complaints.map((e) => e.toJson()).toList(),
-        'menuDays': menuDays.map((e) => e.toJson()).toList(),
-        'attendance': attendance.map((e) => e.toJson()).toList(),
-        'gateLogs': gateLogs.map((e) => e.toJson()).toList(),
-        'notices': notices.map((e) => e.toJson()).toList(),
-        'vehicles': vehicles.map((e) => e.toJson()).toList(),
         'staff': staff.map((e) => e.toJson()).toList(),
         'staffAttendance': staffAttendance.map((e) => e.toJson()).toList(),
         'staffSalaries': staffSalaries.map((e) => e.toJson()).toList(),
@@ -1629,13 +1227,6 @@ class AppData {
         payments: _list(j['payments'], PaymentRecord.fromJson),
         readings: _list(j['readings'], ElectricityReading.fromJson),
         expenses: _list(j['expenses'], ExpenseRecord.fromJson),
-        leads: _list(j['leads'], Lead.fromJson),
-        complaints: _list(j['complaints'], Complaint.fromJson),
-        menuDays: _list(j['menuDays'], MenuDay.fromJson),
-        attendance: _list(j['attendance'], AttendanceEntry.fromJson),
-        gateLogs: _list(j['gateLogs'], GateLog.fromJson),
-        notices: _list(j['notices'], NoticeItem.fromJson),
-        vehicles: _list(j['vehicles'], VehicleRecord.fromJson),
         staff: _list(j['staff'], StaffMember.fromJson),
         staffAttendance: _list(j['staffAttendance'], StaffAttendance.fromJson),
         staffSalaries: _list(j['staffSalaries'], StaffSalaryRecord.fromJson),

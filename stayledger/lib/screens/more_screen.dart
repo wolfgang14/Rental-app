@@ -2,9 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../services/app_store.dart';
 import '../widgets/common.dart';
-import 'complaints_screen.dart';
-import 'leads_screen.dart';
-import 'operations_screen.dart';
 import 'reports_screen.dart';
 import 'settings_privacy_screen.dart';
 import 'staff_screen.dart';
@@ -19,32 +16,11 @@ class MoreScreen extends StatelessWidget {
         Navigator.push(context, MaterialPageRoute(builder: (_) => page));
 
     final tiles = [
-      _MoreItem(Icons.person_search_outlined, 'Leads & Enquiries',
-          'Walk-in CRM & follow-ups', AppTheme.reserved,
-          () => push(LeadsScreen(store: store))),
-      _MoreItem(Icons.build_circle_outlined, 'Complaints & Tickets',
-          'Maintenance logs & analytics', AppTheme.warning,
-          () => push(ComplaintsScreen(store: store))),
-      _MoreItem(Icons.restaurant_menu, 'Food Menu & Mess',
-          'Weekly chart & meal counts', AppTheme.success,
-          () => push(OperationsScreen(store: store, initialTab: 0))),
-      _MoreItem(Icons.door_front_door_outlined, 'Gate Log & Curfew',
-          'Entry/exit, visitors & approvals', AppTheme.primary,
-          () => push(OperationsScreen(store: store, initialTab: 1))),
-      _MoreItem(Icons.fact_check_outlined, 'Tenant Attendance',
-          'Daily roll-call register', AppTheme.secondary,
-          () => push(OperationsScreen(store: store, initialTab: 2))),
-      _MoreItem(Icons.campaign_outlined, 'Notice Board',
-          'Rules & announcements', AppTheme.warning,
-          () => push(OperationsScreen(store: store, initialTab: 3))),
-      _MoreItem(Icons.two_wheeler_outlined, 'Vehicle Register',
-          'Bikes, cars & parking slots', AppTheme.slate,
-          () => push(OperationsScreen(store: store, initialTab: 4))),
       _MoreItem(Icons.groups_outlined, 'Staff & Salaries',
           'Team, attendance, payroll, tasks', AppTheme.primary,
           () => push(StaffScreen(store: store))),
       _MoreItem(Icons.bar_chart_outlined, 'Reports & Backups',
-          '22 CSV exports & Drive/local backup', AppTheme.secondary,
+          'CSV exports & Drive/local backup', AppTheme.secondary,
           () => push(ReportsScreen(store: store))),
       _MoreItem(Icons.smartphone_outlined, 'Tenant Self-View',
           'Offline tenant app mode', AppTheme.reserved, () {

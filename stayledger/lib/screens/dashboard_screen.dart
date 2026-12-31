@@ -6,9 +6,6 @@ import '../widgets/common.dart';
 class DashboardScreen extends StatelessWidget {
   final AppStore store;
   final void Function(int tabIndex) onNavigateTab;
-  final VoidCallback onOpenLeads;
-  final VoidCallback onOpenComplaints;
-  final VoidCallback onOpenOperations;
   final VoidCallback onOpenReports;
   final VoidCallback onOpenPrivacy;
   final VoidCallback onQuickAddTenant;
@@ -20,9 +17,6 @@ class DashboardScreen extends StatelessWidget {
     super.key,
     required this.store,
     required this.onNavigateTab,
-    required this.onOpenLeads,
-    required this.onOpenComplaints,
-    required this.onOpenOperations,
     required this.onOpenReports,
     required this.onOpenPrivacy,
     required this.onQuickAddTenant,
@@ -69,14 +63,6 @@ class DashboardScreen extends StatelessWidget {
           '${soonAlerts.length} tenant(s) due within 7 days (next: ${shortDate(soonAlerts.first.dueDate)})',
           () => onNavigateTab(3),
         ),
-      if (store.kycPendingCount > 0)
-        _AlertItem(
-          Icons.badge_outlined,
-          AppTheme.warning,
-          'KYC Pending',
-          '${store.kycPendingCount} tenant(s) awaiting verification',
-          () => onNavigateTab(2),
-        ),
       if (store.noticeRooms > 0)
         _AlertItem(
           Icons.logout_rounded,
@@ -84,30 +70,6 @@ class DashboardScreen extends StatelessWidget {
           'Under Notice',
           '${store.noticeRooms} room(s) freeing up soon',
           () => onNavigateTab(1),
-        ),
-      if (store.openComplaintsCount > 0)
-        _AlertItem(
-          Icons.build_circle_outlined,
-          AppTheme.primary,
-          'Open Complaints',
-          '${store.openComplaintsCount} maintenance ticket(s)',
-          onOpenComplaints,
-        ),
-      if (store.pendingFollowUpsCount > 0)
-        _AlertItem(
-          Icons.person_search_outlined,
-          AppTheme.secondary,
-          'Lead Follow-Ups',
-          '${store.pendingFollowUpsCount} enquiry follow-up(s) due',
-          onOpenLeads,
-        ),
-      if (store.pendingLateApprovalsCount > 0)
-        _AlertItem(
-          Icons.schedule_outlined,
-          AppTheme.reserved,
-          'Late Entry Requests',
-          '${store.pendingLateApprovalsCount} gate request(s) pending',
-          onOpenOperations,
         ),
     ];
 

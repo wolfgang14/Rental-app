@@ -179,17 +179,6 @@ class AppStore extends ChangeNotifier {
       data.readings.where((r) => _matchesProp(r.propertyId)).toList();
   List<ExpenseRecord> get visibleExpenses =>
       data.expenses.where((e) => _matchesProp(e.propertyId)).toList();
-  List<Lead> get visibleLeads =>
-      data.leads.where((l) => _matchesProp(l.propertyId)).toList();
-  List<Complaint> get visibleComplaints =>
-      data.complaints.where((c) => _matchesProp(c.propertyId)).toList();
-  List<GateLog> get visibleGateLogs =>
-      data.gateLogs.where((g) => _matchesProp(g.propertyId)).toList();
-  List<NoticeItem> get visibleNotices => data.notices
-      .where((n) => n.propertyId.isEmpty || _matchesProp(n.propertyId))
-      .toList();
-  List<VehicleRecord> get visibleVehicles =>
-      data.vehicles.where((v) => _matchesProp(v.propertyId)).toList();
   List<StaffTask> get visibleTasks =>
       data.staffTasks.where((t) => _matchesProp(t.propertyId)).toList();
 
@@ -430,31 +419,6 @@ class AppStore extends ChangeNotifier {
       .where((d) => d.tenantId == tenantId)
       .fold(0.0, (a, b) => a + b.balance);
 
-  int get kycPendingCount => visibleTenants
-      .where((t) =>
-          (t.status == 'active' || t.status == 'notice') &&
-          t.overallKycStatus != 'verified')
-      .length;
-
-  int get openComplaintsCount => visibleComplaints
-      .where((c) => c.status == 'open' || c.status == 'in_progress')
-      .length;
-
-  int get pendingFollowUpsCount {
-    final today = todayIso();
-    return visibleLeads
-        .where((l) =>
-            l.status != 'converted' &&
-            l.status != 'lost' &&
-            l.followUpDate.isNotEmpty &&
-            l.followUpDate.compareTo(today) <= 0)
-        .length;
-  }
-
-  int get pendingLateApprovalsCount => visibleGateLogs
-      .where((g) => g.lateFlag && g.approvalStatus == 'pending')
-      .length;
-
   // ---------- Property, Floor, Room & Bed CRUD ----------
   static List<String> generateRoomNumbers({
     String prefix = '',
@@ -580,14 +544,6 @@ class AppStore extends ChangeNotifier {
       data.properties[idx] = p;
     } else {
       data.properties.add(p);
-      // Seed default 7-day blank menu for new property
-      for (var d = 1; d <= 7; d++) {
-        data.menuDays.add(MenuDay(
-          id: newId('menu'),
-          propertyId: p.id,
-          dayOfWeek: d,
-        ));
-      }
     }
     _commit();
   }
@@ -802,13 +758,6 @@ class AppStore extends ChangeNotifier {
     data.payments.removeWhere((p) => p.propertyId == propertyId);
     data.readings.removeWhere((r) => r.propertyId == propertyId);
     data.expenses.removeWhere((e) => e.propertyId == propertyId);
-    data.leads.removeWhere((l) => l.propertyId == propertyId);
-    data.complaints.removeWhere((c) => c.propertyId == propertyId);
-    data.menuDays.removeWhere((m) => m.propertyId == propertyId);
-    data.attendance.removeWhere((a) => a.propertyId == propertyId);
-    data.gateLogs.removeWhere((g) => g.propertyId == propertyId);
-    data.notices.removeWhere((n) => n.propertyId == propertyId);
-    data.vehicles.removeWhere((v) => v.propertyId == propertyId);
     data.staffTasks.removeWhere((t) => t.propertyId == propertyId);
     data.settlements.removeWhere((s) => s.propertyId == propertyId);
     for (final s in data.staff) {
@@ -866,10 +815,12 @@ class AppStore extends ChangeNotifier {
     bool generateFirstMonthRent = true,
     double tokenPaid = 0,
     String? convertBookingId,
-    String? convertLeadId,
   }) {
+    if (tenant.rentStartDate.trim().isEmpty) {
+      tenant.rentStartDate = tenant.joinDate;
+    }
     if (tenant.rentCycleDay < 1 || tenant.rentCycleDay > 31) {
-      tenant.rentCycleDay = dayOfMonthFromIso(tenant.joinDate);
+      tenant.rentCycleDay = dayOfMonthFromIso(tenant.effectiveRentStartDate);
     }
     Bed? b = tenant.bedId.isEmpty ? null : bedById(tenant.bedId);
     if (b == null && convertBookingId != null) {
@@ -894,14 +845,9 @@ class AppStore extends ChangeNotifier {
           data.bookings.where((e) => e.id == convertBookingId).firstOrNull;
       if (bk != null) bk.status = 'converted';
     }
-    if (convertLeadId != null) {
-      final ld = data.leads.where((e) => e.id == convertLeadId).firstOrNull;
-      if (ld != null) ld.status = 'converted';
-    }
 
     if (generateFirstMonthRent) {
-      final firstDueIso =
-          firstDueDateAfterMoveIn(tenant.joinDate, tenant.effectiveDueDay);
+      final firstDueIso = tenant.firstDueDate;
       final firstMk = firstDueIso.substring(0, 7);
       final rentDue = DueItem(
         id: newId('due'),
@@ -1079,19 +1025,13 @@ class AppStore extends ChangeNotifier {
     data.tenants.removeWhere((e) => e.id == tenantId);
     data.dues.removeWhere((d) => d.tenantId == tenantId);
     data.payments.removeWhere((p) => p.tenantId == tenantId);
-    data.attendance.removeWhere((a) => a.tenantId == tenantId);
-    data.gateLogs.removeWhere((g) => g.tenantId == tenantId);
-    data.vehicles.removeWhere((v) => v.tenantId == tenantId);
     data.settlements.removeWhere((s) => s.tenantId == tenantId);
-    for (final c in data.complaints) {
-      if (c.tenantId == tenantId) c.tenantId = null;
-    }
     if (tenantModeTenantId == tenantId) tenantModeTenantId = null;
     _commit();
   }
 
   // ---------- Bookings ----------
-  void addBooking(Booking booking, {String? convertLeadId}) {
+  void addBooking(Booking booking) {
     final b = booking.bedId.isEmpty
         ? _allocateBedForRoom(booking.roomId)
         : bedById(booking.bedId);
@@ -1103,10 +1043,6 @@ class AppStore extends ChangeNotifier {
       booking.bedId = b.id;
     }
     data.bookings.add(booking);
-    if (convertLeadId != null) {
-      final ld = data.leads.where((e) => e.id == convertLeadId).firstOrNull;
-      if (ld != null) ld.status = 'booked';
-    }
     _commit();
   }
 
@@ -1137,9 +1073,11 @@ class AppStore extends ChangeNotifier {
     int created = 0;
     for (final t in visibleTenants) {
       if (t.status != 'active' && t.status != 'notice') continue;
-      // First monthly rent cycle begins in the month immediately after move-in.
-      if (t.joinDate.isNotEmpty && DateTime.tryParse(t.joinDate) != null) {
-        final firstCycleMk = nextMonthKeyFromIso(t.joinDate);
+      // First monthly rent cycle begins based on rentStartDate (defaults to move-in anniversary).
+      final startAnchor = t.effectiveRentStartDate;
+      if (startAnchor.isNotEmpty && DateTime.tryParse(startAnchor) != null) {
+        final firstCycleMk =
+            firstRentCycleMonthKey(t.joinDate, startAnchor, t.effectiveDueDay);
         if (monthKey.compareTo(firstCycleMk) < 0) continue;
       }
       final dueDate = dueDateForMonth(monthKey, t.effectiveDueDay);
@@ -1342,18 +1280,16 @@ Permanent Ad.: ${t.permanentAddress}
 Room         : ${roomLabel(t.roomId)}
 ----------------------------------------
 Move-In Date : ${shortDate(t.joinDate)}
-Start Date   : ${shortDate(t.agreementStartDate.isEmpty ? t.joinDate : t.agreementStartDate)}
+Rent Start   : ${shortDate(t.effectiveRentStartDate)}
+Start Date   : ${shortDate(t.agreementStartDate.isEmpty ? t.effectiveRentStartDate : t.agreementStartDate)}
 End Date     : ${shortDate(t.agreementEndDate)}
 Monthly Rent : ${fmtMoney(t.monthlyRent)} (Due on ${ordinalDay(t.effectiveDueDay)} of every month)
 Deposit Held : ${fmtMoney(t.securityDeposit)}
 Lock-in      : ${t.lockInMonths} months
 Notice Period: ${t.noticeDays} days
-Food Included: ${t.foodIncluded ? 'Yes (${t.foodPref})' : 'No'}
 Late Fee Rule: ${prop?.lateFeeType ?? 'none'} (${fmtMoney(prop?.lateFeeAmount ?? 0)}, grace ${prop?.graceDays ?? 0}d)
 Elec. Rate   : ${fmtMoney(prop?.electricityRate ?? 0)} / kWh (per sub-meter)
-Curfew Time  : ${t.gender == 'Female' ? (prop?.femaleCurfewTime ?? '22:00') : (prop?.curfewTime ?? '23:00')}
 ----------------------------------------
-KYC Status   : ${t.overallKycStatus.toUpperCase()}
 Police Verif.: ${t.policeVerificationStatus.toUpperCase()}
 Notes        : ${t.agreementNotes}
 ----------------------------------------
@@ -1381,7 +1317,7 @@ Prepared offline with StayLedger (Open Source)
         'Please share the UTR/reference after payment so we can issue your receipt. Thank you!';
   }
 
-  // ---------- Electricity Sub-Meter Billing ----------
+  // ---------- Electricity Sub-Meter & Flat Billing ----------
   int addElectricityReading({
     required String propertyId,
     required String roomId,
@@ -1390,28 +1326,74 @@ Prepared offline with StayLedger (Open Source)
     required double closing,
     required double rate,
     bool autoBillOccupants = true,
+    double? flatAmount,
+    bool logAsPropertyExpense = false,
+    String? targetTenantId,
+    String? readingDate,
   }) {
-    final occupants = data.tenants
-        .where((t) =>
-            t.roomId == roomId && (t.status == 'active' || t.status == 'notice'))
-        .toList();
+    final dateStr =
+        (readingDate != null && readingDate.trim().isNotEmpty) ? readingDate.trim() : todayIso();
+    final isFlat = flatAmount != null && flatAmount > 0;
+    final room = roomById(roomId);
     final reading = ElectricityReading(
       id: newId('el'),
       propertyId: propertyId,
       roomId: roomId,
       monthKey: monthKey,
-      openingReading: opening,
-      closingReading: closing,
-      ratePerUnit: rate,
-      readingDate: todayIso(),
-      billed: autoBillOccupants && occupants.isNotEmpty,
-      splitCount: occupants.isEmpty ? 1 : occupants.length,
+      openingReading: isFlat ? 0 : opening,
+      closingReading: isFlat ? 0 : closing,
+      ratePerUnit: isFlat ? 0 : rate,
+      readingDate: dateStr,
+      billed: false,
+      splitCount: 1,
     );
-    data.readings.insert(0, reading);
+    final totalBill = isFlat ? flatAmount : reading.totalAmount;
+
+    if (!isFlat) {
+      data.readings.insert(0, reading);
+    }
+
+    if (logAsPropertyExpense && totalBill > 0) {
+      data.expenses.insert(
+        0,
+        ExpenseRecord(
+          id: newId('exp'),
+          propertyId: propertyId,
+          category: 'Electricity',
+          title:
+              'Electricity Rm ${room?.roomNumber ?? ''} (${monthLabel(monthKey)})',
+          amount: totalBill,
+          vendor: 'Utility Board',
+          paidBy: 'Owner',
+          mode: 'UPI (Manual)',
+          date: dateStr,
+          notes: isFlat
+              ? 'Flat electricity bill'
+              : '${reading.units.toStringAsFixed(1)} kWh (${opening.toStringAsFixed(0)}→${closing.toStringAsFixed(0)}) @ ₹$rate',
+        ),
+      );
+      _commit();
+      return 1;
+    }
+
+    final List<Tenant> occupants;
+    if (targetTenantId != null && targetTenantId.isNotEmpty) {
+      final t = tenantById(targetTenantId);
+      occupants = t != null ? [t] : <Tenant>[];
+    } else {
+      occupants = data.tenants
+          .where((t) =>
+              t.roomId == roomId &&
+              (t.status == 'active' || t.status == 'notice'))
+          .toList();
+    }
+
+    reading.billed = autoBillOccupants && occupants.isNotEmpty;
+    reading.splitCount = occupants.isEmpty ? 1 : occupants.length;
+
     int billedCount = 0;
-    if (autoBillOccupants && occupants.isNotEmpty && reading.totalAmount > 0) {
-      final share = (reading.totalAmount / occupants.length).roundToDouble();
-      final room = roomById(roomId);
+    if (autoBillOccupants && occupants.isNotEmpty && totalBill > 0) {
+      final share = (totalBill / occupants.length).roundToDouble();
       for (final t in occupants) {
         data.dues.insert(
           0,
@@ -1424,9 +1406,10 @@ Prepared offline with StayLedger (Open Source)
             title:
                 'Electricity Rm ${room?.roomNumber ?? ''} (${monthLabel(monthKey)})',
             amount: share,
-            dueDate: todayIso(),
-            notes:
-                '${reading.units.toStringAsFixed(1)} kWh (${opening.toStringAsFixed(0)}→${closing.toStringAsFixed(0)}) @ ₹$rate / ${occupants.length} tenant(s)',
+            dueDate: dateStr,
+            notes: isFlat
+                ? 'Flat electricity charge (${occupants.length} tenant(s))'
+                : '${reading.units.toStringAsFixed(1)} kWh (${opening.toStringAsFixed(0)}→${closing.toStringAsFixed(0)}) @ ₹$rate / ${occupants.length} tenant(s)',
           ),
         );
         billedCount++;
@@ -1495,170 +1478,6 @@ Prepared offline with StayLedger (Open Source)
     _commit();
   }
 
-  // ---------- Leads ----------
-  void saveLead(Lead lead) {
-    final idx = data.leads.indexWhere((e) => e.id == lead.id);
-    if (idx >= 0) {
-      data.leads[idx] = lead;
-    } else {
-      data.leads.insert(0, lead);
-    }
-    _commit();
-  }
-
-  void updateLeadStatus(String id, String status) {
-    final l = data.leads.where((e) => e.id == id).firstOrNull;
-    if (l != null) {
-      l.status = status;
-      _commit();
-    }
-  }
-
-  void deleteLead(String id) {
-    data.leads.removeWhere((l) => l.id == id);
-    _commit();
-  }
-
-  // ---------- Complaints ----------
-  void addComplaint(Complaint c) {
-    c.activityLog.add('${nowTimestamp()} - Ticket created (${c.status})');
-    data.complaints.insert(0, c);
-    _commit();
-  }
-
-  void deleteComplaint(String id) {
-    data.complaints.removeWhere((c) => c.id == id);
-    _commit();
-  }
-
-  void updateComplaintStatus(
-    String id,
-    String newStatus, {
-    double? cost,
-    String? assignedStaffId,
-    bool logAsExpense = false,
-  }) {
-    final c = data.complaints.where((e) => e.id == id).firstOrNull;
-    if (c == null) return;
-    c.status = newStatus;
-    if (assignedStaffId != null) c.assignedStaffId = assignedStaffId;
-    if (cost != null) c.cost = cost;
-    if (newStatus == 'resolved' || newStatus == 'closed') {
-      c.resolvedAt ??= nowTimestamp();
-    }
-    c.activityLog.add(
-        '${nowTimestamp()} - Status → $newStatus${cost != null && cost > 0 ? ' (₹${cost.round()})' : ''}');
-    if (logAsExpense && (cost ?? 0) > 0) {
-      data.expenses.insert(
-        0,
-        ExpenseRecord(
-          id: newId('exp'),
-          propertyId: c.propertyId,
-          category: 'Maintenance',
-          title: 'Repair: ${c.title}',
-          amount: cost!,
-          paidBy: staffById(c.assignedStaffId)?.name ?? 'Owner',
-          mode: 'Cash',
-          date: todayIso(),
-          notes: 'Auto-logged from complaint ticket',
-        ),
-      );
-    }
-    _commit();
-  }
-
-  // ---------- Menu / Attendance / Gate Logs / Notices / Vehicles ----------
-  void saveMenuDay(MenuDay m) {
-    final idx = data.menuDays
-        .indexWhere((e) => e.propertyId == m.propertyId && e.dayOfWeek == m.dayOfWeek);
-    if (idx >= 0) {
-      data.menuDays[idx] = m;
-    } else {
-      data.menuDays.add(m);
-    }
-    _commit();
-  }
-
-  void setTenantAttendance(
-      String propertyId, String tenantId, String dateKey, String status) {
-    final idx = data.attendance
-        .indexWhere((a) => a.tenantId == tenantId && a.dateKey == dateKey);
-    if (idx >= 0) {
-      data.attendance[idx].status = status;
-    } else {
-      data.attendance.add(AttendanceEntry(
-        id: newId('att'),
-        propertyId: propertyId,
-        tenantId: tenantId,
-        dateKey: dateKey,
-        status: status,
-      ));
-    }
-    _commit();
-  }
-
-  String tenantAttendanceFor(String tenantId, String dateKey) =>
-      data.attendance
-          .where((a) => a.tenantId == tenantId && a.dateKey == dateKey)
-          .firstOrNull
-          ?.status ??
-      'present';
-
-  void addGateLog(GateLog g) {
-    data.gateLogs.insert(0, g);
-    _commit();
-  }
-
-  void approveGateLog(String id, String decision, String by) {
-    final g = data.gateLogs.where((e) => e.id == id).firstOrNull;
-    if (g != null) {
-      g.approvalStatus = decision;
-      g.approvedBy = by;
-      _commit();
-    }
-  }
-
-  void deleteGateLog(String id) {
-    data.gateLogs.removeWhere((g) => g.id == id);
-    _commit();
-  }
-
-  void addNotice(NoticeItem n) {
-    data.notices.insert(0, n);
-    _commit();
-  }
-
-  void updateNotice(NoticeItem n) {
-    final idx = data.notices.indexWhere((e) => e.id == n.id);
-    if (idx >= 0) {
-      data.notices[idx] = n;
-      _commit();
-    }
-  }
-
-  void deleteNotice(String id) {
-    data.notices.removeWhere((n) => n.id == id);
-    _commit();
-  }
-
-  void addVehicle(VehicleRecord v) {
-    data.vehicles.insert(0, v);
-    _commit();
-  }
-
-  void updateVehicle(VehicleRecord v) {
-    final idx = data.vehicles.indexWhere((e) => e.id == v.id);
-    if (idx >= 0) {
-      data.vehicles[idx] = v;
-      _commit();
-    }
-  }
-
-  void deleteVehicle(String id) {
-    data.vehicles.removeWhere((v) => v.id == id);
-    _commit();
-  }
-
   // ---------- Staff & Salaries & Tasks ----------
   void saveStaff(StaffMember s) {
     final idx = data.staff.indexWhere((e) => e.id == s.id);
@@ -1675,12 +1494,6 @@ Prepared offline with StayLedger (Open Source)
     data.staff.removeWhere((s) => s.id == staffId);
     data.staffAttendance.removeWhere((a) => a.staffId == staffId);
     data.staffSalaries.removeWhere((r) => r.staffId == staffId);
-    for (final l in data.leads) {
-      if (l.assignedStaffId == staffId) l.assignedStaffId = null;
-    }
-    for (final c in data.complaints) {
-      if (c.assignedStaffId == staffId) c.assignedStaffId = null;
-    }
     for (final t in data.staffTasks) {
       if (t.assignedStaffId == staffId) t.assignedStaffId = null;
     }
@@ -2063,15 +1876,9 @@ Prepared offline with StayLedger (Open Source)
 
     switch (reportKey) {
       case 'tenants_active':
-        rows.add(['Name', 'Phone', 'Property', 'Room', 'Move-In Date', 'Due Day', 'Rent', 'Deposit', 'Food', 'KYC', 'Police Verif.', 'Pending Dues']);
+        rows.add(['Name', 'Phone', 'Property', 'Room', 'Move-In Date', 'Rent Start Date', 'Due Day', 'Rent', 'Deposit', 'Police Verif.', 'Pending Dues']);
         for (final t in visibleTenants.where((e) => e.status == 'active' || e.status == 'notice')) {
-          rows.add([t.fullName, t.phone, propertyName(t.propertyId), roomLabel(t.roomId), t.joinDate, '${t.effectiveDueDay}', t.monthlyRent.toStringAsFixed(0), t.securityDeposit.toStringAsFixed(0), t.foodPref, t.overallKycStatus, t.policeVerificationStatus, pendingForTenant(t.id).toStringAsFixed(0)]);
-        }
-        break;
-      case 'tenants_kyc_pending':
-        rows.add(['Name', 'Phone', 'Property', 'Room', 'KYC Status', 'Police Status']);
-        for (final t in visibleTenants.where((e) => (e.status == 'active' || e.status == 'notice') && e.overallKycStatus != 'verified')) {
-          rows.add([t.fullName, t.phone, propertyName(t.propertyId), roomLabel(t.roomId), t.overallKycStatus, t.policeVerificationStatus]);
+          rows.add([t.fullName, t.phone, propertyName(t.propertyId), roomLabel(t.roomId), t.joinDate, t.effectiveRentStartDate, '${t.effectiveDueDay}', t.monthlyRent.toStringAsFixed(0), t.securityDeposit.toStringAsFixed(0), t.policeVerificationStatus, pendingForTenant(t.id).toStringAsFixed(0)]);
         }
         break;
       case 'tenants_police_pending':
@@ -2160,30 +1967,6 @@ Prepared offline with StayLedger (Open Source)
           rows.add([b.prospectName, b.phone, propertyName(b.propertyId), roomLabel(b.roomId), b.tokenAmount.toStringAsFixed(0), b.expectedMoveInDate, b.status]);
         }
         break;
-      case 'leads':
-        rows.add(['Name', 'Phone', 'Source', 'Property', 'Room Type', 'Budget', 'Status', 'Follow-Up', 'Notes']);
-        for (final l in visibleLeads) {
-          rows.add([l.name, l.phone, l.source, propertyName(l.propertyId), l.sharingPref, l.budget.toStringAsFixed(0), l.status, l.followUpDate, l.notes]);
-        }
-        break;
-      case 'complaints':
-        rows.add(['Title', 'Property', 'Room', 'Tenant', 'Category', 'Priority', 'Assigned', 'Status', 'Cost', 'Created', 'Resolved']);
-        for (final c in visibleComplaints) {
-          rows.add([c.title, propertyName(c.propertyId), roomLabel(c.roomId), tenantById(c.tenantId)?.fullName ?? '', c.category, c.priority, staffById(c.assignedStaffId)?.name ?? '', c.status, c.cost.toStringAsFixed(0), c.createdAt, c.resolvedAt ?? '']);
-        }
-        break;
-      case 'gate_logs':
-        rows.add(['Timestamp', 'Property', 'Type', 'Person', 'Direction', 'Room', 'Purpose', 'Late', 'Approval']);
-        for (final g in visibleGateLogs) {
-          rows.add([g.timestamp, propertyName(g.propertyId), g.entryType, g.personName, g.direction, g.roomNumber, g.purpose, g.lateFlag ? 'Yes' : 'No', g.approvalStatus]);
-        }
-        break;
-      case 'attendance':
-        rows.add(['Date', 'Property', 'Tenant', 'Status']);
-        for (final a in data.attendance.where((e) => _matchesProp(e.propertyId))) {
-          rows.add([a.dateKey, propertyName(a.propertyId), tenantById(a.tenantId)?.fullName ?? '', a.status]);
-        }
-        break;
       case 'staff_salaries':
         rows.add(['Month', 'Staff', 'Role', 'Base Salary', 'Advance', 'Deduction', 'Net Payable', 'Paid', 'Paid Date']);
         for (final r in data.staffSalaries) {
@@ -2198,22 +1981,10 @@ Prepared offline with StayLedger (Open Source)
           rows.add([r.monthKey, s?.name ?? '', s?.role ?? '', r.baseSalary.toStringAsFixed(0), r.advance.toStringAsFixed(0), r.deduction.toStringAsFixed(0), r.netPayable.toStringAsFixed(0), r.paid ? 'Yes' : 'No', r.paidDate ?? '']);
         }
         break;
-      case 'vehicles':
-        rows.add(['Property', 'Tenant', 'Type', 'Reg No', 'Model', 'Parking Slot']);
-        for (final v in visibleVehicles) {
-          rows.add([propertyName(v.propertyId), tenantById(v.tenantId)?.fullName ?? '', v.type, v.regNumber, v.model, v.parkingSlot]);
-        }
-        break;
       case 'agreements':
         rows.add(['Tenant', 'Property', 'Room', 'Start', 'End', 'Signed', 'Lock-in Months', 'Notice Days']);
         for (final t in visibleTenants) {
           rows.add([t.fullName, propertyName(t.propertyId), roomLabel(t.roomId), t.agreementStartDate, t.agreementEndDate, t.agreementSigned ? 'Yes' : 'No', '${t.lockInMonths}', '${t.noticeDays}']);
-        }
-        break;
-      case 'food_prefs':
-        rows.add(['Tenant', 'Property', 'Room', 'Food Included', 'Preference']);
-        for (final t in visibleTenants.where((e) => e.status == 'active' || e.status == 'notice')) {
-          rows.add([t.fullName, propertyName(t.propertyId), roomLabel(t.roomId), t.foodIncluded ? 'Yes' : 'No', t.foodPref]);
         }
         break;
     }

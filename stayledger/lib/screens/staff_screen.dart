@@ -349,7 +349,7 @@ class _StaffScreenState extends State<StaffScreen>
                 role: role,
                 monthlySalary: double.tryParse(salCtrl.text) ?? 12000,
                 active: existing?.active ?? true,
-                permissions: existing?.permissions ?? ['Rooms', 'Complaints'],
+                permissions: existing?.permissions ?? ['Rooms', 'Tenants'],
                 assignedPropertyIds: existing?.assignedPropertyIds ??
                     (store.selectedPropertyId != null
                         ? [store.selectedPropertyId!]
