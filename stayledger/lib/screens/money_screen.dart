@@ -16,7 +16,7 @@ class MoneyScreen extends StatefulWidget {
 
 class _MoneyScreenState extends State<MoneyScreen>
     with SingleTickerProviderStateMixin {
-  late final TabController _tabs = TabController(length: 5, vsync: this);
+  late final TabController _tabs = TabController(length: 4, vsync: this);
   String _dueFilter = 'overdue'; // overdue, pending, paid, all
   String _dueCatFilter = 'All';
   String _modeFilter = 'All';
@@ -48,7 +48,6 @@ class _MoneyScreenState extends State<MoneyScreen>
             tabs: const [
               Tab(text: 'Dues'),
               Tab(text: 'Receipts'),
-              Tab(text: 'Electricity'),
               Tab(text: 'Expenses'),
               Tab(text: 'Deposits'),
             ],
@@ -60,7 +59,6 @@ class _MoneyScreenState extends State<MoneyScreen>
             children: [
               _duesTab(store),
               _paymentsTab(store),
-              _electricityTab(store),
               _expensesTab(store),
               _depositsTab(store),
             ],
@@ -467,90 +465,6 @@ class _MoneyScreenState extends State<MoneyScreen>
             const SizedBox(height: 8),
           ],
       ],
-    );
-  }
-
-  Widget _electricityTab(AppStore store) {
-    final readings = store.visibleReadings;
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      body: readings.isEmpty
-          ? EmptyState(
-              icon: Icons.electric_bolt_outlined,
-              title: 'No meter readings',
-              subtitle:
-                  'Log room sub-meter readings to auto-split bills across room occupants.',
-              buttonLabel: 'Add Reading',
-              onPressed: () => showElectricityDialog(context, store),
-            )
-          : ListView.separated(
-              padding: EdgeInsets.fromLTRB(
-                  14, 10, 14, MediaQuery.paddingOf(context).bottom + 90),
-              itemCount: readings.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 8),
-              itemBuilder: (ctx, i) {
-                final r = readings[i];
-                final room = store.roomById(r.roomId);
-                return Card(
-                  child: ListTile(
-                    leading: CircleAvatar(
-                      backgroundColor: AppTheme.warning.withValues(alpha: 0.14),
-                      child: Icon(Icons.electric_meter_outlined,
-                          color: r.billed ? AppTheme.success : AppTheme.warning),
-                    ),
-                    title: Text(
-                      'Rm ${room?.roomNumber ?? ''} — ${r.units.toStringAsFixed(1)} kWh (${fmtMoney(r.totalAmount)})',
-                      style: const TextStyle(fontWeight: FontWeight.w700),
-                    ),
-                    subtitle: Text(
-                      '${r.openingReading.toStringAsFixed(0)} → ${r.closingReading.toStringAsFixed(0)} @ ₹${r.ratePerUnit}/unit • ${monthLabel(r.monthKey)}',
-                    ),
-                    trailing: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        r.billed
-                            ? StatusBadge(
-                                label: 'Billed (${r.splitCount})',
-                                color: AppTheme.success)
-                            : FilledButton.tonal(
-                                onPressed: () {
-                                  final cnt = store.billExistingReading(r.id);
-                                  showSnack(
-                                      context,
-                                      cnt > 0
-                                          ? 'Posted split electricity due to $cnt tenant(s)'
-                                          : 'No active occupants in this room');
-                                },
-                                child: const Text('Bill Room'),
-                              ),
-                        IconButton(
-                          tooltip: 'Delete Reading',
-                          icon: const Icon(Icons.delete_outline,
-                              size: 19, color: AppTheme.slate),
-                          onPressed: () async {
-                            final ok = await showConfirmDialog(
-                              context,
-                              title: 'Delete Meter Reading?',
-                              message:
-                                  'Remove reading for Rm ${room?.roomNumber ?? ''} (${monthLabel(r.monthKey)})?',
-                              confirmLabel: 'Delete',
-                              destructive: true,
-                            );
-                            if (ok) store.deleteElectricityReading(r.id);
-                          },
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              },
-            ),
-      floatingActionButton: FloatingActionButton.extended(
-        heroTag: 'elec_fab',
-        onPressed: () => showElectricityDialog(context, store),
-        icon: const Icon(Icons.electric_bolt),
-        label: const Text('Add Reading'),
-      ),
     );
   }
 

@@ -104,6 +104,9 @@ class AnalyticsSnapshot {
   final double actualCollected;
   final double totalExpenses;
   final double electricityExpenses;
+  final double electricityBilled;
+  final double electricityCollected;
+  final double electricityPending;
   final double netCashFlow;
   final double collectionEfficiencyPct;
 
@@ -154,6 +157,9 @@ class AnalyticsSnapshot {
     required this.actualCollected,
     required this.totalExpenses,
     required this.electricityExpenses,
+    required this.electricityBilled,
+    required this.electricityCollected,
+    required this.electricityPending,
     required this.netCashFlow,
     required this.collectionEfficiencyPct,
     required this.donutCollected,
@@ -203,13 +209,34 @@ class AnalyticsSnapshot {
     bool matchDateStr(String iso) =>
         iso.length >= 7 && monthSet.contains(iso.substring(0, 7));
 
-    final scopedDues = store.data.dues.where((d) => matchProp(d.propertyId)).toList();
-    final scopedPayments =
-        store.data.payments.where((p) => matchProp(p.propertyId)).toList();
+    final scopedDues = store.data.dues
+        .where((d) => matchProp(d.propertyId) && d.category != 'Electricity')
+        .toList();
+    final scopedPayments = store.data.payments
+        .where((p) => matchProp(p.propertyId) && p.category != 'Electricity')
+        .toList();
     final scopedExpenses =
         store.data.expenses.where((e) => matchProp(e.propertyId)).toList();
 
-    // Timeframe-filtered totals
+    final scopedElecBills = store.data.electricityBills
+        .where((b) => matchProp(b.propertyId))
+        .toList();
+    final scopedElecPayments = store.data.electricityPayments
+        .where((p) => matchProp(p.propertyId))
+        .toList();
+
+    final periodElecBills =
+        scopedElecBills.where((b) => matchDateStr(b.billingDate)).toList();
+    final periodElecPayments =
+        scopedElecPayments.where((p) => matchDateStr(p.paymentDate)).toList();
+    final electricityBilled =
+        periodElecBills.fold(0.0, (a, b) => a + b.totalAmount);
+    final electricityCollected =
+        periodElecPayments.fold(0.0, (a, b) => a + b.amount);
+    final electricityPending =
+        scopedElecBills.fold(0.0, (a, b) => a + b.balance);
+
+    // Timeframe-filtered totals (pure rent)
     final periodDues = scopedDues.where((d) => matchMonthKey(d.monthKey)).toList();
     final periodPayments =
         scopedPayments.where((p) => matchDateStr(p.paidDate)).toList();
@@ -339,14 +366,20 @@ class AnalyticsSnapshot {
       }
     }
 
-    // Property-wise rankings (always computed across all properties)
+    // Property-wise rankings (pure rent, across all properties)
     final rankings = <PropertyRankItem>[];
     for (final prop in store.data.properties) {
       final pBilled = store.data.dues
-          .where((d) => d.propertyId == prop.id && matchMonthKey(d.monthKey))
+          .where((d) =>
+              d.propertyId == prop.id &&
+              d.category != 'Electricity' &&
+              matchMonthKey(d.monthKey))
           .fold(0.0, (a, b) => a + b.totalDue);
       final pCollected = store.data.payments
-          .where((p) => p.propertyId == prop.id && matchDateStr(p.paidDate))
+          .where((p) =>
+              p.propertyId == prop.id &&
+              p.category != 'Electricity' &&
+              matchDateStr(p.paidDate))
           .fold(0.0, (a, b) => a + b.amount);
       final pExpenses = store.data.expenses
           .where((e) => e.propertyId == prop.id && matchDateStr(e.date))
@@ -401,6 +434,9 @@ class AnalyticsSnapshot {
       actualCollected: actualCollected,
       totalExpenses: totalExpenses,
       electricityExpenses: electricityExpenses,
+      electricityBilled: electricityBilled,
+      electricityCollected: electricityCollected,
+      electricityPending: electricityPending,
       netCashFlow: netCashFlow,
       collectionEfficiencyPct: collectionEfficiencyPct,
       donutCollected: donutCol,

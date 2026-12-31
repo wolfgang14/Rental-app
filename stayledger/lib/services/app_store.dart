@@ -177,6 +177,10 @@ class AppStore extends ChangeNotifier {
       data.payments.where((p) => _matchesProp(p.propertyId)).toList();
   List<ElectricityReading> get visibleReadings =>
       data.readings.where((r) => _matchesProp(r.propertyId)).toList();
+  List<ElectricityBill> get visibleElectricityBills =>
+      data.electricityBills.where((b) => _matchesProp(b.propertyId)).toList();
+  List<ElectricityPayment> get visibleElectricityPayments =>
+      data.electricityPayments.where((p) => _matchesProp(p.propertyId)).toList();
   List<ExpenseRecord> get visibleExpenses =>
       data.expenses.where((e) => _matchesProp(e.propertyId)).toList();
   List<StaffTask> get visibleTasks =>
@@ -394,29 +398,40 @@ class AppStore extends ChangeNotifier {
   }
 
   double expectedForMonth(String monthKey) => visibleDues
-      .where((d) => d.monthKey == monthKey)
+      .where((d) => d.monthKey == monthKey && d.category != 'Electricity')
       .fold(0.0, (a, b) => a + b.totalDue);
 
   double collectedForMonth(String monthKey) => visiblePayments
-      .where((p) => p.paidDate.startsWith(monthKey))
+      .where((p) =>
+          p.paidDate.startsWith(monthKey) && p.category != 'Electricity')
       .fold(0.0, (a, b) => a + b.amount);
 
-  double get totalPendingDues =>
-      visibleDues.fold(0.0, (a, b) => a + b.balance);
+  double get totalPendingDues => visibleDues
+      .where((d) => d.category != 'Electricity')
+      .fold(0.0, (a, b) => a + b.balance);
 
   double get totalOverdueDues {
     final today = todayIso();
     return visibleDues
-        .where((d) => d.statusAt(today) == 'overdue')
+        .where((d) => d.category != 'Electricity' && d.statusAt(today) == 'overdue')
         .fold(0.0, (a, b) => a + b.balance);
   }
+
+  double get totalElectricityBilled =>
+      visibleElectricityBills.fold(0.0, (a, b) => a + b.totalAmount);
+
+  double get totalElectricityCollected =>
+      visibleElectricityPayments.fold(0.0, (a, b) => a + b.amount);
+
+  double get totalPendingElectricityDues =>
+      visibleElectricityBills.fold(0.0, (a, b) => a + b.balance);
 
   double expensesForMonth(String monthKey) => visibleExpenses
       .where((e) => e.date.startsWith(monthKey))
       .fold(0.0, (a, b) => a + b.amount);
 
   double pendingForTenant(String tenantId) => data.dues
-      .where((d) => d.tenantId == tenantId)
+      .where((d) => d.tenantId == tenantId && d.category != 'Electricity')
       .fold(0.0, (a, b) => a + b.balance);
 
   // ---------- Property, Floor, Room & Bed CRUD ----------
@@ -757,6 +772,8 @@ class AppStore extends ChangeNotifier {
     data.dues.removeWhere((d) => d.propertyId == propertyId);
     data.payments.removeWhere((p) => p.propertyId == propertyId);
     data.readings.removeWhere((r) => r.propertyId == propertyId);
+    data.electricityBills.removeWhere((b) => b.propertyId == propertyId);
+    data.electricityPayments.removeWhere((p) => p.propertyId == propertyId);
     data.expenses.removeWhere((e) => e.propertyId == propertyId);
     data.staffTasks.removeWhere((t) => t.propertyId == propertyId);
     data.settlements.removeWhere((s) => s.propertyId == propertyId);
@@ -790,6 +807,8 @@ class AppStore extends ChangeNotifier {
     if (hasActive) return false;
     data.beds.removeWhere((b) => b.roomId == roomId);
     data.readings.removeWhere((r) => r.roomId == roomId);
+    data.electricityBills.removeWhere((b) => b.roomId == roomId);
+    data.electricityPayments.removeWhere((p) => p.roomId == roomId);
     data.rooms.removeWhere((r) => r.id == roomId);
     _commit();
     return true;
@@ -1096,28 +1115,6 @@ class AppStore extends ChangeNotifier {
         ));
         created++;
       }
-      if (includeFlatElec) {
-        final room = roomById(t.roomId);
-        if (room != null && room.flatElectricityPerBed > 0) {
-          final eExists = data.dues.any((d) =>
-              d.tenantId == t.id &&
-              d.monthKey == monthKey &&
-              d.category == 'Electricity');
-          if (!eExists) {
-            data.dues.add(DueItem(
-              id: newId('due'),
-              propertyId: t.propertyId,
-              tenantId: t.id,
-              monthKey: monthKey,
-              category: 'Electricity',
-              title: 'Flat Electricity - ${monthLabel(monthKey)}',
-              amount: room.flatElectricityPerBed,
-              dueDate: dueDate,
-            ));
-            created++;
-          }
-        }
-      }
     }
     if (created > 0) _commit();
     return created;
@@ -1317,7 +1314,144 @@ Prepared offline with StayLedger (Open Source)
         'Please share the UTR/reference after payment so we can issue your receipt. Thank you!';
   }
 
-  // ---------- Electricity Sub-Meter & Flat Billing ----------
+  // ---------- Standalone Electricity Bills & Payments ----------
+  double lastClosingReadingForRoom(String roomId) {
+    final bill = data.electricityBills
+        .where((b) => b.roomId == roomId && b.currentReading > 0)
+        .firstOrNull;
+    if (bill != null) return bill.currentReading;
+    final legacy = data.readings
+        .where((r) => r.roomId == roomId && r.closingReading > 0)
+        .firstOrNull;
+    return legacy?.closingReading ?? 0.0;
+  }
+
+  ElectricityBill addElectricityBill({
+    required String propertyId,
+    required String roomId,
+    String tenantId = '',
+    required double previousReading,
+    required double currentReading,
+    required double ratePerUnit,
+    double? totalAmount,
+    required String billingDate,
+    required String dueDate,
+    String notes = '',
+  }) {
+    final units = (currentReading - previousReading).clamp(0.0, 1e9);
+    final computed = totalAmount ?? (units * ratePerUnit);
+    final bill = ElectricityBill(
+      id: newId('ebill'),
+      propertyId: propertyId,
+      roomId: roomId,
+      tenantId: tenantId,
+      previousReading: previousReading,
+      currentReading: currentReading,
+      ratePerUnit: ratePerUnit,
+      totalAmount: computed,
+      billingDate: billingDate,
+      dueDate: dueDate.trim().isEmpty ? billingDate : dueDate.trim(),
+      notes: notes,
+    );
+    data.electricityBills.insert(0, bill);
+    _commit();
+    return bill;
+  }
+
+  ElectricityPayment? recordElectricityPayment({
+    required String billId,
+    required double amount,
+    required String paymentDate,
+    String mode = 'UPI (Manual)',
+    String note = '',
+  }) {
+    final bill = data.electricityBills.where((b) => b.id == billId).firstOrNull;
+    if (bill == null || amount <= 0) return null;
+    bill.amountPaid = (bill.amountPaid + amount).clamp(0.0, bill.totalAmount);
+    final pay = ElectricityPayment(
+      id: newId('epay'),
+      receiptNo: 'EL-${DateTime.now().year}-${(data.electricityPayments.length + 1).toString().padLeft(4, '0')}',
+      billId: bill.id,
+      propertyId: bill.propertyId,
+      roomId: bill.roomId,
+      tenantId: bill.tenantId,
+      amount: amount,
+      paymentDate: paymentDate.trim().isEmpty ? todayIso() : paymentDate.trim(),
+      mode: mode,
+      note: note,
+    );
+    data.electricityPayments.insert(0, pay);
+    _commit();
+    return pay;
+  }
+
+  void deleteElectricityBill(String billId) {
+    data.electricityBills.removeWhere((b) => b.id == billId);
+    data.electricityPayments.removeWhere((p) => p.billId == billId);
+    _commit();
+  }
+
+  void deleteElectricityPayment(String paymentId) {
+    final pay =
+        data.electricityPayments.where((p) => p.id == paymentId).firstOrNull;
+    if (pay == null) return;
+    final bill =
+        data.electricityBills.where((b) => b.id == pay.billId).firstOrNull;
+    if (bill != null) {
+      bill.amountPaid = (bill.amountPaid - pay.amount).clamp(0.0, bill.totalAmount);
+    }
+    data.electricityPayments.removeWhere((p) => p.id == paymentId);
+    _commit();
+  }
+
+  List<ElectricityPayment> paymentsForElectricityBill(String billId) =>
+      data.electricityPayments.where((p) => p.billId == billId).toList();
+
+  String buildElectricityReceiptText(
+    ElectricityBill bill, {
+    ElectricityPayment? payment,
+  }) {
+    final prop = propertyById(bill.propertyId);
+    final tenant = bill.tenantId.isEmpty ? null : tenantById(bill.tenantId);
+    final latestPay = payment ?? paymentsForElectricityBill(bill.id).firstOrNull;
+    final buf = StringBuffer()
+      ..writeln('========================================')
+      ..writeln('      ELECTRICITY BILL / RECEIPT        ')
+      ..writeln('========================================')
+      ..writeln('Property   : ${prop?.name ?? ''}')
+      ..writeln('Room       : ${roomLabel(bill.roomId)}');
+    if (tenant != null) buf.writeln('Tenant     : ${tenant.fullName}');
+    buf
+      ..writeln('Bill Date  : ${shortDate(bill.billingDate)}')
+      ..writeln('Due Date   : ${shortDate(bill.dueDate)}')
+      ..writeln('----------------------------------------')
+      ..writeln('Prev Read. : ${bill.previousReading.toStringAsFixed(1)} kWh')
+      ..writeln('Curr Read. : ${bill.currentReading.toStringAsFixed(1)} kWh')
+      ..writeln('Units Used : ${bill.unitsConsumed.toStringAsFixed(1)} kWh')
+      ..writeln('Rate/Unit  : ₹${bill.ratePerUnit.toStringAsFixed(2)}')
+      ..writeln('Total Bill : ${fmtMoney(bill.totalAmount)}')
+      ..writeln('Amount Paid: ${fmtMoney(bill.amountPaid)}')
+      ..writeln('Balance    : ${fmtMoney(bill.balance)}')
+      ..writeln('Status     : ${bill.status.toUpperCase()}');
+    if (latestPay != null) {
+      buf
+        ..writeln('----------------------------------------')
+        ..writeln('Receipt No : ${latestPay.receiptNo}')
+        ..writeln('Paid Date  : ${shortDate(latestPay.paymentDate)}')
+        ..writeln('Last Paid  : ${fmtMoney(latestPay.amount)} (${latestPay.mode})');
+      if (latestPay.note.isNotEmpty) buf.writeln('Note       : ${latestPay.note}');
+    }
+    if (bill.notes.isNotEmpty) buf.writeln('Bill Notes : ${bill.notes}');
+    buf
+      ..writeln('----------------------------------------')
+      ..writeln('Generated locally by StayLedger')
+      ..writeln('Standalone Electricity Record');
+    return buf.toString();
+  }
+
+  /// Legacy-compatible entry point. Landlord expenses still go to [data.expenses].
+  /// Tenant electricity charges now create standalone [ElectricityBill] records
+  /// and NEVER touch rental [data.dues].
   int addElectricityReading({
     required String propertyId,
     required String roomId,
@@ -1331,8 +1465,9 @@ Prepared offline with StayLedger (Open Source)
     String? targetTenantId,
     String? readingDate,
   }) {
-    final dateStr =
-        (readingDate != null && readingDate.trim().isNotEmpty) ? readingDate.trim() : todayIso();
+    final dateStr = (readingDate != null && readingDate.trim().isNotEmpty)
+        ? readingDate.trim()
+        : todayIso();
     final isFlat = flatAmount != null && flatAmount > 0;
     final room = roomById(roomId);
     final reading = ElectricityReading(
@@ -1395,17 +1530,18 @@ Prepared offline with StayLedger (Open Source)
     if (autoBillOccupants && occupants.isNotEmpty && totalBill > 0) {
       final share = (totalBill / occupants.length).roundToDouble();
       for (final t in occupants) {
-        data.dues.insert(
+        data.electricityBills.insert(
           0,
-          DueItem(
-            id: newId('due'),
+          ElectricityBill(
+            id: newId('ebill'),
             propertyId: propertyId,
+            roomId: roomId,
             tenantId: t.id,
-            monthKey: monthKey,
-            category: 'Electricity',
-            title:
-                'Electricity Rm ${room?.roomNumber ?? ''} (${monthLabel(monthKey)})',
-            amount: share,
+            previousReading: isFlat ? 0 : opening,
+            currentReading: isFlat ? 0 : closing,
+            ratePerUnit: isFlat ? 0 : rate,
+            totalAmount: share,
+            billingDate: dateStr,
             dueDate: dateStr,
             notes: isFlat
                 ? 'Flat electricity charge (${occupants.length} tenant(s))'
@@ -1429,19 +1565,19 @@ Prepared offline with StayLedger (Open Source)
         .toList();
     if (occupants.isEmpty) return 0;
     final share = (r.totalAmount / occupants.length).roundToDouble();
-    final room = roomById(r.roomId);
     for (final t in occupants) {
-      data.dues.insert(
+      data.electricityBills.insert(
         0,
-        DueItem(
-          id: newId('due'),
+        ElectricityBill(
+          id: newId('ebill'),
           propertyId: r.propertyId,
+          roomId: r.roomId,
           tenantId: t.id,
-          monthKey: r.monthKey,
-          category: 'Electricity',
-          title:
-              'Electricity Rm ${room?.roomNumber ?? ''} (${monthLabel(r.monthKey)})',
-          amount: share,
+          previousReading: r.openingReading,
+          currentReading: r.closingReading,
+          ratePerUnit: r.ratePerUnit,
+          totalAmount: share,
+          billingDate: r.readingDate,
           dueDate: todayIso(),
           notes:
               '${r.units.toStringAsFixed(1)} kWh @ ₹${r.ratePerUnit} split ${occupants.length} ways',

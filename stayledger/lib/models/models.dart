@@ -807,6 +807,137 @@ class ElectricityReading {
       );
 }
 
+/// Standalone Electricity Bill decoupled from Rent [DueItem]s.
+class ElectricityBill {
+  String id;
+  String propertyId;
+  String roomId;
+  String tenantId;
+  double previousReading;
+  double currentReading;
+  double ratePerUnit;
+  double totalAmount;
+  double amountPaid;
+  String billingDate; // YYYY-MM-DD
+  String dueDate; // YYYY-MM-DD
+  String notes;
+
+  ElectricityBill({
+    required this.id,
+    required this.propertyId,
+    required this.roomId,
+    this.tenantId = '',
+    required this.previousReading,
+    required this.currentReading,
+    required this.ratePerUnit,
+    double? totalAmount,
+    this.amountPaid = 0,
+    required this.billingDate,
+    required this.dueDate,
+    this.notes = '',
+  }) : totalAmount = totalAmount ??
+            ((currentReading - previousReading).clamp(0, 1e9) * ratePerUnit);
+
+  double get unitsConsumed => (currentReading - previousReading).clamp(0, 1e9);
+  double get balance => (totalAmount - amountPaid).clamp(0, 1e12);
+  String get monthKey =>
+      billingDate.length >= 7 ? billingDate.substring(0, 7) : '';
+
+  String get status {
+    if (balance <= 0.01) return 'paid';
+    if (amountPaid > 0.01) return 'partial';
+    return 'unpaid';
+  }
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'propertyId': propertyId,
+        'roomId': roomId,
+        'tenantId': tenantId,
+        'previousReading': previousReading,
+        'currentReading': currentReading,
+        'unitsConsumed': unitsConsumed,
+        'ratePerUnit': ratePerUnit,
+        'totalAmount': totalAmount,
+        'amountPaid': amountPaid,
+        'billingDate': billingDate,
+        'dueDate': dueDate,
+        'status': status,
+        'notes': notes,
+      };
+
+  factory ElectricityBill.fromJson(Map<String, dynamic> j) => ElectricityBill(
+        id: j['id'] as String,
+        propertyId: j['propertyId'] as String,
+        roomId: (j['roomId'] ?? '') as String,
+        tenantId: (j['tenantId'] ?? '') as String,
+        previousReading: ((j['previousReading'] ?? 0) as num).toDouble(),
+        currentReading: ((j['currentReading'] ?? 0) as num).toDouble(),
+        ratePerUnit: ((j['ratePerUnit'] ?? 0) as num).toDouble(),
+        totalAmount: j['totalAmount'] is num
+            ? (j['totalAmount'] as num).toDouble()
+            : null,
+        amountPaid: ((j['amountPaid'] ?? 0) as num).toDouble(),
+        billingDate: (j['billingDate'] ?? '') as String,
+        dueDate: (j['dueDate'] ?? (j['billingDate'] ?? '')) as String,
+        notes: (j['notes'] ?? '') as String,
+      );
+}
+
+/// Standalone Electricity Payment decoupled from Rent [PaymentRecord]s.
+class ElectricityPayment {
+  String id;
+  String receiptNo;
+  String billId;
+  String propertyId;
+  String roomId;
+  String tenantId;
+  double amount;
+  String paymentDate; // YYYY-MM-DD
+  String mode;
+  String note;
+
+  ElectricityPayment({
+    required this.id,
+    this.receiptNo = '',
+    required this.billId,
+    required this.propertyId,
+    required this.roomId,
+    this.tenantId = '',
+    required this.amount,
+    required this.paymentDate,
+    this.mode = 'UPI (Manual)',
+    this.note = '',
+  });
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'receiptNo': receiptNo,
+        'billId': billId,
+        'propertyId': propertyId,
+        'roomId': roomId,
+        'tenantId': tenantId,
+        'amount': amount,
+        'paymentDate': paymentDate,
+        'mode': mode,
+        'note': note,
+      };
+
+  factory ElectricityPayment.fromJson(Map<String, dynamic> j) =>
+      ElectricityPayment(
+        id: j['id'] as String,
+        receiptNo: (j['receiptNo'] ?? '') as String,
+        billId: (j['billId'] ?? '') as String,
+        propertyId: j['propertyId'] as String,
+        roomId: (j['roomId'] ?? '') as String,
+        tenantId: (j['tenantId'] ?? '') as String,
+        amount: ((j['amount'] ?? 0) as num).toDouble(),
+        paymentDate: (j['paymentDate'] ?? '') as String,
+        mode: (j['mode'] ?? 'Cash') as String,
+        note: (j['note'] ?? '') as String,
+      );
+}
+
 class ExpenseRecord {
   String id;
   String propertyId;
@@ -1123,6 +1254,8 @@ class AppData {
   List<DueItem> dues;
   List<PaymentRecord> payments;
   List<ElectricityReading> readings;
+  List<ElectricityBill> electricityBills;
+  List<ElectricityPayment> electricityPayments;
   List<ExpenseRecord> expenses;
   List<StaffMember> staff;
   List<StaffAttendance> staffAttendance;
@@ -1151,6 +1284,8 @@ class AppData {
     List<DueItem>? dues,
     List<PaymentRecord>? payments,
     List<ElectricityReading>? readings,
+    List<ElectricityBill>? electricityBills,
+    List<ElectricityPayment>? electricityPayments,
     List<ExpenseRecord>? expenses,
     List<StaffMember>? staff,
     List<StaffAttendance>? staffAttendance,
@@ -1165,6 +1300,8 @@ class AppData {
         dues = dues ?? [],
         payments = payments ?? [],
         readings = readings ?? [],
+        electricityBills = electricityBills ?? [],
+        electricityPayments = electricityPayments ?? [],
         expenses = expenses ?? [],
         staff = staff ?? [],
         staffAttendance = staffAttendance ?? [],
@@ -1193,6 +1330,9 @@ class AppData {
         'dues': dues.map((e) => e.toJson()).toList(),
         'payments': payments.map((e) => e.toJson()).toList(),
         'readings': readings.map((e) => e.toJson()).toList(),
+        'electricityBills': electricityBills.map((e) => e.toJson()).toList(),
+        'electricityPayments':
+            electricityPayments.map((e) => e.toJson()).toList(),
         'expenses': expenses.map((e) => e.toJson()).toList(),
         'staff': staff.map((e) => e.toJson()).toList(),
         'staffAttendance': staffAttendance.map((e) => e.toJson()).toList(),
@@ -1226,6 +1366,9 @@ class AppData {
         dues: _list(j['dues'], DueItem.fromJson),
         payments: _list(j['payments'], PaymentRecord.fromJson),
         readings: _list(j['readings'], ElectricityReading.fromJson),
+        electricityBills: _list(j['electricityBills'], ElectricityBill.fromJson),
+        electricityPayments:
+            _list(j['electricityPayments'], ElectricityPayment.fromJson),
         expenses: _list(j['expenses'], ExpenseRecord.fromJson),
         staff: _list(j['staff'], StaffMember.fromJson),
         staffAttendance: _list(j['staffAttendance'], StaffAttendance.fromJson),

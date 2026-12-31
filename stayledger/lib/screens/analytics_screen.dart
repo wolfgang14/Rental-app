@@ -310,6 +310,18 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                       ),
                     ],
                   ),
+                  if (snap.electricityBilled > 0 ||
+                      snap.electricityCollected > 0 ||
+                      snap.electricityPending > 0) ...[
+                    const Divider(height: 18),
+                    _noiRow(
+                      'Electricity (Separate)',
+                      '${fmtMoney(snap.electricityCollected)} / ${fmtMoney(snap.electricityBilled)}',
+                      subLabel:
+                          'Pending: ${fmtMoney(snap.electricityPending)} • Excluded from Rent %',
+                      valueColor: AppTheme.warning,
+                    ),
+                  ],
                 ],
               ),
             ),

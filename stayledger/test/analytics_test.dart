@@ -193,17 +193,17 @@ void main() {
       now: fixedNow,
     );
 
-    // December 2026 only
+    // December 2026 only (pure rent: excludes Electricity due d5)
     expect(snap.monthKeys, ['2026-12']);
-    expect(snap.grossBilled, 31000); // 10k + 8k + 12k + 1k
+    expect(snap.grossBilled, 30000); // 10k + 8k + 12k
     expect(snap.actualCollected, 13000); // 10k + 3k
     expect(snap.totalExpenses, 3000); // 2k + 1k
     expect(snap.electricityExpenses, 2000);
     expect(snap.netCashFlow, 10000);
 
-    // Donut slices for Dec 2026 (d2 is 'partial' via DueItem.statusAt -> Pending)
+    // Donut slices for Dec 2026 (pure rent; d2 is 'partial' -> Pending)
     expect(snap.donutCollected, 13000); // d1(10k) + d2(3k)
-    expect(snap.donutPending, 6000); // d2(5k partial) + d5(1k future)
+    expect(snap.donutPending, 5000); // d2(5k partial)
     expect(snap.donutOverdue, 12000); // d3(12k overdue)
 
     // Overdue aging across ALL currently overdue dues

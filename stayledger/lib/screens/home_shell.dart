@@ -5,6 +5,7 @@ import '../services/app_store.dart';
 import '../widgets/common.dart';
 import 'analytics_screen.dart';
 import 'dashboard_screen.dart';
+import 'electricity_screen.dart';
 import 'money_screen.dart';
 import 'more_screen.dart';
 import 'people_screen.dart';
@@ -90,7 +91,8 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
             onQuickAddTenant: () => showTenantOnboardingSheet(context, store),
             onQuickCollect: () => showCollectPaymentSheet(context, store),
             onQuickExpense: () => showAddExpenseSheet(context, store),
-            onQuickElectricity: () => showElectricityDialog(context, store),
+            onQuickElectricity: () =>
+                showRecordElectricityBillSheet(context, store),
           ),
           RoomsScreen(
             store: store,
@@ -106,6 +108,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
             onOpenTenant: openTenant,
           ),
           MoneyScreen(store: store),
+          ElectricityScreen(store: store),
           AnalyticsScreen(
             store: store,
             onOpenOverdueDues: () => setState(() => _index = 3),
@@ -221,6 +224,11 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                   icon: Icon(Icons.account_balance_wallet_outlined),
                   selectedIcon: Icon(Icons.account_balance_wallet),
                   label: 'Money',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.electric_bolt_outlined),
+                  selectedIcon: Icon(Icons.electric_bolt),
+                  label: 'Electricity',
                 ),
                 NavigationDestination(
                   icon: Icon(Icons.analytics_outlined),
