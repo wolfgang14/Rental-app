@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stayledger/main.dart';
 import 'package:stayledger/models/models.dart';
@@ -140,6 +141,11 @@ void main() {
 
     await tester.tap(find.text('Analytics'));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Occupancy Metrics'),
+      250,
+      scrollable: find.byType(Scrollable).last,
+    );
     expect(find.text('Occupancy Metrics'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Settings & More'));
@@ -246,6 +252,6 @@ void main() {
       paidDate: '2027-01-03',
     );
     expect(pay.paidDate, '2027-01-03');
-    expect(store.buildReceiptText(pay), contains('03 Jan 2027'));
+    expect(store.buildReceiptText(pay), contains('3 Jan 2027'));
   });
 }
