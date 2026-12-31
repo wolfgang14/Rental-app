@@ -17,6 +17,9 @@ permissions:
 jobs:
   build-release:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: stayledger
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -50,7 +53,7 @@ jobs:
 
       - name: Rename slim APK
         run: |
-          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk StayLedger-${{ steps.tag.outputs.TAG }}-arm64.apk
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk ../StayLedger-${{ steps.tag.outputs.TAG }}-arm64.apk
 
       - name: Create GitHub Release with Slim APK
         uses: softprops/action-gh-release@v2
