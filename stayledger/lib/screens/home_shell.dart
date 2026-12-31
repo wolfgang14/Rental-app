@@ -106,7 +106,10 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
             onOpenTenant: openTenant,
           ),
           MoneyScreen(store: store),
-          AnalyticsScreen(store: store),
+          AnalyticsScreen(
+            store: store,
+            onOpenOverdueDues: () => setState(() => _index = 3),
+          ),
         ];
 
         final selectedPropLabel = store.selectedPropertyId == null

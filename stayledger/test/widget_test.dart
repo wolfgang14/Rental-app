@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stayledger/main.dart';
 import 'package:stayledger/models/models.dart';
@@ -143,8 +143,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.text('Occupancy Metrics'),
-      250,
-      scrollable: find.byType(Scrollable).last,
+      300,
+      scrollable: find.byWidgetPredicate(
+        (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+      ),
     );
     expect(find.text('Occupancy Metrics'), findsOneWidget);
 

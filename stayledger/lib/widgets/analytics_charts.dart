@@ -1,0 +1,532 @@
+import 'dart:math' as math;
+
+import 'package:material_ui/material_ui.dart';
+
+import '../services/analytics_data.dart';
+import '../widgets/common.dart';
+
+/// Emerald (collected) and coral (expenses / overdue) palette matching StayLedger.
+const kEmeraldColor = Color(0xFF10B981);
+const kCoralColor = Color(0xFFEF4444);
+const kAmberColor = Color(0xFFF59E0B);
+
+/// Grouped vertical bar chart comparing Rent Collected vs. Expenses per month,
+/// with tap-to-inspect tooltip showing exact ₹ values and net profit/loss.
+class IncomeExpenseBarChart extends StatelessWidget {
+  final List<MonthlyBarPoint> points;
+  final int? selectedIndex;
+  final ValueChanged<int?> onSelectIndex;
+
+  const IncomeExpenseBarChart({
+    super.key,
+    required this.points,
+    required this.selectedIndex,
+    required this.onSelectIndex,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final maxVal = points.fold<double>(
+      1000.0,
+      (m, p) => math.max(m, math.max(p.collected, p.expenses)),
+    );
+    final activeIdx =
+        (selectedIndex != null && selectedIndex! < points.length)
+            ? selectedIndex
+            : null;
+    final activePoint = activeIdx == null ? null : points[activeIdx];
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final gridColor = isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0);
+    final labelColor = isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Interactive tooltip banner
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 180),
+          child: activePoint == null
+              ? Container(
+                  key: const ValueKey('hint'),
+                  width: double.infinity,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                  decoration: BoxDecoration(
+                    color: gridColor.withValues(alpha: 0.45),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
+                    'Tap any month bar to inspect exact ₹ values & net cash flow',
+                    style: TextStyle(fontSize: 11.5, color: labelColor),
+                  ),
+                )
+              : Container(
+                  key: ValueKey('tip_${activePoint.monthKey}'),
+                  width: double.infinity,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: isDark
+                        ? const Color(0xFF1E293B)
+                        : const Color(0xFFF8FAFC),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: activePoint.net >= 0
+                          ? kEmeraldColor.withValues(alpha: 0.45)
+                          : kCoralColor.withValues(alpha: 0.45),
+                    ),
+                  ),
+                  child: Wrap(
+                    spacing: 12,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        monthLabel(activePoint.monthKey),
+                        style: const TextStyle(
+                            fontSize: 12, fontWeight: FontWeight.w800),
+                      ),
+                      Text(
+                        'In: ${fmtMoney(activePoint.collected)}',
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: kEmeraldColor,
+                        ),
+                      ),
+                      Text(
+                        'Out: ${fmtMoney(activePoint.expenses)}',
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: kCoralColor,
+                        ),
+                      ),
+                      Text(
+                        'Net: ${activePoint.net >= 0 ? '+' : ''}${fmtMoney(activePoint.net)}',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          color: activePoint.net >= 0
+                              ? kEmeraldColor
+                              : kCoralColor,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+        ),
+        const SizedBox(height: 12),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final width = constraints.maxWidth;
+            const height = 176.0;
+            return GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTapUp: (details) {
+                if (points.isEmpty) return;
+                const leftPad = 40.0;
+                final plotW = math.max(1.0, width - leftPad);
+                final dx = details.localPosition.dx - leftPad;
+                if (dx < 0) return;
+                final idx =
+                    ((dx / plotW) * points.length).floor().clamp(0, points.length - 1);
+                onSelectIndex(selectedIndex == idx ? null : idx);
+              },
+              child: CustomPaint(
+                size: Size(width, height),
+                painter: _GroupedBarChartPainter(
+                  points: points,
+                  maxVal: maxVal,
+                  selectedIndex: activeIdx,
+                  gridColor: gridColor,
+                  labelColor: labelColor,
+                ),
+              ),
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class _GroupedBarChartPainter extends CustomPainter {
+  final List<MonthlyBarPoint> points;
+  final double maxVal;
+  final int? selectedIndex;
+  final Color gridColor;
+  final Color labelColor;
+
+  _GroupedBarChartPainter({
+    required this.points,
+    required this.maxVal,
+    required this.selectedIndex,
+    required this.gridColor,
+    required this.labelColor,
+  });
+
+  String _shortAmount(double v) {
+    if (v >= 100000) return '₹${(v / 100000).toStringAsFixed(1)}L';
+    if (v >= 1000) return '₹${(v / 1000).toStringAsFixed(0)}k';
+    return '₹${v.toStringAsFixed(0)}';
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const leftPad = 42.0;
+    const topPad = 10.0;
+    const bottomPad = 24.0;
+    final plotW = math.max(1.0, size.width - leftPad);
+    final plotH = math.max(1.0, size.height - topPad - bottomPad);
+
+    final gridPaint = Paint()
+      ..color = gridColor
+      ..strokeWidth = 1;
+
+    // Draw 3 horizontal grid lines (0%, 50%, 100%)
+    for (final frac in [0.0, 0.5, 1.0]) {
+      final y = topPad + plotH * (1 - frac);
+      canvas.drawLine(Offset(leftPad, y), Offset(size.width, y), gridPaint);
+      final tp = TextPainter(
+        text: TextSpan(
+          text: _shortAmount(maxVal * frac),
+          style: TextStyle(fontSize: 9.5, color: labelColor),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout(maxWidth: leftPad - 4);
+      tp.paint(canvas, Offset(leftPad - tp.width - 5, y - tp.height / 2));
+    }
+
+    if (points.isEmpty) return;
+
+    final slotW = plotW / points.length;
+    final barW = math.min(18.0, math.max(4.0, (slotW - 10) / 2.2));
+    final gap = math.min(4.0, barW * 0.25);
+
+    final colPaint = Paint()..color = kEmeraldColor;
+    final expPaint = Paint()..color = kCoralColor;
+    final hlPaint = Paint()..color = kEmeraldColor.withValues(alpha: 0.10);
+
+    for (var i = 0; i < points.length; i++) {
+      final p = points[i];
+      final slotLeft = leftPad + i * slotW;
+      final cx = slotLeft + slotW / 2;
+
+      if (selectedIndex == i) {
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTWH(slotLeft + 2, topPad, slotW - 4, plotH),
+            const Radius.circular(6),
+          ),
+          hlPaint,
+        );
+      }
+
+      final colH = (p.collected / maxVal).clamp(0.0, 1.0) * plotH;
+      final expH = (p.expenses / maxVal).clamp(0.0, 1.0) * plotH;
+
+      final colRect = RRect.fromRectAndCorners(
+        Rect.fromLTWH(cx - barW - gap / 2, topPad + plotH - colH, barW, colH),
+        topLeft: const Radius.circular(4),
+        topRight: const Radius.circular(4),
+      );
+      final expRect = RRect.fromRectAndCorners(
+        Rect.fromLTWH(cx + gap / 2, topPad + plotH - expH, barW, expH),
+        topLeft: const Radius.circular(4),
+        topRight: const Radius.circular(4),
+      );
+
+      canvas.drawRRect(colRect, colPaint);
+      canvas.drawRRect(expRect, expPaint);
+
+      final shortLbl = monthLabel(p.monthKey).split(' ').first;
+      final tp = TextPainter(
+        text: TextSpan(
+          text: shortLbl,
+          style: TextStyle(
+            fontSize: points.length > 8 ? 9 : 10.5,
+            fontWeight:
+                selectedIndex == i ? FontWeight.w800 : FontWeight.w600,
+            color: labelColor,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      tp.paint(canvas, Offset(cx - tp.width / 2, topPad + plotH + 6));
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _GroupedBarChartPainter old) =>
+      old.points != points ||
+      old.maxVal != maxVal ||
+      old.selectedIndex != selectedIndex ||
+      old.gridColor != gridColor ||
+      old.labelColor != labelColor;
+}
+
+/// Ring/Donut chart breaking down total billed amount into Collected, Pending,
+/// and Overdue, with centered collection-rate percentage.
+class CollectionDonutChart extends StatelessWidget {
+  final double collected;
+  final double pending;
+  final double overdue;
+  final double collectionRatePct;
+
+  const CollectionDonutChart({
+    super.key,
+    required this.collected,
+    required this.pending,
+    required this.overdue,
+    required this.collectionRatePct,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final total = collected + pending + overdue;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final trackColor =
+        isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0);
+
+    return Row(
+      children: [
+        SizedBox(
+          width: 128,
+          height: 128,
+          child: CustomPaint(
+            painter: _DonutChartPainter(
+              collected: collected,
+              pending: pending,
+              overdue: overdue,
+              trackColor: trackColor,
+            ),
+            child: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    '${collectionRatePct.toStringAsFixed(0)}%',
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  Text(
+                    'Collected',
+                    style: TextStyle(
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w600,
+                      color: isDark
+                          ? const Color(0xFF94A3B8)
+                          : const Color(0xFF64748B),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 16),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _donutLegendRow('Collected', collected, total, kEmeraldColor),
+              const SizedBox(height: 8),
+              _donutLegendRow(
+                  'Partial / Pending', pending, total, kAmberColor),
+              const SizedBox(height: 8),
+              _donutLegendRow('Overdue', overdue, total, kCoralColor),
+              const Divider(height: 16),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text(
+                    'Total Billed',
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                  ),
+                  Text(
+                    fmtMoney(total),
+                    style: const TextStyle(
+                        fontSize: 12.5, fontWeight: FontWeight.w800),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _donutLegendRow(
+      String label, double value, double total, Color color) {
+    final pct = total <= 0 ? 0.0 : (value / total * 100);
+    return Row(
+      children: [
+        Container(
+          width: 10,
+          height: 10,
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        ),
+        const SizedBox(width: 7),
+        Expanded(
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+          ),
+        ),
+        Text(
+          '${fmtMoney(value)} (${pct.toStringAsFixed(0)}%)',
+          style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700),
+        ),
+      ],
+    );
+  }
+}
+
+class _DonutChartPainter extends CustomPainter {
+  final double collected;
+  final double pending;
+  final double overdue;
+  final Color trackColor;
+
+  _DonutChartPainter({
+    required this.collected,
+    required this.pending,
+    required this.overdue,
+    required this.trackColor,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const strokeW = 16.0;
+    final center = Offset(size.width / 2, size.height / 2);
+    final radius = (math.min(size.width, size.height) - strokeW) / 2;
+    final rect = Rect.fromCircle(center: center, radius: radius);
+
+    final trackPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = strokeW
+      ..color = trackColor;
+    canvas.drawCircle(center, radius, trackPaint);
+
+    final total = collected + pending + overdue;
+    if (total <= 0) return;
+
+    final segments = <(double value, Color color)>[
+      (collected, kEmeraldColor),
+      (pending, kAmberColor),
+      (overdue, kCoralColor),
+    ];
+
+    var startAngle = -math.pi / 2;
+    for (final seg in segments) {
+      if (seg.$1 <= 0) continue;
+      final sweep = (seg.$1 / total) * math.pi * 2;
+      final paint = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = strokeW
+        ..strokeCap = StrokeCap.butt
+        ..color = seg.$2;
+      canvas.drawArc(rect, startAngle, sweep, false, paint);
+      startAngle += sweep;
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _DonutChartPainter old) =>
+      old.collected != collected ||
+      old.pending != pending ||
+      old.overdue != overdue ||
+      old.trackColor != trackColor;
+}
+
+/// Segmented horizontal utilization bar painted with rounded outer corners.
+class UtilizationSegment {
+  final int count;
+  final Color color;
+  final String label;
+
+  const UtilizationSegment({
+    required this.count,
+    required this.color,
+    required this.label,
+  });
+}
+
+class SegmentedUtilizationBar extends StatelessWidget {
+  final List<UtilizationSegment> segments;
+  final int total;
+  final double height;
+
+  const SegmentedUtilizationBar({
+    super.key,
+    required this.segments,
+    required this.total,
+    this.height = 14,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return SizedBox(
+      width: double.infinity,
+      height: height,
+      child: CustomPaint(
+        painter: _SegmentedBarPainter(
+          segments: segments,
+          total: total,
+          trackColor:
+              isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
+        ),
+      ),
+    );
+  }
+}
+
+class _SegmentedBarPainter extends CustomPainter {
+  final List<UtilizationSegment> segments;
+  final int total;
+  final Color trackColor;
+
+  _SegmentedBarPainter({
+    required this.segments,
+    required this.total,
+    required this.trackColor,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final outer = RRect.fromRectAndRadius(
+      Offset.zero & size,
+      Radius.circular(size.height / 2),
+    );
+    canvas.save();
+    canvas.clipRRect(outer);
+    canvas.drawRect(Offset.zero & size, Paint()..color = trackColor);
+
+    if (total > 0) {
+      var x = 0.0;
+      for (final seg in segments) {
+        if (seg.count <= 0) continue;
+        final w = (seg.count / total) * size.width;
+        canvas.drawRect(
+          Rect.fromLTWH(x, 0, w, size.height),
+          Paint()..color = seg.color,
+        );
+        x += w;
+      }
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant _SegmentedBarPainter old) =>
+      old.segments != segments ||
+      old.total != total ||
+      old.trackColor != trackColor;
+}
