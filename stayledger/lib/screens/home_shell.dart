@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/models.dart';
 import '../services/app_store.dart';
+import '../services/overdue_alerts.dart';
 import '../widgets/common.dart';
 import 'analytics_screen.dart';
 import 'dashboard_screen.dart';
@@ -24,21 +25,36 @@ class HomeShell extends StatefulWidget {
 
 class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   int _index = 0;
+  final _moneyTab = ValueNotifier<int?>(null);
+
+  void _openMoney(int tab) {
+    setState(() => _index = 3);
+    _moneyTab.value = tab;
+  }
+
+  void _syncAlerts() {
+    if (widget.store.loaded) OverdueAlerts.sync(widget.store);
+  }
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    widget.store.addListener(_syncAlerts);
+    _syncAlerts();
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    widget.store.removeListener(_syncAlerts);
+    _moneyTab.dispose();
     super.dispose();
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _syncAlerts();
     if (state == AppLifecycleState.paused) {
       widget.store.onAppPaused();
     }
@@ -74,6 +90,8 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
               context,
               MaterialPageRoute(builder: (_) => ReportsScreen(store: store)),
             ),
+            onOpenExpenses: () => _openMoney(MoneyScreen.expensesTab),
+            onOpenDueSoon: () => _openMoney(MoneyScreen.dueSoonTab),
             onOpenProfit: () => Navigator.push(
               context,
               MaterialPageRoute(
@@ -98,7 +116,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
             store: store,
             onOpenTenant: openTenant,
           ),
-          MoneyScreen(store: store),
+          MoneyScreen(store: store, tabRequest: _moneyTab),
           ElectricityScreen(store: store),
         ];
 

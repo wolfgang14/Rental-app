@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../services/analytics_data.dart';
 import '../services/app_store.dart';
+import '../services/dues_outlook.dart';
 import '../widgets/common.dart';
 
 class DashboardScreen extends StatelessWidget {
@@ -9,6 +10,8 @@ class DashboardScreen extends StatelessWidget {
   final void Function(int tabIndex) onNavigateTab;
   final VoidCallback onOpenReports;
   final VoidCallback onOpenProfit;
+  final VoidCallback onOpenExpenses;
+  final VoidCallback onOpenDueSoon;
   final VoidCallback onQuickAddTenant;
   final VoidCallback onQuickCollect;
   final VoidCallback onQuickExpense;
@@ -20,6 +23,8 @@ class DashboardScreen extends StatelessWidget {
     required this.onNavigateTab,
     required this.onOpenReports,
     required this.onOpenProfit,
+    required this.onOpenExpenses,
+    required this.onOpenDueSoon,
     required this.onQuickAddTenant,
     required this.onQuickCollect,
     required this.onQuickExpense,
@@ -37,7 +42,10 @@ class DashboardScreen extends StatelessWidget {
       propertyId: store.selectedPropertyId,
     );
     final profit = totals.monthCollected - totals.monthExpenses;
-    final pending = store.totalPendingDues;
+    final pending = dueLaterThisMonth(store,
+            propertyId: store.selectedPropertyId)
+        .where((d) => !d.isElectricity)
+        .fold(0.0, (a, b) => a + b.balance);
     final overdue = store.totalOverdueDues;
 
     final upcomingAlerts = store.upcomingDueAlerts(withinDays: 7);
@@ -204,7 +212,7 @@ class DashboardScreen extends StatelessWidget {
                   value: fmtMoney(expenses),
                   icon: Icons.receipt_long_outlined,
                   color: AppTheme.warning,
-                  onTap: () => onNavigateTab(3),
+                  onTap: onOpenExpenses,
                 ),
               ),
               const SizedBox(width: 12),
@@ -304,9 +312,13 @@ class DashboardScreen extends StatelessWidget {
                   spacing: 20,
                   runSpacing: 4,
                   children: [
-                    Text('Pending ${fmtMoney(pending)}',
-                        style: const TextStyle(
-                            color: Colors.white, fontWeight: FontWeight.w700)),
+                    InkWell(
+                      onTap: onOpenDueSoon,
+                      child: Text('Due this month ${fmtMoney(pending)} ›',
+                          style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700)),
+                    ),
                     Text('Overdue ${fmtMoney(overdue)}',
                         style: const TextStyle(
                             color: Colors.white, fontWeight: FontWeight.w700)),

@@ -3,12 +3,19 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/models.dart';
 import '../services/app_store.dart';
+import '../services/dues_outlook.dart';
 import '../services/local_io.dart';
 import '../widgets/common.dart';
 
 class MoneyScreen extends StatefulWidget {
   final AppStore store;
-  const MoneyScreen({super.key, required this.store});
+
+  /// Set to a sub-tab index to jump to it from another screen.
+  final ValueNotifier<int?>? tabRequest;
+  const MoneyScreen({super.key, required this.store, this.tabRequest});
+
+  static const dueSoonTab = 1;
+  static const expensesTab = 3;
 
   @override
   State<MoneyScreen> createState() => _MoneyScreenState();
@@ -16,7 +23,7 @@ class MoneyScreen extends StatefulWidget {
 
 class _MoneyScreenState extends State<MoneyScreen>
     with SingleTickerProviderStateMixin {
-  late final TabController _tabs = TabController(length: 4, vsync: this);
+  late final TabController _tabs = TabController(length: 5, vsync: this);
   String _dueFilter = 'overdue'; // overdue, pending, paid, all
   String _dueCatFilter = 'All';
   String _modeFilter = 'All';
@@ -26,7 +33,21 @@ class _MoneyScreenState extends State<MoneyScreen>
   final _expSearchCtrl = TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+    widget.tabRequest?.addListener(_openRequestedTab);
+  }
+
+  void _openRequestedTab() {
+    final index = widget.tabRequest?.value;
+    if (index == null) return;
+    _tabs.animateTo(index);
+    widget.tabRequest!.value = null;
+  }
+
+  @override
   void dispose() {
+    widget.tabRequest?.removeListener(_openRequestedTab);
     _tabs.dispose();
     _dueSearchCtrl.dispose();
     _paySearchCtrl.dispose();
@@ -47,6 +68,7 @@ class _MoneyScreenState extends State<MoneyScreen>
             tabAlignment: TabAlignment.start,
             tabs: const [
               Tab(text: 'Dues'),
+              Tab(text: 'Due This Month'),
               Tab(text: 'Receipts'),
               Tab(text: 'Expenses'),
               Tab(text: 'Deposits'),
@@ -58,12 +80,72 @@ class _MoneyScreenState extends State<MoneyScreen>
             controller: _tabs,
             children: [
               _duesTab(store),
+              _dueSoonTab(store),
               _paymentsTab(store),
               _expensesTab(store),
               _depositsTab(store),
             ],
           ),
         ),
+      ],
+    );
+  }
+
+  Widget _dueSoonTab(AppStore store) {
+    final items =
+        dueLaterThisMonth(store, propertyId: store.selectedPropertyId);
+    final total = items.fold(0.0, (a, b) => a + b.balance);
+    if (items.isEmpty) {
+      return const Center(
+        child: Padding(
+          padding: EdgeInsets.all(24),
+          child: Text(
+            'Nothing else is falling due this month.',
+            textAlign: TextAlign.center,
+          ),
+        ),
+      );
+    }
+    return ListView(
+      padding: EdgeInsets.fromLTRB(
+          14, 12, 14, MediaQuery.paddingOf(context).bottom + 24),
+      children: [
+        Card(
+          child: ListTile(
+            title: const Text('Yet to be collected'),
+            subtitle: Text(
+                '${items.length} due before the month ends, not overdue yet'),
+            trailing: Text(
+              fmtMoney(total),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        for (final d in items)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Card(
+              child: ListTile(
+                leading: Icon(
+                  d.isElectricity
+                      ? Icons.electric_bolt
+                      : Icons.currency_rupee,
+                  color:
+                      d.isElectricity ? AppTheme.warning : AppTheme.primary,
+                ),
+                title: Text(
+                    store.tenantById(d.tenantId)?.fullName ?? d.title),
+                subtitle: Text(
+                    '${d.title}\n${store.propertyName(d.propertyId)} • Due ${shortDate(d.dueDate)}'),
+                isThreeLine: true,
+                trailing: Text(
+                  fmtMoney(d.balance),
+                  style: const TextStyle(fontWeight: FontWeight.w800),
+                ),
+              ),
+            ),
+          ),
       ],
     );
   }

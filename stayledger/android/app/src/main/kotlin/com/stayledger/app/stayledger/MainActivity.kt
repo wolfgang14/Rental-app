@@ -85,6 +85,16 @@ class MainActivity : FlutterActivity() {
                             result.error("PERM_ERR", e.message, null)
                         }
                     }
+                    "scheduleAlerts" -> {
+                        try {
+                            val json = call.argument<String>("alerts") ?: "[]"
+                            OverdueAlerts.save(this, json)
+                            askForNotifications(json)
+                            result.success(true)
+                        } catch (e: Exception) {
+                            result.error("ALERT_ERR", e.message, null)
+                        }
+                    }
                     "isOnline" -> {
                         result.success(isDeviceOnline())
                     }
@@ -440,6 +450,25 @@ class MainActivity : FlutterActivity() {
                 "isZip" to false
             )
         }
+    }
+
+    private var askedForNotifications = false
+
+    private fun askForNotifications(json: String) {
+        if (Build.VERSION.SDK_INT < 33 || askedForNotifications || json == "[]") return
+        val permission = "android.permission.POST_NOTIFICATIONS"
+        if (checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED) return
+        askedForNotifications = true
+        requestPermissions(arrayOf(permission), 4107)
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == 4107) OverdueAlerts.schedule(this)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
