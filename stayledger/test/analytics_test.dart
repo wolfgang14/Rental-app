@@ -266,6 +266,28 @@ void main() {
     expect(yr.monthKeys.last, '2026-12');
   });
 
+  test('CollectionTotals reports all-time, to-date and yearly figures', () {
+    final store = _buildAnalyticsStore();
+    final totals = CollectionTotals.compute(store, now: fixedNow);
+    expect(totals.allCollected, 25000);
+    expect(totals.allExpenses, 8000);
+    expect(totals.monthCollected, 13000);
+    expect(totals.monthExpenses, 3000);
+    expect(totals.yearCollected, 25000);
+    expect(totals.years.single.months.length, 12);
+
+    // A new year starts at zero but keeps the earlier year.
+    final next = CollectionTotals.compute(store, now: DateTime(2027, 1, 1));
+    expect(next.yearCollected, 0);
+    expect(next.allCollected, 25000);
+    expect(next.years.map((y) => y.year), [2027, 2026]);
+
+    // Entries dated after "today" are left out.
+    final early = CollectionTotals.compute(store, now: DateTime(2026, 12, 5));
+    expect(early.monthCollected, 10000);
+    expect(early.monthExpenses, 0);
+  });
+
   testWidgets('AnalyticsScreen renders CustomPainter charts, timeframe switch, and Overdue jump',
       (WidgetTester tester) async {
     final store = _buildAnalyticsStore();
@@ -287,13 +309,21 @@ void main() {
       (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
     );
 
-    expect(find.text('Net Operating Income (NOI) Summary'), findsOneWidget);
-    expect(find.byType(IncomeExpenseBarChart), findsOneWidget);
+    expect(find.text('Total Collection (All Time)'), findsOneWidget);
 
-    // Switch timeframe chip while visible at the top
+    await tester.scrollUntilVisible(
+      find.text('Last 3 Months'),
+      200,
+      scrollable: verticalScroll,
+    );
     await tester.tap(find.text('Last 3 Months'));
     await tester.pumpAndSettle();
-    expect(find.text('Income vs. Expenses (Last 3 Months)'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Income vs. Expenses (Last 3 Months)'),
+      200,
+      scrollable: verticalScroll,
+    );
+    expect(find.byType(IncomeExpenseBarChart), findsOneWidget);
 
     await tester.scrollUntilVisible(
       find.byType(CollectionDonutChart),

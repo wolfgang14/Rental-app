@@ -204,8 +204,19 @@ class _GroupedBarChartPainter extends CustomPainter {
     final barW = math.min(18.0, math.max(4.0, (slotW - 10) / 2.2));
     final gap = math.min(4.0, barW * 0.25);
 
-    final colPaint = Paint()..color = kEmeraldColor;
-    final expPaint = Paint()..color = kCoralColor;
+    final barArea = Rect.fromLTWH(leftPad, topPad, plotW, plotH);
+    final colPaint = Paint()
+      ..shader = const LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [Color(0xFF34D399), Color(0xFF059669)],
+      ).createShader(barArea);
+    final expPaint = Paint()
+      ..shader = const LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [Color(0xFFFB7185), Color(0xFFE11D48)],
+      ).createShader(barArea);
     final hlPaint = Paint()..color = kEmeraldColor.withValues(alpha: 0.10);
 
     for (var i = 0; i < points.length; i++) {
@@ -228,13 +239,13 @@ class _GroupedBarChartPainter extends CustomPainter {
 
       final colRect = RRect.fromRectAndCorners(
         Rect.fromLTWH(cx - barW - gap / 2, topPad + plotH - colH, barW, colH),
-        topLeft: const Radius.circular(4),
-        topRight: const Radius.circular(4),
+        topLeft: const Radius.circular(7),
+        topRight: const Radius.circular(7),
       );
       final expRect = RRect.fromRectAndCorners(
         Rect.fromLTWH(cx + gap / 2, topPad + plotH - expH, barW, expH),
-        topLeft: const Radius.circular(4),
-        topRight: const Radius.circular(4),
+        topLeft: const Radius.circular(7),
+        topRight: const Radius.circular(7),
       );
 
       canvas.drawRRect(colRect, colPaint);
@@ -529,4 +540,152 @@ class _SegmentedBarPainter extends CustomPainter {
       old.segments != segments ||
       old.total != total ||
       old.trackColor != trackColor;
+}
+
+/// Running total of collections and expenses across the months of one year.
+class CumulativeLineChart extends StatelessWidget {
+  final List<MonthTotal> months;
+
+  const CumulativeLineChart({super.key, required this.months});
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    var inTotal = 0.0;
+    var outTotal = 0.0;
+    final collected = <double>[];
+    final expenses = <double>[];
+    for (final m in months) {
+      inTotal += m.collected;
+      outTotal += m.expenses;
+      collected.add(inTotal);
+      expenses.add(outTotal);
+    }
+    return SizedBox(
+      width: double.infinity,
+      height: 170,
+      child: CustomPaint(
+        painter: _CumulativePainter(
+          labels: [
+            for (final m in months) monthLabel(m.monthKey).split(' ').first
+          ],
+          collected: collected,
+          expenses: expenses,
+          gridColor: scheme.outlineVariant.withValues(alpha: 0.5),
+          labelColor: scheme.onSurfaceVariant,
+        ),
+      ),
+    );
+  }
+}
+
+class _CumulativePainter extends CustomPainter {
+  final List<String> labels;
+  final List<double> collected;
+  final List<double> expenses;
+  final Color gridColor;
+  final Color labelColor;
+
+  _CumulativePainter({
+    required this.labels,
+    required this.collected,
+    required this.expenses,
+    required this.gridColor,
+    required this.labelColor,
+  });
+
+  String _short(double v) {
+    if (v >= 100000) return '₹${(v / 100000).toStringAsFixed(1)}L';
+    if (v >= 1000) return '₹${(v / 1000).toStringAsFixed(0)}k';
+    return '₹${v.toStringAsFixed(0)}';
+  }
+
+  void _text(Canvas canvas, String text, Offset Function(Size) at) {
+    final tp = TextPainter(
+      text: TextSpan(
+        text: text,
+        style: TextStyle(fontSize: 9.5, color: labelColor),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    tp.paint(canvas, at(Size(tp.width, tp.height)));
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const leftPad = 42.0;
+    const rightPad = 12.0;
+    const topPad = 10.0;
+    const bottomPad = 20.0;
+    final plotW = math.max(1.0, size.width - leftPad - rightPad);
+    final plotH = math.max(1.0, size.height - topPad - bottomPad);
+    final maxVal = [1000.0, ...collected, ...expenses].reduce(math.max);
+
+    for (final frac in [0.0, 0.5, 1.0]) {
+      final y = topPad + plotH * (1 - frac);
+      canvas.drawLine(
+        Offset(leftPad, y),
+        Offset(leftPad + plotW, y),
+        Paint()..color = gridColor,
+      );
+      _text(canvas, _short(maxVal * frac),
+          (s) => Offset(leftPad - s.width - 5, y - s.height / 2));
+    }
+    if (labels.isEmpty) return;
+
+    double xAt(int i) => labels.length == 1
+        ? leftPad + plotW / 2
+        : leftPad + plotW * i / (labels.length - 1);
+    double yAt(double v) => topPad + plotH * (1 - v / maxVal);
+
+    void series(List<double> values, Color color, bool fill) {
+      final path = Path()..moveTo(xAt(0), yAt(values.first));
+      for (var i = 1; i < values.length; i++) {
+        path.lineTo(xAt(i), yAt(values[i]));
+      }
+      if (fill && values.length > 1) {
+        final area = Path.from(path)
+          ..lineTo(xAt(values.length - 1), topPad + plotH)
+          ..lineTo(xAt(0), topPad + plotH)
+          ..close();
+        canvas.drawPath(
+          area,
+          Paint()
+            ..shader = LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                color.withValues(alpha: 0.3),
+                color.withValues(alpha: 0.0),
+              ],
+            ).createShader(Rect.fromLTWH(leftPad, topPad, plotW, plotH)),
+        );
+      }
+      canvas.drawPath(
+        path,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.5
+          ..strokeJoin = StrokeJoin.round
+          ..color = color,
+      );
+      canvas.drawCircle(
+        Offset(xAt(values.length - 1), yAt(values.last)),
+        4,
+        Paint()..color = color,
+      );
+    }
+
+    series(collected, kEmeraldColor, true);
+    series(expenses, kCoralColor, false);
+
+    final step = labels.length > 8 ? 2 : 1;
+    for (var i = 0; i < labels.length; i += step) {
+      _text(canvas, labels[i],
+          (s) => Offset(xAt(i) - s.width / 2, topPad + plotH + 5));
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _CumulativePainter old) => true;
 }

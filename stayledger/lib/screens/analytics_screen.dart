@@ -26,6 +26,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
   AnalyticsTimeframe _timeframe = AnalyticsTimeframe.last6Months;
   int? _selectedBarIndex;
   bool _showBeds = false;
+  int? _year;
 
   void _openFilterSheet(BuildContext context, AppStore store) {
     showModalBottomSheet<void>(
@@ -128,6 +129,23 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
       propertyId: store.selectedPropertyId,
     );
 
+    final totals = CollectionTotals.compute(
+      store,
+      propertyId: store.selectedPropertyId,
+    );
+    // Early in January the current year is nearly empty, so open on the last
+    // year that has data. The user can still pick any year.
+    final defaultYear = totals.years.firstWhere(
+      (y) =>
+          (y.year != DateTime.now().year || DateTime.now().month > 1) &&
+          (y.collected > 0 || y.expenses > 0),
+      orElse: () => totals.years.first,
+    );
+    final year = totals.years.firstWhere(
+      (y) => y.year == _year,
+      orElse: () => defaultYear,
+    );
+
     final bottomPad = MediaQuery.paddingOf(context).bottom + 24;
     final hasBeds = snap.totalBeds > 0;
     final useBeds = _showBeds && hasBeds;
@@ -149,43 +167,6 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
       child: ListView(
         padding: EdgeInsets.fromLTRB(14, 10, 14, bottomPad),
         children: [
-          // Timeframe & Filter bar
-          Row(
-            children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: [
-                      for (final tf in AnalyticsTimeframe.values)
-                        Padding(
-                          padding: const EdgeInsets.only(right: 6),
-                          child: ChoiceChip(
-                            label: Text(
-                              tf.label,
-                              style: const TextStyle(fontSize: 11.5),
-                            ),
-                            visualDensity: VisualDensity.compact,
-                            selected: _timeframe == tf,
-                            onSelected: (_) => setState(() {
-                              _timeframe = tf;
-                              _selectedBarIndex = null;
-                            }),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(width: 4),
-              IconButton.filledTonal(
-                tooltip: 'Filter Analytics',
-                icon: const Icon(Icons.tune_rounded, size: 20),
-                onPressed: () => _openFilterSheet(context, store),
-              ),
-            ],
-          ),
-
           // Property quick-filter chips (when multiple properties exist)
           if (store.data.properties.length > 1)
             SingleChildScrollView(
@@ -225,6 +206,46 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
             )
           else
             const SizedBox(height: 8),
+
+          ..._totalsSection(totals, year),
+
+          const SectionHeader(title: 'Period Analysis'),
+          // Timeframe & Filter bar
+          Row(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      for (final tf in AnalyticsTimeframe.values)
+                        Padding(
+                          padding: const EdgeInsets.only(right: 6),
+                          child: ChoiceChip(
+                            label: Text(
+                              tf.label,
+                              style: const TextStyle(fontSize: 11.5),
+                            ),
+                            visualDensity: VisualDensity.compact,
+                            selected: _timeframe == tf,
+                            onSelected: (_) => setState(() {
+                              _timeframe = tf;
+                              _selectedBarIndex = null;
+                            }),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(width: 4),
+              IconButton.filledTonal(
+                tooltip: 'Filter Analytics',
+                icon: const Icon(Icons.tune_rounded, size: 20),
+                onPressed: () => _openFilterSheet(context, store),
+              ),
+            ],
+          ),
 
           // 1. Net Operating Income (NOI) Summary Card
           const SectionHeader(title: 'Net Operating Income (NOI) Summary'),
@@ -609,6 +630,239 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
     );
   }
 
+  List<Widget> _totalsSection(CollectionTotals totals, YearTotal year) {
+    const soft = Color(0xCCFFFFFF);
+    final maxYear = totals.years.fold<double>(
+      1.0,
+      (m, y) => [m, y.collected, y.expenses].reduce((a, b) => a > b ? a : b),
+    );
+    return [
+      Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(24),
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF4F46E5), Color(0xFF7C3AED)],
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('Total Collection (All Time)',
+                style: TextStyle(
+                    color: soft, fontSize: 13, fontWeight: FontWeight.w600)),
+            Text(fmtMoney(totals.allCollected),
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 34,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -1)),
+            Text(
+              'Rent & charges ${fmtMoney(totals.allRent)}  •  Electricity ${fmtMoney(totals.allElectricity)}',
+              style: const TextStyle(color: soft, fontSize: 12),
+            ),
+            const SizedBox(height: 14),
+            Wrap(
+              spacing: 24,
+              runSpacing: 6,
+              children: [
+                Text('Expenses ${fmtMoney(totals.allExpenses)}',
+                    style: const TextStyle(
+                        color: Colors.white, fontWeight: FontWeight.w700)),
+                Text('Net ${fmtMoney(totals.allNet)}',
+                    style: const TextStyle(
+                        color: Colors.white, fontWeight: FontWeight.w700)),
+              ],
+            ),
+          ],
+        ),
+      ),
+      const SectionHeader(title: 'To Date'),
+      _tilePair(
+        KpiCard(
+          label: 'Collected this month',
+          value: fmtMoney(totals.monthCollected),
+          icon: Icons.calendar_today_outlined,
+          color: kEmeraldColor,
+        ),
+        KpiCard(
+          label: 'Expenses this month',
+          value: fmtMoney(totals.monthExpenses),
+          icon: Icons.receipt_long_outlined,
+          color: kCoralColor,
+        ),
+      ),
+      const SizedBox(height: 12),
+      _tilePair(
+        KpiCard(
+          label: 'Collected this year',
+          value: fmtMoney(totals.yearCollected),
+          icon: Icons.savings_outlined,
+          color: kEmeraldColor,
+        ),
+        KpiCard(
+          label: 'Expenses this year',
+          value: fmtMoney(totals.yearExpenses),
+          icon: Icons.shopping_bag_outlined,
+          color: kCoralColor,
+        ),
+      ),
+      const SectionHeader(title: 'Yearly Collection & Expenses'),
+      Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final y in totals.years) ...[
+                Row(
+                  children: [
+                    Text('${y.year}',
+                        style: const TextStyle(fontWeight: FontWeight.w800)),
+                    const Spacer(),
+                    Text('Net ${fmtMoney(y.net)}',
+                        style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: y.net >= 0 ? kEmeraldColor : kCoralColor)),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                _yearBar('In', y.collected, maxYear, kEmeraldColor),
+                _yearBar('Out', y.expenses, maxYear, kCoralColor),
+                const SizedBox(height: 10),
+              ],
+            ],
+          ),
+        ),
+      ),
+      const SectionHeader(title: 'Growth Through the Year'),
+      SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: [
+            for (final y in totals.years)
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: ChoiceChip(
+                  label: Text('${y.year}'),
+                  selected: y.year == year.year,
+                  onSelected: (_) => setState(() => _year = y.year),
+                ),
+              ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 8),
+      Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Wrap(
+                spacing: 14,
+                children: [
+                  _dotStat(kEmeraldColor, 'Collected to date'),
+                  _dotStat(kCoralColor, 'Expenses to date'),
+                ],
+              ),
+              const SizedBox(height: 10),
+              CumulativeLineChart(months: year.months),
+              const Divider(height: 24),
+              _monthRow('Month', 'Collected', 'Expenses', 'Net', header: true),
+              for (final m in year.months.reversed)
+                _monthRow(
+                  monthLabel(m.monthKey).split(' ').first,
+                  fmtMoney(m.collected),
+                  fmtMoney(m.expenses),
+                  fmtMoney(m.net),
+                ),
+              const Divider(height: 16),
+              _monthRow('Total', fmtMoney(year.collected),
+                  fmtMoney(year.expenses), fmtMoney(year.net),
+                  header: true),
+            ],
+          ),
+        ),
+      ),
+    ];
+  }
+
+  Widget _tilePair(Widget left, Widget right) => IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(child: left),
+            const SizedBox(width: 12),
+            Expanded(child: right),
+          ],
+        ),
+      );
+
+  Widget _yearBar(String label, double value, double max, Color color) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 2),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 28,
+            child: Text(label,
+                style: const TextStyle(fontSize: 11, color: AppTheme.slate)),
+          ),
+          Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: LinearProgressIndicator(
+                value: (value / max).clamp(0.0, 1.0),
+                minHeight: 10,
+                color: color,
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          SizedBox(
+            width: 92,
+            child: Text(fmtMoney(value),
+                textAlign: TextAlign.end,
+                style: const TextStyle(
+                    fontSize: 12, fontWeight: FontWeight.w700)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _monthRow(String month, String collected, String expenses, String net,
+      {bool header = false}) {
+    final style = TextStyle(
+      fontSize: 11.5,
+      fontWeight: header ? FontWeight.w800 : FontWeight.w500,
+    );
+    Widget cell(String text, int flex) => Expanded(
+          flex: flex,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerRight,
+            child: Text(text, style: style),
+          ),
+        );
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        children: [
+          Expanded(flex: 2, child: Text(month, style: style)),
+          cell(collected, 3),
+          cell(expenses, 3),
+          cell(net, 3),
+        ],
+      ),
+    );
+  }
+
   Widget _noiRow(
     String label,
     String value, {
@@ -685,7 +939,6 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                 value: pct.clamp(0.0, 1.0),
                 minHeight: 8,
                 color: color,
-                backgroundColor: const Color(0xFFE2E8F0),
               ),
             ),
           ),
@@ -774,7 +1027,6 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                 value: pct,
                 minHeight: 8,
                 color: color,
-                backgroundColor: const Color(0xFFE2E8F0),
               ),
             ),
           ),

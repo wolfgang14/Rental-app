@@ -139,7 +139,7 @@ void main() {
     expect(find.text('Dues'), findsOneWidget);
     expect(find.text('Overdue'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('Analytics'));
+    await tester.tap(find.text('Analytics'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.text('Occupancy Metrics'),
@@ -149,9 +149,6 @@ void main() {
       ),
     );
     expect(find.text('Occupancy Metrics'), findsOneWidget);
-
-    await tester.pageBack();
-    await tester.pumpAndSettle();
 
     await tester.tap(find.byTooltip('Settings & More'));
     await tester.pumpAndSettle();

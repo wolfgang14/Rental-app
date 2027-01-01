@@ -485,3 +485,129 @@ class AnalyticsSnapshot {
     );
   }
 }
+
+/// Money in and out for one calendar month.
+class MonthTotal {
+  final String monthKey;
+  final double rent;
+  final double electricity;
+  final double expenses;
+
+  const MonthTotal({
+    required this.monthKey,
+    required this.rent,
+    required this.electricity,
+    required this.expenses,
+  });
+
+  double get collected => rent + electricity;
+  double get net => collected - expenses;
+}
+
+class YearTotal {
+  final int year;
+  final List<MonthTotal> months;
+
+  const YearTotal({required this.year, required this.months});
+
+  double get collected => months.fold(0.0, (a, m) => a + m.collected);
+  double get expenses => months.fold(0.0, (a, m) => a + m.expenses);
+  double get net => collected - expenses;
+}
+
+/// All-time, year-to-date and month-to-date totals. Entries dated after
+/// today are left out, and electricity collections are counted.
+class CollectionTotals {
+  final double allRent;
+  final double allElectricity;
+  final double allExpenses;
+  final double monthCollected;
+  final double monthExpenses;
+  final double yearCollected;
+  final double yearExpenses;
+
+  /// Newest year first; always includes the current year.
+  final List<YearTotal> years;
+
+  const CollectionTotals({
+    required this.allRent,
+    required this.allElectricity,
+    required this.allExpenses,
+    required this.monthCollected,
+    required this.monthExpenses,
+    required this.yearCollected,
+    required this.yearExpenses,
+    required this.years,
+  });
+
+  double get allCollected => allRent + allElectricity;
+  double get allNet => allCollected - allExpenses;
+
+  static CollectionTotals compute(
+    AppStore store, {
+    String? propertyId,
+    DateTime? now,
+  }) {
+    final current = now ?? DateTime.now();
+    final todayStr = formatIsoDate(current);
+    final monthNow = formatMonthKey(current);
+
+    final rent = <String, double>{};
+    final elec = <String, double>{};
+    final exp = <String, double>{};
+
+    void add(Map<String, double> map, String pid, String date, double amount) {
+      if (propertyId != null && pid != propertyId) return;
+      if (date.length < 10 || date.compareTo(todayStr) > 0) return;
+      final mk = date.substring(0, 7);
+      map[mk] = (map[mk] ?? 0) + amount;
+    }
+
+    for (final p in store.data.payments) {
+      if (p.category == 'Electricity') continue;
+      add(rent, p.propertyId, p.paidDate, p.amount);
+    }
+    for (final p in store.data.electricityPayments) {
+      add(elec, p.propertyId, p.paymentDate, p.amount);
+    }
+    for (final e in store.data.expenses) {
+      add(exp, e.propertyId, e.date, e.amount);
+    }
+
+    final yearSet = <int>{current.year};
+    for (final mk in [...rent.keys, ...elec.keys, ...exp.keys]) {
+      final y = int.tryParse(mk.substring(0, 4));
+      if (y != null) yearSet.add(y);
+    }
+
+    final years = [
+      for (final y in yearSet.toList()..sort((a, b) => b.compareTo(a)))
+        YearTotal(
+          year: y,
+          months: [
+            for (var m = 1; m <= (y == current.year ? current.month : 12); m++)
+              MonthTotal(
+                monthKey: formatMonthKey(DateTime(y, m, 1)),
+                rent: rent[formatMonthKey(DateTime(y, m, 1))] ?? 0,
+                electricity: elec[formatMonthKey(DateTime(y, m, 1))] ?? 0,
+                expenses: exp[formatMonthKey(DateTime(y, m, 1))] ?? 0,
+              ),
+          ],
+        ),
+    ];
+
+    double sum(Map<String, double> map) => map.values.fold(0.0, (a, b) => a + b);
+    final thisYear = years.firstWhere((y) => y.year == current.year);
+
+    return CollectionTotals(
+      allRent: sum(rent),
+      allElectricity: sum(elec),
+      allExpenses: sum(exp),
+      monthCollected: (rent[monthNow] ?? 0) + (elec[monthNow] ?? 0),
+      monthExpenses: exp[monthNow] ?? 0,
+      yearCollected: thisYear.collected,
+      yearExpenses: thisYear.expenses,
+      years: years,
+    );
+  }
+}
