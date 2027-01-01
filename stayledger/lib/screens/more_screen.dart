@@ -19,51 +19,11 @@ class MoreScreen extends StatelessWidget {
       _MoreItem(Icons.groups_outlined, 'Staff & Salaries',
           'Team, attendance, payroll, tasks', AppTheme.primary,
           () => push(StaffScreen(store: store))),
-      _MoreItem(Icons.bar_chart_outlined, 'Reports & Backups',
-          'CSV exports & Drive/local backup', AppTheme.secondary,
+      _MoreItem(Icons.bar_chart_outlined, 'Reports',
+          'Breakdowns & CSV exports', AppTheme.secondary,
           () => push(ReportsScreen(store: store))),
-      _MoreItem(Icons.smartphone_outlined, 'Tenant Self-View',
-          'Offline tenant app mode', AppTheme.reserved, () {
-        final active = store.data.tenants
-            .where((t) => t.status == 'active' || t.status == 'notice')
-            .toList();
-        if (active.isEmpty) {
-          showSnack(context, 'Add an active tenant first', isError: true);
-          return;
-        }
-        showModalBottomSheet(
-          context: context,
-          showDragHandle: true,
-          builder: (ctx) => SafeArea(
-            top: false,
-            child: ListView(
-              shrinkWrap: true,
-              padding: const EdgeInsets.only(bottom: 12),
-              children: [
-                const Padding(
-                  padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
-                  child: Text('Open Offline Tenant View As:',
-                      style:
-                          TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
-                ),
-                for (final t in active)
-                  ListTile(
-                    leading: const Icon(Icons.person_outline),
-                    title: Text(t.fullName),
-                    subtitle: Text(
-                        '${store.propertyName(t.propertyId)} • ${store.roomLabel(t.roomId)}'),
-                    onTap: () {
-                      Navigator.pop(ctx);
-                      store.enterTenantMode(t.id);
-                    },
-                  ),
-              ],
-            ),
-          ),
-        );
-      }),
-      _MoreItem(Icons.verified_user_outlined, 'Settings & Privacy Audit',
-          'Cloud backup, privacy & MIT license', AppTheme.success,
+      _MoreItem(Icons.settings_outlined, 'Settings',
+          'Properties, backup & appearance', AppTheme.success,
           () => push(SettingsPrivacyScreen(store: store))),
     ];
 

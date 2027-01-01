@@ -1,143 +1,167 @@
 import 'package:material_ui/material_ui.dart';
 
 class AppTheme {
-  static const Color primary = Color(0xFF1E3A8A); // Deep Indigo
-  static const Color secondary = Color(0xFF0D9488); // Crisp Teal
-  static const Color surfaceBg = Color(0xFFF4F6FA);
-  static const Color success = Color(0xFF16A34A);
+  static const Color primary = Color(0xFF4F46E5); // Indigo
+  static const Color secondary = Color(0xFF0D9488); // Teal
+  static const Color surfaceBg = Color(0xFFF6F7FB);
+  static const Color success = Color(0xFF059669);
   static const Color warning = Color(0xFFD97706);
-  static const Color danger = Color(0xFFDC2626);
+  static const Color danger = Color(0xFFE11D48);
   static const Color reserved = Color(0xFF7C3AED);
   static const Color slate = Color(0xFF64748B);
 
-  static ThemeData light() {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: primary,
-      secondary: secondary,
-      brightness: Brightness.light,
-      surface: Colors.white,
-    );
-    return ThemeData(
-      useMaterial3: true,
-      colorScheme: scheme,
-      scaffoldBackgroundColor: surfaceBg,
-      appBarTheme: const AppBarTheme(
-        backgroundColor: Colors.white,
-        foregroundColor: Color(0xFF0F172A),
-        elevation: 0,
-        scrolledUnderElevation: 1,
-        centerTitle: false,
-      ),
-      cardTheme: CardThemeData(
-        color: Colors.white,
-        elevation: 0,
-        margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
-          side: const BorderSide(color: Color(0xFFE2E8F0)),
-        ),
-      ),
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: const Color(0xFFF8FAFC),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: primary, width: 1.6),
-        ),
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        isDense: true,
-      ),
-      chipTheme: ChipThemeData(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      ),
-      navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: Colors.white,
-        indicatorColor: primary.withValues(alpha: 0.12),
-        labelTextStyle: WidgetStateProperty.resolveWith((states) {
-          final selected = states.contains(WidgetState.selected);
-          return TextStyle(
-            fontSize: 11.5,
-            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-            color: selected ? primary : slate,
-          );
-        }),
-      ),
-    );
-  }
+  static ThemeData light() => _build(
+        brightness: Brightness.light,
+        accent: primary,
+        background: surfaceBg,
+        surface: Colors.white,
+        outline: const Color(0xFFE8EAF2),
+        field: const Color(0xFFF1F3F9),
+        text: const Color(0xFF111827),
+        muted: slate,
+      );
 
-  static ThemeData dark() {
-    const darkBg = Color(0xFF0B1120);
-    const darkSurface = Color(0xFF151E31);
-    const darkBorder = Color(0xFF26334D);
-    const darkPrimary = Color(0xFF60A5FA);
+  static ThemeData dark() => _build(
+        brightness: Brightness.dark,
+        accent: const Color(0xFF818CF8),
+        background: const Color(0xFF0C0F17),
+        surface: const Color(0xFF161B26),
+        outline: const Color(0xFF262D3D),
+        field: const Color(0xFF1E2533),
+        text: const Color(0xFFF1F5F9),
+        muted: const Color(0xFF94A3B8),
+      );
+
+  static ThemeData _build({
+    required Brightness brightness,
+    required Color accent,
+    required Color background,
+    required Color surface,
+    required Color outline,
+    required Color field,
+    required Color text,
+    required Color muted,
+  }) {
+    final isDark = brightness == Brightness.dark;
     final scheme = ColorScheme.fromSeed(
       seedColor: primary,
-      primary: darkPrimary,
-      secondary: const Color(0xFF2DD4BF),
-      brightness: Brightness.dark,
-      surface: darkSurface,
+      primary: accent,
+      secondary: secondary,
+      surface: surface,
+      brightness: brightness,
     );
+    final buttonShape =
+        RoundedRectangleBorder(borderRadius: BorderRadius.circular(14));
+    OutlineInputBorder inputBorder(Color color, [double width = 1]) =>
+        OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(color: color, width: width),
+        );
+
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      scaffoldBackgroundColor: darkBg,
-      appBarTheme: const AppBarTheme(
-        backgroundColor: darkSurface,
-        foregroundColor: Color(0xFFF1F5F9),
+      scaffoldBackgroundColor: background,
+      appBarTheme: AppBarTheme(
+        backgroundColor: background,
+        foregroundColor: text,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
-        scrolledUnderElevation: 1,
+        scrolledUnderElevation: 0,
         centerTitle: false,
+        titleTextStyle: TextStyle(
+          color: text,
+          fontSize: 20,
+          fontWeight: FontWeight.w800,
+          letterSpacing: -0.4,
+        ),
       ),
       cardTheme: CardThemeData(
-        color: darkSurface,
+        color: surface,
         elevation: 0,
         margin: EdgeInsets.zero,
+        clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
-          side: const BorderSide(color: darkBorder),
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: outline),
         ),
       ),
-      dividerTheme: const DividerThemeData(color: darkBorder),
+      dividerTheme: DividerThemeData(color: outline, space: 1),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: const Color(0xFF0F172A),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: darkBorder),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: darkBorder),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: darkPrimary, width: 1.6),
-        ),
+        fillColor: field,
+        border: inputBorder(Colors.transparent),
+        enabledBorder: inputBorder(Colors.transparent),
+        focusedBorder: inputBorder(accent, 1.6),
         contentPadding:
-            const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         isDense: true,
       ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          minimumSize: const Size(64, 46),
+          shape: buttonShape,
+          textStyle: const TextStyle(fontWeight: FontWeight.w700),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(64, 46),
+          shape: buttonShape,
+          side: BorderSide(color: outline),
+          textStyle: const TextStyle(fontWeight: FontWeight.w700),
+        ),
+      ),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: accent,
+        foregroundColor: isDark ? background : Colors.white,
+        elevation: 2,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+      ),
       chipTheme: ChipThemeData(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        side: BorderSide(color: outline),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: surface,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        ),
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      ),
+      tabBarTheme: TabBarThemeData(
+        labelColor: accent,
+        unselectedLabelColor: muted,
+        indicatorColor: accent,
+        dividerColor: outline,
+        labelStyle: const TextStyle(fontWeight: FontWeight.w700),
+      ),
+      listTileTheme: ListTileThemeData(iconColor: muted),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: accent,
+        linearTrackColor: field,
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: darkSurface,
-        indicatorColor: darkPrimary.withValues(alpha: 0.18),
+        height: 68,
+        backgroundColor: surface,
+        indicatorColor: accent.withValues(alpha: 0.14),
+        iconTheme: WidgetStateProperty.resolveWith((states) {
+          final selected = states.contains(WidgetState.selected);
+          return IconThemeData(color: selected ? accent : muted, size: 23);
+        }),
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);
           return TextStyle(
             fontSize: 11.5,
             fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-            color: selected ? darkPrimary : const Color(0xFF94A3B8),
+            color: selected ? accent : muted,
           );
         }),
       ),
@@ -347,64 +371,51 @@ class KpiCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(14),
-      child: Card(
+    return Card(
+      child: InkWell(
+        onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(13),
+          padding: const EdgeInsets.all(14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(7),
-                    decoration: BoxDecoration(
-                      color: color.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(9),
-                    ),
-                    child: Icon(icon, size: 17, color: color),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: AppTheme.slate,
-                      ),
-                    ),
-                  ),
-                ],
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(icon, size: 18, color: color),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 10),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: AppTheme.slate,
+                ),
+              ),
               Text(
                 value,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 19,
+                  fontSize: 20,
                   fontWeight: FontWeight.w800,
+                  letterSpacing: -0.5,
                   color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
-              if (sub != null && sub!.isNotEmpty) ...[
-                const SizedBox(height: 2),
+              if (sub != null && sub!.isNotEmpty)
                 Text(
                   sub!,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 11,
-                    color: AppTheme.slate,
-                  ),
+                  style: const TextStyle(fontSize: 11, color: AppTheme.slate),
                 ),
-              ],
             ],
           ),
         ),
@@ -480,8 +491,15 @@ class EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 48, color: AppTheme.slate.withValues(alpha: 0.6)),
-            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: AppTheme.primary.withValues(alpha: 0.1),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon, size: 36, color: AppTheme.primary),
+            ),
+            const SizedBox(height: 16),
             Text(
               title,
               textAlign: TextAlign.center,
@@ -504,94 +522,6 @@ class EmptyState extends StatelessWidget {
             ],
           ],
         ),
-      ),
-    );
-  }
-}
-
-class SimpleBarPair extends StatelessWidget {
-  final String label;
-  final double first;
-  final double second;
-  final double maxVal;
-  final Color firstColor;
-  final Color secondColor;
-
-  const SimpleBarPair({
-    super.key,
-    required this.label,
-    required this.first,
-    required this.second,
-    required this.maxVal,
-    this.firstColor = AppTheme.success,
-    this.secondColor = AppTheme.danger,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final safeMax = maxVal <= 0 ? 1.0 : maxVal;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 5),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              SizedBox(
-                width: 68,
-                child: Text(label,
-                    style: const TextStyle(
-                        fontSize: 11.5, fontWeight: FontWeight.w600)),
-              ),
-              Expanded(
-                child: Column(
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(4),
-                      child: LinearProgressIndicator(
-                        value: (first / safeMax).clamp(0, 1),
-                        minHeight: 7,
-                        color: firstColor,
-                        backgroundColor:
-                            Theme.of(context).colorScheme.surfaceContainerHighest,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(4),
-                      child: LinearProgressIndicator(
-                        value: (second / safeMax).clamp(0, 1),
-                        minHeight: 7,
-                        color: secondColor,
-                        backgroundColor:
-                            Theme.of(context).colorScheme.surfaceContainerHighest,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              SizedBox(
-                width: 74,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(fmtMoney(first),
-                        style: TextStyle(
-                            fontSize: 10.5,
-                            fontWeight: FontWeight.w700,
-                            color: firstColor)),
-                    Text(fmtMoney(second),
-                        style: TextStyle(
-                            fontSize: 10.5,
-                            fontWeight: FontWeight.w700,
-                            color: secondColor)),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ],
       ),
     );
   }

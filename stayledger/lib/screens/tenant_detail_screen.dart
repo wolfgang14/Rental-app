@@ -44,14 +44,6 @@ class TenantDetailScreen extends StatelessWidget {
                 onPressed: () => _showEditProfileDialog(context, t),
               ),
               IconButton(
-                tooltip: 'Preview Tenant Self-View Mode',
-                icon: const Icon(Icons.smartphone_outlined),
-                onPressed: () {
-                  store.enterTenantMode(t.id);
-                  Navigator.pop(context);
-                },
-              ),
-              IconButton(
                 tooltip: 'Copy Payment Reminder',
                 icon: const Icon(Icons.copy_all_outlined),
                 onPressed: () {

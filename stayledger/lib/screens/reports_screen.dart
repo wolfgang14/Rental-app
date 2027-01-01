@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../services/app_store.dart';
 import '../services/local_io.dart';
-import '../widgets/cloud_backup_card.dart';
 import '../widgets/common.dart';
 
 class ReportsScreen extends StatelessWidget {
@@ -45,86 +44,11 @@ class ReportsScreen extends StatelessWidget {
         final totalExp = expByCat.values.fold(0.0, (a, b) => a + b);
 
         return Scaffold(
-          appBar: AppBar(title: const Text('Reports & Backups')),
+          appBar: AppBar(title: const Text('Reports')),
           body: ListView(
             padding: EdgeInsets.fromLTRB(
                 14, 10, 14, MediaQuery.paddingOf(context).bottom + 24),
             children: [
-              // Google Drive Automatic Backup & Sync Card
-              CloudBackupCard(store: store),
-              const SizedBox(height: 10),
-
-              // Local Backup / Restore Card
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(14),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Row(
-                        children: [
-                          Icon(Icons.save_outlined, color: AppTheme.primary),
-                          SizedBox(width: 8),
-                          Text('Manual Local JSON Backup & Restore',
-                              style: TextStyle(
-                                  fontSize: 15, fontWeight: FontWeight.w800)),
-                        ],
-                      ),
-                      const SizedBox(height: 4),
-                      const Text(
-                        'Save or restore stayledger_db.json directly on this device via the Android file picker.',
-                        style: TextStyle(fontSize: 12, color: AppTheme.slate),
-                      ),
-                      const SizedBox(height: 10),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: FilledButton.icon(
-                              onPressed: () async {
-                                final saved = await LocalIo.exportFile(
-                                  fileName:
-                                      'stayledger_backup_${todayIso()}.json',
-                                  mimeType: 'application/json',
-                                  content: store.data.toPrettyJson(),
-                                );
-                                if (!context.mounted) return;
-                                showSnack(
-                                  context,
-                                  saved != null
-                                      ? 'Backup saved: $saved'
-                                      : 'Backup cancelled',
-                                );
-                              },
-                              icon: const Icon(Icons.download, size: 17),
-                              label: const Text('Export Backup'),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: OutlinedButton.icon(
-                              onPressed: () async {
-                                final raw = await LocalIo.importFile();
-                                if (raw == null || !context.mounted) return;
-                                final ok = store.importFromJsonString(raw);
-                                showSnack(
-                                  context,
-                                  ok
-                                      ? 'Backup restored locally!'
-                                      : 'Invalid backup JSON file',
-                                  isError: !ok,
-                                );
-                              },
-                              icon: const Icon(Icons.upload, size: 17),
-                              label: const Text('Restore'),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-
               const SectionHeader(title: 'Payment Mode Breakdown'),
               Card(
                 child: Padding(
@@ -222,7 +146,6 @@ class ReportsScreen extends StatelessWidget {
                 value: pct.clamp(0, 1),
                 minHeight: 8,
                 color: color,
-                backgroundColor: const Color(0xFFE2E8F0),
               ),
             ),
           ),

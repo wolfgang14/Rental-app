@@ -13,7 +13,6 @@ import 'sample_data.dart';
 class AppStore extends ChangeNotifier {
   AppData data;
   String? selectedPropertyId; // null => All Properties
-  String? tenantModeTenantId; // non-null => Offline Tenant Self-View Mode
   String dbPath = '';
   int dbSizeBytes = 0;
   bool loaded = false;
@@ -140,16 +139,6 @@ class AppStore extends ChangeNotifier {
   // ---------- Filtering helpers ----------
   void selectProperty(String? propertyId) {
     selectedPropertyId = propertyId;
-    notifyListeners();
-  }
-
-  void enterTenantMode(String tenantId) {
-    tenantModeTenantId = tenantId;
-    notifyListeners();
-  }
-
-  void exitTenantMode() {
-    tenantModeTenantId = null;
     notifyListeners();
   }
 
@@ -781,10 +770,6 @@ class AppStore extends ChangeNotifier {
       s.assignedPropertyIds.remove(propertyId);
     }
     if (selectedPropertyId == propertyId) selectedPropertyId = null;
-    if (tenantModeTenantId != null &&
-        removedTenantIds.contains(tenantModeTenantId)) {
-      tenantModeTenantId = null;
-    }
     _commit();
   }
 
@@ -1045,7 +1030,6 @@ class AppStore extends ChangeNotifier {
     data.dues.removeWhere((d) => d.tenantId == tenantId);
     data.payments.removeWhere((p) => p.tenantId == tenantId);
     data.settlements.removeWhere((s) => s.tenantId == tenantId);
-    if (tenantModeTenantId == tenantId) tenantModeTenantId = null;
     _commit();
   }
 
@@ -1754,7 +1738,6 @@ Prepared offline with StayLedger (Open Source)
       ..lastCloudBackupMessage = prevLastMsg
       ..lastCloudBackupBytes = prevLastBytes;
     selectedPropertyId = null;
-    tenantModeTenantId = null;
     _commit();
   }
 
@@ -1778,7 +1761,6 @@ Prepared offline with StayLedger (Open Source)
       ..lastCloudBackupMessage = prevLastMsg
       ..lastCloudBackupBytes = prevLastBytes;
     selectedPropertyId = null;
-    tenantModeTenantId = null;
     _commit();
   }
 

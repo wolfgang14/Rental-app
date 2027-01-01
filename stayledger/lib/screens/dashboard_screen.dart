@@ -7,7 +7,6 @@ class DashboardScreen extends StatelessWidget {
   final AppStore store;
   final void Function(int tabIndex) onNavigateTab;
   final VoidCallback onOpenReports;
-  final VoidCallback onOpenPrivacy;
   final VoidCallback onQuickAddTenant;
   final VoidCallback onQuickCollect;
   final VoidCallback onQuickExpense;
@@ -18,7 +17,6 @@ class DashboardScreen extends StatelessWidget {
     required this.store,
     required this.onNavigateTab,
     required this.onOpenReports,
-    required this.onOpenPrivacy,
     required this.onQuickAddTenant,
     required this.onQuickCollect,
     required this.onQuickExpense,
@@ -34,14 +32,6 @@ class DashboardScreen extends StatelessWidget {
     final profit = collected - expenses;
     final pending = store.totalPendingDues;
     final overdue = store.totalOverdueDues;
-
-    final prevDt = DateTime(DateTime.now().year, DateTime.now().month - 1, 1);
-    final prevMk =
-        '${prevDt.year.toString().padLeft(4, '0')}-${prevDt.month.toString().padLeft(2, '0')}';
-    final prevCol = store.collectedForMonth(prevMk);
-    final prevExp = store.expensesForMonth(prevMk);
-    final chartMax = [collected, expenses, prevCol, prevExp, 1000.0]
-        .reduce((a, b) => a > b ? a : b);
 
     final upcomingAlerts = store.upcomingDueAlerts(withinDays: 7);
     final soonAlerts = upcomingAlerts.where((a) => !a.isOverdue).toList();
@@ -73,48 +63,19 @@ class DashboardScreen extends StatelessWidget {
         ),
     ];
 
+    final muted = Theme.of(context).colorScheme.onSurfaceVariant;
+
     return ListView(
       padding: EdgeInsets.fromLTRB(
-          14, 10, 14, MediaQuery.paddingOf(context).bottom + 24),
+          16, 4, 16, MediaQuery.paddingOf(context).bottom + 24),
       children: [
-        // Offline & Free Banner
-        InkWell(
-          onTap: onOpenPrivacy,
-          borderRadius: BorderRadius.circular(12),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-            decoration: BoxDecoration(
-              color: AppTheme.secondary.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                  color: AppTheme.secondary.withValues(alpha: 0.3)),
-            ),
-            child: const Row(
-              children: [
-                Icon(Icons.verified_user_outlined,
-                    size: 18, color: AppTheme.secondary),
-                SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    'Local-First • Free & MIT Open Source • Optional Drive Backup',
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w700,
-                      color: AppTheme.secondary,
-                    ),
-                  ),
-                ),
-                Icon(Icons.chevron_right, size: 18, color: AppTheme.secondary),
-              ],
-            ),
-          ),
-        ),
+        _heroCard(mk, collected, expected, pending, overdue),
         const SizedBox(height: 12),
 
         // Occupancy Card
         Card(
           child: Padding(
-            padding: const EdgeInsets.all(14),
+            padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -124,40 +85,41 @@ class DashboardScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
+                          Text(
                             'Occupancy Overview',
                             style: TextStyle(
                                 fontSize: 13,
-                                fontWeight: FontWeight.w700,
-                                color: AppTheme.slate),
+                                fontWeight: FontWeight.w600,
+                                color: muted),
                           ),
-                          const SizedBox(height: 2),
                           Text(
                             '${store.occupancyRate.toStringAsFixed(0)}% Occupied',
                             style: const TextStyle(
                               fontSize: 22,
                               fontWeight: FontWeight.w800,
+                              letterSpacing: -0.5,
                             ),
                           ),
                         ],
                       ),
                     ),
-                    TextButton.icon(
+                    TextButton(
                       onPressed: () => onNavigateTab(1),
-                      icon: const Icon(Icons.grid_view_rounded, size: 16),
-                      label: const Text('Floor Plan'),
+                      child: const Text('Floor Plan'),
                     ),
                   ],
                 ),
                 const SizedBox(height: 10),
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(6),
+                  borderRadius: BorderRadius.circular(8),
                   child: SizedBox(
                     height: 10,
                     child: Row(
                       children: [
                         if (store.totalRooms == 0)
-                          Expanded(child: Container(color: const Color(0xFFE2E8F0)))
+                          Expanded(
+                              child: Container(
+                                  color: AppTheme.slate.withValues(alpha: 0.2)))
                         else ...[
                           if (store.occupiedRooms > 0)
                             Expanded(
@@ -184,81 +146,70 @@ class DashboardScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 Wrap(
-                  spacing: 12,
+                  spacing: 14,
                   runSpacing: 6,
                   children: [
                     _dotStat(AppTheme.primary, '${store.occupiedRooms} Occupied'),
                     _dotStat(AppTheme.success, '${store.vacantRooms} Vacant'),
-                    _dotStat(AppTheme.warning, '${store.noticeRooms} Notice'),
-                    _dotStat(AppTheme.reserved, '${store.reservedRooms} Booked'),
-                    _dotStat(AppTheme.slate, '${store.blockedRooms} Blocked'),
+                    if (store.noticeRooms > 0)
+                      _dotStat(AppTheme.warning, '${store.noticeRooms} Notice'),
+                    if (store.reservedRooms > 0)
+                      _dotStat(
+                          AppTheme.reserved, '${store.reservedRooms} Booked'),
+                    if (store.blockedRooms > 0)
+                      _dotStat(AppTheme.slate, '${store.blockedRooms} Blocked'),
                   ],
                 ),
               ],
             ),
           ),
         ),
-        const SizedBox(height: 10),
 
-        // Financial KPI Grid
-        GridView.count(
-          crossAxisCount: 2,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          crossAxisSpacing: 10,
-          mainAxisSpacing: 10,
-          childAspectRatio: 1.48,
+        const SectionHeader(title: 'Quick Actions'),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            KpiCard(
-              label: 'Collected (${monthLabel(mk).split(' ').first})',
-              value: fmtMoney(collected),
-              sub: 'of ${fmtMoney(expected)} billed',
-              icon: Icons.payments_outlined,
-              color: AppTheme.success,
-              onTap: () => onNavigateTab(3),
-            ),
-            KpiCard(
-              label: 'Pending Dues',
-              value: fmtMoney(pending),
-              sub: '${fmtMoney(overdue)} overdue',
-              icon: Icons.pending_actions_outlined,
-              color: overdue > 0 ? AppTheme.danger : AppTheme.warning,
-              onTap: () => onNavigateTab(3),
-            ),
-            KpiCard(
-              label: 'Expenses',
-              value: fmtMoney(expenses),
-              sub: monthLabel(mk),
-              icon: Icons.receipt_long_outlined,
-              color: AppTheme.warning,
-              onTap: () => onNavigateTab(3),
-            ),
-            KpiCard(
-              label: 'Net Profit',
-              value: fmtMoney(profit),
-              sub: profit >= 0 ? 'Cash surplus' : 'Cash deficit',
-              icon: Icons.trending_up_rounded,
-              color: profit >= 0 ? AppTheme.primary : AppTheme.danger,
-              onTap: onOpenReports,
-            ),
+            _quickAction(Icons.person_add_alt_1, 'Add Tenant', AppTheme.primary,
+                onQuickAddTenant),
+            _quickAction(Icons.currency_rupee, 'Collect Rent',
+                AppTheme.success, onQuickCollect),
+            _quickAction(Icons.electric_bolt, 'Meter Reading',
+                AppTheme.warning, onQuickElectricity),
+            _quickAction(Icons.receipt_long_outlined, 'Add Expense',
+                AppTheme.danger, onQuickExpense),
           ],
         ),
 
-        const SectionHeader(title: 'Quick Actions'),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
+        SectionHeader(
+          title: 'This Month',
+          actionLabel: 'Reports',
+          onAction: onOpenReports,
+        ),
+        IntrinsicHeight(
           child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _quickChip(Icons.person_add_alt_1, 'Add Tenant', AppTheme.primary,
-                  onQuickAddTenant),
-              _quickChip(Icons.currency_rupee, 'Collect Rent', AppTheme.success,
-                  onQuickCollect),
-              _quickChip(Icons.electric_bolt, 'Meter Reading',
-                  AppTheme.warning, onQuickElectricity),
-              _quickChip(Icons.remove_circle_outline, 'Add Expense',
-                  AppTheme.danger, onQuickExpense),
+              Expanded(
+                child: KpiCard(
+                  label: 'Expenses',
+                  value: fmtMoney(expenses),
+                  icon: Icons.receipt_long_outlined,
+                  color: AppTheme.warning,
+                  onTap: () => onNavigateTab(3),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: KpiCard(
+                  label: 'Net Profit',
+                  value: fmtMoney(profit),
+                  icon: Icons.trending_up_rounded,
+                  color: profit >= 0 ? AppTheme.success : AppTheme.danger,
+                  onTap: onOpenReports,
+                ),
+              ),
             ],
           ),
         ),
@@ -271,16 +222,15 @@ class DashboardScreen extends StatelessWidget {
                 for (var i = 0; i < alerts.length; i++) ...[
                   if (i > 0) const Divider(height: 1),
                   ListTile(
-                    dense: true,
                     leading: CircleAvatar(
-                      radius: 17,
+                      radius: 19,
                       backgroundColor: alerts[i].color.withValues(alpha: 0.12),
                       child:
-                          Icon(alerts[i].icon, size: 18, color: alerts[i].color),
+                          Icon(alerts[i].icon, size: 19, color: alerts[i].color),
                     ),
                     title: Text(alerts[i].title,
                         style: const TextStyle(
-                            fontSize: 13.5, fontWeight: FontWeight.w700)),
+                            fontSize: 14, fontWeight: FontWeight.w700)),
                     subtitle: Text(alerts[i].subtitle,
                         style: const TextStyle(fontSize: 12)),
                     trailing: const Icon(Icons.chevron_right, size: 18),
@@ -291,42 +241,75 @@ class DashboardScreen extends StatelessWidget {
             ),
           ),
         ],
+      ],
+    );
+  }
 
-        SectionHeader(
-          title: 'Cash Flow Comparison',
-          actionLabel: 'Reports',
-          onAction: onOpenReports,
+  Widget _heroCard(String mk, double collected, double expected, double pending,
+      double overdue) {
+    const soft = Color(0xCCFFFFFF);
+    final progress =
+        expected <= 0 ? 0.0 : (collected / expected).clamp(0.0, 1.0).toDouble();
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF4F46E5), Color(0xFF7C3AED)],
         ),
-        Card(
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(24),
+          onTap: () => onNavigateTab(3),
           child: Padding(
-            padding: const EdgeInsets.all(14),
+            padding: const EdgeInsets.all(20),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
+                Text('Collected in ${monthLabel(mk)}',
+                    style: const TextStyle(
+                        color: soft,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600)),
+                Text(fmtMoney(collected),
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 34,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -1)),
+                Text('of ${fmtMoney(expected)} billed',
+                    style: const TextStyle(color: soft, fontSize: 12)),
+                const SizedBox(height: 12),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: LinearProgressIndicator(
+                    value: progress,
+                    minHeight: 8,
+                    color: Colors.white,
+                    backgroundColor: const Color(0x33FFFFFF),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Wrap(
+                  spacing: 20,
+                  runSpacing: 4,
                   children: [
-                    _dotStat(AppTheme.success, 'Collections'),
-                    const SizedBox(width: 14),
-                    _dotStat(AppTheme.danger, 'Expenses'),
+                    Text('Pending ${fmtMoney(pending)}',
+                        style: const TextStyle(
+                            color: Colors.white, fontWeight: FontWeight.w700)),
+                    Text('Overdue ${fmtMoney(overdue)}',
+                        style: const TextStyle(
+                            color: Colors.white, fontWeight: FontWeight.w700)),
                   ],
-                ),
-                const SizedBox(height: 8),
-                SimpleBarPair(
-                  label: monthLabel(prevMk),
-                  first: prevCol,
-                  second: prevExp,
-                  maxVal: chartMax,
-                ),
-                SimpleBarPair(
-                  label: monthLabel(mk),
-                  first: collected,
-                  second: expenses,
-                  maxVal: chartMax,
                 ),
               ],
             ),
           ),
         ),
-      ],
+      ),
     );
   }
 
@@ -340,10 +323,10 @@ class DashboardScreen extends StatelessWidget {
             height: 8,
             decoration: BoxDecoration(color: color, shape: BoxShape.circle),
           ),
-          const SizedBox(width: 5),
+          const SizedBox(width: 6),
           Text(label,
               style: TextStyle(
-                  fontSize: 11.5,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: Theme.of(context).colorScheme.onSurfaceVariant)),
         ],
@@ -351,19 +334,35 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
-  Widget _quickChip(
+  Widget _quickAction(
       IconData icon, String label, Color color, VoidCallback onTap) {
-    return Builder(
-      builder: (context) => Padding(
-        padding: const EdgeInsets.only(right: 8),
-        child: ActionChip(
-          avatar: Icon(icon, size: 17, color: color),
-          label: Text(label,
-              style:
-                  const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
-          backgroundColor: Theme.of(context).colorScheme.surface,
-          side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
-          onPressed: onTap,
+    return Expanded(
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 2),
+          child: Column(
+            children: [
+              Container(
+                width: 52,
+                height: 52,
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: Icon(icon, color: color),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                style:
+                    const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600),
+              ),
+            ],
+          ),
         ),
       ),
     );

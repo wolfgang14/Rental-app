@@ -1,591 +1,0 @@
-{_stateonUserTapAlwaysCalled	onUserTapmagnifierConfigurationgroupId
-controller	focusNode
-decorationkeyboardTypetextInputActiontextCapitalizationstyle
-strutStyle	textAligntextAlignVerticaltextDirection	autofocusstatesControllerobscuringCharacterobscureTextautocorrectsmartDashesTypesmartQuotesTypeenableSuggestionsmaxLinesminLinesexpandsreadOnlytoolbarOptions
-showCursornoMaxLength	maxLengthmaxLengthEnforcement	onChangedonEditingCompleteonSubmittedonAppPrivateCommandinputFormattersenabledignorePointerscursorWidthcursorHeightcursorRadiuscursorOpacityAnimatescursorColorcursorErrorColorselectionHeightStyleselectionWidthStylekeyboardAppearancescrollPaddingenableInteractiveSelectionselectAllOnFocusselectionControlsdragStartBehaviorselectionEnabledonTaponTapAlwaysCalledonTapOutsideonTapUpOutsidemouseCursorbuildCounterscrollPhysicsscrollControllerautofillHintsclipBehaviorrestorationIdscribbleEnabledstylusHandwritingEnabledenableIMEPersonalizedLearningenableInlinePredictioncontentInsertionConfigurationcontextMenuBuildercanRequestFocusundoControllerhintLocales_defaultContextMenuBuilderspellCheckConfigurationmaterialMisspelledTextStyle*defaultSpellCheckSuggestionsToolbarBuilder#inferAndroidSpellCheckConfigurationcreateStatedebugFillProperties_controller_effectiveController
-_focusNode_effectiveFocusNode_effectiveMaxLengthEnforcement_isHoveringneedsCounter_showSelectionHandles _selectionGestureDetectorBuilderforcePressEnablededitableTextKey
-_isEnabled_currentLength_hasIntrinsicError	_hasError_errorColor_getEffectiveDecoration	initState_canRequestFocusdidChangeDependenciesdidUpdateWidgetrestoreState_registerController_createLocalControllerdispose_editableText_requestKeyboard_shouldShowSelectionHandles_handleFocusChanged_handleSelectionChanged_handleSelectionHandleTapped_handleHover_internalStatesController_handleStatesControllerChange_statesController_initStatesController
-autofillIdautofilltextInputConfiguration_getInputStyleForStatebuildInputCounterWidgetBuilder)_TextFieldSelectionGestureDetectorBuilder	TextField_TextFieldState_m2StateInputStyle_m2CounterErrorStyle–BoxHeightStyleBoxWidthStyleiOSHorizontalOffsetSmartDashesTypeSmartQuotesTypeTextCapitalizationTextInputActionTextInputTypebuildCounterWidgetBuildContextint	Semanticsbool#TextSelectionGestureDetectorBuilderdelegateoverrideonTapAlwaysCalledwidgetvoidcallonTapMaterialForm	FormFieldTextFormFieldTextEditingControllerdisposeListViewCustomScrollViewInputDecorationOutlineInputBordertextScaffold
-ScrollableScrollNotificationObserverTextSelectionOverlay	ShortcutsActionsInputDecoratorEditableTextStatefulWidgetnoMaxLengthMaxLengthEnforcementnone LengthLimitingTextInputFormatterdefaultSelectionHeightStylekeystart	TextAlign
-Deprecated
-EdgeInsetsallDragStartBehaviorStringhardEdgeClipdefaultStylusHandwritingEnabledlengthdisabledenablednewline	multilineCupertinoTextMagnifierTextMagnifierTextMagnifierConfigurationObject	FocusNode
-FocusScopeInputDecorationThemeapplyDefaultsInputDecorationThemeDataof	ThemeDatainputDecorationThemeborderInputBorderdone	TextTheme	bodyLargeuseMaterial3titleMediumdisabledColor	TextStyle
-StrutStyleTextAlignVerticalhintText	labelTextDirectionalityhintTextDirectionlabelTextDirectionTextDirectionWidgetStatehoverederrorfocusedWidgetStatesControllervalueStatesetStateWidgetStatePropertyupdateMaterialStatesControllerToolbarOptionscounterText
-errorStyle	onChangedValueChangedVoidCallbacknextpreviousAppPrivateCommandCallbackListTextInputFormatter
-suffixIcondoubleRadiusDefaultSelectionStylecursorColorplatformTargetPlatformiOSmacOSCupertinoThemeDataprimaryColorColorSchemeprimarycolorSchemeColorcolor
-brightness
-BrightnessTextSelectionControlsGestureTapCallback	TapRegionTapRegionCallbackTapRegionUpCallbackWidgetStateMouseCursorresolvetextableMouseCursorcounterTextsemanticsLabelScrollPhysicsScrollControllerIterablecontentInsertionConfigurationContentInsertionConfigurationAdaptiveTextSelectionToolbarBrowserContextMenuEditableTextContextMenuBuilderUndoHistoryControllerLocaleEditableTextStateisSupportedByFieldSystemContextMenueditableTexteditableTextStateSpellCheckConfigurationmisspelledTextStyleCupertinoTextFieldcupertinoMisspelledTextStyle
-decoration	underlineTextDecorationdecorationColorredColorsdecorationStylewavyTextDecorationStyle#spellCheckSuggestionsToolbarBuilder*defaultSpellCheckSuggestionsToolbarBuildervisibleForTestingdefaultTargetPlatform%CupertinoSpellCheckSuggestionsToolbarandroidfuchsialinuxwindowsSpellCheckSuggestionsToolbarcopyWithmaterialMisspelledTextStyleDiagnosticPropertiesBuilderdebugFillPropertiesaddDiagnosticsPropertydefaultValueEnumPropertyIntPropertyDoublePropertyColorPropertyEdgeInsetsGeometryFlagPropertyifFalseallowedMimeTypes!kDefaultContentInsertionMimeTypesRestorationMixin+TextSelectionGestureDetectorBuilderDelegateAutofillClientRestorableTextEditingController
-controller	focusNodemaxLengthEnforcementgetDefaultMaxLengthEnforcementThemecontext	maxLength	GlobalKeyselectionEnabled
-charactersrestorePending	errorTextcursorErrorColorMaterialLocalizationshintMaxLinesmaxLineshasFocuscurrentLength	isFocused	container
-liveRegionchild+clamp remainingTextFieldCharacterCountcounterStyle_m3CounterErrorStylesemanticCounterText	initStatestatecanRequestFocusaddListenerNavigationModemaybeNavigationModeOf
-MediaQuerytraditionaldirectionaldidChangeDependenciesdidUpdateWidgetunregisterFromRestorationremoveListenerreadOnlyisCollapsed	selectionstatesControllerRestorationBucketregisterForRestorationTextEditingValue	fromValuerestorationIdcurrentStaterequestKeyboardSelectionChangedCauseshouldShowSelectionToolbarshouldShowSelectionHandleskeyboard	longPressstylusHandwriting
-isNotEmptyTextSelectionbringIntoViewextentdraghideToolbartoggleToolbar
-autofillIdautofillTextInputConfigurationtoListautofillHintsgrowableAutofillConfigurationuniqueIdentifiercurrentEditingValuetextInputConfigurationautofillConfiguration	resolveAs_m3StateInputStylemergedebugCheckHasMaterial"debugCheckHasMaterialLocalizationsdebugCheckHasDirectionalitystyleinheritfontSizetextBaseline_m3InputStyle	textThemekeyboardAppearanceinputFormattersinferIOSSpellCheckConfigurationspellCheckConfiguration#inferAndroidSpellCheckConfigurationselectionControlscursorOpacityAnimatesOffsetcursorRadiusCupertinoTheme$cupertinoTextSelectionHandleControlscupertinoThemeselectionColorwithOpacitycirculardevicePixelRatioOf+cupertinoDesktopTextSelectionHandleControlsrequestFocusunfocus#materialTextSelectionHandleControls"desktopTextSelectionHandleControlsRepaintBoundaryUnmanagedRestorationScopebuckettoolbarOptions
-showCursorshowSelectionHandlesundoControllerkeyboardTypetextInputActiontextCapitalization
-strutStyle	textAligntextDirection	autofocusobscuringCharacterobscureTextautocorrectsmartDashesTypesmartQuotesTypeenableSuggestionsminLinesexpandsonSelectionChangedonEditingCompleteonSubmittedonAppPrivateCommandgroupIdonSelectionHandleTappedonTapOutsideonTapUpOutsiderendererIgnoresPointermouseCursordefercursorWidthcursorHeightselectionHeightStyleselectionWidthStylecursorOffsetpaintCursorAboveTextbackgroundCursorColorinactiveGrayCupertinoColorsscrollPaddingenableInteractiveSelectionselectAllOnFocusdragStartBehaviorscrollControllerscrollPhysicsautofillClientautocorrectionTextRectColorclipBehaviorscribbleEnabledstylusHandwritingEnabledenableIMEPersonalizedLearningenableInlinePredictioncontextMenuBuildermagnifierConfigurationadaptiveMagnifierConfigurationhintLocalesAnimatedBuilder	animation
-Listenablebuilder	baseStyletextAlignVertical
-isHoveringisEmptyMouseRegioncursoronEnterPointerEnterEventonExitPointerExitEventTextFieldTapRegionIgnorePointerignoringignorePointersmaxValueLengthcurrentValueLengthisValid	collapsedoffsetonDidGainAccessibilityFocusonDidLoseAccessibilityFocusonFocusbuildGestureDetectorbehaviortranslucentHitTestBehaviorresolveWithWidgetStateTextStyleSetcontainsstates	bodySmall#TextSelectionGestureDetectorBuilderStatefulWidgetStateRestorationMixin+TextSelectionGestureDetectorBuilderDelegateAutofillClientYöÒxAßdBÖÍ)‘X„5„SmartDashesTypeSmartQuotesTypeTextCapitalizationTextInputActionTextInputType „
-package:flutter/services.dart ]BoxHeightStyleBoxWidthStyle G   WZuiZdart:ui  ƒ   &package:cupertino_ui/cupertino_ui.dart  ´   package:flutter/foundation.dart  Ş   package:flutter/gestures.dart  ‚   package:flutter/rendering.dart  ‚/   package:flutter/services.dart  ‚X   $adaptive_text_selection_toolbar.dart  ‚‡   color_scheme.dart  ‚£   colors.dart  ‚¹   
-debug.dart  ‚Î   desktop_text_selection.dart  ‚ô   input_decorator.dart  ƒ   magnifier.dart  ƒ,   material_localizations.dart  ƒR   material_state.dartƒƒ¥iOSHorizontalOffset ƒp   selectable_text.dart  ƒ¨   $spell_check_suggestions_toolbar.dart  ƒ×   text_selection.dart  ƒõ   
-theme.dartÀ “) À"u‡z &p€€€³€Ó€ó<EF‚³İ‚‚.‚V‚W‚†‚¢‚¸‚Í‚óƒƒ+ƒQƒoƒ§ƒÖƒô„	„
-„1„„‘„Á„Â„Ú„ø………Q…‡…²…Ì…Í††"†#†k†††‡†Ô‡"‡=‡A‡B‡ ‡îˆˆ"ˆ#ˆCˆDˆPˆ•ˆ–ˆ¢ˆ·ˆØˆÜˆŞˆß‰‰‰V‰p‰t‰ÄŠŠ^Š„ŠˆŠÍ‹‹j‹¸‹ä‹èŒ7ŒˆŒÒlpÀôøGko¡¥ùI\`®ûE~‚˜œ®²‘‘S‘i‘m‘·’ ’'’+’i’m’€’„’š’’ì“:“Y“]“o“s“Ã“Ñ“Õ””h””“”Ñ”Õ”è”ì• •$•p•Œ••ß–*–{–Ç–Õ–Ù—)—i—m—¡—Õ—Ù˜˜n˜½˜Ì˜Ğ™™™H™L™^™b™°™Ò™Öš šišš”šÒšÖšéší›››]›£›óœ@œlœpœ‚œ†œÔ$:>ˆÑøü:>QUcg¨÷Ÿ'ŸvŸÃ    ` Å¡3¡¡¡ù¢"¢N¢T¢¦¢Ü¢â£2£££“£á¤1¤`¤f¤°¤û¥D¥¥Ø¦¦b¦h¦­¦ç§
-§^§¥§ë§ñ¨B¨¨Ù¨é¨ï©>©r©x©ÄªªMªª“ª£ª©ªñ«8«L«[«|«‘«¥«¾«í¬¬(¬_¬o¬„¬ª¬Æ¬Ş¬ù­
-­5­p­v­­¤­À­Û­ş®®2®X®~®¡®¸®Ë®å®ù¯¯,¯H¯^¯|¯–¯¨¯Á¯İ¯ô°°+°A°\°{°™°¶°ë±!±G±b±~±±²±É±â±ø²²*²B²m²•²¼²Ô²å³³R³X³y³Ë³ú´´U´v´˜´¹´Ï´şµµyµ’µô¶%¶V¶e¶²¶æ¶ğ¶ÿ·<··‹·á¸:¸¾¸Í¹¹"¹S¹Å¹Ï¹åº@ºŸº ºŞºä»3»€»É»Ï»ş¼¼¼¼w¼}¼É½½=½C½½“½¨½ä½å¾¾1¾2¾X¾^¾¦¾Ñ¾Ò¿¿
-¿U¿š¿ ¿ğÀ @)À @/À @=À @uÀ @À @…À @ÁÀ @ÇÀ AÀ A/À A5À ACÀ A‡À A‘À A—À AÓÀ AÙÀ AëÀ AñÀ B:À B]À BcÀ B³À CÀ CHÀ CÀ CËÀ DÀ DVÀ D\À D¬À DşÀ EÀ EÀ EQÀ EWÀ E¡À EåÀ EëÀ F6À F‡À FÊÀ GÀ GjÀ G·À GıÀ H3À H9À H}À HÍÀ HòÀ HóÀ I,À IPÀ IQÀ I‰À IÂÀ IÈÀ J	À JOÀ JdÀ JÀ JÀ JÎÀ JıÀ JşÀ K0À K6À KÀ K‡À KÛÀ L%À L+À L}À LÊÀ M À MÀ MÀ MRÀ MrÀ MsÀ M©À MÆÀ MÇÀ NÀ N2À N3À NmÀ NsÀ N°À NñÀ N÷À OHÀ O›À O¡À O±À O·À PÀ PaÀ P²À PØÀ PÙÀ QÀ Q'À Q(À QuÀ QÄÀ QúÀ R À R6À RwÀ RÂÀ RşÀ S0À S6À S‚À SÒÀ T%À ThÀ TµÀ UÀ U\À U²À UÜÀ VÀ VÀ VPÀ VsÀ VtÀ V¬À VÆÀ VÇÀ VÿÀ WÀ WÀ WbÀ W‹À WŒÀ WÓÀ WüÀ WıÀ XFÀ XfÀ XgÀ XœÀ XíÀ YÀ YÀ YÀ YOÀ Y À YµÀ YÌÀ YÍÀ ZÀ ZÀ ZÀ ZMÀ ZdÀ ZeÀ ZÀ Z“À ZãÀ [+À [\À [kÀ [”À [ÍÀ [ÑÀ [ùÀ [úÀ \1À \KÀ \LÀ \—À \ÅÀ \êÀ \ëÀ ]:À ]PÀ ]VÀ ]”À ]âÀ ^0À ^…À ^ÚÀ _À _À __À _™À _¼À _ÂÀ `À `]À `cÀ `µÀ aÀ aUÀ a¦À a¬À a÷À bÀ bÀ bcÀ b²À c À cÀ cÀ cjÀ c‚À cƒÀ cÂÀ cÈÀ dÀ dÀ d]À d‘À d’À dÓÀ e	À eÀ eIÀ e}À e©À eßÀ eåÀ eõÀ eûÀ f;À fÀ f®À fîÀ gÀ gÀ gVÀ gÀ g€À g¸À g¾À gÎÀ gÔÀ hÀ hjÀ hÀ h¸À h¹À hùÀ i1À i2À inÀ i¡À i¢À içÀ jÀ jÀ jRÀ j|À j‚À jÌÀ kÀ kmÀ k¨À k®À k¼À kÍÀ käÀ küÀ l'À lLÀ lnÀ lŠÀ lËÀ lÚÀ mÀ mÀ m%À m-À m7À mNÀ mOÀ mŒÀ m’À mÇÀ måÀ mæÀ nÀ n:À n;À ntÀ n’À n“À nÌÀ nêÀ nëÀ o-À oRÀ oSÀ orÀ oxÀ oÃÀ oÔÀ oÚÀ pÀ pSÀ p À pëÀ q0À qLÀ qMÀ qšÀ q À qŞÀ rÀ rUÀ rvÀ rwÀ rÁÀ rÇÀ sÀ s7À s8À s‚À sˆÀ sÆÀ sõÀ söÀ tÀ t"À tUÀ t[À tÀ t·À t¸À tòÀ uÀ uÀ u\À u…À u†À uÃÀ uãÀ uäÀ v"À vTÀ vUÀ v‘À v¾À v¿À vüÀ w7À w8À wdÀ wjÀ w¼À wÈÀ wëÀ wìÀ x"À x(À xwÀ xÂÀ xâÀ xãÀ yÀ y"À y6À y<À yˆÀ yØÀ zÀ zÀ zkÀ z–À zœÀ zèÀ {3À {\À {bÀ {­À {³À {ÈÀ {ÎÀ {ŞÀ {äÀ |!À |JÀ |KÀ |†À |³À |´À } À }À }À }JÀ }˜À }À }¼À }ÜÀ }üÀ ~À ~#À ~sÀ ~yÀ ~ÇÀ À eÀ À £À ¤À íÀ óÀ €=À €ŒÀ €ÜÀ €âÀ (À uÀ ¿À ÅÀ ÙÀ ßÀ ‚À ‚PÀ ‚VÀ ‚dÀ ‚zÀ ‚˜À ‚¢À ‚ÈÀ ‚ëÀ ƒÀ ƒÀ ƒ"À ƒ7À ƒlÀ ƒ™À ƒ¤À ƒ¬À ƒ¶À ƒ¼À ƒÑÀ ƒ×À „(À „AÀ „rÀ „sÀ „­À „ÓÀ „ÔÀ …À …=À …>À …xÀ …¼À …åÀ …æÀ †À †À †AÀ †\À †]À †‘À †°À †±À †íÀ †üÀ ‡+À ‡eÀ ‡iÀ ‡‡À ‡ˆÀ ‡ÍÀ ‡ôÀ ‡õÀ ˆJÀ ˆvÀ ˆwÀ ˆÅÀ ˆëÀ ˆìÀ ‰;À ‰IÀ ‰OÀ ‰oÀ ‰£À ‰×À ŠÀ ŠMÀ Š“À Š”À ŠÓÀ ŠÙÀ ‹!À ‹'À ‹7À ‹=À ‹À ‹ÒÀ ŒÀ ŒQÀ ŒRÀ Œ™À ŒŸÀ ŒçÀ 6À zÀ ˜À ™À ÏÀ şÀ ÿÀ BÀ eÀ fÀ ’À ¬À ÕÀ ÛÀ À qÀ wÀ ÓÀ ×À ØÀ À "À rÀ ¾À øÀ ùÀ ‘HÀ ‘NÀ ‘^À ‘®À ‘ÓÀ ’$À ’cÀ ’¥À ’ÏÀ ’ğÀ “À “$À “%À “nÀ “tÀ “ÃÀ “ãÀ “éÀ “ùÀ ”CÀ ”YÀ ”¥À ”íÀ •=À •‡À •œÀ •ØÀ •òÀ –À –!À –FÀ –eÀ –†À –ÉÀ –ùÀ —À —'À —JÀ —kÀ —À —îÀ —ôÀ —øÀ —ùÀ ˜IÀ ˜“À ˜£À ˜éÀ ™À ™À ™yÀ ™°À ™¶À ™ÙÀ ™ôÀ šJÀ šuÀ š´À šôÀ šûÀ šÿÀ › À ›À ›CÀ ›DÀ ›PÀ ›•À ›ÀÀ ›ÔÀ œ4À œ;À œ›À œ¯À œáÀ œûÀ À /À 8À ?À –À ªÀ ÖÀ ìÀ  À /À 8À ?À SÀ }À •À «À ÕÀ ŞÀ åÀ Ÿ=À Ÿ™À Ÿ­À  À  À  tÀ  ÓÀ  çÀ ¡À ¡'À ¡@À ¡˜À ¡¡À ¡¨À ¡¼À ¡áÀ ¡üÀ ¢À ¢mÀ ¢vÀ ¢}À ¢‘À ¢îÀ ¢õÀ £=À £ˆÀ £àÀ ¤-À ¤AÀ ¤kÀ ¤‹À ¤©À ¤ÅÀ ¤ÎÀ ¤ÕÀ ¤éÀ ¥FÀ ¥MÀ ¥aÀ ¥‰À ¥§À ¥ÃÀ ¥òÀ ¥ûÀ ¦À ¦fÀ ¦zÀ ¦¨À ¦ÅÀ ¦àÀ ¦üÀ §À §À §qÀ §ÄÀ ¨À ¨}À ¨‘À ¨öÀ ¨ıÀ ©PÀ ©­À ©ÁÀ ª&À ª-À ªAÀ ªpÀ ª‰À ª À ªÒÀ ªÛÀ ªâÀ ªöÀ «
-À «&À «GÀ «cÀ «ŠÀ «“À «šÀ «®À «àÀ «ıÀ ¬À ¬4À ¬=À ¬DÀ ¬XÀ ¬…À ¬¡À ¬»À ¬×À ¬àÀ ¬çÀ ¬ûÀ ­YÀ ­`À ­tÀ ­ĞÀ ­×À ­ëÀ ®DÀ ®KÀ ®_À ®€À ®¤À ®ÆÀ ¯
-À ¯À ¯À ¯.À ¯OÀ ¯xÀ ¯ŸÀ ¯»À ¯ÄÀ ¯ËÀ ¯ßÀ °À °#À °CÀ °_À °hÀ °oÀ °ƒÀ °·À °ÚÀ °ûÀ ±À ± À ±'À ±;À ±dÀ ±†À ±ÓÀ ²À ².À ²_À ²hÀ ²oÀ ²ƒÀ ²İÀ ²äÀ ²èÀ ²êÀ ²ëÀ ³À ³4À ³À ³±À ´À ´À ´(À ´À ´‚À ´¿À ´äÀ µGÀ µHÀ µdÀ µeÀ µ€À µ¢À µÅÀ µóÀ µôÀ ¶À ¶À ¶nÀ ¶oÀ ¶©À ¶µÀ ¶ÔÀ ¶ÕÀ ¶áÀ ·8À ·9À ·EÀ ·‹À ·ÌÀ ·ÍÀ ¸À ¸À ¸lÀ ¸mÀ ¸À ¸°À ¸ÏÀ ¸ğÀ ¹UÀ ¹©À ¹ªÀ ¹ÂÀ ¹ğÀ ºÀ º4À º5À ºPÀ ºqÀ º¦À ºÑÀ ºÒÀ » À »SÀ »†À »İÀ ¼<À ¼dÀ ¼wÀ ¼–À ¼®À ½À ½À ½À ½lÀ ½ÆÀ ½èÀ ½îÀ ½ïÀ ¾9À ¾NÀ ¾|À ¾«À ¾ŞÀ ¿À ¿@À ¿yÀ ¿ŠÀ ¿°À ¿ÕÀ ¿óÀ ¿üÀ ÀLÀ ÀnÀ ÀÈÀ ÀĞÀ ÁÀ ÁÀ ÁÀ Á8À ÁZÀ ÁuÀ ÁvÀ ÁÀ ÁÀÀ ÁÁÀ ÁòÀ ÂÀ Â>À ÂkÀ ÂÈÀ ÃÀ Ã%À Ã&À ÃDÀ ÃoÀ Ã§À Ã½À ÃëÀ ÄÀ Ä?À ÄqÀ Ä“À ÄÅÀ ÄÎÀ ÄÔÀ ÄÕÀ ÄşÀ ÅÀ ÅNÀ ÅUÀ ÅYÀ ÅZÀ ÅfÀ Å{À Å’À ÅñÀ ÆÀ Æ6À Æ<À ÆŒÀ ÆÆÀ ÆãÀ ÆçÀ ÆèÀ ÇÀ Ç&À ÇwÀ Ç’À ÇÜÀ ÈÀ ÈÀ ÈÀ ÈÀ ÈÀ È?À ÈbÀ ÈÀ È¢À È£À È¯À ÈİÀ ÉÀ ÉHÀ ÉƒÀ ÉÏÀ ÉşÀ ÊÀ Ê6À Ê<À Ê=À ÊpÀ ÊÀÀ Ë
-À ËÀ ËÀ ËMÀ ËNÀ Ë­À ËåÀ ÌÀ ÌÀ Ì%À Ì&À ÌgÀ ÌªÀ ÌìÀ Í?À Í}À ÍŠÀ ÍÛÀ ÎÀ Î6À Î`À ÎhÀ Î‡À ÎÀ Î‘À Î’À ÎÀ ÎçÀ ÏÀ Ï#À Ï)À Ï-À Ï.À ÏMÀ ÏnÀ Ï¦À ÏªÀ Ï«À ÏæÀ ĞÀ Ğ'À ĞSÀ ĞÀ ĞªÀ ĞÇÀ ĞÍÀ ĞÑÀ ĞÒÀ ĞŞÀ ÑÀ ÑÀ Ñ À Ñ3À ÑpÀ Ñ‹À Ñ§À ÑìÀ ÒÀ Ò+À Ò/À Ò0À ÒxÀ ÒyÀ Ò•À Ò»À Ò¿À ÒÀÀ ÓÀ ÓQÀ Ó‘À ÓÙÀ Ô!À Ô5À Ô;À Ô<À ÔoÀ ÔƒÀ Ô‰À ÔŠÀ ÔÓÀ ÔçÀ ÔíÀ ÔîÀ ÕÀ ÕÀ ÕÀ Õ À ÕTÀ ÕÀ Õ£À Õ©À ÕªÀ ÕÚÀ ÕíÀ ÕóÀ ÕôÀ ÖÀ Ö
-À ÖÀ Ö*À Ö<À ÖˆÀ ÖœÀ Ö¤À ÖõÀ ÖùÀ ÖúÀ ×RÀ × À ×İÀ ×ñÀ Ø+À Ø5À Ø;À Ø<À ØfÀ Ø…À Ø¦À ØÇÀ ØêÀ ÙÀ Ù0À ÙhÀ Ù¢À Ù¬À Ù²À Ù³À ÙİÀ ÙüÀ ÚÀ ÚBÀ ÚQÀ ÚrÀ Ú“À Ú¶À ÚéÀ ÛÀ ÛÀ Û!À Û%À Û&À ÛbÀ ÛŠÀ ÛÀÀ ÛæÀ ÛìÀ ÛğÀ ÛñÀ ÜÀ Ü9À ÜMÀ ÜmÀ ÜwÀ Ü¹À Ü¿À ÜÃÀ ÜÄÀ ÜåÀ İÀ İÀ İFÀ İˆÀ İÀ İ¡À İ¢À İÖÀ ŞÀ ŞÀ Ş5À Ş`À ŞÀ Ş¤À ŞåÀ ß%À ßvÀ ß²À ßôÀ ßøÀ ßùÀ à#À à/À àeÀ àfÀ àrÀ àÑÀ àÒÀ àŞÀ áÀ ákÀ á¹À áÚÀ âÀ â.À âkÀ âºÀ âÆÀ âğÀ âñÀ ã,À ã`À ãgÀ ãkÀ ãlÀ ã”À ã•À ãËÀ ãúÀ ä:À ä’À ä±À ä¸À åÀ åGÀ åKÀ åLÀ åXÀ åÀ å«À åäÀ æÀ æ"À æBÀ æfÀ æ¹À æüÀ çÀ çÀ ç3À ç‡À çËÀ çßÀ çşÀ èÀ è9À è‹À è§À é À éCÀ éxÀ é¥À éÇÀ éëÀ êÀ ê1À êqÀ ê|À êƒÀ ê„À êÓÀ ë$À ëeÀ ë À ëÅÀ ëäÀ ìÀ ì[À ì…À ìÀ ì³À ìÖÀ ì÷À íÀ íkÀ í•À í À í¦À í§À íôÀ îÀ îYÀ îsÀ îÀ î°À îØÀ ïÀ ï;À ïnÀ ïoÀ ïÀ ï¬À ïúÀ ğÀ ğdÀ ğ‰À ğ±À ğÑÀ ğëÀ ñJÀ ñcÀ ñ¿À ñôÀ òTÀ òŠÀ ò‹À ò¬À òúÀ óÀ ólÀ ó‘À óºÀ óÚÀ óôÀ ôSÀ ôlÀ ôÈÀ ôıÀ õ]À õŒÀ õäÀ ö:À öjÀ övÀ öÀ ö°À öÙÀ öäÀ öåÀ ÷À ÷+À ÷NÀ ÷•À ÷»À ÷äÀ øÀ øÀ ø{À ø”À øîÀ øïÀ ùÀ ù3À ùyÀ ùŸÀ ùÈÀ ùèÀ úÀ ú_À úxÀ úÒÀ ûÀ ûYÀ û¯À ûßÀ ûëÀ ûöÀ ü%À üNÀ üYÀ üZÀ ü}À ü À üæÀ ıÀ ı5À ıUÀ ıoÀ ıÌÀ ıåÀ ş?À şnÀ şÆÀ ÿÀ ÿLÀ ÿXÀ ÿcÀ ÿ’À ÿ»À ÿÆÀ ÿÌÀ ÿÍÀ ÿñÀ À 1À NÀ nÀ ¢À ÓÀ üÀ3ÀUÀuÀ¦ÀÓÀÀ?ÀWÀ€À§ÀÖÀıÀ6ÀaÀŒÀ¿ÀòÀ)ÀNÀsÀ–ÀåÀ+À€À§ÀŞÀÀ@À{ÀÀßÀÀ=ÀdÀŒÀÚÀÀ2ÀXÀ|À¹ÀôÀ	,À	RÀ	ˆÀ	ÇÀ	öÀ
-(À
-qÀ
-¦À
-İÀÀAÀpÀÀÔÀÀ&ÀYÀÀíÀ.À}À¶ÀòÀÀqÀœÀ§À°À·À¸ÀİÀüÀFÀÀ ÀÓÀøÀ!ÀZÀÀªÀŞÀÀÀ*À5ÀKÀTÀZÀ³ÀğÀÀÀÀ?À†ÀªÀËÀıÀ
-À0À6À7ÀOÀsÀ³ÀòÀÀ1ÀkÀÀÎÀÀ+ÀPÀ‰À½ÀäÀÿÀÀaÀµÀûÀÀ2À^ÀwÀÅÀÀ7ÀRÀrÀ±ÀÀuÀÏÀ/À‹À¦À§ÀÀIÀ€ÀİÀ9À–ÀóÀNÀÀªÀÀYÀ´ÀãÀÀ+ÀCÀ_À}ÀÀÀçÀ À 8À GÀ TÀ _À hÀ oÀ sÀ uÀ vÀ ­À îÀ!À!RÀ!ˆÀ!À!ÓÀ!ÛÀ!ÜÀ"À"u   €¬/// @docImport 'input_border.dart';
-/// @docImport 'material.dart';
-/// @docImport 'scaffold.dart';
-/// @docImport 'text_form_field.dart';
-/// @docImport 'text_theme.dart';FZ]‚  ³  İ  ‚  ‚.  ‚W  ‚†  ‚¢  ‚¸  ‚Í  ‚ó  ƒ  ƒ+  ƒQ  ƒo ƒƒ¥ƒ§  ƒÖ  ƒô  „
-„5„„‘  ‡¢ ‡Ë      ‡Í‡Í‡æ 	‡ô‡û‡ıˆ
-ˆˆˆˆˆ‡¢‡¢    ˆ;ˆ%ˆ;   ˆFˆGˆFˆFNˆ[    ˆ˜ˆ™ˆ˜ˆ˜Cˆ©  ‡B‡B›‡H   «@ «I    H  «P«P	«V   «_«_«d   «€«€«…   «•«•«š   «©«©«®   «Â«Â)«Ç   «ñ«ñ¬    ¬¬¬   ¬,¬,1¬1   ¬c¬c
-¬h   ¬s¬s¬x   ¬ˆ¬ˆ ¬   ¬®¬®¬³   ¬Ê¬Ê¬Ï   ¬â¬â¬ç   ¬ı¬ı€­   ­“­“­˜   ­¨­¨­­   ­Ä­Ä­É   ­ß­ß­ä   ®®®   ® ® ®%   ®6®6 ®G   ®\®\ ®m   ®‚®‚®‡   ®¥®¥®ª   ®¼®¼®Á   ®Ï®Ï®Ô   ®é®é®î   ®ı®ı¯   ¯¯¯!   ¯0¯0¯5   ¯L¯L¯Q   ¯b¯b¯g   ¯€¯€¯…   ¯š¯š¯Ÿ   ¯¬¯¬¯±   ¯Å¯Å¯Ê   ¯á¯á¯æ   ¯ø¯ø¯ı   °°°   °/°/°4   °E°E°J   °`°`°e   °°°„   °°°¢   °º°º/°¿   °ï°ï0°ô   ±%±% ±+   ±K±K±P   ±f±f±k   ±‚±‚
-±‡   ±’±’±—   ±¶±¶±»   ±Í±Í±Ò   ±æ±æ±ë   ±ü±ü²   ²²²   ².².²3   ²F²F%²K   ²q²q"²v   ²™²™!²   ²À²À²Å   ²Ø²Ø€Ÿ³a   ³}³}L³‚   ³Ï³Ï)³Ô   ³ş³ş´   ´´4´$   ´Y´Y´^   ´z´z´   ´œ´œ´¡   ´½´½´Â €æ«n«Ô«Ú«é«ê¬F¬X¬Y¬™¬¢¬£¬ò¬ı¬ş­­t­­;­¹­ù®®›®µ®Ş¯Ø°Ï°Õ°ß°à°ã°è°ä±±±±«²[²i²j²a²h²b²­²±²²²Ø²Ù²ã³V²ë³³s³³©³ª³ô´9´p´Ö´Ü´û´÷´İ´ï´ğ´úµµµ2µ"µ5µvµBµ]µ6µDµSµTµ_µnµoµ€µµ­µµ°µñµ½µØµ±µ¿µÎµÏµÚµéµêµû¶¶"¶¶¶¶¶¶¶!¶,¶2¶S¶D¶<¶3¶?¶P¶G¶R¶]¶c¶°¶í¶—¶¶n¶¶x¶o¶{¶„¶•¶¶…¶‘¶š¶¯¶¤¶›¶§¶»¶÷¶ı·:·ˆ···	··9·&···!·2·)·5·E·’·˜·¶·Ş·¦·™·š·²·©·µ·¸·è·î¸7¸'¸·ù·ï·ü¸¸¸¸¸¸4¸*¸6¸Å¸Ë¹Q¹Ì¹¹¸æ¸Ö¸é¸ø¸ù¹¹¹¹<¹/¹?¹L¹M¹\¹Ö¹ã¹ı¹ğº º=ºº$º
-ºººººº&º3º4ºGºbººdº‚ºœººƒº„ºº‘¢$¢$˜z ˆ»/// Creates a Material Design text field.
-///
-/// If [decoration] is non-null (which is the default), the text field requires
-/// one of its ancestors to be a [Material] widget.
-///
-/// To remove the decoration entirely (including the extra padding introduced
-/// by the decoration to save space for the labels), set the [decoration] to
-/// null.
-///
-/// The [maxLines] property can be set to null to remove the restriction on
-/// the number of lines. By default, it is one, meaning this is a single-line
-/// text field. [maxLines] must not be zero.
-///
-/// The [maxLength] property is set to null by default, which means the
-/// number of characters allowed in the text field is not restricted. If
-/// [maxLength] is set a character counter will be displayed below the
-/// field showing how many characters have been entered. If the value is
-/// set to a positive integer it will also display the maximum allowed
-/// number of characters to be entered. If the value is set to
-/// [TextField.noMaxLength] then only the current length is displayed.
-///
-/// After [maxLength] characters have been input, additional input
-/// is ignored, unless [maxLengthEnforcement] is set to
-/// [MaxLengthEnforcement.none].
-/// The text field enforces the length with a [LengthLimitingTextInputFormatter],
-/// which is evaluated after the supplied [inputFormatters], if any.
-/// The [maxLength] value must be either null or greater than zero.
-///
-/// If [maxLengthEnforcement] is set to [MaxLengthEnforcement.none], then more
-/// than [maxLength] characters may be entered, and the error counter and
-/// divider will switch to the [decoration].errorStyle when the limit is
-/// exceeded.
-///
-/// The text cursor is not shown if [showCursor] is false or if [showCursor]
-/// is null (the default) and [readOnly] is true.
-///
-/// The [selectionHeightStyle] and [selectionWidthStyle] properties allow
-/// changing the shape of the selection highlighting. These properties default
-/// to [EditableText.defaultSelectionHeightStyle] and
-/// [EditableText.defaultSelectionHeightStyle], respectively.
-///
-/// See also:
-///
-///  * [maxLength], which discusses the precise meaning of "number of
-///    characters" and how it may differ from the intuitive meaning. I ½Ìº¢ƒ@½Ì‚N/// The configuration for the magnifier of this text field.
-///
-/// By default, builds a [CupertinoTextMagnifier] on iOS and [TextMagnifier]
-/// on Android, and builds nothing on all other platforms. To suppress the
-/// magnifier, consider passing [TextMagnifierConfiguration.disabled].
-///
-/// {@macro flutter.widgets.magnifier.intro}
-///
-/// <callout-box>
-///
-/// This sample demonstrates how to customize the magnifier that this text field uses.
-///
-/// {@macro material_ui.dartpad_guide}
-///
-/// {@example /example/lib/text_field/text_field_magnifier.0.dart#body}
-///
-/// </callout-box> ¾(½çH¾(1/// {@macro flutter.widgets.editableText.groupId} ¾Å¾4€›¾Åm/// Controls the text being edited.
-///
-/// If null, this widget will create its own [TextEditingController]. À E¾Ô†FÀ E…ß/// Defines the keyboard focus for this widget.
-///
-/// The [focusNode] is a long-lived object that's typically managed by a
-/// [StatefulWidget] parent. See [FocusNode] for more information.
-///
-/// To give the keyboard focus to this widget, provide a [focusNode] and then
-/// use the current [FocusScope] to request the focus:
-///
-/// ```dart
-/// FocusScope.of(context).requestFocus(myFocusNode);
-/// ```
-///
-/// This happens automatically when the widget is tapped.
-///
-/// To be notified when the widget gains or loses the focus, add a listener
-/// to the [focusNode]:
-///
-/// ```dart
-/// myFocusNode.addListener(() { print(myFocusNode.hasFocus); });
-/// ```
-///
-/// If null, this widget will create its own [FocusNode].
-///
-/// ## Keyboard
-///
-/// Requesting the focus will typically cause the keyboard to be shown
-/// if it's not showing already.
-///
-/// On Android, the user can hide the keyboard - without changing the focus -
-/// with the system back button. They can restore the keyboard's visibility
-/// by tapping on a text field. The user might hide the keyboard and
-/// switch to a physical keyboard, or they might just need to get it
-/// out of the way for a moment, to expose something it's
-/// obscuring. In this case requesting the focus again will not
-/// cause the focus to change, and will not make the keyboard visible.
-///
-/// This widget builds an [EditableText] and will ensure that the keyboard is
-/// showing when it is tapped by calling [EditableTextState.requestKeyboard()]. À HæÀ EƒÑÀ Hæƒ/// The decoration to show around the text field.
-///
-/// By default, draws a horizontal line under the text field but can be
-/// configured to show an icon, label, hint text, and error text.
-///
-/// This decoration does not replace the ambient [InputDecorationTheme].
-/// Instead, it is merged with it by [InputDecoration.applyDefaults]. Only the
-/// properties that are left null here take their value from the
-/// [InputDecorationThemeData] returned by [InputDecorationTheme.of], which in
-/// turn defaults to [ThemeData.inputDecorationTheme]. So, for example, when
-/// the theme specifies a border, passing an [InputDecoration] that leaves
-/// [InputDecoration.border] null does not remove that border; pass
-/// [InputBorder.none] to opt out of it explicitly.
-///
-/// Specify null to remove the decoration entirely (including the
-/// extra padding introduced by the decoration to save space for the labels). À IBÀ HõYÀ IB6/// {@macro flutter.widgets.editableText.keyboardType} À J}À IS9À J}/// {@template material_ui.TextField.textInputAction}
-/// The type of action button to use for the keyboard.
-///
-/// Defaults to [TextInputAction.newline] if [keyboardType] is
-/// [TextInputType.multiline] and [TextInputAction.done] otherwise.
-/// {@endtemplate} À JéÀ J‘jÀ Jé</// {@macro flutter.widgets.editableText.textCapitalization} À MÀ K ‚À Mí/// The style to use for the text being edited.
-///
-/// This text style is also used as the base style for the [decoration].
-///
-/// If null, [TextTheme.bodyLarge] will be used. When the text field is disabled,
-/// [TextTheme.bodyLarge] with an opacity of 0.38 will be used instead.
-///
-/// If null and [ThemeData.useMaterial3] is false, [TextTheme.titleMedium] will
-/// be used. When the text field is disabled, [TextTheme.titleMedium] with
-/// [ThemeData.disabledColor] will be used instead. À MfÀ MSÀ Mf4/// {@macro flutter.widgets.editableText.strutStyle} À M»À MuOÀ M»3/// {@macro flutter.widgets.editableText.textAlign} À NÀ MÉgÀ N:/// {@macro cupertino_ui.InputDecorator.textAlignVertical} À PÉÀ N5‚¡À PÉ‚d/// {@macro flutter.widgets.editableText.textDirection}
-///
-/// This does not affect the direction of the decoration's
-/// [InputDecoration.hintText] or [InputDecoration.labelText].
-///
-/// To override the direction for the entire field (including the hint, label,
-/// and prefix/suffix icons), wrap the [TextField] in a [Directionality] widget.
-///
-/// See also:
-///
-///  * [InputDecoration.hintTextDirection], which specifically controls the hint.
-///  * [InputDecoration.labelTextDirection], which specifically controls the label.
-///  * [Directionality], which provides the default direction for the subtree. À QÀ PÛJÀ Q3/// {@macro flutter.widgets.editableText.autofocus} À UşÀ Q*„äÀ Uş„/// Represents the interactive "state" of this widget in terms of a set of
-/// [WidgetState]s, including [WidgetState.disabled], [WidgetState.hovered],
-/// [WidgetState.error], and [WidgetState.focused].
-///
-/// Classes based on this one can provide their own
-/// [WidgetStatesController] to which they've added listeners.
-/// They can also update the controller's [WidgetStatesController.value]
-/// however, this may only be done when it's safe to call
-/// [State.setState], like in an event handler.
-///
-/// The controller's [WidgetStatesController.value] represents the set of
-/// states that a widget's visual properties, typically [WidgetStateProperty]
-/// values, are resolved against. It is _not_ the intrinsic state of the widget.
-/// The widget is responsible for ensuring that the controller's
-/// [WidgetStatesController.value] tracks its intrinsic state. For example
-/// one cannot request the keyboard focus for a widget by adding [WidgetState.focused]
-/// to its controller. When the widget gains the or loses the focus it will
-/// [WidgetStatesController.update] its controller's [WidgetStatesController.value]
-/// and notify listeners of the change. À V_À V^À V_</// {@macro flutter.widgets.editableText.obscuringCharacter} À V¹À VvNÀ V¹5/// {@macro flutter.widgets.editableText.obscureText} À WÀ VÉOÀ W5/// {@macro flutter.widgets.editableText.autocorrect} À WzÀ WlÀ WzD/// {@macro flutter.services.TextInputConfiguration.smartDashesType} À WëÀ WlÀ WëD/// {@macro flutter.services.TextInputConfiguration.smartQuotesType} À XSÀ WÿeÀ XSF/// {@macro flutter.services.TextInputConfiguration.enableSuggestions} À YÀ Xi€®À Y€”/// {@macro flutter.widgets.editableText.maxLines}
-///  * [expands], which determines whether the field should fill the height of
-///    its parent. À YÂÀ Y€®À YÂ€”/// {@macro flutter.widgets.editableText.minLines}
-///  * [expands], which determines whether the field should fill the height of
-///    its parent. À ZÀ YÏFÀ Z1/// {@macro flutter.widgets.editableText.expands} À ZZÀ ZHÀ ZZ2/// {@macro flutter.widgets.editableText.readOnly}À [^À [_À [iÀ [ÏÀ [oÀ [˜À [éÀ ZgÀ [é€ì/// Configuration of toolbar options.
-///
-/// If not set, select all and paste will default to be enabled. Copy and cut
-/// will be disabled if [obscureText] is true. If [readOnly] is true,
-/// paste and cut will be disabled regardless. À \?À [üMÀ \?4/// {@macro flutter.widgets.editableText.showCursor}À \æÀ \çÀ \ØÀ \N€šÀ \Øt/// If [maxLength] is set to this value, only the "current input length"
-/// part of the character counter is shown. À cwÀ \í†“À cw†@/// The maximum number of characters (Unicode grapheme clusters) to allow in
-/// the text field.
-///
-/// If set, a character counter will be displayed below the
-/// field showing how many characters have been entered. If set to a number
-/// greater than 0, it will also display the maximum number allowed. If set
-/// to [TextField.noMaxLength] then only the current character count is displayed.
-/// To remove the counter, set [InputDecoration.counterText] to an empty string or
-/// return null from [TextField.buildCounter] callback.
-///
-/// After [maxLength] characters have been input, additional input
-/// is ignored, unless [maxLengthEnforcement] is set to
-/// [MaxLengthEnforcement.none].
-///
-/// The text field enforces the length with a [LengthLimitingTextInputFormatter],
-/// which is evaluated after the supplied [inputFormatters], if any.
-///
-/// This value must be either null, [TextField.noMaxLength], or greater than 0.
-/// If null (the default) then there is no limit to the number of characters
-/// that can be entered. If set to [TextField.noMaxLength], then no limit will
-/// be enforced, but the number of characters entered will still be displayed.
-///
-/// Whitespace characters (e.g. newline, space, tab) are included in the
-/// character count.
-///
-/// If [maxLengthEnforcement] is [MaxLengthEnforcement.none], then more than
-/// [maxLength] characters may be entered, but the error counter and divider
-/// will switch to the [decoration]'s [InputDecoration.errorStyle] when the
-/// limit is exceeded.
-///
-/// {@macro flutter.services.lengthLimitingTextInputFormatter.maxLength} À d{À c…
-À d{€Ï/// Determines how the [maxLength] limit should be enforced.
-///
-/// {@macro flutter.services.textFormatter.effectiveMaxLengthEnforcement}
-///
-/// {@macro flutter.services.textFormatter.maxLengthEnforcement} À gÀ d”‚À g¯/// Called when the user initiates a change to the TextField's
-/// value: when they have inserted or deleted text.
-///
-/// For more information, see [EditableText.onChanged].
-///
-/// See also:
-///
-///  * [inputFormatters], which are called before [onChanged]
-///    runs and can validate and change ("format") the input value.
-///  * [onEditingComplete], [onSubmitted]:
-///    which are more specialized input change notifications. À glÀ gcÀ gl;/// {@macro flutter.widgets.editableText.onEditingComplete} À h«À g‚4À h«€ş/// {@macro flutter.widgets.editableText.onSubmitted}
-///
-/// See also:
-///
-///  * [TextInputAction.next] and [TextInputAction.previous], which
-///    automatically shift the focus to the next/previous focusable item when
-///    the user is done editing. À iÀ h»tÀ i=/// {@macro flutter.widgets.editableText.onAppPrivateCommand} À iÀ i4kÀ i9/// {@macro flutter.widgets.editableText.inputFormatters} À mEÀ i¤ƒ¨À mEƒ`/// If false the text field is "disabled": it ignores taps and its
-/// [decoration] is rendered in grey.
-///
-/// If non-null this property overrides the [decoration]'s
-/// [InputDecoration.enabled] property.
-///
-/// When a text field is disabled, all of its children widgets are also
-/// disabled, including the [InputDecoration.suffixIcon]. If you need to keep
-/// the suffix icon interactive while disabling the text field, consider using
-/// [readOnly] and [enableInteractiveSelection] instead:
-///
-/// ```dart
-/// TextField(
-///   enabled: true,
-///   readOnly: true,
-///   enableInteractiveSelection: false,
-///   decoration: InputDecoration(
-///     suffixIcon: IconButton(
-///       onPressed: () {
-///         // This will work because the TextField is enabled
-///       },
-///       icon: const Icon(Icons.edit_outlined),
-///     ),
-///   ),
-/// )
-/// ``` À mÕÀ mQ€’À mÕq/// Determines whether this widget ignores pointer events.
-///
-/// Defaults to null, and when null, does nothing. À n-À mèPÀ n-5/// {@macro flutter.widgets.editableText.cursorWidth} À n„À n=SÀ n„6/// {@macro flutter.widgets.editableText.cursorHeight} À nÜÀ n•SÀ nÜ6/// {@macro flutter.widgets.editableText.cursorRadius} À o;À nícÀ o;?/// {@macro flutter.widgets.editableText.cursorOpacityAnimates} À q?À oUõÀ q?È/// The color of the cursor.
-///
-/// The cursor indicates the current location of text insertion point in
-/// the field.
-///
-/// If this is null it will default to the ambient
-/// [DefaultSelectionStyle.cursorColor]. If that is null, and the
-/// [ThemeData.platform] is [TargetPlatform.iOS] or [TargetPlatform.macOS]
-/// it will use [CupertinoThemeData.primaryColor]. Otherwise it will use
-/// the value of [ColorScheme.primary] of [ThemeData.colorScheme]. À rdÀ qO%À rd€ı/// The color of the cursor when the [InputDecorator] is showing an error.
-///
-/// If this is null it will default to [TextStyle.color] of
-/// [InputDecoration.errorStyle]. If that is null, it will use
-/// [ColorScheme.error] of [ThemeData.colorScheme]. À s!À ry€¼À s!€ˆ/// Controls how tall the selection highlight boxes are computed to be.
-///
-/// See [ui.BoxHeightStyle] for details on available styles. À sàÀ s:€¹À sà€‡/// Controls how wide the selection highlight boxes are computed to be.
-///
-/// See [ui.BoxWidthStyle] for details on available styles. À t£À sø€½À t£€/// The appearance of the keyboard.
-///
-/// This setting is only honored on iOS devices.
-///
-/// If unset, defaults to [ThemeData.brightness]. À uÀ tºXÀ u7/// {@macro flutter.widgets.editableText.scrollPadding} À uiÀ ulÀ uiD/// {@macro flutter.widgets.editableText.enableInteractiveSelection} À uÑÀ uˆYÀ uÑ:/// {@macro flutter.widgets.editableText.selectAllOnFocus} À vAÀ uælÀ vA;/// {@macro flutter.widgets.editableText.selectionControls} À v«À vWeÀ v«9/// {@macro flutter.widgets.scrollable.dragStartBehavior} À wäÀ w:€¯À wä€‡/// {@macro cupertino_ui.textfield.onTap}
-///
-/// If [onTapAlwaysCalled] is enabled, this will also be called for consecutive
-/// taps. À xÏÀ wî€òÀ xÏ€Í/// Whether [onTap] should be called for every tap.
-///
-/// Defaults to false, so [onTap] is only called for each distinct tap. When
-/// enabled, [onTap] is called for every tap including consecutive taps. À |<À xåƒcÀ |<‚~/// {@macro flutter.widgets.editableText.onTapOutside}
-///
-/// <callout-box>
-///
-/// This example shows how to use a `TextFieldTapRegion` to wrap a set of
-/// "spinner" buttons that increment and decrement a value in the [TextField]
-/// without causing the text field to lose keyboard focus.
-///
-/// This example includes a generic `SpinnerField<T>` class that you can copy
-/// into your own project and customize.
-///
-/// {@macro material_ui.dartpad_guide}
-///
-/// {@example /example/lib/text_field/text_field_tap_region.0.dart#body}
-///
-/// </callout-box>
-///
-/// See also:
-///
-///  * [TapRegion] for how the region group is determined. À |£À |MdÀ |£8/// {@macro flutter.widgets.editableText.onTapUpOutside} À –À |¶‚ëÀ –‚ª/// The cursor for a mouse pointer when it enters or is hovering over the
-/// widget.
-///
-/// If [mouseCursor] is a [WidgetStateMouseCursor],
-/// [WidgetStateProperty.resolve] is used for the following [WidgetState]s:
-///
-///  * [WidgetState.error].
-///  * [WidgetState.hovered].
-///  * [WidgetState.focused].
-///  * [WidgetState.disabled].
-///
-/// If this property is null, [WidgetStateMouseCursor.textable] will be used.
-///
-/// The [mouseCursor] is the only property of [TextField] that controls the
-/// appearance of the mouse pointer. All other properties related to "cursor"
-/// stand for the text cursor, which is usually a blinking vertical line at
-/// the editing position. À „dÀ ¦„ÊÀ „dƒé/// Callback that generates a custom [InputDecoration.counter] widget.
-///
-/// See [InputCounterWidgetBuilder] for an explanation of the passed in
-/// arguments. The returned widget will be placed below the line in place of
-/// the default widget built when [InputDecoration.counterText] is specified.
-///
-/// The returned widget will be wrapped in a [Semantics] widget for
-/// accessibility, but it also needs to be accessible itself. For example,
-/// if returning a Text widget, set the [Text.semanticsLabel] property.
-///
-/// <callout-box>
-///
-///
-/// ```dart
-/// Widget counter(
-///   BuildContext context,
-///   {
-///     required int currentLength,
-///     required int? maxLength,
-///     required bool isFocused,
-///   }
-/// ) {
-///   return Text(
-///     '$currentLength of $maxLength characters',
-///     semanticsLabel: 'character count',
-///   );
-/// }
-/// ```
-///
-/// </callout-box>
-///
-/// If buildCounter returns null, then no counter and no Semantics widget will
-/// be created at all. À „ÄÀ „u\À „Ä7/// {@macro flutter.widgets.editableText.scrollPhysics} À …+À „ÖeÀ …+:/// {@macro flutter.widgets.editableText.scrollController} À …ÖÀ …@€£À …Öy/// {@macro flutter.widgets.editableText.autofillHints}
-/// {@macro flutter.services.AutofillConfiguration.autofillHints} À †NÀ …èrÀ †NT/// {@macro cupertino_ui.Material.clipBehavior}
-///
-/// Defaults to [Clip.hardEdge]. À †¡À †_OÀ †¡1/// {@macro cupertino_ui.textfield.restorationId}À †ïÀ †ğÀ †úÀ ‡gÀ ‡ À ‡/À ‡vÀ †³€ÒÀ ‡v9/// {@macro flutter.widgets.editableText.scribbleEnabled} À ‡ÚÀ ‡ŠhÀ ‡ÚB/// {@macro flutter.widgets.editableText.stylusHandwritingEnabled} À ˆWÀ ‡÷}À ˆWR/// {@macro flutter.services.TextInputConfiguration.enableIMEPersonalizedLearning} À ˆÓÀ ˆypÀ ˆÓK/// {@macro flutter.services.TextInputConfiguration.enableInlinePrediction} À ŠtÀ ˆî£À Št€¬/// Configuration of handler for media content inserted via the system input
-/// method.
-///
-/// For more information, see
-/// [EditableText.contentInsertionConfiguration]. À Œ=À Š–¹À Œ=n/// {@macro flutter.widgets.EditableText.contextMenuBuilder}
-///
-/// If not provided, will build a default menu based on the platform.
-///
-/// See also:
-///
-///  * [AdaptiveTextSelectionToolbar], which is built by default.
-///  * [BrowserContextMenu], which allows the browser's context menu on web to
-///    be disabled and Flutter-rendered context menus to appear. À ‡À ŒTBÀ ‡/// Determine whether this text field can request the primary focus.
-///
-/// Defaults to true. If false, the text field will not request focus
-/// when tapped, or when its context menu is displayed. If false it will not
-/// be possible to move the focus to the text field with tab key. À îÀ ›aÀ î3/// {@macro flutter.widgets.undoHistory.controller} À XÀ bÀ X@/// {@macro flutter.services.TextInputConfiguration.hintLocales} À ßÀ ÚÀ ß€İ/// {@macro flutter.widgets.EditableText.spellCheckConfiguration}
-///
-/// If [SpellCheckConfiguration.misspelledTextStyle] is not specified in this
-/// configuration, then [materialMisspelledTextStyle] is used by default.À ’šÀ ’£À “!À ’©À ’³À ’µÀ ’ÃÀ ’ÄÀ ’ÓÀ ’âÀ ’äÀ ’êÀ ’ëÀ ’ôÀ “À “À “À “À ’|À û‚'À ’|[/// The [TextStyle] used to indicate misspelled words in the Material style.
-///
-/// See also:
-///  * [SpellCheckConfiguration.misspelledTextStyle], the style configured to
-///    mark misspelled words with.
-///  * [CupertinoTextField.cupertinoMisspelledTextStyle], the style configured
-///    to mark misspelled words with in the Cupertino style.   À vÁÀ vÁuÀ w:/// {@macro flutter.widgets.editableText.selectionEnabled}    À –À –À £   À °À °#À Â  À hÀ hnÀ v    À •ÜÀ •ÜÀ •é   À •öÀ •ö#À – À •‰À •ŠÀ “'À “'„ĞÀ •¬‚I/// Default builder for [TextField]'s spell check suggestions toolbar.
-///
-/// On Apple platforms, builds an iOS-style toolbar. Everywhere else, builds
-/// an Android-style toolbar.
-///
-/// See also:
-///  * [spellCheckConfiguration], where this is typically specified for
-///    [TextField].
-///  * [SpellCheckConfiguration.spellCheckSuggestionsToolbarBuilder], the
-///    parameter for which this is the default value for [TextField].
-///  * [CupertinoTextField.defaultSpellCheckSuggestionsToolbarBuilder], which
-///    is like this but specifies the default for [CupertinoTextField].   À ˜íÀ ˜í&À ™  À —ûÀ —ûƒÀ ˜Ä€£/// Returns a new [SpellCheckConfiguration] where the given configuration has
-/// had any missing values replaced with their defaults for the Android
-/// platform.  À ›À ›À ›À ›@À ›    À ›kÀ ›k&À ›‡ À ›FÀ ›GÀ ›FÀ ›F—¡À ›W  ˆßˆßÀ ª
-¡ÿ–×/// A Material Design text field.
-///
-/// A text field lets the user enter text, either with hardware keyboard or with
-/// an onscreen keyboard.
-///
-/// The text field calls the [onChanged] callback whenever the user changes the
-/// text in the field. If the user indicates that they are done typing in the
-/// field (e.g., by pressing a button on the soft keyboard), the text field
-/// calls the [onSubmitted] callback.
-///
-/// To control the text that is displayed in the text field, use the
-/// [controller]. For example, to set the initial value of the text field, use
-/// a [controller] that already contains some text. The [controller] can also
-/// control the selection and composing region (and to observe changes to the
-/// text, selection, and composing region).
-///
-/// By default, a text field has a [decoration] that draws a divider below the
-/// text field. You can use the [decoration] property to control the decoration,
-/// for example by adding a label or an icon. If you set the [decoration]
-/// property to null, the decoration will be removed entirely, including the
-/// extra padding introduced by the decoration to save space for the labels.
-///
-/// If [decoration] is non-null (which is the default), the text field requires
-/// one of its ancestors to be a [Material] widget.
-///
-/// To integrate the [TextField] into a [Form] with other [FormField] widgets,
-/// consider using [TextFormField].
-///
-/// {@macro cupertino_ui.textfield.wantKeepAlive}
-///
-/// Remember to call [TextEditingController.dispose] on the [TextEditingController]
-/// when it is no longer needed. This will ensure we discard any resources used
-/// by the object.
-///
-/// If this field is part of a scrolling container that lazily constructs its
-/// children, like a [ListView] or a [CustomScrollView], then a [controller]
-/// should be specified. The controller's lifetime should be managed by a
-/// stateful widget ancestor of the scrolling container.
-///
-/// ## Obscured Input
-///
-/// <callout-box>
-///
-/// This example shows how to create a [TextField] that will obscure input. The
-/// [InputDecoration] surrounds the field in a border using [OutlineInputBorder]
-/// and adds a label.
-///
-/// {@macro material_ui.dartpad_guide}
-///
-/// {@example /example/lib/text_field/text_field.0.dart#body}
-///
-/// </callout-box>
-///
-/// ## Reading values
-///
-/// A common way to read a value from a TextField is to use the [onSubmitted]
-/// callback. This callback is applied to the text field's current value when
-/// the user finishes editing.
-///
-/// <callout-box>
-///
-/// This sample shows how to get a value from a TextField via the [onSubmitted]
-/// callback.
-///
-/// {@macro material_ui.dartpad_guide}
-///
-/// {@example /example/lib/text_field/text_field.1.dart#body}
-///
-/// </callout-box>
-///
-/// {@macro flutter.widgets.EditableText.lifeCycle}
-///
-/// For most applications the [onSubmitted] callback will be sufficient for
-/// reacting to user input.
-///
-/// The [onEditingComplete] callback also runs when the user finishes editing.
-/// It's different from [onSubmitted] because it has a default value which
-/// updates the text controller and yields the keyboard focus. Applications that
-/// require different behavior can override the default [onEditingComplete]
-/// callback.
-///
-/// Keep in mind you can also always read the current string from a TextField's
-/// [TextEditingController] using [TextEditingController.text].
-///
-/// ## Handling emojis and other complex characters
-/// {@macro flutter.widgets.EditableText.onChanged}
-///
-/// In the live Dartpad example above, try typing the emoji ğŸ‘¨â€ğŸ‘©â€ğŸ‘¦
-/// into the field and submitting. Because the example code measures the length
-/// with `value.characters.length`, the emoji is correctly counted as a single
-/// character.
-///
-/// {@macro flutter.widgets.editableText.showCaretOnScreen}
-///
-/// {@macro flutter.widgets.editableText.accessibility}
-///
-/// <callout-box>
-///
-/// This sample shows how to style a text field to match a filled or outlined
-/// Material Design 3 text field.
-///
-/// {@macro material_ui.dartpad_guide}
-///
-/// {@example /example/lib/text_field/text_field.2.dart#body}
-///
-/// </callout-box>
-///
-/// ## Scrolling Considerations
-///
-/// If this [TextField] is not a descendant of [Scaffold] and is being used
-/// within a [Scrollable] or nested [Scrollable]s, consider placing a
-/// [ScrollNotificationObserver] above the root [Scrollable] that contains this
-/// [TextField] to ensure proper scroll coordination for [TextField] and its
-/// components like [TextSelectionOverlay].
-///
-/// <callout-box>
-///
-/// This sample demonstrates how to use the [Shortcuts] and [Actions] widgets
-/// to create a custom `Shift+Enter` keyboard shortcut for inserting a new line
-/// in a [TextField].
-///
-/// {@macro material_ui.dartpad_guide}
-///
-/// {@example /example/lib/text_field/text_field.3.dart#body}
-///
-/// </callout-box>
-///
-/// See also:
-///
-///  * [TextFormField], which integrates with the [Form] widget.
-///  * [InputDecorator], which shows the labels and other visual elements that
-///    surround the actual text editing widget.
-///  * [EditableText], which is the raw text editing control at the heart of a
-///    [TextField]. The [EditableText] widget is rarely used directly unless
-///    you are implementing an entirely different design language, such as
-///    Cupertino.
-///  * <https://material.io/design/components/text-fields.html>
-///  * Cookbook: [Create and style a text field](https://docs.flutter.dev/cookbook/forms/text-input)
-///  * Cookbook: [Handle changes to a text field](https://docs.flutter.dev/cookbook/forms/text-field-changes)
-///  * Cookbook: [Retrieve the value of a text field](https://docs.flutter.dev/cookbook/forms/retrieve-input)
-///  * Cookbook: [Focus and text fields](https://docs.flutter.dev/cookbook/forms/focus)   À ³¤À ³ƒ,À ³¤  À ´À ´À ´ À µ]À µOÀ µJÀ µO À ¶À µûÀ µö"À µû  À ¶LÀ ¶OÀ ¶L À ¶«À ¶¬À ¶ÁÀ ¶«'À ¶Á À ¶×À ¶ØÀ ·À ·!À ·3À ·"À ·4À ·5À ·À ¶×_À ·  À İÀ Üç3À İ    À ³³À ³³ZÀ ³Í    À ´*À ´*VÀ ´8    À ´„À ´„€ÂÀ ´    À µgÀ µg€‹À µp   À ·;À ·<À ·;À ·;OÀ ·P    À ·ÏÀ ·ÏLÀ ·Ø    À ¸À ¸LÀ ¸'    À ¸oÀ ¸o9À ¸x    À ¹¬À ¹¬€‡À ¹µ    À º7À º7€™À ºA    À ÆêÀ Æê&À Æó   À ĞÔÀ ĞÕÀ ĞÔÀ ĞÔ>À Ğì    À Ò2À Ò2EÀ ÒI    À İ¤À İ¤nÀ İÁ   À à%À à&À à%À à%?À à<   À àÔÀ àÕÀ àÔÀ àÔ‚–À àû     À ºÔÀ ºÔŠ„À ºä   À Å\À Å]À Å\À Å\ŠÀ Åm   À ÈÀ ÈÀ ÈÀ È€À È%    À ÈÆÀ ÈÆÀ ÈĞ À È¥À È¦À È¥À È¥…ëÀ È¶    À Î²À Î²À ÎÅ   À ÎĞÀ ÎĞÀ ÎÕ À Î”À Î•À Î”À Î”€˜À Î¥    À Ï0À Ï0yÀ Ï5    À ÏÊÀ ÏÊÀ ÏÜ  À Ï­À Ï­#À Ï²   À ÑÀ ÑÀ ÑÀ ÑÀ Ñ'    À Ò{À Ò{CÀ Ò€    À ÒãÀ ÒãÀ Òú  À ÒÂÀ ÒÂƒGÀ ÒÇ    À ÖÀ Ö€ëÀ Ö    À ×À ×À ×'   À ×2À ×2À ×I  À ÖüÀ Öü„(À ×    À Û(À Û(€ÇÀ Ûi9/// Toggle the toolbar when a selection handle is tapped.   À ÜÀ ÜÀ Ü
-  À ÛóÀ Ûó€ÏÀ Ûø    À İÀ İ€À İ$    À ŞÀ ŞáÀ Ş    À à‚À à‚ À à“ À àhÀ àiÀ àhÀ àhhÀ ày    À ã¸À ã¸À ãÂ  À ã—À ã—³À ã¡    À ågÀ ågÀ åt À åNÀ åOÀ åNÀ åN»$À åa  À ²ëÀ ²ëÀ m‰À ²ñ         À ”À ”À ¡  À vÀ vdÀ     À!ûÀ!ûÀ"  À!ÜÀ!Ü€˜À!æ      ……‚(…Y8/// Signature for the [TextField.buildCounter] callback.   €˜  input_border.dart  €¼  material.dart  €Ü  scaffold.dart  €ü  text_form_field.dart  #  text_theme.dart ‡z &p€€€³€Ó€ó<EF‚³İ‚‚.‚V‚W‚†‚¢‚¸‚Í‚óƒƒ+ƒQƒoƒ§ƒÖƒô„	„
-„1„„‘„Á„Â„Ú„ø………Q…‡…²…Ì…Í††"†#†k†††‡†Ô‡"‡=‡A‡B‡ ‡îˆˆ"ˆ#ˆCˆDˆPˆ•ˆ–ˆ¢ˆ·ˆØˆÜˆŞˆß‰‰‰V‰p‰t‰ÄŠŠ^Š„ŠˆŠÍ‹‹j‹¸‹ä‹èŒ7ŒˆŒÒlpÀôøGko¡¥ùI\`®ûE~‚˜œ®²‘‘S‘i‘m‘·’ ’'’+’i’m’€’„’š’’ì“:“Y“]“o“s“Ã“Ñ“Õ””h””“”Ñ”Õ”è”ì• •$•p•Œ••ß–*–{–Ç–Õ–Ù—)—i—m—¡—Õ—Ù˜˜n˜½˜Ì˜Ğ™™™H™L™^™b™°™Ò™Öš šišš”šÒšÖšéší›››]›£›óœ@œlœpœ‚œ†œÔ$:>ˆÑøü:>QUcg¨÷Ÿ'ŸvŸÃ    ` Å¡3¡¡¡ù¢"¢N¢T¢¦¢Ü¢â£2£££“£á¤1¤`¤f¤°¤û¥D¥¥Ø¦¦b¦h¦­¦ç§
-§^§¥§ë§ñ¨B¨¨Ù¨é¨ï©>©r©x©ÄªªMªª“ª£ª©ªñ«8«L«[«|«‘«¥«¾«í¬¬(¬_¬o¬„¬ª¬Æ¬Ş¬ù­
-­5­p­v­­¤­À­Û­ş®®2®X®~®¡®¸®Ë®å®ù¯¯,¯H¯^¯|¯–¯¨¯Á¯İ¯ô°°+°A°\°{°™°¶°ë±!±G±b±~±±²±É±â±ø²²*²B²m²•²¼²Ô²å³³R³X³y³Ë³ú´´U´v´˜´¹´Ï´şµµyµ’µô¶%¶V¶e¶²¶æ¶ğ¶ÿ·<··‹·á¸:¸¾¸Í¹¹"¹S¹Å¹Ï¹åº@ºŸº ºŞºä»3»€»É»Ï»ş¼¼¼¼w¼}¼É½½=½C½½“½¨½ä½å¾¾1¾2¾X¾^¾¦¾Ñ¾Ò¿¿
-¿U¿š¿ ¿ğÀ @)À @/À @=À @uÀ @À @…À @ÁÀ @ÇÀ AÀ A/À A5À ACÀ A‡À A‘À A—À AÓÀ AÙÀ AëÀ AñÀ B:À B]À BcÀ B³À CÀ CHÀ CÀ CËÀ DÀ DVÀ D\À D¬À DşÀ EÀ EÀ EQÀ EWÀ E¡À EåÀ EëÀ F6À F‡À FÊÀ GÀ GjÀ G·À GıÀ H3À H9À H}À HÍÀ HòÀ HóÀ I,À IPÀ IQÀ I‰À IÂÀ IÈÀ J	À JOÀ JdÀ JÀ JÀ JÎÀ JıÀ JşÀ K0À K6À KÀ K‡À KÛÀ L%À L+À L}À LÊÀ M À MÀ MÀ MRÀ MrÀ MsÀ M©À MÆÀ MÇÀ NÀ N2À N3À NmÀ NsÀ N°À NñÀ N÷À OHÀ O›À O¡À O±À O·À PÀ PaÀ P²À PØÀ PÙÀ QÀ Q'À Q(À QuÀ QÄÀ QúÀ R À R6À RwÀ RÂÀ RşÀ S0À S6À S‚À SÒÀ T%À ThÀ TµÀ UÀ U\À U²À UÜÀ VÀ VÀ VPÀ VsÀ VtÀ V¬À VÆÀ VÇÀ VÿÀ WÀ WÀ WbÀ W‹À WŒÀ WÓÀ WüÀ WıÀ XFÀ XfÀ XgÀ XœÀ XíÀ YÀ YÀ YÀ YOÀ Y À YµÀ YÌÀ YÍÀ ZÀ ZÀ ZÀ ZMÀ ZdÀ ZeÀ ZÀ Z“À ZãÀ [+À [\À [kÀ [”À [ÍÀ [ÑÀ [ùÀ [úÀ \1À \KÀ \LÀ \—À \ÅÀ \êÀ \ëÀ ]:À ]PÀ ]VÀ ]”À ]âÀ ^0À ^…À ^ÚÀ _À _À __À _™À _¼À _ÂÀ `À `]À `cÀ `µÀ aÀ aUÀ a¦À a¬À a÷À bÀ bÀ bcÀ b²À c À cÀ cÀ cjÀ c‚À cƒÀ cÂÀ cÈÀ dÀ dÀ d]À d‘À d’À dÓÀ e	À eÀ eIÀ e}À e©À eßÀ eåÀ eõÀ eûÀ f;À fÀ f®À fîÀ gÀ gÀ gVÀ gÀ g€À g¸À g¾À gÎÀ gÔÀ hÀ hjÀ hÀ h¸À h¹À hùÀ i1À i2À inÀ i¡À i¢À içÀ jÀ jÀ jRÀ j|À j‚À jÌÀ kÀ kmÀ k¨À k®À k¼À kÍÀ käÀ küÀ l'À lLÀ lnÀ lŠÀ lËÀ lÚÀ mÀ mÀ m%À m-À m7À mNÀ mOÀ mŒÀ m’À mÇÀ måÀ mæÀ nÀ n:À n;À ntÀ n’À n“À nÌÀ nêÀ nëÀ o-À oRÀ oSÀ orÀ oxÀ oÃÀ oÔÀ oÚÀ pÀ pSÀ p À pëÀ q0À qLÀ qMÀ qšÀ q À qŞÀ rÀ rUÀ rvÀ rwÀ rÁÀ rÇÀ sÀ s7À s8À s‚À sˆÀ sÆÀ sõÀ söÀ tÀ t"À tUÀ t[À tÀ t·À t¸À tòÀ uÀ uÀ u\À u…À u†À uÃÀ uãÀ uäÀ v"À vTÀ vUÀ v‘À v¾À v¿À vüÀ w7À w8À wdÀ wjÀ w¼À wÈÀ wëÀ wìÀ x"À x(À xwÀ xÂÀ xâÀ xãÀ yÀ y"À y6À y<À yˆÀ yØÀ zÀ zÀ zkÀ z–À zœÀ zèÀ {3À {\À {bÀ {­À {³À {ÈÀ {ÎÀ {ŞÀ {äÀ |!À |JÀ |KÀ |†À |³À |´À } À }À }À }JÀ }˜À }À }¼À }ÜÀ }üÀ ~À ~#À ~sÀ ~yÀ ~ÇÀ À eÀ À £À ¤À íÀ óÀ €=À €ŒÀ €ÜÀ €âÀ (À uÀ ¿À ÅÀ ÙÀ ßÀ ‚À ‚PÀ ‚VÀ ‚dÀ ‚zÀ ‚˜À ‚¢À ‚ÈÀ ‚ëÀ ƒÀ ƒÀ ƒ"À ƒ7À ƒlÀ ƒ™À ƒ¤À ƒ¬À ƒ¶À ƒ¼À ƒÑÀ ƒ×À „(À „AÀ „rÀ „sÀ „­À „ÓÀ „ÔÀ …À …=À …>À …xÀ …¼À …åÀ …æÀ †À †À †AÀ †\À †]À †‘À †°À †±À †íÀ †üÀ ‡+À ‡eÀ ‡iÀ ‡‡À ‡ˆÀ ‡ÍÀ ‡ôÀ ‡õÀ ˆJÀ ˆvÀ ˆwÀ ˆÅÀ ˆëÀ ˆìÀ ‰;À ‰IÀ ‰OÀ ‰oÀ ‰£À ‰×À ŠÀ ŠMÀ Š“À Š”À ŠÓÀ ŠÙÀ ‹!À ‹'À ‹7À ‹=À ‹À ‹ÒÀ ŒÀ ŒQÀ ŒRÀ Œ™À ŒŸÀ ŒçÀ 6À zÀ ˜À ™À ÏÀ şÀ ÿÀ BÀ eÀ fÀ ’À ¬À ÕÀ ÛÀ À qÀ wÀ ÓÀ ×À ØÀ À "À rÀ ¾À øÀ ùÀ ‘HÀ ‘NÀ ‘^À ‘®À ‘ÓÀ ’$À ’cÀ ’¥À ’ÏÀ ’ğÀ “À “$À “%À “nÀ “tÀ “ÃÀ “ãÀ “éÀ “ùÀ ”CÀ ”YÀ ”¥À ”íÀ •=À •‡À •œÀ •ØÀ •òÀ –À –!À –FÀ –eÀ –†À –ÉÀ –ùÀ —À —'À —JÀ —kÀ —À —îÀ —ôÀ —øÀ —ùÀ ˜IÀ ˜“À ˜£À ˜éÀ ™À ™À ™yÀ ™°À ™¶À ™ÙÀ ™ôÀ šJÀ šuÀ š´À šôÀ šûÀ šÿÀ › À ›À ›CÀ ›DÀ ›PÀ ›•À ›ÀÀ ›ÔÀ œ4À œ;À œ›À œ¯À œáÀ œûÀ À /À 8À ?À –À ªÀ ÖÀ ìÀ  À /À 8À ?À SÀ }À •À «À ÕÀ ŞÀ åÀ Ÿ=À Ÿ™À Ÿ­À  À  À  tÀ  ÓÀ  çÀ ¡À ¡'À ¡@À ¡˜À ¡¡À ¡¨À ¡¼À ¡áÀ ¡üÀ ¢À ¢mÀ ¢vÀ ¢}À ¢‘À ¢îÀ ¢õÀ £=À £ˆÀ £àÀ ¤-À ¤AÀ ¤kÀ ¤‹À ¤©À ¤ÅÀ ¤ÎÀ ¤ÕÀ ¤éÀ ¥FÀ ¥MÀ ¥aÀ ¥‰À ¥§À ¥ÃÀ ¥òÀ ¥ûÀ ¦À ¦fÀ ¦zÀ ¦¨À ¦ÅÀ ¦àÀ ¦üÀ §À §À §qÀ §ÄÀ ¨À ¨}À ¨‘À ¨öÀ ¨ıÀ ©PÀ ©­À ©ÁÀ ª&À ª-À ªAÀ ªpÀ ª‰À ª À ªÒÀ ªÛÀ ªâÀ ªöÀ «
-À «&À «GÀ «cÀ «ŠÀ «“À «šÀ «®À «àÀ «ıÀ ¬À ¬4À ¬=À ¬DÀ ¬XÀ ¬…À ¬¡À ¬»À ¬×À ¬àÀ ¬çÀ ¬ûÀ ­YÀ ­`À ­tÀ ­ĞÀ ­×À ­ëÀ ®DÀ ®KÀ ®_À ®€À ®¤À ®ÆÀ ¯
-À ¯À ¯À ¯.À ¯OÀ ¯xÀ ¯ŸÀ ¯»À ¯ÄÀ ¯ËÀ ¯ßÀ °À °#À °CÀ °_À °hÀ °oÀ °ƒÀ °·À °ÚÀ °ûÀ ±À ± À ±'À ±;À ±dÀ ±†À ±ÓÀ ²À ².À ²_À ²hÀ ²oÀ ²ƒÀ ²İÀ ²äÀ ²èÀ ²êÀ ²ëÀ ³À ³4À ³À ³±À ´À ´À ´(À ´À ´‚À ´¿À ´äÀ µGÀ µHÀ µdÀ µeÀ µ€À µ¢À µÅÀ µóÀ µôÀ ¶À ¶À ¶nÀ ¶oÀ ¶©À ¶µÀ ¶ÔÀ ¶ÕÀ ¶áÀ ·8À ·9À ·EÀ ·‹À ·ÌÀ ·ÍÀ ¸À ¸À ¸lÀ ¸mÀ ¸À ¸°À ¸ÏÀ ¸ğÀ ¹UÀ ¹©À ¹ªÀ ¹ÂÀ ¹ğÀ ºÀ º4À º5À ºPÀ ºqÀ º¦À ºÑÀ ºÒÀ » À »SÀ »†À »İÀ ¼<À ¼dÀ ¼wÀ ¼–À ¼®À ½À ½À ½À ½lÀ ½ÆÀ ½èÀ ½îÀ ½ïÀ ¾9À ¾NÀ ¾|À ¾«À ¾ŞÀ ¿À ¿@À ¿yÀ ¿ŠÀ ¿°À ¿ÕÀ ¿óÀ ¿üÀ ÀLÀ ÀnÀ ÀÈÀ ÀĞÀ ÁÀ ÁÀ ÁÀ Á8À ÁZÀ ÁuÀ ÁvÀ ÁÀ ÁÀÀ ÁÁÀ ÁòÀ ÂÀ Â>À ÂkÀ ÂÈÀ ÃÀ Ã%À Ã&À ÃDÀ ÃoÀ Ã§À Ã½À ÃëÀ ÄÀ Ä?À ÄqÀ Ä“À ÄÅÀ ÄÎÀ ÄÔÀ ÄÕÀ ÄşÀ ÅÀ ÅNÀ ÅUÀ ÅYÀ ÅZÀ ÅfÀ Å{À Å’À ÅñÀ ÆÀ Æ6À Æ<À ÆŒÀ ÆÆÀ ÆãÀ ÆçÀ ÆèÀ ÇÀ Ç&À ÇwÀ Ç’À ÇÜÀ ÈÀ ÈÀ ÈÀ ÈÀ ÈÀ È?À ÈbÀ ÈÀ È¢À È£À È¯À ÈİÀ ÉÀ ÉHÀ ÉƒÀ ÉÏÀ ÉşÀ ÊÀ Ê6À Ê<À Ê=À ÊpÀ ÊÀÀ Ë
-À ËÀ ËÀ ËMÀ ËNÀ Ë­À ËåÀ ÌÀ ÌÀ Ì%À Ì&À ÌgÀ ÌªÀ ÌìÀ Í?À Í}À ÍŠÀ ÍÛÀ ÎÀ Î6À Î`À ÎhÀ Î‡À ÎÀ Î‘À Î’À ÎÀ ÎçÀ ÏÀ Ï#À Ï)À Ï-À Ï.À ÏMÀ ÏnÀ Ï¦À ÏªÀ Ï«À ÏæÀ ĞÀ Ğ'À ĞSÀ ĞÀ ĞªÀ ĞÇÀ ĞÍÀ ĞÑÀ ĞÒÀ ĞŞÀ ÑÀ ÑÀ Ñ À Ñ3À ÑpÀ Ñ‹À Ñ§À ÑìÀ ÒÀ Ò+À Ò/À Ò0À ÒxÀ ÒyÀ Ò•À Ò»À Ò¿À ÒÀÀ ÓÀ ÓQÀ Ó‘À ÓÙÀ Ô!À Ô5À Ô;À Ô<À ÔoÀ ÔƒÀ Ô‰À ÔŠÀ ÔÓÀ ÔçÀ ÔíÀ ÔîÀ ÕÀ ÕÀ ÕÀ Õ À ÕTÀ ÕÀ Õ£À Õ©À ÕªÀ ÕÚÀ ÕíÀ ÕóÀ ÕôÀ ÖÀ Ö
-À ÖÀ Ö*À Ö<À ÖˆÀ ÖœÀ Ö¤À ÖõÀ ÖùÀ ÖúÀ ×RÀ × À ×İÀ ×ñÀ Ø+À Ø5À Ø;À Ø<À ØfÀ Ø…À Ø¦À ØÇÀ ØêÀ ÙÀ Ù0À ÙhÀ Ù¢À Ù¬À Ù²À Ù³À ÙİÀ ÙüÀ ÚÀ ÚBÀ ÚQÀ ÚrÀ Ú“À Ú¶À ÚéÀ ÛÀ ÛÀ Û!À Û%À Û&À ÛbÀ ÛŠÀ ÛÀÀ ÛæÀ ÛìÀ ÛğÀ ÛñÀ ÜÀ Ü9À ÜMÀ ÜmÀ ÜwÀ Ü¹À Ü¿À ÜÃÀ ÜÄÀ ÜåÀ İÀ İÀ İFÀ İˆÀ İÀ İ¡À İ¢À İÖÀ ŞÀ ŞÀ Ş5À Ş`À ŞÀ Ş¤À ŞåÀ ß%À ßvÀ ß²À ßôÀ ßøÀ ßùÀ à#À à/À àeÀ àfÀ àrÀ àÑÀ àÒÀ àŞÀ áÀ ákÀ á¹À áÚÀ âÀ â.À âkÀ âºÀ âÆÀ âğÀ âñÀ ã,À ã`À ãgÀ ãkÀ ãlÀ ã”À ã•À ãËÀ ãúÀ ä:À ä’À ä±À ä¸À åÀ åGÀ åKÀ åLÀ åXÀ åÀ å«À åäÀ æÀ æ"À æBÀ æfÀ æ¹À æüÀ çÀ çÀ ç3À ç‡À çËÀ çßÀ çşÀ èÀ è9À è‹À è§À é À éCÀ éxÀ é¥À éÇÀ éëÀ êÀ ê1À êqÀ ê|À êƒÀ ê„À êÓÀ ë$À ëeÀ ë À ëÅÀ ëäÀ ìÀ ì[À ì…À ìÀ ì³À ìÖÀ ì÷À íÀ íkÀ í•À í À í¦À í§À íôÀ îÀ îYÀ îsÀ îÀ î°À îØÀ ïÀ ï;À ïnÀ ïoÀ ïÀ ï¬À ïúÀ ğÀ ğdÀ ğ‰À ğ±À ğÑÀ ğëÀ ñJÀ ñcÀ ñ¿À ñôÀ òTÀ òŠÀ ò‹À ò¬À òúÀ óÀ ólÀ ó‘À óºÀ óÚÀ óôÀ ôSÀ ôlÀ ôÈÀ ôıÀ õ]À õŒÀ õäÀ ö:À öjÀ övÀ öÀ ö°À öÙÀ öäÀ öåÀ ÷À ÷+À ÷NÀ ÷•À ÷»À ÷äÀ øÀ øÀ ø{À ø”À øîÀ øïÀ ùÀ ù3À ùyÀ ùŸÀ ùÈÀ ùèÀ úÀ ú_À úxÀ úÒÀ ûÀ ûYÀ û¯À ûßÀ ûëÀ ûöÀ ü%À üNÀ üYÀ üZÀ ü}À ü À üæÀ ıÀ ı5À ıUÀ ıoÀ ıÌÀ ıåÀ ş?À şnÀ şÆÀ ÿÀ ÿLÀ ÿXÀ ÿcÀ ÿ’À ÿ»À ÿÆÀ ÿÌÀ ÿÍÀ ÿñÀ À 1À NÀ nÀ ¢À ÓÀ üÀ3ÀUÀuÀ¦ÀÓÀÀ?ÀWÀ€À§ÀÖÀıÀ6ÀaÀŒÀ¿ÀòÀ)ÀNÀsÀ–ÀåÀ+À€À§ÀŞÀÀ@À{ÀÀßÀÀ=ÀdÀŒÀÚÀÀ2ÀXÀ|À¹ÀôÀ	,À	RÀ	ˆÀ	ÇÀ	öÀ
-(À
-qÀ
-¦À
-İÀÀAÀpÀÀÔÀÀ&ÀYÀÀíÀ.À}À¶ÀòÀÀqÀœÀ§À°À·À¸ÀİÀüÀFÀÀ ÀÓÀøÀ!ÀZÀÀªÀŞÀÀÀ*À5ÀKÀTÀZÀ³ÀğÀÀÀÀ?À†ÀªÀËÀıÀ
-À0À6À7ÀOÀsÀ³ÀòÀÀ1ÀkÀÀÎÀÀ+ÀPÀ‰À½ÀäÀÿÀÀaÀµÀûÀÀ2À^ÀwÀÅÀÀ7ÀRÀrÀ±ÀÀuÀÏÀ/À‹À¦À§ÀÀIÀ€ÀİÀ9À–ÀóÀNÀÀªÀÀYÀ´ÀãÀÀ+ÀCÀ_À}ÀÀÀçÀ À 8À GÀ TÀ _À hÀ oÀ sÀ uÀ vÀ ­À îÀ!À!RÀ!ˆÀ!À!ÓÀ!ÛÀ!ÜÀ"À"u „‘'generated/text_field_defaults_m3.g.dart  )_TextFieldSelectionGestureDetectorBuilder	TextField_TextFieldState_m2StateInputStyle_m2CounterErrorStyle%material_ui.TextField.textInputAction€®The type of action button to use for the keyboard.
-
-Defaults to [TextInputAction.newline] if [keyboardType] is
-[TextInputType.multiline] and [TextInputAction.done] otherwise. ä

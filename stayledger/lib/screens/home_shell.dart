@@ -11,9 +11,7 @@ import 'more_screen.dart';
 import 'people_screen.dart';
 import 'reports_screen.dart';
 import 'rooms_screen.dart';
-import 'settings_privacy_screen.dart';
 import 'tenant_detail_screen.dart';
-import 'tenant_mode_screen.dart';
 
 class HomeShell extends StatefulWidget {
   final AppStore store;
@@ -58,14 +56,6 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
           );
         }
 
-        // Offline Tenant Self-View Mode
-        if (store.tenantModeTenantId != null) {
-          final t = store.tenantById(store.tenantModeTenantId);
-          if (t != null) {
-            return TenantModeScreen(store: store, tenant: t);
-          }
-        }
-
         void openTenant(Tenant t) {
           Navigator.push(
             context,
@@ -82,11 +72,6 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
             onOpenReports: () => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => ReportsScreen(store: store)),
-            ),
-            onOpenPrivacy: () => Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (_) => SettingsPrivacyScreen(store: store)),
             ),
             onQuickAddTenant: () => showTenantOnboardingSheet(context, store),
             onQuickCollect: () => showCollectPaymentSheet(context, store),
@@ -109,10 +94,6 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
           ),
           MoneyScreen(store: store),
           ElectricityScreen(store: store),
-          AnalyticsScreen(
-            store: store,
-            onOpenOverdueDues: () => setState(() => _index = 3),
-          ),
         ];
 
         final selectedPropLabel = store.selectedPropertyId == null
@@ -121,24 +102,10 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
 
         return Scaffold(
           appBar: AppBar(
-            title: Row(
-              children: [
-                Container(
-                  width: 30,
-                  height: 30,
-                  decoration: BoxDecoration(
-                    color: AppTheme.primary,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: const Icon(Icons.home_work_rounded,
-                      color: Colors.white, size: 18),
-                ),
-                const SizedBox(width: 9),
-                const Text(
-                  'StayLedger',
-                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
-                ),
-              ],
+            title: const Text(
+              'StayLedger',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
             actions: [
               PopupMenuButton<String?>(
@@ -184,13 +151,35 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                 ),
               ),
               IconButton(
+                tooltip: 'Analytics',
+                icon: const Icon(Icons.insights_outlined),
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (routeContext) => Scaffold(
+                      appBar: AppBar(title: const Text('Analytics')),
+                      body: AnimatedBuilder(
+                        animation: store,
+                        builder: (_, _) => AnalyticsScreen(
+                          store: store,
+                          onOpenOverdueDues: () {
+                            Navigator.pop(routeContext);
+                            setState(() => _index = 3);
+                          },
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              IconButton(
                 tooltip: 'Settings & More',
                 icon: const Icon(Icons.settings_outlined),
                 onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(
                     builder: (_) => Scaffold(
-                      appBar: AppBar(title: const Text('Settings & Tools')),
+                      appBar: AppBar(title: const Text('More')),
                       body: MoreScreen(store: store),
                     ),
                   ),
@@ -229,11 +218,6 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                   icon: Icon(Icons.electric_bolt_outlined),
                   selectedIcon: Icon(Icons.electric_bolt),
                   label: 'Electricity',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.analytics_outlined),
-                  selectedIcon: Icon(Icons.analytics),
-                  label: 'Analytics',
                 ),
               ],
             ),

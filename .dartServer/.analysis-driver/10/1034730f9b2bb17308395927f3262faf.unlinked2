@@ -1,704 +1,0 @@
-€ tablabelstartstartOffsetfillcenterlinearelastictextchildicon
-iconMarginheight_buildLabelTextbuilddebugFillPropertiespreferredSize
-labelStyleunselectedLabelStyle
-isSelected	isPrimary
-labelColorunselectedLabelColordefaults_resolveWithLabelColoronPerformLayoutperformLayoutcreateRenderObjectupdateRenderObjectdividerColordividerHeightpaintshouldRepaintnotifytoString
-controller	indicatorindicatorSizeminimumIndicatorWidthindicatorPaddingtabKeyslabelPaddingsshowDividerdevicePixelRatioindicatorAnimationtextDirection_repaint_currentTabOffsets_currentTextDirection_currentRect_painter_needsPaintmarkNeedsPaintdisposesaveTabOffsetsmaxTabIndexcenterOfindicatorRect_applyLinearEffectdecelerateInterpolationaccelerateInterpolation_applyElasticEffectparentremoveStatusListenerremoveListenervalueindextabBar_viewportDimensionWasNonZero_needsPixelsCorrectionapplyContentDimensionsmarkNeedsPixelsCorrection_tabBarStatedebugCheckHasTabBarStatecreateScrollPositiontabsscrollControllerisScrollablepaddingindicatorColorindicatorWeight!automaticIndicatorColorAdjustmentlabelPaddingoverlayColordragStartBehaviormouseCursorenableFeedbackonTaponHoveronFocusChangephysicssplashFactorysplashBorderRadiustabAlignment
-textScalertabHasTextAndIcon
-_isPrimarycreateState_internalScrollController_controller_indicatorPainter_currentIndex_tabStripWidth_tabKeys_labelPaddings%_debugHasScheduledValidTabsCountCheck	initState	_defaults_effectiveScrollController_getIndicator_controllerIsValid_updateTabController_updateScrollController_initIndicatorPainterdidChangeDependenciesdidUpdateWidget_tabScrollOffset_tabCenteredScrollOffset_initialScrollOffset_scrollToCurrentIndex_scrollToControllerValue!_handleTabControllerAnimationTick_handleTabControllerTick_saveTabOffsets
-_handleTap_buildStyledTab$_debugScheduleCheckHasValidTabsCount_debugTabAlignmentIsValidchildrenviewportFractionclipBehavior_pageController_childrenWithKey_warpUnderwayCount_scrollUnderwayCount)_debugHasScheduledValidChildrenCountCheck_jumpToPage_animateToPage_updateChildren_warpToCurrentIndex_warpToAdjacentTab_warpToNonAdjacentTab_syncControllerOffset_handleScrollNotification(_debugScheduleCheckHasValidChildrenCountbackgroundColorborderColorsizeborderStylecolorselectedColor_previousTabController_tabController
-_animation_setAnimation_buildTabIndicatorcontext_colorsisDarkprimaryColor_kTabHeight_kTextAndIconTabHeight_kStartOffset_kMinPrimaryTabIndicatorWidthTabBarIndicatorSizeTabAlignmentTabIndicatorAnimationTab	_TabStyle_LayoutCallback_TabLabelBarRenderer_TabLabelBar_indexChangeProgress_DividerPainter_IndicatorPainterNotifier_IndicatorPainter_ChangeAnimation_DragAnimation_TabBarScrollPositionTabBarScrollControllerTabValueChangedTabBar_TabBarState
-TabBarView_TabBarViewStateTabPageSelectorIndicatorTabPageSelector_TabPageSelectorState_TabsDefaultsM2°SemanticsRole
-lerpDoubleDragStartBehaviordouble	indicatortabAlignmentisScrollablestart	ThemeDatauseMaterial3startOffsetTabBarThemeDataTabControllerStatelessWidgetPreferredSizeWidgetkeyStringText	SemanticsWidgetEdgeInsetsGeometryPreferredSizesoftWrapoverflowfadeTextOverflowoverrideBuildContextdebugCheckHasMaterialofTheme
-iconMargin_TabsPrimaryDefaultsM3ColumnmainAxisAlignmentcenterMainAxisAlignmentchildrenPaddingpaddingchildSizedBoxheightCenterwidthFactorvoidDiagnosticPropertiesBuilderdebugFillPropertiesaddStringPropertydefaultValueSize
-fromHeightAnimatedWidget	Animation
-listenable	TextStyleboolColorWidgetStateColorIconThemeDataTabBarTheme
-labelColorcolor
-labelStyleresolveWidgetStateselectedunselectedLabelColorunselectedLabelStyle	withAlpharesolveWithSetcontainsstateslerpvaluecopyWithmergeinherit
-brightnesscolorSchemelight
-BrightnesskDefaultIconDarkColordarkkDefaultIconLightColor	IconTheme	iconThemeDefaultTextStylestyledatasizeListTextDirection
-RenderFlex	directionmainAxisSizecrossAxisAlignmenttextDirectionverticalDirectionperformLayout	RenderBox
-firstChild
-parentDataFlexParentDatadxoffsetnextSiblingrtlinsertwidthltrFlex
-horizontalAxisCrossAxisAlignmentdownVerticalDirectiongetEffectiveTextDirectiononPerformLayoutupdateRenderObject	animationtoDoublepreviousIndexindexindexIsChangingclampDoubleabsCustomPainterCanvasPaintstrokeWidthdrawLineOffsetdividerColordividerHeightChangeNotifiernotifyListenersdescribeIdentity
-Decoration	GlobalKey_
-controllerindicatorSizeminimumIndicatorWidthtabKeysoldindicatorPaddinglabelPaddingsshowDividerdevicePixelRatioindicatorAnimationrepaint
-ListenabledebugMaybeDispatchCreated_currentTabOffsets_currentTextDirectionRect
-BoxPainternotifydebugMaybeDispatchDisposeddisposeintlength
-isNotEmptylabelcurrentContext
-EdgeInsets+leftfromLTWHcollapsedSizeFlutterErrordeflateRectcreateBoxPainterlinearelasticImageConfigurationpainttopLeftclampfloorceilsinpicosisCompleted/rightfromLTRBtopbottom
-listEqualsAnimationWithParentMixinAnimationStatusListenerremoveStatusListenerVoidCallbackremoveListenerScrollPositionWithSingleContextphysicscontextoldPositioninitialPixelsviewportDimensioncorrectPixels_initialScrollOffsetapplyContentDimensionsScrollControllerStateScrollPositionScrollPhysicsScrollContexttabBaronHoveronFocusChangeTAppBarDefaultTabControllerMaterialScrollMetricsNotificationScrollNotificationNotificationListener	secondaryStatefulWidgetzerokTabLabelPaddingtextUnderlineTabIndicatortabBoxDecorationborderRadiusColorswhitetransparentColorSchemeoutlineVariantprimaryprimaryTextTheme	TextTheme	bodyLargeonSurfaceVariant
-titleSmallfocusedhoveredpressedInkResponse
-focusColor
-hoverColorsplashColorhighlightColorWidgetStatePropertyWidgetStateMouseCursormouseCursor	clickableMouseCursorValueChangedInkWellNoSplashsplashFactoryInteractiveInkFeatureFactoryBorderRadiusfill
-textScalerMediaQueryData
-MediaQuery
-TextScaleritempreferredSizemax	initStatetoListmaptabswidgetfilledgrowable
-_isPrimary_TabsSecondaryDefaultsM3scrollControllerindicatorWeight	fromPartsDiagnosticsNodeErrorSummaryErrorDescription	ErrorHintindicatorColor!automaticIndicatorColorAdjustmentmaybeOfonlycircularRadiustopRight
-borderSide
-BorderSideruntimeTypeaddListener_tabBarStatedevicePixelRatioOfDirectionalitydidChangeDependenciesdidUpdateWidgetoldScrollController
-hasClientspositionmarkNeedsPixelsCorrectionaddAllgenerateremoveRangemaxTabIndexcenterOfminScrollExtentmaxScrollExtent	animateTodurationkTabScrollDurationcurveeaseCurvesjumpTomountedsetStatesaveTabOffsetscallonTap
-isSelected	isPrimarydefaultsaddPostFrameCallbackinstanceWidgetsBindingDuration
-debugLabel"debugCheckHasMaterialLocalizationsMaterialLocalizations
-LimitedBoxmaxWidthinfinitylabelPaddingtabHasTextAndIcon	symmetricverticalheightFactorKeyedSubtreeReverseAnimation	resolveAstoSetoverlayColorenableFeedbacksplashBorderRadiusroleStackkIsWebtabLabeltabIndextabCountMergeSemanticsExpanded	containerexplicitChildNodesCustomPaintpainterkAlwaysDismissedAnimationMainAxisSizeminEdgeInsetsDirectionalScrollConfigurationbehavior
-overscrollSingleChildScrollViewdragStartBehaviorscrollDirectionAlignmentGeometry	AlignmentcenterStartAlignmentDirectionalAlign	alignmenttypetransparencyMaterialTypehardEdgeClipPageScrollPhysicsPageController
-jumpToPage-FutureCurveanimateToPageinitialPageviewportFractionensureUniqueKeysForListtabPanelpageanimationDurationdepthScrollUpdateNotificationroundScrollEndNotificationonNotificationPageViewclipBehaviorapplyToClampingScrollPhysicssolidBorderStyle	Containermarginall
-decorationborderBordershapecircleBoxShapeCurvedAnimationparentfastOutSlowIn
-ColorTweenbeginbackgroundColorborderColorendborderStyleselectedColorAnimatedBuilderbuilderRowbrightnessOfgreyblueStatelessWidgetPreferredSizeWidgetAnimatedWidget
-RenderFlexFlexCustomPainterChangeNotifier	AnimationAnimationWithParentMixinScrollPositionWithSingleContextScrollControllerStatefulWidgetStateTabBarThemeDataRbö²Ä^D1Šè½İ    €»   €Í€Ğmath€Ğ	dart:math€çSemanticsRole
-lerpDouble €×   dart:ui  	   package:flutter/foundation.dartYoDragStartBehavior 3   package:flutter/gestures.dart  r   package:flutter/rendering.dart  ›   package:flutter/widgets.dart  Ã   app_bar.dart  Ú   color_scheme.dart  ö   colors.dart  ‚   constants.dart  ‚%   
-debug.dart  ‚:   ink_well.dart  ‚R   material.dart  ‚j   material_localizations.dart  ‚   tab_bar_theme.dart  ‚­   tab_controller.dart  ‚Ë   tab_indicator.dart  ‚è   text_theme.dart  ƒ   
-theme.dartÀ ¼ À”i‹A &p€€€°€¹€º€Ö2qšÁÂÙõ‚‚$‚9‚Q‚i‚‚¬‚Ê‚çƒƒƒƒAƒBƒcƒƒ²ƒåƒæ„-„1„?„C„r„¿……:…U…£…ò†	†††^†d†©†ç†ğ†ò†ó‡0‡4‡B‡F‡v‡Äˆˆ3ˆGˆ‰ˆ¶ˆı‰=‰y‰‰¼‰å‰î‰ïŠ/ŠjŠŠ•ŠØ‹‹‹‹Y‹ˆ‹‹‘‹Ç‹Ñ‹Ó‹ÔŒŒ"Œ0Œ_Œ²ŒÄŒáP[]^‚†ÎÜàîò!nÍIw}ÌYtÍÛ‘‘_‘h‘v‘‘å‘î‘ï’’#’W’m’n’’¤’í’ó“&“=“>“k““‚“°“¶” ”%”+”~”±”Ù”Ú”ù”ÿ•b•Å•â•è•ü––=–s–y–Ä——2—8—F—i———®—È—Ù—ö˜˜!˜2˜O˜k˜z˜‡˜’˜›˜¥˜«˜À˜Ø˜Ù˜ö™E™I™J™V™}™©™ª™Í™å™ıš#šDštššš¯š¼ší›"›:›d›–›Ã›Ùœœ*œhœ…œœ™œŸœ œµœß ,qœâæçó(O‘ÍÚŸŸŸŸŸŸAŸUŸŸŸºŸØ    F b {   ¡ À é¡¡¡5¡Z¡|¡’¡“¡ñ¢$¢e¢œ¢¢ê£6££§£½£ß£ü¤%¤C¤D¤e¤f¤“¤Ù¥1¥>¥¥½¥Õ¥÷¦%¦N¦ƒ¦¡¦Ã¦ò§/§5§6§z§­§ú¨¨M¨U¨Y¨Z¨f¨¨¼¨ı©4©5©˜©™©çª-ªfª›ª½««Y«{«¦«ñ¬=¬ˆ¬¹¬ê¬ñ­=­˜­©­°­ä­ó®®,®z®{®˜®Ì®ê¯>¯T¯]¯d¯h¯j¯k¯”¯­¯Ì¯Ü¯ß¯à°°)°G°h°°µ°å±±.±4±5±X±Y±e±~±™±å²5²‚²±²Ô²õ³³T³ƒ³¶³á³ç´
-´(´F´n´Œ´®´´´ï´ó´õ´öµGµšµ¶µØ¶;¶H¶l¶ ¶×·
-···=·>·J·‚·£·¿·ë¸¸;¸u¸¡¸É¸Ğ¸Ô¸Õ¸á¹6¹k¹Ÿ¹£¹¥¹¦¹Şºº`º›ºœºæ»»<»†»Š»‹»ä¼<¼>¼?¼m¼»¼¼¼Ø¼ö¼÷½½,½L½Z½`½a½{½˜½½½¾½Ó¾¾L¾Y¾`¾d¾e¾q¾¥¿¿¿¿¿V¿¿¡¿¸¿¼¿½¿É¿ø¿ú¿ûÀ @+À @IÀ @pÀ @“À @ÃÀ @ïÀ AÀ A:À AlÀ A¡À AºÀ AÕÀ AôÀ BÀ BIÀ BsÀ BzÀ BÀÀ CÀ CRÀ CZÀ C¤À CíÀ DÀ D+À DGÀ DkÀ DŸÀ D·À DÇÀ DñÀ EÀ E7À E[À E{À E¥À EÓÀ E÷À F#À F*À F.À F/À FGÀ FeÀ F‚À F£À FÌÀ FçÀ GÀ G0À GQÀ GhÀ G€À GŸÀ GºÀ GàÀ HÀ H1À HLÀ H¤À HòÀ I	À IRÀ IXÀ I\À I]À IÀ IÀ IÈÀ IïÀ JÀ J=À JmÀ JŠÀ J©À JÃÀ JåÀ KÀ K<À KhÀ KiÀ K´À KÿÀ L.À LRÀ LzÀ L{À L‘À L©À LÅÀ LßÀ L÷À MÀ MÀ MÀ M&À MTÀ MmÀ M…À M‰À MŠÀ MÚÀ MÿÀ N*À N.À N/À N‡À NÛÀ OÀ OÀ O7À O_À O‹À O¦À OËÀ P!À P%À P&À P\À P„À P¯À PÛÀ PöÀ QÀ Q9À QuÀ QÔÀ R3À R:À R;À RqÀ R¾À SÀ SRÀ S¬À SÒÀ S÷À SıÀ SşÀ T4À TlÀ T­À TèÀ UÀ UIÀ UOÀ UPÀ UŸÀ UôÀ UõÀ V%À V?À V€À VµÀ V¾À VÄÀ VéÀ VíÀ VîÀ VúÀ W#À W<À WyÀ WzÀ W°À W±À WâÀ X6À XŒÀ X“À X”À X¶À X·À XåÀ YÀ Y1À Y[À YbÀ YÀ Y²À YÒÀ YúÀ ZKÀ Z¥À ZàÀ ZæÀ [)À [-À [.À [`À [ªÀ [àÀ \À \UÀ \›À \ĞÀ ]À ]?À ]CÀ ]DÀ ]gÀ ]›À ]ÌÀ ]ĞÀ ]ÑÀ ]óÀ ^'À ^^À ^bÀ ^cÀ ^–À ^áÀ _À _HÀ _IÀ _À _²À _áÀ `À `3À `OÀ `—À `ºÀ `åÀ aÀ a2À aVÀ a‡À a¼À bÀ bÀ b[À b§À bıÀ c*À c=À cCÀ cDÀ chÀ ciÀ cÀ càÀ cüÀ dÀ d'À djÀ dwÀ d¨À d®À d¯À eÀ e'À e:À e@À eAÀ e`À e€À e¸À fÀ ffÀ fmÀ f†À fÇÀ g	À gÀ gWÀ g™À gŸÀ g À g¿À gßÀ gàÀ hHÀ h‘À h·À iÀ iSÀ i`À i­À iÛÀ j"À jjÀ jsÀ j¢À jìÀ k7À k@À kFÀ kGÀ k•À k™À kšÀ k¦À kÔÀ kîÀ lÀ l<À lzÀ lªÀ lïÀ m+À m/À m1À m2À m‹À m°À m±À mÓÀ mÔÀ màÀ nÀ nÀ n&À nfÀ nÀ nºÀ nÀÀ nÄÀ nÅÀ nÑÀ o À o(À oNÀ oTÀ oXÀ oYÀ oeÀ oÀ oŸÀ o À o÷À p&À p'À pIÀ p\À p]À piÀ p¢À p£À p¯À pïÀ qÀ qCÀ qIÀ qMÀ qNÀ qZÀ q‰À q±À q×À qİÀ qáÀ qâÀ qîÀ rÀ r,À rvÀ r¦À rÉÀ rÔÀ rîÀ rõÀ sCÀ sGÀ sIÀ sJÀ s“À sáÀ t,À tzÀ tÀÀ tÚÀ töÀ uÀ u2À uLÀ uoÀ upÀ uÀ uÀ u»À u¼À u÷À vÀ vÀ v*À vzÀ v‘À vºÀ vùÀ vÿÀ wKÀ w—À wâÀ x.À x{À xÎÀ yÀ y7À yLÀ y¦À y¯À yÅÀ yËÀ z À z$À z%À zJÀ zmÀ zqÀ zsÀ ztÀ z¦À zäÀ {1À {7À {wÀ {•À {–À {èÀ {îÀ |IÀ |OÀ |À |´À }À }À }&À }*À }+À }7À }^À }yÀ }”À }µÀ }»À }ãÀ }äÀ ~À ~À ~6À ~VÀ ~sÀ ~zÀ ~~À ~À ~‹À ~À ~·À ~ÌÀ ~ĞÀ ~ÒÀ ~ÓÀ !À KÀ OÀ ŸÀ ğÀ €>À €SÀ €“À €”À €»À €¿À À ?À CÀ ‹À °À ´À ‚!À ‚%À ‚vÀ ‚ÅÀ ƒÀ ƒ#À ƒ'À ƒdÀ ƒhÀ ƒ´À ƒ¸À ƒÊÀ ƒÎÀ „4À „À „‘À „ÛÀ …$À …KÀ …OÀ …„À …ˆÀ …›À …ŸÀ …±À …µÀ †À †kÀ †À †¡À †ëÀ ‡4À ‡[À ‡_À ‡”À ‡˜À ‡«À ‡¯À ‡ÁÀ ‡ÅÀ ˆÀ ˆ`À ˆ°À ˆ´À ˆşÀ ‰GÀ ‰nÀ ‰rÀ ‰§À ‰«À ‰¾À ‰ÂÀ ‰ÔÀ ‰ØÀ Š0À ŠrÀ Š·À ŠşÀ ‹ À ‹$À ‹nÀ ‹·À ‹ŞÀ ‹âÀ ŒÀ ŒÀ Œ.À Œ2À Œ@À ŒDÀ ŒxÀ ŒÄÀ #À jÀ ‰À ÎÀ ÿÀ À KÀ iÀ oÀ °À ×À İÀ À À ^À dÀ ¥À ÍÀ ÓÀ À \À ŸÀ °À ¿À ×À ìÀ ‘À ‘&À ‘8À ‘QÀ ‘„À ‘¤À ‘ÑÀ ‘åÀ ‘ıÀ ’À ’,À ’AÀ ’VÀ ’mÀ ’ŒÀ ’«À ’áÀ ’øÀ “À “'À “7À “IÀ “aÀ “sÀ “‹À “¨À “¿À “ÔÀ “ñÀ ”À ”À ”?À ”EÀ ”•À ”¼À ”ÂÀ ”ÖÀ ”ÜÀ •.À •{À •ÍÀ •ÓÀ –À –jÀ –“À –™À –ĞÀ –ÖÀ –ëÀ –ñÀ —À —À —1À —À —àÀ ˜)À ˜JÀ ˜eÀ ˜tÀ ˜ŒÀ ˜¡À ˜¼À ˜ÛÀ ˜íÀ ™À ™9À ™YÀ ™†À ™šÀ ™²À ™ÉÀ ™áÀ ™öÀ šÀ š"À šAÀ š`À š–À š­À šÃÀ šÜÀ šìÀ šşÀ ›À ›(À ›@À ›]À ›tÀ ›‰À ›¦À ›ÁÀ ›ÂÀ ›÷À ›ıÀ œPÀ œˆÀ œ£À œ¤À œ×À œİÀ 3À GÀ jÀ kÀ ¡À §À üÀ .À /À hÀ nÀ ÀÀ ŸÀ Ÿ2À ŸMÀ ŸNÀ Ÿ‡À ŸÀ ŸìÀ  FÀ  —À  ¼À  ½À  şÀ ¡À ¡RÀ ¡jÀ ¡pÀ ¡¶À ¡ÖÀ ¡õÀ ¡öÀ ¢;À ¢AÀ ¢~À ¢„À ¢ÏÀ £À £IÀ £OÀ £›À £×À £İÀ ¤#À ¤)À ¤oÀ ¤½À ¥À ¥%À ¥&À ¥KÀ ¥QÀ ¥À ¥–À ¥âÀ ¦,À ¦NÀ ¦{À ¦|À ¦¸À ¦¾À §À §MÀ §SÀ §¢À §ÁÀ §ÇÀ ¨À ¨`À ¨ À ¨íÀ ©
-À ©À © À ©&À ©uÀ ©·À ©ÖÀ ©×À ª$À ª*À ª\À ªbÀ ª˜À ªéÀ «7À «LÀ «|À «}À «¾À «ÄÀ ¬À ¬WÀ ¬œÀ ¬ÒÀ ¬ØÀ ­!À ­hÀ ­†À ­²À ­³À ­ÓÀ ­ÙÀ ®2À ®8À ®ŒÀ ®×À ¯-À ¯JÀ ¯KÀ ¯lÀ ¯rÀ ¯ÈÀ ¯ÎÀ °+À °~À °©À °ÈÀ °ÉÀ °ñÀ °÷À ±JÀ ±–À ±ÖÀ ²À ²À ²SÀ ²À ²çÀ ³$À ³*À ³À ³ÁÀ ³åÀ ³ëÀ ³ûÀ ´À ´GÀ ´bÀ ´cÀ ´À ´“À ´ÚÀ µÀ µlÀ µ–À µœÀ µğÀ ¶@À ¶†À ¶©À ¶¯À ·À ·SÀ ·ˆÀ ·À ·À ·¤À ·İÀ ¸À ¸À ¸4À ¸:À ¸À ¸àÀ ¸ñÀ ¸÷À ¹FÀ ¹wÀ ¹}À ¹ÍÀ ¹ÓÀ º+À º~À º®À ºÍÀ ºÎÀ »À »À »fÀ »ÍÀ »æÀ »ìÀ ¼FÀ ¼LÀ ¼¤À ½ À ½QÀ ½kÀ ½”À ½•À ½ÈÀ ½ÎÀ ¾
-À ¾HÀ ¾À ¾…À ¾ÆÀ ¾ğÀ ¾ñÀ ¿1À ¿7À ¿À ¿·À ¿½À À À À(À À.À ÀŠÀ ÀıÀ ÁVÀ Á}À ÁÀ ÁÆÀ ÁşÀ Â5À ÂjÀ Â¢À ÂÙÀ ÃÀ ÃÀ ÃIÀ ÃvÀ ÃwÀ Ã¦À ÃòÀ ÄÀ ÄÀ ÄLÀ ÄšÀ Ä À ÄÁÀ ÄÖÀ ÄÜÀ Å'À ÅqÀ Å“À Å”À ÅäÀ ÅêÀ Æ=À Æ}À ÆƒÀ Æ›À Æ¹À ÆºÀ Ç À ÇÀ ÇTÀ ÇZÀ Ç¦À ÇóÀ ÈBÀ ÈÀ È¾À ÈàÀ ÈáÀ É,À ÉDÀ ÉJÀ ÉšÀ É À ÉìÀ Ê&À Ê,À Ê|À ÊËÀ ËÀ Ë	À ËÀ Ë#À ËsÀ ËƒÀ Ë‰À ËÕÀ Ì À ÌIÀ ÌOÀ ÌŒÀ Ì’À Ì§À ÌÏÀ ÌĞÀ ÍÀ Í3À Í9À ÍƒÀ Í‰À ÍÙÀ ÎÀ ÎÀ ÎlÀ Î»À ÎñÀ Î÷À ÏÀ ÏÀ Ï^À ÏxÀ Ï~À ÏÊÀ ĞÀ Ğ>À ĞDÀ Ğ‡À ĞÀ Ğ¢À ĞĞÀ ĞÑÀ ÑÀ ÑÀ ÑkÀ Ñ–À ÑœÀ ÑÍÀ ÑíÀ ÑîÀ Ò2À ÒyÀ ÒÀ ÒÎÀ ÓÀ Ó9À Ó?À ÓMÀ Ó[À ÓŠÀ ÓÉÀ ÓïÀ ÔDÀ ÔQÀ Ô\À ÔzÀ Ô‹À Ô–À ÔÀ Ô¨À ÔİÀ ÔŞÀ Õ7À Õ=À Õ™À ÕŸÀ Õ­À Õ»À ÕİÀ ÖÀ ÖÀ ÖRÀ ÖpÀ ÖÀ ÖŒÀ Ö”À ÖÀ Ö¤À ÖîÀ ×À ×À ×aÀ ×gÀ ×­À ×úÀ Ø À Ø_À Ø°À Ø¶À ÙÀ ÙÀ ÙcÀ Ù¬À ÙÙÀ ÙßÀ Ú6À ÚzÀ Ú§À ÚËÀ ÚÌÀ ÛÀ ÛÀ ÛkÀ ÛÌÀ ÜÀ Ü$À Ü4À Ü‘À Ü±À Ü²À ÜïÀ ÜõÀ İLÀ İœÀ İêÀ Ş>À ŞDÀ ŞXÀ Ş^À Ş³À ŞåÀ ŞëÀ ß7À ß‚À ß«À ß±À ßüÀ àÀ àÀ àÀ à-À à3À à’À àÅÀ àÆÀ áÀ áÀ áXÀ ádÀ áÀ á£À áÉÀ áòÀ â/À âdÀ âlÀ ârÀ â«À â¯À â°À âûÀ ãÀ ãMÀ ã›À ã¯À ãÎÀ ãôÀ äÀ ä`À äwÀ äÀ ä‰À äÀ ä¡À ä¥À ä¦À ä×À äİÀ å	À å"À å#À å/À å`À åbÀ åcÀ åÀ åÃÀ åáÀ æ	À æÀ æ=À æ^À æÀ æÄÀ æÅÀ æÑÀ ææÀ æıÀ çLÀ ç•À çÛÀ èÀ è+À èBÀ èXÀ è_À ècÀ èdÀ è†À è°À èÏÀ éÀ éTÀ éaÀ éÀ é£À é§À é¨À éâÀ êÀ ê9À êaÀ êbÀ ê‰À êÀ êÀ êÓÀ ê×À êØÀ ëÀ ëGÀ ëˆÀ ë‰À ë­À ëÍÀ ëÓÀ ëüÀ ì!À ì'À ì7À ìbÀ ìšÀ ìÙÀ ìõÀ íBÀ í’À íÏÀ íÜÀ íñÀ î?À îƒÀ î¶À îÃÀ îÏÀ î×À îêÀ îôÀ îõÀ ïYÀ ï§À ïìÀ ğ8À ğ„À ğÒÀ ñ"À ñRÀ ñYÀ ñªÀ ñ÷À ñşÀ òKÀ òtÀ òÅÀ òùÀ ó;À óWÀ ó]À ó^À óÀ óåÀ ô0À ôoÀ ô|À ôÀ ôğÀ õ4À õjÀ õ’À õ™À õùÀ öÀ öVÀ ö—À ö£À ö³À öÕÀ ÷ À ÷À ÷mÀ ÷ÄÀ ø"À ø^À ø‡À øÀ ø¦À ø­À ø±À ø²À øıÀ ùKÀ ùqÀ ù²À ù³À ùÓÀ ú8À úHÀ úkÀ ú‡À úÁÀ ûÀ ûsÀ û¼À üÀ ü%À ü-À ü@À üJÀ üKÀ üsÀ üÀ ü‡À üˆÀ ü¦À ü÷À ı4À ı:À ı[À ızÀ ıÈÀ şÀ ş,À ş2À ş6À ş7À ş‡À şÁÀ şñÀ ş÷À ÿ"À ÿXÀ ÿŒÀ ÿ™À ÿ×À À À À À 9À hÀ ©À ×À.À`À~À›ÀÑÀõÀÀÀZÀ[À³ÀõÀ4À;À<ÀhÀwÀ”ÀºÀïÀÀ]ÀÀ¥ÀÜÀûÀTÀqÀœÀÀÀzÀ¿ÀÀ%ÀRÀ„À²ÀéÀöÀ÷ÀÀÀÀ#ÀDÀgÀ†À¢À¿ÀÃÀÄÀĞÀûÀ	!À	VÀ	—À	çÀ
-À
-$À
-%À
-FÀ
-yÀ
-ÆÀ
-÷À'À1À9À}À¼À÷À8ÀkÀ¤ÀßÀ$ÀCÀIÀJÀzÀ¸ÀÀ^À•ÀÖÀÀ#À'À(À4ÀGÀiÀ‡ÀØÀÀÀ3À]ÀÀÙÀîÀòÀóÀ,À-ÀÀ®ÀÀÀÆÀÀÀDÀbÀ°ÀàÀşÀKÀQÀRÀ°À´ÀµÀäÀ-À.ÀKÀXÀzÀšÀºÀÁÀÅÀÆÀ ÀrÀvÀwÀ˜ÀÜÀİÀAÀEÀFÀjÀ¡ÀØÀèÀ4ÀvÀ­À½À¾ÀöÀ.ÀaÀ’ÀÃÀŞÀëÀÀ(ÀsÀ~ÀŸÀ¼ÀÀÀÀ?ÀCÀDÀqÀ†ÀÆÀÀ;À]ÀcÀgÀhÀŒÀ»ÀåÀÀ'À/À5ÀGÀÀ¥À­À±À²ÀÚÀ7ÀSÀ•À™ÀšÀ¹ÀïÀÀ1À5À6ÀPÀbÀwÀ˜À¶À¼ÀÒÀîÀÀ0ÀUÀÀ³ÀìÀ À À !À %À &À VÀ ‡À šÀ  À çÀ!À!2À!BÀ!JÀ!\À!•À!³À"À"dÀ"qÀ"{À"À"œÀ"ÉÀ"ûÀ#À#À#À#OÀ#_À#¥À#ıÀ$À$'À$…À$ÙÀ$áÀ$ôÀ$şÀ%À%À%À% À%GÀ%€À%´À%ãÀ&$À&SÀ&§À&åÀ&æÀ'9À']À'vÀ'À'ìÀ'õÀ'ûÀ'üÀ(LÀ(oÀ(¾À)À)À)BÀ)jÀ)ŸÀ)ÅÀ*À*&À*MÀ*NÀ*cÀ*~À*–À*ÀÀ+À+À+$À+,À+-À+zÀ+ÈÀ,'À,FÀ,‚À,ƒÀ,­À,ıÀ--À-yÀ-°À-×À-çÀ-üÀ.À.À.RÀ.xÀ.‰À.À.³À.¾À.ÍÀ/À/CÀ/À/ÎÀ/ïÀ/ÿÀ0À0/À0:À0\À0À0×À1À1À1KÀ1nÀ1À1 À1·À1ÄÀ1ÎÀ2À28À2|À2°À2½À2ğÀ3À3&À3AÀ3XÀ3eÀ3oÀ3wÀ3}À3~À3ÈÀ4À4JÀ4wÀ4¯À5À5À5<À5˜À5ÕÀ6À6À6|À6À6§À6ÿÀ7@À7JÀ7nÀ7™À7­À7ÊÀ7ÕÀ7õÀ8#À8.À8TÀ8ˆÀ8“À8ÊÀ9#À9ˆÀ9À9ÇÀ9õÀ:À:7À:{À:—À:ôÀ;À;3À;UÀ;yÀ;”À;ÈÀ;èÀ<À<^À<qÀ<‚À<‘À<À<©À<²À<øÀ=HÀ=ŠÀ=’À=˜À=™À=¸À=ÚÀ=ñÀ>À>+À>OÀ>iÀ>™À>¶À>ŞÀ?À?DÀ?mÀ?ªÀ?ÉÀ?èÀ@À@[À@~À@¢À@ÅÀ@ÒÀ@İÀ@æÀ@íÀ@îÀAÀArÀAµÀAíÀB	ÀB
-ÀB.ÀBuÀBÄÀBêÀC!ÀCMÀCÀC¤ÀCÇÀCàÀCëÀCôÀDÀDjÀDÀD½ÀDãÀE$ÀE/ÀE0ÀESÀE«ÀEĞÀF+ÀF,ÀFDÀFaÀF˜ÀFÁÀFÚÀFåÀFæÀG-ÀGMÀG­ÀGÈÀGÕÀGßÀGçÀHÀHQÀHWÀHXÀHmÀH”ÀH­ÀHÒÀI"ÀI9ÀIBÀIIÀIMÀIOÀIPÀIœÀI®ÀI²ÀIôÀIøÀJiÀJmÀJÃÀJÑÀJÕÀK"ÀK`ÀKdÀK±ÀKÛÀLÀLÀLaÀLvÀL…ÀL¡ÀL¶ÀLÈÀLşÀMÀMFÀMLÀMMÀM€ÀM†ÀMÜÀMğÀNÀNÀN.ÀN4ÀNpÀN²ÀNÑÀNÒÀOÀOÀO]ÀO†ÀOŒÀOÌÀOûÀPÀP2ÀPRÀPSÀPÀP¼ÀP½ÀPöÀQÀQÀQJÀQPÀQsÀQÀQÀQ›ÀQÔÀQÖÀQ×ÀR
-ÀR(ÀRKÀRqÀR‡ÀR¥ÀRÅÀRÿÀS ÀSOÀSÀSÃÀTÀTÀT%ÀTŠÀTšÀT½ÀTÙÀUÀUkÀUÅÀVÀVlÀVwÀVÀV’ÀVœÀVÀVÅÀVÓÀVÙÀVÚÀVøÀWIÀWOÀWpÀWÀWİÀWãÀWçÀWèÀXÀX$ÀXKÀXhÀXlÀXmÀXÑÀXîÀY@ÀY]ÀYaÀYbÀYnÀYƒÀYšÀY±ÀYµÀY¶ÀYÂÀYãÀZÀZ"ÀZJÀZmÀZ•ÀZºÀZíÀZöÀ[À[6À[<À[@À[AÀ[MÀ[|À[¢À[×À[õÀ\À\BÀ\HÀ\‰À\«À\ÓÀ\øÀ]+À]4À]:À]„À]ÏÀ^À^4À^:À^>À^?À^KÀ^^À^|À^ÍÀ^ÓÀ^ëÀ_À_UÀ_jÀ_nÀ_oÀ_ŠÀ_ÇÀ_úÀ`@À`SÀ`ZÀ`^À`_À`ŒÀ`ÑÀ`ßÀaÀaÀaKÀauÀa’Àa˜ÀaœÀaÀa¼ÀbÀbÀbÀbÀbuÀb”ÀbÎÀbÛÀcÀcÀc"Àc#Àc`Àc…Àc¨ÀcµÀd	ÀdÀd"Àd6ÀdQÀd[ÀdaÀd‚Àd†Àd‡ÀdÇÀeÀe9Àe:Àe†Àe¼Àe÷ÀfÀf2Àf3ÀfEÀf•ÀfäÀg5Àg‚Àg»ÀhÀh0Àh8Àh9ÀhhÀh†Àh‡Àh·ÀhÜÀhÿÀiÀi`ÀifÀigÀizÀiÀi©Ài³Ài¹Ài½Ài¾ÀißÀj>ÀjBÀjCÀjiÀj­ÀjëÀjÿÀkÀkÀk)Àk=ÀkCÀkDÀkcÀkwÀk}Àk~ÀkÀkÍÀl"ÀljÀlƒÀl®ÀlÚÀlâÀmÀm9ÀmbÀmŒÀm·ÀmØÀmàÀmæÀnÀnÀnÀnÀnÀnQÀn†Àn™ÀnŸÀnæÀoÀo5ÀoEÀoMÀo_ÀoœÀoºÀpÀp{ÀpˆÀp’Àp§Àp³ÀpíÀq#Àq4Àq8Àq9ÀqEÀqlÀq¤Àq¥ÀqÚÀrÀr"ÀrWÀr‚Àr§ÀrÏÀsÀs_ÀsƒÀsŒÀs“Às—Às™ÀsšÀsëÀtÀt
-ÀtGÀt€Àt¶ÀtÙÀtèÀuÀu*ÀuBÀulÀurÀusÀu¢ÀuÁÀuÂÀuíÀvÀv	Àv0ÀvEÀvFÀvqÀvwÀv¸ÀvÙÀvÚÀvæÀwÀw#Àw6ÀwJÀwsÀw”Àw´ÀwøÀxÀx!Àx(Àx,Àx.Àx/ÀxvÀx“Àx—ÀyÀyÀyaÀyuÀyyÀy¸ÀyİÀzÀzWÀzqÀz€Àz•Àz´ÀzÄÀzÜÀzòÀ{À{À{JÀ{PÀ{ŒÀ{ºÀ{İÀ{ŞÀ|!À|?À|@À|~À|„À|İÀ|óÀ|ôÀ}@À}aÀ}gÀ}¶À}ÕÀ}óÀ}ôÀ~À~%À~fÀ~ˆÀ~‰À~•À~ØÀ~ÚÀ~ÛÀÀAÀfÀËÀÛÀşÀ€À€KÀ€¨À€ùÀ4À’ÀÀ¥À¸ÀÂÀİÀáÀâÀ‚À‚À‚À‚BÀ‚hÀ‚±À‚ÈÀ‚ÎÀƒÀƒ1Àƒ7Àƒ;Àƒ<ÀƒHÀƒiÀƒŒÀƒëÀ„À„À„<À„kÀ„qÀ„uÀ„vÀ„À„ªÀ…À…À…À…À…0À…KÀ…`À…dÀ…eÀ…‚À…”À…µÀ…ØÀ…ûÀ†À†À†FÀ†“À†ÕÀ‡À‡4À‡pÀ‡¢À‡±À‡áÀ‡éÀ‡öÀˆIÀˆ”ÀˆÆÀˆóÀ‰6À‰~À‰µÀ‰ıÀŠ5ÀŠDÀŠtÀŠ|ÀŠ‚ÀŠ§ÀŠÊÀŠöÀ‹À‹TÀ‹[À‹_À‹`À‹lÀ‹“À‹ÒÀŒ6ÀŒ‰ÀŒÜÀ/ÀKÀiÀ ÀºÀãÀÀ@ÀMÀcÀÀãÀÀ&ÀFÀjÀÀŸÀ¸ÀÅÀĞÀÙÀàÀäÀæÀçÀÀJÀ®À¯ÀÍÀ‘À‘ZÀ‘¦À‘ÁÀ‘ÂÀ‘ÎÀ’3À’4À’@À’‘À’’À’À’ëÀ’ìÀ’øÀ“OÀ“PÀ“\À“²À“³À“¿À”À”À”gÀ”i    /// @docImport 'no_splash.dart';€º€Ğ €Ö €ç  2 Yoq  š  Â  Ù  õ  ‚  ‚$  ‚9  ‚Q  ‚i  ‚  ‚¬  ‚Ê  ‚ç  ƒ   ƒ  |       	‡   ŒŒ	‘   ——	œ   ¢¢§   ³³¸   ÀÀ
-Å ÓÙ‘‘e‘ğèãëùóü‘	‘‘‘‘n‘t‘›‘ë‘‹‘ƒ‘~‘†‘”‘‘—‘¥KK‚¢ /// Creates a Material Design [TabBar] tab.
-///
-/// At least one of [text], [icon], and [child] must be non-null. The [text]
-/// and [child] arguments must not be used at the same time. The
-/// [iconMargin] is only useful when [icon] and either one of [text] or
-/// [child] is non-null.  ’g‘ñz’ga/// The text to display as the tab's label.
-///
-/// Must not be used in combination with [child]. “6’p€Ë“6€­/// The widget to be used as the tab's label.
-///
-/// Usually a [Text] widget, possibly wrapped in a [Semantics] widget.
-///
-/// Must not be used in combination with [text]. “{“@?“{*/// An icon to display as the tab's label. ”Í“„S”Í /// The margin added around the tab's icon.
-///
-/// Only useful when used in combination with [icon], and either one of
-/// [text] or [child] is non-null.
-///
-/// Defaults to 2 pixels of bottom margin. If [ThemeData.useMaterial3] is false,
-/// then defaults to 10 pixels of bottom margin. ˜Ğ”Üƒú˜Ğƒ4/// The height of the [Tab].
-///
-/// If null, the height will be calculated based on the content of the [Tab]. When `icon` is not
-/// null along with `child` or `text`, the default height is 72.0 pixels. Without an `icon`, the
-/// height is 46.0 pixels.
-///
-/// <callout-box>
-///
-///
-/// The provided tab height cannot be lower than the default height. Use
-/// [PreferredSize] widget to adjust the overall [TabBar] height and match
-/// the provided tab [height]:
-///
-/// ```dart
-/// bottom: const PreferredSize(
-///   preferredSize: Size.fromHeight(20.0),
-///   child: TabBar(
-///     tabs: <Widget>[
-///       Tab(
-///         text: 'Tab 1',
-///         height: 20.0,
-///       ),
-///       Tab(
-///         text: 'Tab 2',
-///         height: 20.0,
-///       ),
-///     ],
-///   ),
-/// ),
-/// ```
-///
-/// </callout-box>  éêéé+ş     ˜Û˜Ûm˜â    ™e™e™r ™L™M™L™LƒÒ™_    GG&c "#""€Ã3  ^^‘¸§/// A Material Design [TabBar] tab.
-///
-/// If both [icon] and [text] are provided, the text is displayed below
-/// the icon.
-///
-/// See also:
-///
-///  * [TabBar], which displays a row of tabs.
-///  * [TabBarView], which displays a widget for the currently selected tab.
-///  * [TabController], which coordinates tab selection between a [TabBar] and a [TabBarView].
-///  * <https://material.io/design/components/tabs.html>  ŸI ŸR    	  ŸYŸY$Ÿt   ŸƒŸƒŸ‘   Ÿ¡Ÿ¡Ÿ¯   Ÿ¾Ÿ¾ŸÌ   ŸÜŸÜ"Ÿê          " "" 0    J J X    f f t  ‚ ‡  ˆ ’ ”ŸCŸC\     ´ £ ´   Ó Â% Ó   ö ë ö  ¡¡¡  ¡)¡¡)  ¡D¡7!¡D  ¡r¡\¡r  ¡‹¡~¡‹      ¡½¡½¡Ê   ¡Ô¡Ô¡ã  ¡•¡•†Ã¡¦    ¨u¨u¨‚ ¨\¨]¨\¨\‡¨o  ŸŸQŸ   ° °&      °-°-°<   °K°K°Z   °l°l °{   °’°’!°¡   °¹°¹*°Ö   °é°é °ø   ±±±  °°!    ±G±7±G     ±[±\±[±[ƒ—±l  ¯à¯à…¯æ   µà µì      µîµîµô   µşµş¶   ¶¶¶, ¶A¶F·¶P¶Y¶[¶_¶`¶t¶…¶‡¶˜¶™¶¨¶º¶¼¶Î¶Ï¶ß¶ğ¶ò··µÚµÚ8    ·,·%·,      ·j·j·w ·@·A·@·@“·W    ¸û¸û¹   ¹¹!¹& ¸×¸Ø¸×¸×€Ë¸è  µ¶µ¶ƒîµ¼   ¼o ¼~      ¼€¼€¼   ¼œ¼œ¼ª  ¼o¼oK    ¼Ê¼¾¼Ê  ¼ç¼Ú¼ç      ½½½   ½½	½$ ¼ù¼ú¼ù¼ùj½
-    ¾†¾†¾– ¾g¾h¾g¾g€¤¾x  ¼?¼?‚Î¼E         ¿‘¿‘*¿–   ¿¿¿À¿¿¿¿8¿Ò  ¿V¿V€£¿\  À @-À @5 À @F      À @MÀ @M!À @d   À @tÀ @tÀ @ˆ   À @—À @—*À @´   À @ÇÀ @Ç&À @Ø   À @óÀ @ó À A   À AÀ AÀ A5   À A>À A>,À AZ   À ApÀ Ap/À A’   À A¥À A¥À A¬   À A¾À A¾À AÆ   À AÙÀ AÙÀ Aç   À AøÀ AøÀ B    À BÀ B1À B5   À BMÀ BM$À Bd  À @-À @-†     À F1À FBÀ FD      À FKÀ FKÀ FY   À FiÀ FiÀ Fw   À F†À F†À F”   À F§À F§#À Fµ   À FĞÀ FĞÀ FŞ   À FëÀ FëÀ G   À GÀ GÀ G   À G4À G4À GB   À GUÀ GUÀ GZ   À GlÀ GlÀ Gq   À G„À G„À G’   À G£À G£À G¨   À G¾À G¾ À GÌ   À GäÀ GäÀ Gò   À HÀ H*À H( À H8À HAÀ HCÀ HSÀ HXÀ H À HYÀ H`À HbÀ HlÀ HmÀ HrÀ HŸÀ H€À HÀ HsÀ HÀ HtÀ H~À HÀ H‹À HŒÀ H—À F1À F1ƒ*À FC   À IsÀ I_À Is  À I’À IÀ I’  À I¹À IŸ'À I¹  À IØÀ IÊ#À IØ  À J
-À Iñ)À J
-  À J4À JÀ J4  À J^À J?,À J^  À J|À JoÀ J|  À JšÀ JŒÀ Jš  À J¶À J«À J¶  À JÓÀ JÅÀ JÓ  À KÀ Jç.À K  À K-À K!À K-  À K^À K>(À K^  À L>À L0 À L>  À LcÀ LT$À Lc  À LƒÀ L}À Lƒ  À LŸÀ L“À LŸ À L¾À L°À L«À L°    À NİÀ Nİ6À Nå     À LÇÀ LÇJÀ LÌ    À MÀ MsÀ M    À M À M À M®   À MºÀ MºÀ MÉ  À MŒÀ MŒ€¡À M‘    À O'À O'À O+  À OÀ OÀ O    À P;À P;À P@   À PLÀ PLÀ PP  À P(À P(†ÄÀ P-    À WÀ WÀ W   À WÀ W	À W À VğÀ VñÀ VğÀ Vğ„<À W    À [|À [|À [Š   À [À [À [   À [0À [0‚À [h//// Applies the linear effect to the indicator.   À ]ˆÀ ]ˆÀ ]  À ]iÀ ]ifÀ ]p    À ^À ^À ^  À ]õÀ ]õlÀ ]ü    À ^³À ^³À ^Á   À ^ÇÀ ^ÇÀ ^×  À ^eÀ ^e3À ^0/// Applies the elastic effect to the indicator.   À k»À k»À kÍ À kœÀ kÀ kœÀ kœ’À k­  ¿û¿û­5À @   À m À m      À mÀ mÀ m£  À mÀ m"    À mÇÀ m³À mÇ   À mÖÀ m×À mÖÀ mÖBÀ mø   À o[À o\À o[À o[AÀ or     À nBÀ nB À nZ À nÀ nÀ nÀ n€§À n-    À nçÀ nçÀ nô À nÇÀ nÈÀ nÇÀ nÇ€À nØ  À m2À m2‚lÀ m8   À où À p      À pÀ pÀ p   À pÀ p
-À p  À oùÀ où,    À p=À p)À p=  À pUÀ pKÀ pU   À p_À p`À p_À p_BÀ p   À qäÀ qåÀ qäÀ qäbÀ qû     À pËÀ pË À pã À p¥À p¦À p¥À p¥€§À p¶    À qpÀ qpÀ q} À qPÀ qQÀ qPÀ qP€À qa  À o À o ƒ¨À o¦   À tÂ À t×      À tŞÀ tŞÀ tí   À túÀ túÀ u	   À uÀ uÀ u%   À u6À u6À uD À uSÀ uXÀ ulÀ uYÀ ufÀ uhÀ tÂÀ tÂ€¬    À u…À urÀ u… À u´À u•À u)À u• À vÀ uşÀ uù"À uş      À vHÀ vHÀ vO   À v`À v`À vg À v À v!À v À v „À v1    À z'À z'IÀ z,  À tzÀ tz…øÀ t€    À {‡À zæ€­À {‡€Œ/// The state of the [TabBar] widget to which this controller is attached.
-///
-/// Is null if this controller is not attached to a [TabBar].     À {˜À {˜‘À |—€ï/// Asserts that this controller is currently attached to a [TabBar]'s [State].
-///
-/// To invoke this function, wrap it in an assert: `assert(debugCheckHasTabBarState());`
-///
-/// Does nothing if asserts are disabled. Always returns true.   À }bÀ }bÀ }p   À }}À }}À }‹   À }˜À }˜À }¨ À }-À }.À }-À }-PÀ }H   À ~À ~‚À ~À ~NÀ ~’  À ztÀ zt„]À z²1/// The [ScrollController] for a [TabBar] widget.  À § À ­       À ´À ´	À º   À ÃÀ ÃÀ Ñ   À ÛÀ ÛÀ à   À ğÀ ğÀ õ   À ‘À ‘À ‘   À ‘*À ‘*À ‘/   À ‘<À ‘<À ‘A   À ‘UÀ ‘U-À ‘Z   À ‘ˆÀ ‘ˆÀ ‘   À ‘¨À ‘¨'À ‘­   À ‘ÕÀ ‘ÕÀ ‘Ú   À ‘éÀ ‘éÀ ‘î   À ’À ’À ’   À ’À ’À ’   À ’0À ’0À ’5   À ’EÀ ’EÀ ’J   À ’ZÀ ’ZÀ ’_   À ’qÀ ’qÀ ’v   À ’À ’À ’•   À ’¯À ’¯0À ’´   À ’åÀ ’åÀ ’ê   À ’üÀ ’üÀ “   À “À “À “   À “+À “+
-À “0   À “;À “;À “@   À “MÀ “MÀ “R   À “eÀ “eÀ “j   À “wÀ “wÀ “|   À “À “À “”   À “¬À “¬À “±   À “ÃÀ “ÃÀ “È   À “ØÀ “ØÀ “İ À ‘À ‘~À ‘ŸÀ ‘ÀÀ ‘ÊÀ ‘ËÀ ’ÈÀ ’ÙÀ ’ÚÀ “øÀ ”À ”À ĞÀ Ğ†: ‚¬/// Creates a Material Design primary tab bar.
-///
-/// The length of the [tabs] argument must match the [controller]'s
-/// [TabController.length].
-///
-/// If a [TabController] is not provided, then there must be a
-/// [DefaultTabController] ancestor.
-///
-/// The [indicatorWeight] parameter defaults to 2.
-///
-/// The [indicatorPadding] parameter defaults to [EdgeInsets.zero].
-///
-/// If [indicator] is not null or provided from [TabBarTheme],
-/// then [indicatorColor] is ignored.
-///
-/// The [indicatorWeight] does not affect the visual appearance of
-/// the indicator when a custom [indicator] is provided. However,
-/// it may still be used to compute the TabBar's preferred size.  À ˜RÀ ˜XÀ ˜b       À ˜iÀ ˜i	À ˜o   À ˜xÀ ˜xÀ ˜†   À ˜À ˜À ˜•   À ˜¥À ˜¥À ˜ª   À ˜ÀÀ ˜ÀÀ ˜Å   À ˜ßÀ ˜ßÀ ˜ä   À ˜ñÀ ˜ñÀ ˜ö   À ™
-À ™
--À ™   À ™=À ™=À ™B   À ™]À ™]'À ™b   À ™ŠÀ ™ŠÀ ™   À ™À ™À ™£   À ™¶À ™¶À ™»   À ™ÍÀ ™ÍÀ ™Ò   À ™åÀ ™åÀ ™ê   À ™úÀ ™úÀ ™ÿ   À šÀ šÀ š   À š&À š&À š+   À šEÀ šEÀ šJ   À šdÀ šd0À ši   À ššÀ ššÀ šŸ   À š±À š±À š¶   À šÇÀ šÇÀ šÌ   À šàÀ šà
-À šå   À šğÀ šğÀ šõ   À ›À ›À ›   À ›À ›À ›   À ›,À ›,À ›1   À ›DÀ ›DÀ ›I   À ›aÀ ›aÀ ›f   À ›xÀ ›xÀ ›}   À ›À ›À ›’ À ˜ÔÀ ™3À ™TÀ ™uÀ ™À ™€À š}À šÀ šÀ ›­À ›¸À ›ºÀ ”À ”‡²À ˜Yƒv/// Creates a Material Design secondary tab bar.
-///
-/// Secondary tabs are used within a content area to further separate related
-/// content and establish hierarchy.
-///
-/// <callout-box>
-///
-/// This sample showcases nested Material 3 [TabBar]s. It consists of a primary
-/// [TabBar] with nested a secondary [TabBar]. The primary [TabBar] uses a
-/// [DefaultTabController] while the secondary [TabBar] uses a [TabController].
-///
-/// {@macro material_ui.dartpad_guide}
-///
-/// {@example /example/lib/tabs/tab_bar.2.dart#body}
-///
-/// </callout-box>
-///
-/// See also:
-///
-///  * [TabBar], for a primary tab bar.
-///  * [TabBarView], which displays page views that correspond to each tab.
-///  * [TabController], which coordinates tab selection between a [TabBar] and a [TabBarView].
-///  * https://m3.material.io/components/tabs/overview, the Material 3
-///     tab bar specification.   À œÀ ›Ä€İÀ œ€½/// Typically a list of two or more [Tab] widgets.
-///
-/// The length of this list must match the [controller]'s [TabController.length]
-/// and the length of the [TabBarView.children] list. À ^À œ¦€ÂÀ ^€š/// This widget's selection and animation state.
-///
-/// If [TabController] is not provided, then the value of [DefaultTabController.of]
-/// will be used. À À m€¿À €Š/// The [TabBarScrollController] for this [TabBar].
-///
-/// This controller can be used to manipulate the scroll position of the [TabBar]. À Ÿ?À 1À Ÿ?€ø/// Whether this tab bar can be scrolled horizontally.
-///
-/// If [isScrollable] is true, then each tab is as wide as needed for its label
-/// and the entire [TabBar] is scrollable. Otherwise each tab gets an equal
-/// share of the available space. À  ³À ŸPjÀ  ³>/// The amount of space by which to inset the tab bar.
-///
-/// When [isScrollable] is false, this will yield the same result as if [TabBar] was wrapped
-/// in a [Padding] widget. When [isScrollable] is true, the scrollable itself is inset,
-/// allowing the padding to scroll with the tab bar, rather than enclosing it. À ¡åÀ  ¿4À ¡å
-/// The color of the line that appears below the selected tab.
-///
-/// If this parameter is null, then the value of the Theme's indicatorColor
-/// property is used.
-///
-/// If [indicator] is specified or provided from [TabBarThemeData],
-/// this property is ignored. À ¥À ¡øƒ+À ¥‚î/// The thickness of the line that appears below the selected tab.
-///
-/// The value of this parameter must be greater than zero.
-///
-/// If [ThemeData.useMaterial3] is true and [TabBar] is used to create a
-/// primary tab bar, the default value is 3.0. If the provided value is less
-/// than 3.0, the default value is used.
-///
-/// If [ThemeData.useMaterial3] is true and [TabBar.secondary] is used to
-/// create a secondary tab bar, the default value is 2.0.
-///
-/// If [ThemeData.useMaterial3] is false, the default value is 2.0.
-///
-/// If [indicator] is specified or provided from [TabBarThemeData],
-/// this property is ignored. Otherwise, when drawing the default underline
-/// indicator, the value of this parameter must be greater than zero. À ¦iÀ ¥(QÀ ¦i/// The padding for the indicator.
-///
-/// The default value of this property is [EdgeInsets.zero].
-///
-/// For [isScrollable] tab bars, specifying [kTabLabelPadding] will align
-/// the indicator with the tab's text for [Tab] widgets and all but the
-/// shortest [Tab.text] values. À ©ËÀ ¦~ƒVÀ ©Ëƒ/// Defines the appearance of the selected tab indicator.
-///
-/// If [indicator] is specified or provided from [TabBarThemeData],
-/// the [indicatorColor] and [indicatorWeight] properties are ignored.
-///
-/// The default, underline-style, selected tab indicator can be defined with
-/// [UnderlineTabIndicator].
-///
-/// The indicator's size is based on the tab's bounds. If [indicatorSize]
-/// is [TabBarIndicatorSize.tab] the tab's bounds are as wide as the space
-/// occupied by the tab in the tab bar. If [indicatorSize] is
-/// [TabBarIndicatorSize.label], then the tab's bounds are only as wide as
-/// the tab widget itself.
-///
-/// See also:
-///
-///  * [splashBorderRadius], which defines the clipping radius of the splash
-///    and is generally used with [BoxDecoration.borderRadius]. À «YÀ ©Ù¡À «Yd/// Whether this tab bar should automatically adjust the [indicatorColor].
-///
-/// The default value of this property is true.
-///
-/// If [automaticIndicatorColorAdjustment] is true,
-/// then the [indicatorColor] will be automatically adjusted to [Colors.white]
-/// when the [indicatorColor] is same as [Material.color] of the [Material]
-/// parent widget. À ­£À «‚1À ­£ô/// Defines how the selected tab indicator's size is computed.
-///
-/// The size of the selected tab indicator is defined relative to the
-/// tab's overall bounds if [indicatorSize] is [TabBarIndicatorSize.tab]
-/// (the default) or relative to the bounds of the tab's widget if
-/// [indicatorSize] is [TabBarIndicatorSize.label].
-///
-/// The selected tab's location appearance can be refined further with
-/// the [indicatorColor], [indicatorWeight], [indicatorPadding], and
-/// [indicator] properties. À ¯<À ­µ“À ¯<k/// The color of the divider.
-///
-/// If the [dividerColor] is [Colors.transparent], then the divider will not be drawn.
-///
-/// If null and [ThemeData.useMaterial3] is false, [TabBarThemeData.dividerColor]
-/// color is used. If that is null and [ThemeData.useMaterial3] is true,
-/// [ColorScheme.outlineVariant] will be used, otherwise divider will not be drawn. À °¹À ¯MyÀ °¹O/// The height of the divider.
-///
-/// If the [dividerHeight] is zero or negative, then the divider will not be drawn.
-///
-/// If null and [ThemeData.useMaterial3] is true, [TabBarThemeData.dividerHeight] is used.
-/// If that is also null and [ThemeData.useMaterial3] is true, 1.0 will be used.
-/// Otherwise divider will not be drawn. À ´VÀ °Ëƒ•À ´VƒW/// The color of selected tab labels.
-///
-/// If null, then [TabBarThemeData.labelColor] is used. If that is also null and
-/// [ThemeData.useMaterial3] is true, [ColorScheme.primary] will be used,
-/// otherwise the color of the [ThemeData.primaryTextTheme]'s
-/// [TextTheme.bodyLarge] text color is used.
-///
-/// If [labelColor] (or, if null, [TabBarThemeData.labelColor]) is a
-/// [WidgetStateColor], then the effective tab color will depend on the
-/// [WidgetState.selected] state, i.e. if the [Tab] is selected or not,
-/// ignoring [unselectedLabelColor] even if it's non-null.
-///
-/// When this color or the [TabBarThemeData.labelColor] is specified, it overrides
-/// the [TextStyle.color] specified for the [labelStyle] or the
-/// [TabBarThemeData.labelStyle].
-///
-/// See also:
-///
-///   * [unselectedLabelColor], for color of unselected tab labels. À ·ìÀ ´eƒ›À ·ìƒS/// The color of unselected tab labels.
-///
-/// If [labelColor] (or, if null, [TabBarThemeData.labelColor]) is a
-/// [WidgetStateColor], then the unselected tabs are rendered with
-/// that [WidgetStateColor]'s resolved color for unselected state, even if
-/// [unselectedLabelColor] is non-null.
-///
-/// If null, then [TabBarThemeData.unselectedLabelColor] is used. If that is also
-/// null and [ThemeData.useMaterial3] is true, [ColorScheme.onSurfaceVariant]
-/// will be used, otherwise unselected tab labels are rendered with
-/// [labelColor] at 70% opacity.
-///
-/// When this color or the [TabBarThemeData.unselectedLabelColor] is specified, it
-/// overrides the [TextStyle.color] specified for the [unselectedLabelStyle]
-/// or the [TabBarThemeData.unselectedLabelStyle].
-///
-/// See also:
-///
-///  * [labelColor], for color of selected tab labels. À ºÁÀ ¸‚ÆÀ ºÁ‚/// The text style of the selected tab labels.
-///
-/// The color specified in [labelStyle] and [TabBarThemeData.labelStyle] is used
-/// to style the label when [labelColor] or [TabBarThemeData.labelColor] are not
-/// specified.
-///
-/// If [unselectedLabelStyle] is null, then this text style will be used for
-/// both selected and unselected label styles.
-///
-/// If this property is null, then [TabBarThemeData.labelStyle] will be used.
-///
-/// If that is also null and [ThemeData.useMaterial3] is true, [TextTheme.titleSmall]
-/// will be used, otherwise the text style of the [ThemeData.primaryTextTheme]'s
-/// [TextTheme.bodyLarge] definition is used. À ½~À ºĞ‚ÂÀ ½~‚„/// The text style of the unselected tab labels.
-///
-/// The color specified in [unselectedLabelStyle] and [TabBarThemeData.unselectedLabelStyle]
-/// is used to style the label when [unselectedLabelColor] or [TabBarThemeData.unselectedLabelColor]
-/// are not specified.
-///
-/// If this property is null, then [TabBarThemeData.unselectedLabelStyle] will be used.
-///
-/// If that is also null and [ThemeData.useMaterial3] is true, [TextTheme.titleSmall]
-/// will be used, otherwise then the [labelStyle] value is used. If [labelStyle] is null,
-/// the text style of the [ThemeData.primaryTextTheme]'s [TextTheme.bodyLarge]
-/// definition is used. À ¾âÀ ½—WÀ ¾â"/// The padding added to each of the tab labels.
-///
-/// If there are few tabs with both icon and text and few
-/// tabs with only icon or text, this padding is vertically
-/// adjusted to provide uniform padding to all tabs.
-///
-/// If this property is null, then [kTabLabelPadding] is used. À ÂşÀ ¾ó„À ÂşƒÁ/// Defines the ink response focus, hover, and splash colors.
-///
-/// If non-null, it is resolved against one of [WidgetState.focused],
-/// [WidgetState.hovered], and [WidgetState.pressed].
-///
-/// [WidgetState.pressed] triggers a ripple (an ink splash), per
-/// the current Material Design spec.
-///
-/// If the overlay color is null or resolves to null, then if [ThemeData.useMaterial3] is
-/// false, the default values for [InkResponse.focusColor], [InkResponse.hoverColor], [InkResponse.splashColor],
-/// and [InkResponse.highlightColor] will be used instead. If [ThemeData.useMaterial3]
-/// if true, the default values are:
-/// * selected:
-///   * pressed - ThemeData.colorScheme.primary(0.1)
-///   * hovered - ThemeData.colorScheme.primary(0.08)
-///   * focused - ThemeData.colorScheme.primary(0.1)
-/// * pressed - ThemeData.colorScheme.primary(0.1)
-/// * hovered - ThemeData.colorScheme.onSurface(0.08)
-/// * focused - ThemeData.colorScheme.onSurface(0.1) À ÃcÀ ÃeÀ Ãc9/// {@macro flutter.widgets.scrollable.dragStartBehavior} À Å†À Ãy‚À Å†á/// {@template material_ui.tabs.mouseCursor}
-/// The cursor for a mouse pointer when it enters or is hovering over the
-/// individual tab widgets.
-///
-/// If [mouseCursor] is a [WidgetStateMouseCursor],
-/// [WidgetStateProperty.resolve] is used for the following [WidgetState]s:
-///
-///  * [WidgetState.selected].
-/// {@endtemplate}
-///
-/// If null, then the value of [TabBarThemeData.mouseCursor] is used. If
-/// that is also null, then [WidgetStateMouseCursor.clickable] is used. À Æ©À Å–!À Æ©€ú/// Whether detected gestures should provide acoustic and/or haptic feedback.
-///
-/// For example, on Android a tap will produce a clicking sound and a long-press
-/// will produce a short vibration, when feedback is enabled.
-///
-/// Defaults to true. À ÈÙÀ Æ¼‚"À ÈÙñ/// An optional callback that's called when the [TabBar] is tapped.
-///
-/// The callback is applied to the index of the tab where the tap occurred.
-///
-/// This callback has no effect on the default handling of taps. It's for
-/// applications that want to do a little extra work when a tab is tapped,
-/// even if the tap doesn't change the TabController's index. TabBar [onTap]
-/// callbacks should not make changes to the TabController since that would
-/// interfere with the default tap handler. À ÌÆÀ ÈãƒêÀ ÌÆƒ/// An optional callback that's called when a [Tab]'s hover state in the
-/// [TabBar] changes.
-///
-/// Called when a pointer enters or exits the ink response area of the [Tab].
-///
-/// The value passed to the callback is true if a pointer has entered the
-/// [Tab] at `index` and false if a pointer has exited.
-///
-/// When hover is moved from one tab directly to another, this will be called
-/// twice. First to represent hover exiting the initial tab, and then second
-/// for the pointer entering hover over the next tab.
-///
-/// <callout-box>
-///
-/// This sample shows how to customize a [Tab] in response to hovering over a
-/// [TabBar].
-///
-/// {@macro material_ui.dartpad_guide}
-///
-/// {@example /example/lib/tabs/tab_bar.onHover.dart#body}
-///
-/// </callout-box> À ĞÁÀ ÌÒƒüÀ ĞÁƒ/// An optional callback that's called when a [Tab]'s focus state in the
-/// [TabBar] changes.
-///
-/// Called when the node for the [Tab] at `index` gains or loses focus.
-///
-/// The value passed to the callback is true if the node has gained focus for
-/// the [Tab] at `index` and false if focus has been lost.
-///
-/// When focus is moved from one tab directly to another, this will be called
-/// twice. First to represent focus being lost by the initially focused tab,
-/// and then second for the next tab gaining focus.
-///
-/// <callout-box>
-///
-/// This sample shows how to customize a [Tab] based on focus traversal in
-/// enclosing [TabBar].
-///
-/// {@macro material_ui.dartpad_guide}
-///
-/// {@example /example/lib/tabs/tab_bar.onFocusChange.dart#body}
-///
-/// </callout-box> À ÑäÀ ĞÓÀ Ñä€ï/// How the [TabBar]'s scroll view should respond to user input.
-///
-/// For example, determines how the scroll view continues to animate after the
-/// user stops dragging the scroll view.
-///
-/// Defaults to matching platform conventions. À ÔÎÀ Ñğ‚ëÀ ÔÎ‚‘/// Creates the tab bar's [InkWell] splash factory, which defines
-/// the appearance of "ink" splashes that occur in response to taps.
-///
-/// Use [NoSplash.splashFactory] to defeat ink splash rendering. For example
-/// to defeat both the splash and the hover/pressed overlay, but not the
-/// keyboard focused overlay:
-///
-/// ```dart
-/// TabBar(
-///   splashFactory: NoSplash.splashFactory,
-///   overlayColor: WidgetStateProperty.resolveWith<Color?>(
-///     (Set<WidgetState> states) {
-///       return states.contains(WidgetState.focused) ? null : Colors.transparent;
-///     },
-///   ),
-///   tabs: const <Widget>[
-///     // ...
-///   ],
-/// )
-/// ``` À ×À Ôà‚6À ×í/// Defines the clipping radius of splashes that extend outside the bounds of the tab.
-///
-/// This can be useful to match the [BoxDecoration.borderRadius] provided as [indicator].
-///
-/// ```dart
-/// TabBar(
-///   indicator: BoxDecoration(
-///     borderRadius: BorderRadius.circular(40),
-///   ),
-///   splashBorderRadius: BorderRadius.circular(40),
-///   tabs: const <Widget>[
-///     // ...
-///   ],
-/// )
-/// ```
-///
-/// If this property is null, it is interpreted as [BorderRadius.zero]. À Ú½À ×ƒ®À Ú½ƒk/// Specifies the horizontal alignment of the tabs within a [TabBar].
-///
-/// If [TabBar.isScrollable] is false, only [TabAlignment.fill] and
-/// [TabAlignment.center] are supported. Otherwise an exception is thrown.
-///
-/// If [TabBar.isScrollable] is true, only [TabAlignment.start], [TabAlignment.startOffset],
-/// and [TabAlignment.center] are supported. Otherwise an exception is thrown.
-///
-/// If this is null, then the value of [TabBarThemeData.tabAlignment] is used.
-///
-/// If [TabBarThemeData.tabAlignment] is null and [ThemeData.useMaterial3] is true,
-/// then [TabAlignment.startOffset] is used if [isScrollable] is true,
-/// otherwise [TabAlignment.fill] is used.
-///
-/// If [TabBarThemeData.tabAlignment] is null and [ThemeData.useMaterial3] is false,
-/// then [TabAlignment.center] is used if [isScrollable] is true,
-/// otherwise [TabAlignment.fill] is used. À Ü¥À ÚÎáÀ Ü¥´/// Specifies the text scaling behavior for the [Tab] label.
-///
-/// If this is null, then the value of [TabBarThemeData.textScaler] is used. If that is
-/// also null, then the text scaling behavior is determined by the [MediaQueryData.textScaler]
-/// from the ambient [MediaQuery], or 1.0 if there is no [MediaQuery] in scope.
-///
-/// See also:
-///   * [TextScaler], which is used to scale text based on the device's text scale factor. À à±À Ü´„À à±ƒ/// Specifies the animation behavior of the tab indicator.
-///
-/// If this is null, then the value of [TabBarThemeData.indicatorAnimation] is used.
-/// If that is also null, then the tab indicator will animate linearly if the
-/// [indicatorSize] is [TabBarIndicatorSize.tab], otherwise it will animate
-/// with an elastic effect if the [indicatorSize] is [TabBarIndicatorSize.label].
-///
-/// <callout-box>
-///
-/// This sample shows how to customize the animation behavior of the tab indicator
-/// by using the [indicatorAnimation] property.
-///
-/// {@macro material_ui.dartpad_guide}
-///
-/// {@example /example/lib/tabs/tab_bar.indicator_animation.0.dart#body}
-///
-/// </callout-box>
-///
-/// See also:
-///
-///  * [TabIndicatorAnimation], which specifies the animation behavior of the tab indicator. À åÀ ä¨xÀ å\/// Whether this tab bar is a primary tab bar.
-///
-/// Otherwise, it is a secondary tab bar.  À áZÀ á[À àÈÀ àÈæÀ áo€‹/// A size whose height depends on if the tabs have both icons and text.
-///
-/// [AppBar] uses this size to compute its own preferred size.   À â²À â²òÀ ãº€ô/// Returns whether the [TabBar] contains a tab with both text and icon.
-///
-/// [TabBar] uses this to give uniform padding to all tabs in cases where
-/// there are some tabs with both text and icon and some which contain only
-/// text or icon.   À å%À å&À å%À å%:À å?  À €”À €”À dÍÀ Š¨/// A Material Design primary tab bar.
-///
-/// Primary tabs are placed at the top of the content pane under a top app bar.
-/// They display the main content destinations.
-///
-/// Typically created as the [AppBar.bottom] part of an [AppBar] and in
-/// conjunction with a [TabBarView].
-///
-/// Learn more about [TabBar] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=POtoEH-5l40).
-///
-/// If a [TabController] is not provided, then a [DefaultTabController] ancestor
-/// must be provided instead. The tab controller's [TabController.length] must
-/// equal the length of the [tabs] list and the length of the
-/// [TabBarView.children] list.
-///
-/// Requires one of its ancestors to be a [Material] widget.
-///
-/// Uses values from [TabBarThemeData] if it is set in the current context.
-///
-/// <callout-box>
-///
-/// This sample shows the implementation of [TabBar] and [TabBarView] using a [DefaultTabController].
-/// Each [Tab] corresponds to a child of the [TabBarView] in the order they are written.
-///
-/// {@macro material_ui.dartpad_guide}
-///
-/// {@example /example/lib/tabs/tab_bar.0.dart#body}
-///
-/// </callout-box>
-///
-/// <callout-box>
-///
-/// [TabBar] can also be implemented by using a [TabController] which provides more options
-/// to control the behavior of the [TabBar] and [TabBarView]. This can be used instead of
-/// a [DefaultTabController], demonstrated below.
-///
-/// {@macro material_ui.dartpad_guide}
-///
-/// {@example /example/lib/tabs/tab_bar.1.dart#body}
-///
-/// </callout-box>
-///
-/// <callout-box>
-///
-/// This sample showcases nested Material 3 [TabBar]s. It consists of a primary
-/// [TabBar] with nested a secondary [TabBar]. The primary [TabBar] uses a
-/// [DefaultTabController] while the secondary [TabBar] uses a [TabController].
-///
-/// {@macro material_ui.dartpad_guide}
-///
-/// {@example /example/lib/tabs/tab_bar.2.dart#body}
-///
-/// </callout-box>
-///
-/// <callout-box>
-///
-/// This sample showcases how to apply custom behavior based on the scroll in [TabBar].
-/// It utilizes scroll notifications ([ScrollMetricsNotification]
-/// and [ScrollNotification]) within [NotificationListener] callback
-/// to monitor the scroll offset, allowing for interface customization
-/// based on the obtained offset.
-///
-/// {@macro material_ui.dartpad_guide}
-///
-/// {@example /example/lib/tabs/tab_bar.3.dart#body}
-///
-/// </callout-box>
-///
-/// See also:
-///
-///  * [TabBar.secondary], for a secondary tab bar.
-///  * [TabBarView], which displays page views that correspond to each tab.
-///  * [TabController], which coordinates tab selection between a [TabBar] and a [TabBarView].
-///  * https://m3.material.io/components/tabs/overview, the Material 3
-///     tab bar specification.   À å¨À å1À å¨  À åÔÀ åÅÀ åÔ  À åöÀ åã$À åö  À æÀ æÀ æ  À æ-À æ!À æ-  À æTÀ æ?À æT  À æ~À æ`,À æ~ À æ½À æ•À æ2À æ•    À èfÀ èf@À èz    À éªÀ éª,À éÅ    À ùsÀ ùs>À ù|    ÀõÀõ6Àı    À æÇÀ æÈÀ æÇÀ æÇ›À æØ    À êóÀ êó!À ë  À êÚÀ êÚÖÀ êå    À ùµÀ ùµ„€À ùº    À şWÀ şW+À şo  À ş9À ş9İÀ ş>    À À ‡ûÀ    ÀÀÀÀ€©À*    ÀçÀçÀî ÀÆÀÇÀÆÀÆ†`À×   À*À+À*À*ÇÀ;    ÀGÀG	ÀK   ÀRÀRÀY   ÀhÀhÀo   ÀzÀzÀ  À/À/‚„À6    À×À×	ÀÛ  À·À·À¾    ÀäÀäÀë   ÀúÀúÀ   ÀÀÀ  ÀÈÀÈ€­ÀÏ    ÀyÀy€ËÀ~    ÀHÀHƒúÀM    ÀFÀF ÀK    ÀjÀjFÀo    ÀñÀñÀş   À
-À
-À   À'À'À.  ÀÜÀÜ€¼Àá    À¬À¬	À°  ÀœÀœ€˜À¡    ÀTÀTÀ[   ÀfÀfÀk   À{À{À   ÀœÀœÀ¬  À8À8ìÀ?    À (À (‚çÀ -    À#2À#2À#?  À#À#ÿÀ#    À%/À%/À%< À%À%À%À%¤6À%)  À åcÀ åcÀ cëÀ åi   ÀLi ÀLs      ÀLzÀLz	ÀL€   ÀL‰ÀL‰ÀL—   ÀL¥ÀL¥ÀLª   ÀLºÀLºÀL¿   ÀLÌÀLÌ0ÀLÑ   ÀMÀMÀM   ÀM#ÀM#!ÀM( ÀLåÀLöÀL÷ÀMÀM7ÀM;ÀM<ÀKİÀKİn /// Creates a page view with one child per tab.
-///
-/// The length of [children] must be the same as the [controller]'s length.  ÀNÀMO€ÂÀN€š/// This widget's selection and animation state.
-///
-/// If [TabController] is not provided, then the value of [DefaultTabController.of]
-/// will be used. ÀNÇÀN€¹ÀNÇ€•/// One widget per tab.
-///
-/// Its length must match the length of the [TabBar.tabs]
-/// list, as well as the [controller]'s [TabController.length]. ÀPIÀNÔ|ÀPIM/// How the page view should respond to user input.
-///
-/// For example, determines how the page view continues to animate after the
-/// user stops dragging the page view.
-///
-/// The physics are modified to snap to page boundaries using
-/// [PageScrollPhysics] prior to being used.
-///
-/// Defaults to matching platform conventions. ÀP©ÀPUeÀP©9/// {@macro flutter.widgets.scrollable.dragStartBehavior} ÀQÀP¿VÀQ6/// {@macro flutter.widgets.pageview.viewportFraction} ÀQ€ÀQrÀQ€T/// {@macro cupertino_ui.Material.clipBehavior}
-///
-/// Defaults to [Clip.hardEdge].    ÀQ‘ÀQ’ÀQ‘ÀQ‘BÀQ¯  ÀIPÀIPˆ…ÀK·‚`/// A page view that displays the widget which corresponds to the currently
-/// selected tab.
-///
-/// This widget is typically used in conjunction with a [TabBar].
-///
-/// Learn more about [TabBarView] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=POtoEH-5l40).
-///
-/// If a [TabController] is not provided, then there must be a [DefaultTabController]
-/// ancestor.
-///
-/// The tab controller's [TabController.length] must equal the length of the
-/// [children] list and the length of the [TabBar.tabs] list.
-///
-/// To see a sample implementation, visit the [TabController] documentation.   ÀRÀRÀR  ÀR:ÀR*ÀR:  ÀR_ÀRM"ÀR_  ÀRxÀRsÀRx ÀR¢ÀRÀR‰ÀR ÀRÂÀR«ÀR§ÀR« ÀRøÀRÌÀRÇ6ÀRÌ    ÀSÅÀSÅ>ÀSÎ     ÀTÀTƒßÀT    ÀWûÀWûÀWÿ  ÀWêÀWê€ÀWï    ÀX‹ÀX‹ÀX   ÀX–ÀX–ÀX¨   ÀX²ÀX²ÀXÁ  ÀXoÀXo€ñÀX|   ÀYdÀYeÀYdÀYdPÀYu   ÀY¸ÀY¹ÀY¸ÀY¸‡ÀYÉ    À[dÀ[dÀ[o À[CÀ[DÀ[CÀ[C‚úÀ[T   À^AÀ^BÀ^AÀ^A,À^R    À_qÀ_q€ìÀ_v    À`aÀ`a:À`f    ÀaŸÀaŸ‚Àa¤    ÀcEÀcEÀcN  Àc%Àc%`Àc2    Àd¬Àd¬Àdµ  Àd‰Àd‰…3Àd–    ÀiÀÀiÀ€ÀiÅ    ÀjŠÀjŠÀj  ÀjkÀjkƒ°Àjp    ÀnÀnƒÀn$    ÀqTÀqTÀqa Àq;Àq<Àq;Àq;‚[ÀqN  ÀQ×ÀQ×¡ÁÀQİ   Àt¾ ÀtÖ      ÀtİÀtİ	Àtã   ÀtìÀtìÀtú   ÀuÀuÀu   Àu.Àu.Àu<   ÀuFÀuF$ÀuK ÀuYÀudÀueÀt‚Àt‚€ï 3/// Creates an indicator used by [TabPageSelector].  Àu°ÀuuJÀu°,/// The indicator circle's background color. ÀuûÀuÄBÀuû(/// The indicator circle's border color. Àv?Àv8Àv?$/// The indicator circle's diameter. ÀvÌÀvH€ÀvÌk/// The indicator circle's border style.
-///
-/// Defaults to [BorderStyle.solid] if value is not specified.     ÀvõÀvõÀw ÀvÜÀvİÀvÜÀvÜOÀvï  ÀsšÀsš„“ÀtM€¬/// Displays a single circle with the specified size, border style, border color
-/// and background colors.
-///
-/// Used by [TabPageSelector] to indicate the selected page.  Àz_ Àzn      ÀzuÀzu	Àz{   Àz„Àz„Àz‰   Àz™Àz™Àz   Àz¸Àz¸
-Àz½   ÀzÈÀzÈÀzÍ   ÀzàÀzàÀzå Àz®ÀzùÀzÿÀ{À{À{ À{ÀzÀz H/// Creates a compact widget that indicates which tab has been selected.  À{ÑÀ{€ÂÀ{Ñ€š/// This widget's selection and animation state.
-///
-/// If [TabController] is not provided, then the value of
-/// [DefaultTabController.of] will be used. À|0À{à]À|0@/// The indicator circle's diameter (the default value is 12.0). À|ìÀ|B€¯À|ì€–/// The indicator circle's fill color for unselected pages.
-///
-/// If this parameter is null, then the indicator is filled with [Colors.transparent]. À}äÀ|ö€ûÀ}ä€Ö/// The indicator circle's fill color for selected pages and border color
-/// for all indicator circles.
-///
-/// If this parameter is null, then the indicator is filled with the theme's
-/// [ColorScheme.secondary]. À~{À}ö€À~{k/// The indicator circle's border style.
-///
-/// Defaults to [BorderStyle.solid] if value is not specified.    À~‹À~ŒÀ~‹À~‹LÀ~®  Àx/Àx/†ªÀyã­/// Uses [TabPageSelectorIndicator] to display a row of small circular
-/// indicators, one per tab.
-///
-/// Learn more about [TabPageSelector] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=Q628ue9Cq7U).
-///
-/// The selected tab's indicator is highlighted. Often used in conjunction with
-/// a [TabBarView].
-///
-/// If a [TabController] is not provided, then there must be a
-/// [DefaultTabController] ancestor.   À)À%À)  ÀõÀäÀõ    ÀCÀC‚ÀU     À‚%À‚%À‚5 À‚À‚À‚À‚6À‚   Àƒ>Àƒ?Àƒ>Àƒ>6ÀƒO    À„xÀ„x€—À„}   À…À…À…À…PÀ…$    À…†À…†À…Š   À…˜À…˜À…¦   À…¹À…¹À…Ä   À…ÜÀ…ÜÀ…ç  À…gÀ…g…÷À…n    À‹{À‹{À‹ˆ À‹bÀ‹cÀ‹bÀ‹b„À‹u  À~ÛÀ~Û‘
-À~á   ÀL À[      À\À\Àa   ÀjÀjÀo ÀÀ„À«À…À’À”À§À¨ÀLÀLa    ÀÄÀ±ÀÄ ÀğÀõÀöÀøÀ‘ ÀùÀ‘À‘ÀæÀÏ>Àæ 
-À‘FÀ‘*À‘/À‘0À‘<À‘DÀ‘=À‘IÀ‘SÀ‘TÀ‘!À‘GÀ‘! À‘ƒÀ‘—À‘|À‘•À‘À‘”À‘…À‘‹À‘ŒÀ‘‘À‘™À‘ŸÀ‘ À‘mÀ‘\HÀ‘m  À‘³À‘¨À‘³ À”JÀ”TÀ”UÀ”YÀ”dÀ”ZÀ”`À”bÀ”=À”HÀ”=   À‘ÄÀ‘ÅÀ‘ÄÀ‘ÄnÀ‘Û   À’6À’7À’6À’6ZÀ’M   À’”À’•À’”À’”VÀ’¯   À’îÀ’ïÀ’îÀ’î`À“	   À“RÀ“SÀ“RÀ“R_À“€   À“µÀ“¶À“µÀ“µdÀ“Ó    ÀÀ„NÀ      …W…W€·†€­/// The tab indicator's bounds are as wide as the space occupied by the tab
-/// in the tab bar: from the right edge of the previous tab to the left edge
-/// of the next tab. ††€Û†é€Í/// The tab's bounds are only as wide as the (centered) tab widget itself.
-///
-/// This value is used to align the tab's label, typically a [Tab]
-/// widget's text or icon, with the selected tab indicator.    ƒæƒæƒ…?S/// Defines how the bounds of the selected tab indicator are computed.
-///
-/// See also:
-///
-///  * [TabBar], which displays a row of tabs.
-///  * [TabBarView], which displays a widget for the currently selected tab.
-///  * [TabBar.indicator], which defines the appearance of the selected tab
-///    indicator relative to the tab's bounds.   ˆÿˆÿ€í‰ç€İ/// If [TabBar.isScrollable] is true, tabs are aligned to the
-/// start of the [TabBar]. Otherwise throws an exception.
-///
-/// It is not recommended to set [TabAlignment.start] when
-/// [ThemeData.useMaterial3] is false. ‰ñ‰ñ‹/// If [TabBar.isScrollable] is true, tabs are aligned to the
-/// start of the [TabBar] with an offset of 52.0 pixels.
-/// Otherwise throws an exception.
-///
-/// It is not recommended to set [TabAlignment.startOffset] when
-/// [ThemeData.useMaterial3] is false. ‹‹{‹Šr/// If [TabBar.isScrollable] is false, tabs are stretched to fill the
-/// [TabBar]. Otherwise throws an exception. ‹“‹“<‹É3/// Tabs are aligned to the center of the [TabBar].    †ó†ó„ßˆ8?/// Defines how tabs are aligned horizontally in a [TabBar].
-///
-/// See also:
-///
-///   * [TabBar], which displays a row of tabs.
-///   * [TabBarView], which displays a widget for the currently selected tab.
-///   * [TabBar.tabAlignment], which defines the horizontal alignment of the
-///     tabs within the [TabBar].   ŒãŒã1(/// The tab indicator animates linearly. @R6/// The tab indicator animates with an elastic effect.    ‹Ô‹ÔˆŒÉ€ï/// Defines how the tab indicator animates when the selected tab changes.
-///
-/// See also:
-///  * [TabBar], which displays a row of tabs.
-///  * [TabBarThemeData], which can be used to configure the appearance of the tab
-///    indicator.      ¹Â¹Â¹Ğ  ¹¦¹¦‚—¹­   ƒ]ƒOƒBƒO ƒ‰ƒpƒc*ƒp ƒ¬ƒœƒ!ƒœ ƒßƒ¿ƒ²1ƒ¿   ¯k¯ks¯s À €kÀ €kÀ €k  À ~ÓÀ ~Ó¿À €[/// Signature for [TabBar] callbacks that report that an underlying value has
-/// changed for a given [Tab] at `index`.
-///
-/// Used for [TabBar.onHover] and [TabBar.onFocusChange] callbacks The provided
-/// `value` being true indicates focus has been gained, or a pointer has hovered
-/// over the tab, with false indicated focus has been lost or the pointer has
-/// exited hovering.   €˜  no_splash.dart ‹A &p€€€°€¹€º€Ö2qšÁÂÙõ‚‚$‚9‚Q‚i‚‚¬‚Ê‚çƒƒƒƒAƒBƒcƒƒ²ƒåƒæ„-„1„?„C„r„¿……:…U…£…ò†	†††^†d†©†ç†ğ†ò†ó‡0‡4‡B‡F‡v‡Äˆˆ3ˆGˆ‰ˆ¶ˆı‰=‰y‰‰¼‰å‰î‰ïŠ/ŠjŠŠ•ŠØ‹‹‹‹Y‹ˆ‹‹‘‹Ç‹Ñ‹Ó‹ÔŒŒ"Œ0Œ_Œ²ŒÄŒáP[]^‚†ÎÜàîò!nÍIw}ÌYtÍÛ‘‘_‘h‘v‘‘å‘î‘ï’’#’W’m’n’’¤’í’ó“&“=“>“k““‚“°“¶” ”%”+”~”±”Ù”Ú”ù”ÿ•b•Å•â•è•ü––=–s–y–Ä——2—8—F—i———®—È—Ù—ö˜˜!˜2˜O˜k˜z˜‡˜’˜›˜¥˜«˜À˜Ø˜Ù˜ö™E™I™J™V™}™©™ª™Í™å™ıš#šDštššš¯š¼ší›"›:›d›–›Ã›Ùœœ*œhœ…œœ™œŸœ œµœß ,qœâæçó(O‘ÍÚŸŸŸŸŸŸAŸUŸŸŸºŸØ    F b {   ¡ À é¡¡¡5¡Z¡|¡’¡“¡ñ¢$¢e¢œ¢¢ê£6££§£½£ß£ü¤%¤C¤D¤e¤f¤“¤Ù¥1¥>¥¥½¥Õ¥÷¦%¦N¦ƒ¦¡¦Ã¦ò§/§5§6§z§­§ú¨¨M¨U¨Y¨Z¨f¨¨¼¨ı©4©5©˜©™©çª-ªfª›ª½««Y«{«¦«ñ¬=¬ˆ¬¹¬ê¬ñ­=­˜­©­°­ä­ó®®,®z®{®˜®Ì®ê¯>¯T¯]¯d¯h¯j¯k¯”¯­¯Ì¯Ü¯ß¯à°°)°G°h°°µ°å±±.±4±5±X±Y±e±~±™±å²5²‚²±²Ô²õ³³T³ƒ³¶³á³ç´
-´(´F´n´Œ´®´´´ï´ó´õ´öµGµšµ¶µØ¶;¶H¶l¶ ¶×·
-···=·>·J·‚·£·¿·ë¸¸;¸u¸¡¸É¸Ğ¸Ô¸Õ¸á¹6¹k¹Ÿ¹£¹¥¹¦¹Şºº`º›ºœºæ»»<»†»Š»‹»ä¼<¼>¼?¼m¼»¼¼¼Ø¼ö¼÷½½,½L½Z½`½a½{½˜½½½¾½Ó¾¾L¾Y¾`¾d¾e¾q¾¥¿¿¿¿¿V¿¿¡¿¸¿¼¿½¿É¿ø¿ú¿ûÀ @+À @IÀ @pÀ @“À @ÃÀ @ïÀ AÀ A:À AlÀ A¡À AºÀ AÕÀ AôÀ BÀ BIÀ BsÀ BzÀ BÀÀ CÀ CRÀ CZÀ C¤À CíÀ DÀ D+À DGÀ DkÀ DŸÀ D·À DÇÀ DñÀ EÀ E7À E[À E{À E¥À EÓÀ E÷À F#À F*À F.À F/À FGÀ FeÀ F‚À F£À FÌÀ FçÀ GÀ G0À GQÀ GhÀ G€À GŸÀ GºÀ GàÀ HÀ H1À HLÀ H¤À HòÀ I	À IRÀ IXÀ I\À I]À IÀ IÀ IÈÀ IïÀ JÀ J=À JmÀ JŠÀ J©À JÃÀ JåÀ KÀ K<À KhÀ KiÀ K´À KÿÀ L.À LRÀ LzÀ L{À L‘À L©À LÅÀ LßÀ L÷À MÀ MÀ MÀ M&À MTÀ MmÀ M…À M‰À MŠÀ MÚÀ MÿÀ N*À N.À N/À N‡À NÛÀ OÀ OÀ O7À O_À O‹À O¦À OËÀ P!À P%À P&À P\À P„À P¯À PÛÀ PöÀ QÀ Q9À QuÀ QÔÀ R3À R:À R;À RqÀ R¾À SÀ SRÀ S¬À SÒÀ S÷À SıÀ SşÀ T4À TlÀ T­À TèÀ UÀ UIÀ UOÀ UPÀ UŸÀ UôÀ UõÀ V%À V?À V€À VµÀ V¾À VÄÀ VéÀ VíÀ VîÀ VúÀ W#À W<À WyÀ WzÀ W°À W±À WâÀ X6À XŒÀ X“À X”À X¶À X·À XåÀ YÀ Y1À Y[À YbÀ YÀ Y²À YÒÀ YúÀ ZKÀ Z¥À ZàÀ ZæÀ [)À [-À [.À [`À [ªÀ [àÀ \À \UÀ \›À \ĞÀ ]À ]?À ]CÀ ]DÀ ]gÀ ]›À ]ÌÀ ]ĞÀ ]ÑÀ ]óÀ ^'À ^^À ^bÀ ^cÀ ^–À ^áÀ _À _HÀ _IÀ _À _²À _áÀ `À `3À `OÀ `—À `ºÀ `åÀ aÀ a2À aVÀ a‡À a¼À bÀ bÀ b[À b§À bıÀ c*À c=À cCÀ cDÀ chÀ ciÀ cÀ càÀ cüÀ dÀ d'À djÀ dwÀ d¨À d®À d¯À eÀ e'À e:À e@À eAÀ e`À e€À e¸À fÀ ffÀ fmÀ f†À fÇÀ g	À gÀ gWÀ g™À gŸÀ g À g¿À gßÀ gàÀ hHÀ h‘À h·À iÀ iSÀ i`À i­À iÛÀ j"À jjÀ jsÀ j¢À jìÀ k7À k@À kFÀ kGÀ k•À k™À kšÀ k¦À kÔÀ kîÀ lÀ l<À lzÀ lªÀ lïÀ m+À m/À m1À m2À m‹À m°À m±À mÓÀ mÔÀ màÀ nÀ nÀ n&À nfÀ nÀ nºÀ nÀÀ nÄÀ nÅÀ nÑÀ o À o(À oNÀ oTÀ oXÀ oYÀ oeÀ oÀ oŸÀ o À o÷À p&À p'À pIÀ p\À p]À piÀ p¢À p£À p¯À pïÀ qÀ qCÀ qIÀ qMÀ qNÀ qZÀ q‰À q±À q×À qİÀ qáÀ qâÀ qîÀ rÀ r,À rvÀ r¦À rÉÀ rÔÀ rîÀ rõÀ sCÀ sGÀ sIÀ sJÀ s“À sáÀ t,À tzÀ tÀÀ tÚÀ töÀ uÀ u2À uLÀ uoÀ upÀ uÀ uÀ u»À u¼À u÷À vÀ vÀ v*À vzÀ v‘À vºÀ vùÀ vÿÀ wKÀ w—À wâÀ x.À x{À xÎÀ yÀ y7À yLÀ y¦À y¯À yÅÀ yËÀ z À z$À z%À zJÀ zmÀ zqÀ zsÀ ztÀ z¦À zäÀ {1À {7À {wÀ {•À {–À {èÀ {îÀ |IÀ |OÀ |À |´À }À }À }&À }*À }+À }7À }^À }yÀ }”À }µÀ }»À }ãÀ }äÀ ~À ~À ~6À ~VÀ ~sÀ ~zÀ ~~À ~À ~‹À ~À ~·À ~ÌÀ ~ĞÀ ~ÒÀ ~ÓÀ !À KÀ OÀ ŸÀ ğÀ €>À €SÀ €“À €”À €»À €¿À À ?À CÀ ‹À °À ´À ‚!À ‚%À ‚vÀ ‚ÅÀ ƒÀ ƒ#À ƒ'À ƒdÀ ƒhÀ ƒ´À ƒ¸À ƒÊÀ ƒÎÀ „4À „À „‘À „ÛÀ …$À …KÀ …OÀ …„À …ˆÀ …›À …ŸÀ …±À …µÀ †À †kÀ †À †¡À †ëÀ ‡4À ‡[À ‡_À ‡”À ‡˜À ‡«À ‡¯À ‡ÁÀ ‡ÅÀ ˆÀ ˆ`À ˆ°À ˆ´À ˆşÀ ‰GÀ ‰nÀ ‰rÀ ‰§À ‰«À ‰¾À ‰ÂÀ ‰ÔÀ ‰ØÀ Š0À ŠrÀ Š·À ŠşÀ ‹ À ‹$À ‹nÀ ‹·À ‹ŞÀ ‹âÀ ŒÀ ŒÀ Œ.À Œ2À Œ@À ŒDÀ ŒxÀ ŒÄÀ #À jÀ ‰À ÎÀ ÿÀ À KÀ iÀ oÀ °À ×À İÀ À À ^À dÀ ¥À ÍÀ ÓÀ À \À ŸÀ °À ¿À ×À ìÀ ‘À ‘&À ‘8À ‘QÀ ‘„À ‘¤À ‘ÑÀ ‘åÀ ‘ıÀ ’À ’,À ’AÀ ’VÀ ’mÀ ’ŒÀ ’«À ’áÀ ’øÀ “À “'À “7À “IÀ “aÀ “sÀ “‹À “¨À “¿À “ÔÀ “ñÀ ”À ”À ”?À ”EÀ ”•À ”¼À ”ÂÀ ”ÖÀ ”ÜÀ •.À •{À •ÍÀ •ÓÀ –À –jÀ –“À –™À –ĞÀ –ÖÀ –ëÀ –ñÀ —À —À —1À —À —àÀ ˜)À ˜JÀ ˜eÀ ˜tÀ ˜ŒÀ ˜¡À ˜¼À ˜ÛÀ ˜íÀ ™À ™9À ™YÀ ™†À ™šÀ ™²À ™ÉÀ ™áÀ ™öÀ šÀ š"À šAÀ š`À š–À š­À šÃÀ šÜÀ šìÀ šşÀ ›À ›(À ›@À ›]À ›tÀ ›‰À ›¦À ›ÁÀ ›ÂÀ ›÷À ›ıÀ œPÀ œˆÀ œ£À œ¤À œ×À œİÀ 3À GÀ jÀ kÀ ¡À §À üÀ .À /À hÀ nÀ ÀÀ ŸÀ Ÿ2À ŸMÀ ŸNÀ Ÿ‡À ŸÀ ŸìÀ  FÀ  —À  ¼À  ½À  şÀ ¡À ¡RÀ ¡jÀ ¡pÀ ¡¶À ¡ÖÀ ¡õÀ ¡öÀ ¢;À ¢AÀ ¢~À ¢„À ¢ÏÀ £À £IÀ £OÀ £›À £×À £İÀ ¤#À ¤)À ¤oÀ ¤½À ¥À ¥%À ¥&À ¥KÀ ¥QÀ ¥À ¥–À ¥âÀ ¦,À ¦NÀ ¦{À ¦|À ¦¸À ¦¾À §À §MÀ §SÀ §¢À §ÁÀ §ÇÀ ¨À ¨`À ¨ À ¨íÀ ©
-À ©À © À ©&À ©uÀ ©·À ©ÖÀ ©×À ª$À ª*À ª\À ªbÀ ª˜À ªéÀ «7À «LÀ «|À «}À «¾À «ÄÀ ¬À ¬WÀ ¬œÀ ¬ÒÀ ¬ØÀ ­!À ­hÀ ­†À ­²À ­³À ­ÓÀ ­ÙÀ ®2À ®8À ®ŒÀ ®×À ¯-À ¯JÀ ¯KÀ ¯lÀ ¯rÀ ¯ÈÀ ¯ÎÀ °+À °~À °©À °ÈÀ °ÉÀ °ñÀ °÷À ±JÀ ±–À ±ÖÀ ²À ²À ²SÀ ²À ²çÀ ³$À ³*À ³À ³ÁÀ ³åÀ ³ëÀ ³ûÀ ´À ´GÀ ´bÀ ´cÀ ´À ´“À ´ÚÀ µÀ µlÀ µ–À µœÀ µğÀ ¶@À ¶†À ¶©À ¶¯À ·À ·SÀ ·ˆÀ ·À ·À ·¤À ·İÀ ¸À ¸À ¸4À ¸:À ¸À ¸àÀ ¸ñÀ ¸÷À ¹FÀ ¹wÀ ¹}À ¹ÍÀ ¹ÓÀ º+À º~À º®À ºÍÀ ºÎÀ »À »À »fÀ »ÍÀ »æÀ »ìÀ ¼FÀ ¼LÀ ¼¤À ½ À ½QÀ ½kÀ ½”À ½•À ½ÈÀ ½ÎÀ ¾
-À ¾HÀ ¾À ¾…À ¾ÆÀ ¾ğÀ ¾ñÀ ¿1À ¿7À ¿À ¿·À ¿½À À À À(À À.À ÀŠÀ ÀıÀ ÁVÀ Á}À ÁÀ ÁÆÀ ÁşÀ Â5À ÂjÀ Â¢À ÂÙÀ ÃÀ ÃÀ ÃIÀ ÃvÀ ÃwÀ Ã¦À ÃòÀ ÄÀ ÄÀ ÄLÀ ÄšÀ Ä À ÄÁÀ ÄÖÀ ÄÜÀ Å'À ÅqÀ Å“À Å”À ÅäÀ ÅêÀ Æ=À Æ}À ÆƒÀ Æ›À Æ¹À ÆºÀ Ç À ÇÀ ÇTÀ ÇZÀ Ç¦À ÇóÀ ÈBÀ ÈÀ È¾À ÈàÀ ÈáÀ É,À ÉDÀ ÉJÀ ÉšÀ É À ÉìÀ Ê&À Ê,À Ê|À ÊËÀ ËÀ Ë	À ËÀ Ë#À ËsÀ ËƒÀ Ë‰À ËÕÀ Ì À ÌIÀ ÌOÀ ÌŒÀ Ì’À Ì§À ÌÏÀ ÌĞÀ ÍÀ Í3À Í9À ÍƒÀ Í‰À ÍÙÀ ÎÀ ÎÀ ÎlÀ Î»À ÎñÀ Î÷À ÏÀ ÏÀ Ï^À ÏxÀ Ï~À ÏÊÀ ĞÀ Ğ>À ĞDÀ Ğ‡À ĞÀ Ğ¢À ĞĞÀ ĞÑÀ ÑÀ ÑÀ ÑkÀ Ñ–À ÑœÀ ÑÍÀ ÑíÀ ÑîÀ Ò2À ÒyÀ ÒÀ ÒÎÀ ÓÀ Ó9À Ó?À ÓMÀ Ó[À ÓŠÀ ÓÉÀ ÓïÀ ÔDÀ ÔQÀ Ô\À ÔzÀ Ô‹À Ô–À ÔÀ Ô¨À ÔİÀ ÔŞÀ Õ7À Õ=À Õ™À ÕŸÀ Õ­À Õ»À ÕİÀ ÖÀ ÖÀ ÖRÀ ÖpÀ ÖÀ ÖŒÀ Ö”À ÖÀ Ö¤À ÖîÀ ×À ×À ×aÀ ×gÀ ×­À ×úÀ Ø À Ø_À Ø°À Ø¶À ÙÀ ÙÀ ÙcÀ Ù¬À ÙÙÀ ÙßÀ Ú6À ÚzÀ Ú§À ÚËÀ ÚÌÀ ÛÀ ÛÀ ÛkÀ ÛÌÀ ÜÀ Ü$À Ü4À Ü‘À Ü±À Ü²À ÜïÀ ÜõÀ İLÀ İœÀ İêÀ Ş>À ŞDÀ ŞXÀ Ş^À Ş³À ŞåÀ ŞëÀ ß7À ß‚À ß«À ß±À ßüÀ àÀ àÀ àÀ à-À à3À à’À àÅÀ àÆÀ áÀ áÀ áXÀ ádÀ áÀ á£À áÉÀ áòÀ â/À âdÀ âlÀ ârÀ â«À â¯À â°À âûÀ ãÀ ãMÀ ã›À ã¯À ãÎÀ ãôÀ äÀ ä`À äwÀ äÀ ä‰À äÀ ä¡À ä¥À ä¦À ä×À äİÀ å	À å"À å#À å/À å`À åbÀ åcÀ åÀ åÃÀ åáÀ æ	À æÀ æ=À æ^À æÀ æÄÀ æÅÀ æÑÀ ææÀ æıÀ çLÀ ç•À çÛÀ èÀ è+À èBÀ èXÀ è_À ècÀ èdÀ è†À è°À èÏÀ éÀ éTÀ éaÀ éÀ é£À é§À é¨À éâÀ êÀ ê9À êaÀ êbÀ ê‰À êÀ êÀ êÓÀ ê×À êØÀ ëÀ ëGÀ ëˆÀ ë‰À ë­À ëÍÀ ëÓÀ ëüÀ ì!À ì'À ì7À ìbÀ ìšÀ ìÙÀ ìõÀ íBÀ í’À íÏÀ íÜÀ íñÀ î?À îƒÀ î¶À îÃÀ îÏÀ î×À îêÀ îôÀ îõÀ ïYÀ ï§À ïìÀ ğ8À ğ„À ğÒÀ ñ"À ñRÀ ñYÀ ñªÀ ñ÷À ñşÀ òKÀ òtÀ òÅÀ òùÀ ó;À óWÀ ó]À ó^À óÀ óåÀ ô0À ôoÀ ô|À ôÀ ôğÀ õ4À õjÀ õ’À õ™À õùÀ öÀ öVÀ ö—À ö£À ö³À öÕÀ ÷ À ÷À ÷mÀ ÷ÄÀ ø"À ø^À ø‡À øÀ ø¦À ø­À ø±À ø²À øıÀ ùKÀ ùqÀ ù²À ù³À ùÓÀ ú8À úHÀ úkÀ ú‡À úÁÀ ûÀ ûsÀ û¼À üÀ ü%À ü-À ü@À üJÀ üKÀ üsÀ üÀ ü‡À üˆÀ ü¦À ü÷À ı4À ı:À ı[À ızÀ ıÈÀ şÀ ş,À ş2À ş6À ş7À ş‡À şÁÀ şñÀ ş÷À ÿ"À ÿXÀ ÿŒÀ ÿ™À ÿ×À À À À À 9À hÀ ©À ×À.À`À~À›ÀÑÀõÀÀÀZÀ[À³ÀõÀ4À;À<ÀhÀwÀ”ÀºÀïÀÀ]ÀÀ¥ÀÜÀûÀTÀqÀœÀÀÀzÀ¿ÀÀ%ÀRÀ„À²ÀéÀöÀ÷ÀÀÀÀ#ÀDÀgÀ†À¢À¿ÀÃÀÄÀĞÀûÀ	!À	VÀ	—À	çÀ
-À
-$À
-%À
-FÀ
-yÀ
-ÆÀ
-÷À'À1À9À}À¼À÷À8ÀkÀ¤ÀßÀ$ÀCÀIÀJÀzÀ¸ÀÀ^À•ÀÖÀÀ#À'À(À4ÀGÀiÀ‡ÀØÀÀÀ3À]ÀÀÙÀîÀòÀóÀ,À-ÀÀ®ÀÀÀÆÀÀÀDÀbÀ°ÀàÀşÀKÀQÀRÀ°À´ÀµÀäÀ-À.ÀKÀXÀzÀšÀºÀÁÀÅÀÆÀ ÀrÀvÀwÀ˜ÀÜÀİÀAÀEÀFÀjÀ¡ÀØÀèÀ4ÀvÀ­À½À¾ÀöÀ.ÀaÀ’ÀÃÀŞÀëÀÀ(ÀsÀ~ÀŸÀ¼ÀÀÀÀ?ÀCÀDÀqÀ†ÀÆÀÀ;À]ÀcÀgÀhÀŒÀ»ÀåÀÀ'À/À5ÀGÀÀ¥À­À±À²ÀÚÀ7ÀSÀ•À™ÀšÀ¹ÀïÀÀ1À5À6ÀPÀbÀwÀ˜À¶À¼ÀÒÀîÀÀ0ÀUÀÀ³ÀìÀ À À !À %À &À VÀ ‡À šÀ  À çÀ!À!2À!BÀ!JÀ!\À!•À!³À"À"dÀ"qÀ"{À"À"œÀ"ÉÀ"ûÀ#À#À#À#OÀ#_À#¥À#ıÀ$À$'À$…À$ÙÀ$áÀ$ôÀ$şÀ%À%À%À% À%GÀ%€À%´À%ãÀ&$À&SÀ&§À&åÀ&æÀ'9À']À'vÀ'À'ìÀ'õÀ'ûÀ'üÀ(LÀ(oÀ(¾À)À)À)BÀ)jÀ)ŸÀ)ÅÀ*À*&À*MÀ*NÀ*cÀ*~À*–À*ÀÀ+À+À+$À+,À+-À+zÀ+ÈÀ,'À,FÀ,‚À,ƒÀ,­À,ıÀ--À-yÀ-°À-×À-çÀ-üÀ.À.À.RÀ.xÀ.‰À.À.³À.¾À.ÍÀ/À/CÀ/À/ÎÀ/ïÀ/ÿÀ0À0/À0:À0\À0À0×À1À1À1KÀ1nÀ1À1 À1·À1ÄÀ1ÎÀ2À28À2|À2°À2½À2ğÀ3À3&À3AÀ3XÀ3eÀ3oÀ3wÀ3}À3~À3ÈÀ4À4JÀ4wÀ4¯À5À5À5<À5˜À5ÕÀ6À6À6|À6À6§À6ÿÀ7@À7JÀ7nÀ7™À7­À7ÊÀ7ÕÀ7õÀ8#À8.À8TÀ8ˆÀ8“À8ÊÀ9#À9ˆÀ9À9ÇÀ9õÀ:À:7À:{À:—À:ôÀ;À;3À;UÀ;yÀ;”À;ÈÀ;èÀ<À<^À<qÀ<‚À<‘À<À<©À<²À<øÀ=HÀ=ŠÀ=’À=˜À=™À=¸À=ÚÀ=ñÀ>À>+À>OÀ>iÀ>™À>¶À>ŞÀ?À?DÀ?mÀ?ªÀ?ÉÀ?èÀ@À@[À@~À@¢À@ÅÀ@ÒÀ@İÀ@æÀ@íÀ@îÀAÀArÀAµÀAíÀB	ÀB
-ÀB.ÀBuÀBÄÀBêÀC!ÀCMÀCÀC¤ÀCÇÀCàÀCëÀCôÀDÀDjÀDÀD½ÀDãÀE$ÀE/ÀE0ÀESÀE«ÀEĞÀF+ÀF,ÀFDÀFaÀF˜ÀFÁÀFÚÀFåÀFæÀG-ÀGMÀG­ÀGÈÀGÕÀGßÀGçÀHÀHQÀHWÀHXÀHmÀH”ÀH­ÀHÒÀI"ÀI9ÀIBÀIIÀIMÀIOÀIPÀIœÀI®ÀI²ÀIôÀIøÀJiÀJmÀJÃÀJÑÀJÕÀK"ÀK`ÀKdÀK±ÀKÛÀLÀLÀLaÀLvÀL…ÀL¡ÀL¶ÀLÈÀLşÀMÀMFÀMLÀMMÀM€ÀM†ÀMÜÀMğÀNÀNÀN.ÀN4ÀNpÀN²ÀNÑÀNÒÀOÀOÀO]ÀO†ÀOŒÀOÌÀOûÀPÀP2ÀPRÀPSÀPÀP¼ÀP½ÀPöÀQÀQÀQJÀQPÀQsÀQÀQÀQ›ÀQÔÀQÖÀQ×ÀR
-ÀR(ÀRKÀRqÀR‡ÀR¥ÀRÅÀRÿÀS ÀSOÀSÀSÃÀTÀTÀT%ÀTŠÀTšÀT½ÀTÙÀUÀUkÀUÅÀVÀVlÀVwÀVÀV’ÀVœÀVÀVÅÀVÓÀVÙÀVÚÀVøÀWIÀWOÀWpÀWÀWİÀWãÀWçÀWèÀXÀX$ÀXKÀXhÀXlÀXmÀXÑÀXîÀY@ÀY]ÀYaÀYbÀYnÀYƒÀYšÀY±ÀYµÀY¶ÀYÂÀYãÀZÀZ"ÀZJÀZmÀZ•ÀZºÀZíÀZöÀ[À[6À[<À[@À[AÀ[MÀ[|À[¢À[×À[õÀ\À\BÀ\HÀ\‰À\«À\ÓÀ\øÀ]+À]4À]:À]„À]ÏÀ^À^4À^:À^>À^?À^KÀ^^À^|À^ÍÀ^ÓÀ^ëÀ_À_UÀ_jÀ_nÀ_oÀ_ŠÀ_ÇÀ_úÀ`@À`SÀ`ZÀ`^À`_À`ŒÀ`ÑÀ`ßÀaÀaÀaKÀauÀa’Àa˜ÀaœÀaÀa¼ÀbÀbÀbÀbÀbuÀb”ÀbÎÀbÛÀcÀcÀc"Àc#Àc`Àc…Àc¨ÀcµÀd	ÀdÀd"Àd6ÀdQÀd[ÀdaÀd‚Àd†Àd‡ÀdÇÀeÀe9Àe:Àe†Àe¼Àe÷ÀfÀf2Àf3ÀfEÀf•ÀfäÀg5Àg‚Àg»ÀhÀh0Àh8Àh9ÀhhÀh†Àh‡Àh·ÀhÜÀhÿÀiÀi`ÀifÀigÀizÀiÀi©Ài³Ài¹Ài½Ài¾ÀißÀj>ÀjBÀjCÀjiÀj­ÀjëÀjÿÀkÀkÀk)Àk=ÀkCÀkDÀkcÀkwÀk}Àk~ÀkÀkÍÀl"ÀljÀlƒÀl®ÀlÚÀlâÀmÀm9ÀmbÀmŒÀm·ÀmØÀmàÀmæÀnÀnÀnÀnÀnÀnQÀn†Àn™ÀnŸÀnæÀoÀo5ÀoEÀoMÀo_ÀoœÀoºÀpÀp{ÀpˆÀp’Àp§Àp³ÀpíÀq#Àq4Àq8Àq9ÀqEÀqlÀq¤Àq¥ÀqÚÀrÀr"ÀrWÀr‚Àr§ÀrÏÀsÀs_ÀsƒÀsŒÀs“Às—Às™ÀsšÀsëÀtÀt
-ÀtGÀt€Àt¶ÀtÙÀtèÀuÀu*ÀuBÀulÀurÀusÀu¢ÀuÁÀuÂÀuíÀvÀv	Àv0ÀvEÀvFÀvqÀvwÀv¸ÀvÙÀvÚÀvæÀwÀw#Àw6ÀwJÀwsÀw”Àw´ÀwøÀxÀx!Àx(Àx,Àx.Àx/ÀxvÀx“Àx—ÀyÀyÀyaÀyuÀyyÀy¸ÀyİÀzÀzWÀzqÀz€Àz•Àz´ÀzÄÀzÜÀzòÀ{À{À{JÀ{PÀ{ŒÀ{ºÀ{İÀ{ŞÀ|!À|?À|@À|~À|„À|İÀ|óÀ|ôÀ}@À}aÀ}gÀ}¶À}ÕÀ}óÀ}ôÀ~À~%À~fÀ~ˆÀ~‰À~•À~ØÀ~ÚÀ~ÛÀÀAÀfÀËÀÛÀşÀ€À€KÀ€¨À€ùÀ4À’ÀÀ¥À¸ÀÂÀİÀáÀâÀ‚À‚À‚À‚BÀ‚hÀ‚±À‚ÈÀ‚ÎÀƒÀƒ1Àƒ7Àƒ;Àƒ<ÀƒHÀƒiÀƒŒÀƒëÀ„À„À„<À„kÀ„qÀ„uÀ„vÀ„À„ªÀ…À…À…À…À…0À…KÀ…`À…dÀ…eÀ…‚À…”À…µÀ…ØÀ…ûÀ†À†À†FÀ†“À†ÕÀ‡À‡4À‡pÀ‡¢À‡±À‡áÀ‡éÀ‡öÀˆIÀˆ”ÀˆÆÀˆóÀ‰6À‰~À‰µÀ‰ıÀŠ5ÀŠDÀŠtÀŠ|ÀŠ‚ÀŠ§ÀŠÊÀŠöÀ‹À‹TÀ‹[À‹_À‹`À‹lÀ‹“À‹ÒÀŒ6ÀŒ‰ÀŒÜÀ/ÀKÀiÀ ÀºÀãÀÀ@ÀMÀcÀÀãÀÀ&ÀFÀjÀÀŸÀ¸ÀÅÀĞÀÙÀàÀäÀæÀçÀÀJÀ®À¯ÀÍÀ‘À‘ZÀ‘¦À‘ÁÀ‘ÂÀ‘ÎÀ’3À’4À’@À’‘À’’À’À’ëÀ’ìÀ’øÀ“OÀ“PÀ“\À“²À“³À“¿À”À”À”gÀ”i ƒ!generated/tabs_defaults_m3.g.dart  _kTabHeight_kTextAndIconTabHeight_kStartOffset_kMinPrimaryTabIndicatorWidthTabBarIndicatorSizeTabAlignmentTabIndicatorAnimationTab	_TabStyle_TabLabelBarRenderer_TabLabelBar_indexChangeProgress_DividerPainter_IndicatorPainterNotifier_IndicatorPainter_ChangeAnimation_DragAnimation_TabBarScrollPositionTabBarScrollControllerTabBar_TabBarState
-TabBarView_TabBarViewStateTabPageSelectorIndicatorTabPageSelector_TabPageSelectorState_TabsDefaultsM2material_ui.tabs.mouseCursor€òThe cursor for a mouse pointer when it enters or is hovering over the
-individual tab widgets.
-
-If [mouseCursor] is a [WidgetStateMouseCursor],
-[WidgetStateProperty.resolve] is used for the following [WidgetState]s:
-
- * [WidgetState.selected]. XM

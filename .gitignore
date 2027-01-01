@@ -9,3 +9,10 @@ build/
 **/build/
 *.apk
 *.aab
+
+# Local machine caches and shell files
+.pub-cache/
+.dartServer/
+.bashrc
+.bash_logout
+.profile

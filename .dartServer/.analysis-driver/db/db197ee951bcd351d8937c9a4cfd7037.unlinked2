@@ -1,899 +1,0 @@
-€ƒtypeadaptcopyWithlerppadded
-shrinkWrap	material3material3ExpressivestandardmediumhighgetAdaptation_createAdaptationMap
-brightnessapplyElevationOverlayColorcupertinoOverrideTheme
-extensions	extensionadaptationMapinputDecorationThemematerialTapTargetSizepageTransitionsThemeplatformscrollbarThemesplashFactoryuseMaterial3visualDensitycanvasColor	cardColorcolorSchemedisabledColordividerColor
-focusColorhighlightColor	hintColor
-hoverColorprimaryColorprimaryColorDarkprimaryColorLightscaffoldBackgroundColorsecondaryHeaderColorshadowColorsplashColorunselectedWidgetColor	iconThemeprimaryIconThemeprimaryTextTheme	textTheme
-typographyactionIconThemeappBarTheme
-badgeThemebannerThemebottomAppBarThemebottomNavigationBarThemebottomSheetThemebuttonTheme	cardThemecarouselViewThemecheckboxTheme	chipThemedataTableThemedatePickerThemedialogThemedividerThemedrawerThemedropdownMenuThemeelevatedButtonThemeexpansionTileThemefilledButtonThemefloatingActionButtonThemeiconButtonThemelistTileThemeloadingIndicatorThememenuBarThememenuButtonTheme	menuThemenavigationBarThemenavigationDrawerThemenavigationRailThemeoutlinedButtonThemepopupMenuThemeprogressIndicatorTheme
-radioThemesearchBarThemesearchViewThemesegmentedButtonThemesliderThemesnackBarThemeswitchThemetabBarThemetextButtonThemetextSelectionThemetimePickerThemetoggleButtonsThemetooltipThemebuttonBarTheme_buttonBarThemedialogBackgroundColorindicatorColor_localizedThemeDataCacheSize_localizedThemeDataCachelocalizeestimateBrightnessForColor_lerpThemeExtensions_themeExtensionIterableToMap_overrideWithSystemColors==hashCodedebugFillProperties_materialTheme_cupertinoOverrideThemeprimaryContrastingColorresolveFrommaterialTheme	baseThemelocalTextGeometry_cache_maximumSizeputIfAbsentminimumDensitymaximumDensitycomfortablecompactadaptivePlatformDensitydefaultDensityForPlatform
-horizontalverticalbaseSizeAdjustmenteffectiveConstraintstoStringShort
-AdaptationThemeExtensionMaterialTapTargetSizeStyleVariantContrastLevel	ThemeData_defaultM3ColorScheme$_debugIsUsingPredefinedContrastLevelMaterialBasedCupertinoThemeDataCupertinoBasedMaterialThemeData_IdentityThemeDataCacheKey
-_FifoCacheVisualDensityÀColorSystemColorSystemColorPalette
-lerpDoubleInteractiveInkFeatureFactory
-BrightnessSwitchadaptiveTypeSwitchThemeDataadaptationMapObjectdoublematerialTapTargetSizeFloatingActionButtonMaterialButtonOutlinedButton
-TextButtonElevatedButton
-IconButtonshowTimePickerSnackBarChipRawChip	InputChip
-ChoiceChip
-FilterChip
-ActionChipRadioCheckboxColorSchemefromSeedThemeMaterialAppofBuildContextBuilder	immutableDiagnosticablestandardmediumhighcopyWith	TextStylelightdarkfromIterableboolNoDefaultCupertinoThemeDatadynamicPageTransitionsThemeTargetPlatformScrollbarThemeDataMaterialColorStringListIconThemeData	TextTheme
-TypographyActionIconThemeDataBadgeThemeDataMaterialBannerThemeDataBottomAppBarThemeDataBottomNavigationBarThemeDataBottomSheetThemeDataButtonThemeDataCardThemeDataCarouselViewThemeDataCheckboxThemeDataChipThemeDataDataTableThemeDataDatePickerThemeDataDialogThemeDataDividerThemeDataDrawerThemeDataDropdownMenuThemeDataElevatedButtonThemeDataExpansionTileThemeDataFilledButtonThemeDataFloatingActionButtonThemeDataIconButtonThemeDataListTileThemeDataLoadingIndicatorThemeDataMenuBarThemeDataMenuButtonThemeDataMenuThemeDataNavigationBarThemeDataNavigationDrawerThemeDataNavigationRailThemeDataOutlinedButtonThemeDataPopupMenuThemeDataProgressIndicatorThemeDataRadioThemeDataSearchBarThemeDataSearchViewThemeDataSegmentedButtonThemeDataSliderThemeDataSnackBarThemeDataTabBarThemeDataTextButtonThemeDataTextSelectionThemeDataTimePickerThemeDataToggleButtonsThemeDataTooltipThemeData
-DeprecatedButtonBarThemeData	noDefaultInputDecorationThemedataInputDecorationThemeDataArgumentErrordefaultTargetPlatformandroidfuchsiaiOSpaddedlinuxmacOSwindows
-shrinkWrapdefaultDensityForPlatformprecisionErrorTolerancekIsWebsplashFactory
-InkSparkle	InkRipple	InkSplash
-brightness	seedColorcontrastLevelsurfaceprimary	onSurface	onPrimaryoutlineblueColorsgreyblackwithOpacitywhite
-fromSwatchprimarySwatchaccentColor
-tealAccent	cardColorbackgroundColor
-errorColorredwhite70black54white60colorSchemebuttonColordisabledColor
-focusColor
-hoverColorhighlightColorsplashColorwhite38black38material2021platformmaterial2014apply
-fontFamilyfontFamilyFallbackpackagemergecolorkDefaultIconLightColorkDefaultIconDarkColorAppBarThemeAppBarThemeData	secondaryrawapplyElevationOverlayColorcupertinoOverrideTheme
-extensionsinputDecorationThemepageTransitionsThemescrollbarThemeuseMaterial3visualDensitycanvasColordividerColor	hintColorprimaryColorprimaryColorDarkprimaryColorLightscaffoldBackgroundColorsecondaryHeaderColorshadowColorunselectedWidgetColor	iconThemeprimaryTextTheme	textTheme
-typographyprimaryIconThemeactionIconThemeappBarTheme
-badgeThemebannerThemebottomAppBarThemebottomNavigationBarThemebottomSheetThemebuttonTheme	cardThemecarouselViewThemecheckboxTheme	chipThemedataTableThemedatePickerThemedialogThemedividerThemedrawerThemedropdownMenuThemeelevatedButtonThemeexpansionTileThemefilledButtonThemefloatingActionButtonThemeiconButtonThemelistTileThemeloadingIndicatorThememenuBarThememenuButtonTheme	menuThemenavigationBarThemenavigationDrawerThemenavigationRailThemeoutlinedButtonThemepopupMenuThemeprogressIndicatorTheme
-radioThemesearchBarThemesearchViewThemesegmentedButtonThemesliderThemesnackBarThemeswitchThemetabBarThemetextButtonThemetextSelectionThemetimePickerThemetoggleButtonsThemetooltipThemebuttonBarThemedialogBackgroundColorindicatorColor_overrideWithSystemColorslocalizeMaptype
-adaptationMaterialsurfaceTintColor	elevationElevationOverlayapplyOverlayCupertinoThemeDataCupertinoThemenewInputDecorationInputDecorator	TextFieldTextFormFieldapplyDefaultsMaterialPageRoutebuildTransitionsPageTransitionsBuilder"debugDefaultTargetPlatformOverride	ScrollbarInkWellInkResponseBadgeBottomAppBarBottomSheetFilledButtontonalextendedfilledfilledTonaloutlinedSegmentedButtonToggleButtonsCardCheckboxListTileshowDatePickershowDateRangePickerDatePickerDialogDateRangePickerDialogInputDatePickerFormFieldAlertDialogDialog
-fullscreenDividerVerticalDividerListTile
-MenuAnchorDropdownMenuMenuBarNavigationBarBottomNavigationBarNavigationDrawerDrawerNavigationRailCircularProgressIndicatorLinearProgressIndicatorRadioListTile	SearchBarSearchAnchorSliderRangeSliderSwitchListTileTabBarTimePickerDialogAppBarSliverAppBarlargeMaterialScrollBehaviorminimumDensitymaximumDensityPopupMenuDivider	DataTable
-BorderSidecreateBorderSideScaffoldPaginatedDataTablematerial2025
-bodyMediumbodyMediumEmphasizedBackButtonIconCloseButtonIconDrawerButtonIconEndDrawerButtonIconMaterialBannerDropdownButton	ButtonBar	CardThemeCarouselView	ChipThemeExpansionTileLoadingIndicator	MenuStyleSubmenuButtonMenuItemButtonProgressIndicatorSelectableTextTooltipintinheritputIfAbsentcomputeLuminancemapidMapEntrylerp
-extensionA
-addEntrieswhereentriescontainsKeykeyentryunmodifiableplatformProvidesSystemColorsvalueonSecondaryaccentColorTextcanvas
-canvasTextdisplayColor	bodyColor
-buttonFacebuttonBorder
-buttonTextstyle	styleFromforegroundColorsidefield	fieldText	fillColor
-labelStyle	hintStylehelperStyleprefixStylesuffixStylecounterStyle	identicaloverrideruntimeType	mapEqualskeysvalueshashAllvoidDiagnosticPropertiesBuilderdebugFillPropertiesfallbackaddIterablePropertydefaultValueleveldebugDiagnosticLevelDiagnosticsPropertyEnumPropertyColorProperty!_colorSchemeLightMediumContrastM3 _colorSchemeDarkMediumContrastM3_colorSchemeLightHighContrastM3_colorSchemeDarkHighContrastM3_colorSchemeLightM3_colorSchemeDarkM3_primaryContrastingColorbarBackgroundColorselectionHandleColorapplyThemeToAllCupertinoTextThemeDataresolveFromCupertinoAppidentityHashCode	baseThemelocalTextGeometrylengthremovefirstcompactRawMaterialButton
-horizontalverticalOffsetBoxConstraintsdebugAssertIsValidminWidthclampDoubledxmaxWidth	minHeightdy	maxHeighthashDoublePropertytoStringShortdebugFormatDoubleDiagnosticableCupertinoThemeDatapÎƒş“xÌŞSË™\‰Ö‰å
-Brightness ‰¯package:flutter/services.dart E€áColorSystemColorSystemColorPalette
-lerpDouble €Ñ   dart:ui     &package:cupertino_ui/cupertino_ui.dart  M   package:flutter/foundation.dart  x   action_buttons.dart  –   action_icons_theme.dart  ¸   app_bar_theme.dart  Õ   badge_theme.dart  ğ   banner_theme.dart  ‚   bottom_app_bar_theme.dart  ‚0    bottom_navigation_bar_theme.dart  ‚[   bottom_sheet_theme.dart  ‚}   button_bar_theme.dart  ‚   button_theme.dart  ‚¹   card_theme.dart  ‚Ó   carousel_theme.dart  ‚ñ   checkbox_theme.dart  ƒ   chip_theme.dart  ƒ)   color_scheme.dart  ƒE   colors.dart  ƒ[   constants.dart  ƒt   data_table_theme.dart  ƒ”   date_picker_theme.dart  ƒµ   dialog_theme.dart  ƒÑ   divider_theme.dart  ƒî   drawer_theme.dart  „
-   dropdown_menu_theme.dart  „-   elevated_button.dart  „L   elevated_button_theme.dart  „q   expansion_tile_theme.dart  „•   filled_button.dart  „²   filled_button_theme.dart  „Õ   !floating_action_button_theme.dart  …   icon_button_theme.dart  …"   ink_ripple.dart  …<   ink_sparkle.dart  …W   ink_splash.dart…‡…¨InteractiveInkFeatureFactory …q   ink_well.dart  …«   input_decorator.dart  …Ê   list_tile.dart  …ã   list_tile_theme.dart  †   loading_indicator_theme.dart  †)   menu_bar_theme.dart  †G   menu_button_theme.dart  †h   menu_theme.dart  †‚   navigation_bar_theme.dart  †¦   navigation_drawer_theme.dart  †Í   navigation_rail_theme.dart  †ò   outlined_button.dart  ‡   outlined_button_theme.dart  ‡6   page_transitions_theme.dart  ‡\   popup_menu_theme.dart  ‡|   progress_indicator_theme.dart  ‡¤   radio_theme.dart  ‡¿   scrollbar_theme.dart  ‡Ş   search_bar_theme.dart  ‡ş   search_view_theme.dart  ˆ   segmented_button_theme.dart  ˆE   slider_theme.dart  ˆa   snack_bar_theme.dart  ˆ€   switch_theme.dart  ˆœ   tab_bar_theme.dart  ˆ¹   text_button.dart  ˆÔ   text_button_theme.dart  ˆõ   text_selection_theme.dart  ‰   text_theme.dart  ‰3   time_picker_theme.dart  ‰T   toggle_buttons_theme.dart  ‰x   tooltip_theme.dart  ‰•   typography.dartÀ ( À"È &p€€€Æ€Ï€ĞLvw•·Ôï‚‚/‚Z‚|‚œ‚¸‚Ò‚ğƒƒ(ƒDƒZƒsƒ“ƒ´ƒĞƒí„	„,„K„p„”„±„Ô… …!…;…V…p…ª…É…â††(†F†g††¥†Ì†ñ‡‡5‡[‡{‡£‡¾‡İ‡ıˆˆDˆ`ˆˆ›ˆ¸ˆÓˆô‰‰2‰S‰w‰”‰®‰¯‰ç‰èŠŠŠ0ŠNŠOŠ¥Š©ŠäŠú‹‹/‹0‹M‹c‹d‹´Œ ŒŒKŒŒŒİ-zËöüd´17ƒÎ÷ı5;PŒ×Û‘P‘T‘‘í’>’T’X’j’n’¾’Ö’Ú“$“m“”“˜“Ö“Ú“í”*”Y”s”t””¨”©”ì••=•>••…•¨•ğ•ò•ó–>–B––¬–°–Ú–Ş—*—C—\—q—Š—Ÿ—Ñ—ä—ó˜˜˜.˜C˜X˜h˜y˜Œ˜©˜ä˜ê™7™z™‘™›™œ™æ™ûš	šššWškš–š£š¤šÚšà›-›x›’›˜›¨›®œ3œJœLœMœ…œ‰œÒh©­ò4|˜œª®ÿŸ&ŸsŸ‘Ÿ¶Ÿù    a … † Å ç é ê¡:¡b¡f¡³¡ÿ¢B¢F¢–¢ç£5£a£e£´¤¤J¤•¤æ¥1¥f¥j¥|¥€¥Ä¦¦Q¦˜¦Û§§§]§¦§Í§Ñ¨¨¨&¨*¨Z¨¨¨›¨Á© ©©U©£©ï©õªEª“ªİ«
-««_«­«÷¬?¬¬¤¬ª¬ö­4­s­¿®®.®4®}®Ê¯¯L¯R¯˜¯è°6°h°n°¼°ä°ê±3±|±‚±Ã²²4²:²Ÿ²ô³T³›³¡³±³·´´E´†´â´øµHµ–µä¶¶	¶&¶U¶{¶´¶ç·4·V·ˆ·¸·Ö·ş¸/¸G¸b¸„¸‘¸¯¸Ë¸ç¹¹X¹©¹á¹ùºº)ºBºYºtºŠº¡ººº×ºõ»»;»\»t»Œ»®»Î»æ¼¼!¼?¼d¼…¼Ÿ¼»¼Ó¼ı½@½Y½y½£½Ñ¾¾9¾[¾y¾§¾Í¾ë¿¿=¿_¿ƒ¿¥¿ÓÀ @À @5À @cÀ @¡À @ËÀ @ñÀ A'À AKÀ AuÀ A“À AÃÀ AùÀ B+À B]À B…À B½À BİÀ CÀ C/À CcÀ C…À C«À CÍÀ CïÀ DÀ DIÀ DsÀ D£À DÇÀ DıÀ EÀ E0À EmÀ EsÀ E›À E¬À EâÀ FÀ F$À FFÀ FWÀ FŒÀ FÈÀ FÎÀ FéÀ FğÀ GÀ GOÀ GÀ G«À H À HHÀ H‚À H¼À IÀ IÀ I…À IÀ I˜À IÀ IİÀ JÀ JÀ J@À JcÀ J‚À JÂÀ JãÀ KÀ K'À KkÀ KqÀ K¬À KßÀ L(À LCÀ LbÀ LnÀ LÀ LËÀ M
-À MIÀ MPÀ M~À MŠÀ MàÀ N)À NcÀ N©À NÌÀ NÓÀ O!À ODÀ O\À O…À O­À OĞÀ OÑÀ OŞÀ OêÀ PÀ P3À PdÀ P©À PôÀ QÀ QÀ QQÀ QÀ QÌÀ Q÷À R:À RuÀ R¨À RÍÀ RùÀ SÀ SJÀ SrÀ S}À S…À SÖÀ S×À T.À TŠÀ TìÀ TíÀ U9À UeÀ UÀ UÇÀ UğÀ VÀ VQÀ VÀ VÅÀ VËÀ VõÀ WÀ WYÀ WºÀ XÀ XLÀ XšÀ X÷À YTÀ YvÀ Y¹À YæÀ Z#À ZtÀ Z¹À ZòÀ [À [BÀ [À [©À [òÀ \À \<À \CÀ \‹À \ÛÀ ])À ]tÀ ]ÅÀ ^À ^'À ^GÀ ^ŒÀ ^°À ^ÎÀ ^ìÀ _À _2À _fÀ _mÀ _­À ` À `PÀ `QÀ `qÀ `‘À `áÀ aÀ agÀ aÄÀ aâÀ b+À b‚À bˆÀ b®À cÀ cFÀ cvÀ cÀ c…À c À cãÀ d4À d:À dmÀ dµÀ dÎÀ eÀ e<À ecÀ e–À eÊÀ eËÀ eãÀ fFÀ feÀ fÀ fµÀ féÀ gGÀ gOÀ gUÀ g€À gµÀ gîÀ h5À hlÀ h•À hÎÀ hÿÀ i(À i[À iÀ i½À iìÀ jÀ jRÀ jÀ jÊÀ kÀ kLÀ kÀ k²À kóÀ l"À lWÀ l€À l»À lüÀ m9À mvÀ m©À mìÀ nÀ nJÀ nÀ n¾À nëÀ oÀ oIÀ ovÀ o«À oæÀ pÀ pVÀ p…À p»À pîÀ q7À qœÀ qÀ q¼À rÀ r^À r®À rÔÀ rÕÀ rôÀ s,À sjÀ s À sÜÀ t*À t^À tÀ tªÀ tĞÀ tôÀ uÀ u:À uIÀ uiÀ u…À u¥À uÉÀ uëÀ v	À v/À vKÀ viÀ v‹À vµÀ váÀ wÀ wKÀ wkÀ w‹À w¿À wáÀ wıÀ x'À xCÀ xaÀ x‹À x¥À xÍÀ y1À y‚À y À yÀÀ yìÀ z&À zPÀ zpÀ zŒÀ z¸À zÜÀ zøÀ {À {FÀ {fÀ {ˆÀ {¨À {ÔÀ |À |2À |^À |šÀ |ÂÀ |æÀ }À }<À }dÀ }€À }®À }âÀ ~À ~BÀ ~hÀ ~À ~¼À ~âÀ 
-À <À \À €À  À ÀÀ èÀ €À €>À €lÀ €À €ÆÀ €ìÀ  À FÀ MÀ NÀ iÀ šÀ  À ²À ¶À ·À ‚À ‚>À ‚vÀ ‚|À ‚½À ƒÀ ƒ"À ƒ:À ƒŠÀ ƒØÀ „&À „JÀ „KÀ „hÀ „‰À „·À „áÀ „ÿÀ …'À …PÀ …xÀ …”À …¶À …×À …÷À †À †%À †DÀ †šÀ †ëÀ ‡#À ‡BÀ ‡_À ‡€À ‡ À ‡¾À ‡àÀ ‡ıÀ ˆÀ ˆ;À ˆ_À ˆ„À ˆ¯À ˆ×À ˆöÀ ‰À ‰>À ‰^À ‰{À ‰ŸÀ ‰ÃÀ ‰àÀ ‰şÀ ŠÀ Š9À ŠXÀ ŠvÀ Š•À ŠºÀ ŠæÀ ‹
-À ‹)À ‹FÀ ‹kÀ ‹ŒÀ ‹©À ‹ËÀ ‹îÀ ŒÀ Œ-À ŒLÀ ŒqÀ Œ˜À Œ¾À ŒãÀ À 3À TÀ }À À ÀÀ İÀ À ,À SÀ zÀ œÀ ÆÀ äÀ À )À QÀ pÀ ‘À °À ÏÀ òÀ À ;À aÀ À ·À ÈÀ êÀ ‘'À ‘-À ‘UÀ ‘fÀ ‘œÀ ‘ØÀ ‘ŞÀ ’À ’À ’MÀ ’‰À ’À ’±À ’êÀ “5À “^À “…À “†À “ÔÀ ”À ”	À ”EÀ ”‘À ”ÛÀ •!À •'À •rÀ •ÁÀ •ıÀ –À –À –À –XÀ –À –”À –ßÀ —À —	À —À —*À —qÀ —»À —ÃÀ —ÍÀ —ÓÀ —èÀ —îÀ ˜ À ˜WÀ ˜rÀ ˜˜À ˜²À ˜ÊÀ ˜ÑÀ ™À ™À ™eÀ ™¿À šÀ š À š6À šVÀ š€À š©À šÑÀ ›À ›+À ›hÀ ›šÀ ›ÇÀ ›ãÀ œÀ œ/À œ6À œ:À œ;À œXÀ œ^À œ¬À œúÀ -À xÀ yÀ •À ›À éÀ 7À iÀ ³À ´À îÀ ôÀ Ÿ7À Ÿ=À Ÿ‹À ŸÙÀ ŸßÀ  .À  CÀ  ¦À  §À  ìÀ  òÀ ¡EÀ ¡À ¡‘À ¡ÎÀ ¡üÀ ¢À ¢8À ¢”À ¢›À ¢µÀ ¢¹À ¢ºÀ ¢ŞÀ ¢äÀ £,À £pÀ ££À £ÚÀ £ÛÀ ¤)À ¤uÀ ¤ÁÀ ¤ãÀ ¤äÀ ¤ÿÀ ¥ À ¥NÀ ¥oÀ ¥uÀ ¥ÂÀ ¦À ¦ZÀ ¦hÀ ¦nÀ ¦ºÀ §	À §OÀ §šÀ §×À §İÀ ¨À ¨VÀ ¨£À ¨îÀ ©À ©%À ©_À ©eÀ ©¯À ©÷À ª<À ªkÀ ªqÀ ªÀ ª‡À ªÕÀ ªíÀ «<À «mÀ «¾À «æÀ ¬À ¬À ¬[À ¬yÀ ¬À ¬ÈÀ ­À ­aÀ ­§À ­­À ­ÿÀ ®JÀ ®‡À ®ˆÀ ®±À ®·À ¯À ¯AÀ ¯GÀ ¯vÀ ¯|À ¯À ¯–À ¯èÀ °À °À °TÀ °ŸÀ °ÈÀ °ÎÀ ±À ±À ±)À ±/À ±?À ±EÀ ±•À ±ÎÀ ±ÏÀ ²À ²À ²`À ²fÀ ²™À ²ÅÀ ²ÆÀ ³À ³YÀ ³_À ³“À ³ÈÀ ³ÉÀ ´À ´JÀ ´PÀ ´{À ´²À ´³À ´óÀ ´ùÀ µIÀ µ’À µ£À µØÀ µÙÀ ¶À ¶#À ¶qÀ ¶¿À ¶åÀ ·À ·À ·YÀ ·_À ·®À ·üÀ ¸À ¸À ¸eÀ ¸®À ¸ıÀ ¹GÀ ¹ŒÀ ¹ËÀ ºÀ ºlÀ º¥À º«À ºúÀ »GÀ »’À »âÀ ¼3À ¼gÀ ¼“À ¼™À ¼åÀ ½À ½À ½WÀ ½‚À ½ƒÀ ½ÆÀ ½ßÀ ½åÀ ½õÀ ½ûÀ ¾AÀ ¾À ¾ºÀ ¿À ¿1À ¿eÀ ¿fÀ ¿±À ¿·À ¿üÀ À?À ÀQÀ ÀWÀ À™À ÀáÀ Á/À ÁaÀ ÁgÀ ÁyÀ ÁÀ ÁÍÀ ÂÀ ÂXÀ Â›À Â¡À ÃÀ ÃÀ ÃmÀ ÃÉÀ Ä%À ÄÀ ÄİÀ ÄãÀ Å!À ÅfÀ ÅlÀ ÅºÀ Æ
-À Æ4À Æ:À ÆTÀ ÆZÀ Æ‰À ÆÀ Æ À ÆİÀ ÇÀ Ç:À Ç@À ÇUÀ ÇoÀ Ç˜À Ç¿À ÇÑÀ ÈDÀ ÈÀ ÉÀ ÉOÀ ÉgÀ ÉšÀ É«À ÉìÀ Ê=À ÊUÀ ÊŞÀ ËÀ ËDÀ Ë`À Ë™À ËåÀ Ì*À ÌVÀ Ì¬À ÌİÀ ÍÀ Í,À ÍVÀ ÍƒÀ Í°À ÍöÀ Î3À ÎÀ Î–À ÎŞÀ ÏÀ ÏIÀ ÏOÀ Ï_À ÏeÀ Ï¤À Ï¿À ÏÀÀ ĞÀ ĞÀ ĞMÀ Ğ“À ĞáÀ Ñ.À ÑÀ Ñ¸À Ñ¾À Ò
-À Ò[À ÒªÀ ÒùÀ ÓHÀ ÓÀ Ó“À ÓãÀ Ô2À Ô^À ÔdÀ Ô®À ÔõÀ ÕBÀ ÕHÀ Õ’À ÕÕÀ ÕÛÀ Ö)À Ö}À Ö–À ÖœÀ ÖñÀ ×#À ×tÀ ×¤À ×¹À ×ŞÀ ×ßÀ ×êÀ ×ëÀ Ø(À ØCÀ ØDÀ ØÀ Ø˜À Ø™À ØÍÀ ØÓÀ Ù$À ÙuÀ ÙÅÀ ÚÀ Ú3À ÚTÀ ÚUÀ ÚšÀ ÚÜÀ ÚùÀ ÛÀ ÛÀ ÛXÀ ÛŸÀ Û¥À ÛğÀ ÜÀ Ü.À Ü/À ÜyÀ Ü“À Ü”À ÜÖÀ İÀ İ"À İ#À İeÀ İÀ İ˜À İ™À İâÀ İóÀ ŞÀ ŞÀ Ş^À ŞdÀ Ş°À ŞøÀ ßFÀ ß{À ß—À ß˜À ßÆÀ ßæÀ ßçÀ àÀ à7À à8À à…À àÑÀ àøÀ àùÀ áOÀ á{À áãÀ â!À âEÀ âFÀ â‘À â—À â½À âÃÀ ãÀ ã^À ãªÀ ã÷À ä À ä;À ä<À ä]À äcÀ äsÀ ä¹À äÔÀ äÕÀ åÀ åaÀ å†À å‡À å¥À å¦À åêÀ æÀ æÀ æGÀ æoÀ æpÀ æªÀ æÎÀ æÏÀ çÀ çÀ çmÀ ç´À çÿÀ èIÀ èšÀ èêÀ é1À é~À é‘À é®À é¯À éşÀ êÀ ê;À êZÀ ê[À êqÀ êrÀ ê¾À êòÀ ë À ë!À ëoÀ ëÀ ë²À ë³À ëèÀ ìÀ ìÀ ìZÀ ì‡À ìˆÀ ìÛÀ íÀ íÀ í^À ímÀ í¬À í­À íşÀ î-À î.À îÀ î–À î»À î¼À îïÀ îõÀ ï+À ïLÀ ïMÀ ï À ïÑÀ ïÒÀ ğ!À ğJÀ ğKÀ ğÀ ğ…À ğ»À ğÜÀ ğİÀ ñ$À ñ3À ñ^À ñ_À ñ­À ñ¼À ñéÀ ñêÀ òÀ òDÀ òEÀ ò”À ò³À òÚÀ òÛÀ ó(À óMÀ óNÀ ó¡À óÒÀ óÓÀ ôÀ ô0À ôeÀ ôfÀ ô¯À ôâÀ ôãÀ õ'À õ>À õoÀ õpÀ õ³À õÑÀ öÀ öÀ öWÀ ölÀ ö™À öšÀ öŞÀ ÷À ÷À ÷TÀ ÷À ÷À ÷ßÀ øÀ øEÀ øFÀ ø“À øàÀ ùÀ ùÀ ù_À ù À ùÁÀ ùÂÀ úÀ ú.À úaÀ úbÀ ú²À úÑÀ û
-À ûÀ ûZÀ ûƒÀ û¸À û¹À ûıÀ üÀ üKÀ üLÀ ü™À ü¬À ü×À üØÀ ı0À ıkÀ ılÀ ı¸À ıÛÀ ıÜÀ ş,À şWÀ şXÀ şÃÀ şğÀ şñÀ ÿGÀ ÿ~À ÿÀ ÿÌÀ ÿñÀ ÿòÀ HÀ qÀ rÀ ¿À äÀ åÀ8À]À^À¢À·ÀäÀåÀ8ÀXÀ‹ÀŒÀÜÀ	À
-À^À‘À’ÀàÀÀÀXÀgÀ‡ÀÂÀÆÀÀ0À1ÀbÀqÀ¥ÀßÀãÀÀ	ÀEÀTÀ‡ÀÁÀÅÀãÀäÀ?ÀEÀƒÀšÀêÀ8À†ÀªÀ«ÀÈÀ÷À	À	VÀ	‰À	«À	İÀ
-À
-+À
-SÀ
-„À
-¦À
-³À
-ÑÀ
-íÀCÀ”ÀÌÀäÀúÀÀ-ÀDÀ_ÀuÀŒÀ¥ÀÂÀàÀÀ%À=ÀUÀwÀ—ÀµÀÚÀûÀÀ1ÀIÀsÀ¶ÀÏÀïÀÀGÀƒÀ¯ÀÑÀïÀÀCÀaÀ‰À³ÀÕÀùÀÀIÀ{À«ÀÙÀÀAÀgÀÀÁÀëÀ	À9ÀoÀ¡ÀÓÀûÀ3ÀSÀ{À¥ÀÙÀûÀ!ÀCÀeÀÀ¿ÀéÀÀ=ÀsÀ„ÀÌÀ
-ÀOÀ‘ÀÍÀÓÀëÀüÀÀ[ÀaÀ‰ÀšÀĞÀÀÀ4ÀEÀzÀ¶À¼À×ÀŞÀ À!À–À¾ÀøÀ2ÀxÀ•ÀûÀÀÀÀÀ/ÀÀÑÀ!ÀGÀHÀgÀÅÀ&À{ÀàÀüÀVÀ¨À÷À "À _À ™À êÀ!À!=À!wÀ!†À!ºÀ!èÀ"?À"yÀ"°À"áÀ#À#LÀ#}À#´À#÷À$=À$•À$äÀ%À%LÀ%À%ÀÀ%îÀ&1À&tÀ&¢À&ÓÀ&íÀ'-À'}À'•À'¸À'äÀ(	À(AÀ(£À(¯À(¹À(ıÀ)À)9À)mÀ)³À*À*QÀ*…À*³À*ùÀ+3À+aÀ+À+ŞÀ,À,IÀ,}À,ÃÀ-À-XÀ-À-üÀ.<À.vÀ.ÈÀ.ÿÀ/?À/mÀ/¶À0À0TÀ0 À0İÀ12À1cÀ1 À1àÀ2/À2cÀ2À2ÑÀ3À3EÀ3À3ÎÀ4À4NÀ4†À4¿À5À5NÀ5UÀ5YÀ5ZÀ5ªÀ5øÀ6EÀ6€À6µÀ6¶À6÷À7SÀ7ªÀ7«À7øÀ8.À84À8„À8ÕÀ9%À9YÀ9©À9ñÀ:=À:À:ÜÀ;+À;|À;ƒÀ;ÑÀ;âÀ;éÀ<7À<aÀ<bÀ<“À<ÓÀ<ŞÀ=À=RÀ=•À= À=©À=°À=´À=µÀ=ùÀ>À>À>hÀ>™À>×À?À?À?TÀ?§À?ùÀ@JÀ@|À@ÀÀ@İÀA-ÀALÀARÀAnÀArÀAsÀA¨ÀA®ÀAâÀAèÀBÀBOÀB`ÀBqÀBÀB…ÀB–ÀBèÀBùÀC#ÀC+ÀCoÀCËÀCÓÀCóÀDÀD3ÀD–ÀDŸÀD¦ÀD§ÀDÁÀDÅÀDÆÀEÀEtÀEÀÀEúÀF ÀF`ÀFœÀFæÀG4ÀG<ÀG@ÀGAÀGkÀG ÀG³ÀG¹ÀGºÀHÀHÀH<ÀH=ÀHSÀHTÀHpÀH™ÀHÌÀIÀI1ÀIcÀIlÀIÀIÃÀIõÀIşÀJÀJÀJ'ÀJXÀJ‹ÀJºÀJ»ÀJÖÀJôÀK*ÀKUÀK‘ÀKÍÀLÀLÀLeÀLrÀL}ÀL«ÀLÒÀMÀMJÀM„ÀM›ÀMâÀMïÀMúÀN0ÀN[ÀN—ÀNÓÀOÀO$ÀOkÀOxÀOƒÀOµÀOŞÀPÀPVÀPÀP§ÀPîÀPûÀQÀQHÀQ‚ÀQ¼ÀQÇÀQĞÀQÖÀQ×ÀR ÀRRÀRSÀRvÀR”ÀRÑÀS ÀSÀSvÀS´ÀSÉÀT(ÀTfÀT}ÀTŞÀUÀU3ÀU”ÀUÒÀUéÀVJÀVˆÀV ÀWÀW@ÀWKÀWTÀWZÀW[ÀWmÀWqÀWrÀW¡ÀW§ÀWÊÀXÀX#ÀX3ÀX9ÀXSÀX¥ÀXõÀYEÀYkÀYlÀY‹ÀYÍÀY÷ÀZ ÀZJÀZ§ÀZØÀ[/À[‰À[àÀ\À\iÀ\«À\êÀ]8À]GÀ]ˆÀ]ÃÀ^	À^PÀ^”À^ÒÀ_À_WÀ_•À_ÙÀ`)À`|À`áÀa=Àa~Àa¿ÀbÀb@Àb‚ÀbÙÀc,ÀcjÀc¬ÀcÆÀd ÀdjÀd°ÀeÀedÀe§ÀeËÀeïÀeúÀfÀfbÀfÀfàÀgBÀg”Àg×Àh-Àh‡ÀhÑÀiÀijÀiÌÀjÀj$ÀjCÀjNÀjXÀjÀj­ÀjËÀjÖÀjàÀkCÀkˆÀk­ÀkÒÀkİÀkçÀlBÀl•ÀlÒÀlóÀmÀmÀm)ÀmxÀmÓÀnÀnMÀnkÀn‰Àn”ÀnÀnÛÀnüÀoÀo(Ào2ÀokÀoŠÀo©Ào´Ào¾Ào÷ÀpÀp5Àp@ÀpJÀp¡ÀpàÀqÀq$Àq/Àq9ÀqÀqÖÀr1ÀrlÀrŒÀr¬Àr·ÀrÀÀs
-Às\Às¦ÀsğÀtKÀt‚Àt Àt¾ÀtÉÀtÓÀu-ÀudÀu‚Àu Àu«ÀuµÀvÀv<Àv’ÀvñÀw;ÀwBÀwFÀwGÀwSÀwvÀw¢Àw¶Àw¼ÀwİÀx1ÀxƒÀxÕÀxıÀy6Ày€ÀyÂÀyõÀz3ÀzsÀz±Àz×À{	À{9À{gÀ{—À{¨À{ÔÀ{üÀ|(À|XÀ|†À|°À|âÀ}
-À}4À}bÀ}˜À}ĞÀ~À~RÀ~~À~ªÀ~êÀÀ6ÀlÀ¢ÀÊÀôÀ€À€DÀ€pÀ€šÀ€ÆÀ€şÀDÀzÀ¦ÀÎÀ‚À‚6À‚^À‚À‚ÄÀ‚ğÀƒÀƒJÀƒ‚Àƒ¾ÀƒøÀ„0À„xÀ„¬À„ÜÀ…À…JÀ…~À…¦À…àÀ† À†\À†˜À†ÊÀ‡À‡6À‡hÀ‡œÀ‡ÚÀˆÀˆ6ÀˆbÀˆÀˆÂÀˆüÀ‰0À‰jÀ‰˜À‰ÒÀŠÀŠDÀŠtÀŠxÀŠyÀŠ…ÀŠšÀŠ¸À‹
-À‹ZÀ‹ªÀ‹ĞÀ‹ÑÀ‹ğÀŒÀŒ,ÀŒNÀŒlÀŒ†ÀŒ¢ÀŒ¾ÀŒÛÀŒ÷ÀÀÀ2ÀFÀ[ÀjÀ}ÀÀ¡À¶ÀÊÀÜÀòÀÀÀ)ÀAÀZÀyÀ•À¨À»ÀØÀúÀÀ#À;ÀLÀ^ÀxÀÀ¢À´ÀÇÀàÀ ÀÀ+À<ÀUÀjÀ{À‘À¨À»ÀÏÀâÀûÀ‘À‘0À‘IÀ‘jÀ‘À‘–À‘³À‘ÇÀ‘ŞÀ‘ïÀ’	À’&À’AÀ’\À’rÀ’À’¢À’¸À’ÏÀ’ëÀ’şÀ“À“&À“9À“PÀ“jÀ“À“›À“¯À“çÀ“ıÀ”À”0À”7À”ZÀ”^À”_À”kÀ”°À”ÛÀ•	À•YÀ•§À•õÀ–À–À–7À–KÀ–xÀ–À–­À–åÀ—À—À—À—/À—PÀ—vÀ—šÀ—ÀÀ—ÉÀ—ĞÀ—äÀ˜À˜>À˜^À˜˜À˜¾À˜ÇÀ˜ÎÀ˜âÀ™À™)À™DÀ™yÀ™ŸÀ™¨À™¯À™ÃÀ™øÀšÀš6Àš\ÀšeÀšlÀš€Àš²ÀšÓÀšòÀ›À›!À›(À›<À›mÀ›À›«À›ÑÀ›ÚÀ›áÀ›õÀœÀœ-Àœ?ÀœlÀœ’Àœ›Àœ¢Àœ¶ÀœåÀœÿÀÀIÀoÀxÀÀ“ÀÌÀåÀüÀ-ÀSÀ\ÀcÀwÀ˜À°ÀÆÀöÀŸÀŸ%ÀŸ,ÀŸ@ÀŸjÀŸƒÀŸšÀŸËÀŸñÀŸúÀ À À #À 8À OÀ dÀ “À ¹À ÂÀ ÉÀ İÀ òÀ¡À¡À¡GÀ¡mÀ¡vÀ¡}À¡‘À¡¹À¡ĞÀ¡åÀ¢À¢:À¢CÀ¢JÀ¢^À¢sÀ¢ŒÀ¢£À¢ÔÀ¢úÀ£À£
-À£À£3À£KÀ£aÀ£‘À£·À£ÀÀ£ÇÀ£ÛÀ£ğÀ¤À¤À¤HÀ¤nÀ¤wÀ¤~À¤’À¤§À¤ÁÀ¤ÙÀ¥À¥1À¥:À¥AÀ¥UÀ¥jÀ¥À¥’À¥¿À¥åÀ¥îÀ¥õÀ¦	À¦À¦4À¦HÀ¦vÀ¦œÀ¦¥À¦¬À¦ÀÀ¦ÕÀ¦ñÀ§À§?À§eÀ§nÀ§uÀ§‰À§À§»À§ÖÀ¨À¨1À¨:À¨AÀ¨UÀ¨jÀ¨‚À¨˜À¨ÈÀ¨îÀ¨÷À¨şÀ©À©'À©JÀ©kÀ©¦À©ÌÀ©ÕÀ©ÜÀ©ğÀªÀª%ÀªCÀª{Àª¡ÀªªÀª±ÀªÅÀªÚÀªñÀ«À«5À«[À«dÀ«kÀ«À«”À««À«ÀÀ«ïÀ¬À¬À¬%À¬9À¬NÀ¬oÀ¬À¬ÇÀ¬íÀ¬öÀ¬ıÀ­À­1À­‘À­˜À­¬À­ÖÀ­òÀ®À®2À®;À®BÀ®VÀ®|À®˜À®²À®ØÀ®áÀ®èÀ®üÀ¯XÀ¯_À¯sÀ¯šÀ¯°À¯ÄÀ¯òÀ°À°!À°(À°@À°TÀ°„À°ŸÀ°¸À°ŞÀ°çÀ°îÀ±À±.À±EÀ±ZÀ±‰À±¯À±¸À±¿À±ÓÀ±şÀ²À²(À²VÀ²|À²…À²ŒÀ² À²ÔÀ²ëÀ³ À³/À³UÀ³^À³eÀ³yÀ³«À³ÈÀ³ãÀ´À´>À´GÀ´NÀ´bÀ´›À´¿À´áÀµÀµCÀµLÀµSÀµgÀµ˜Àµ´ÀµÎÀ¶À¶(À¶1À¶8À¶LÀ¶xÀ¶À¶¤À¶ÊÀ¶ÓÀ¶ÚÀ¶îÀ·NÀ·UÀ·iÀ·›À·¸À·ÓÀ¸À¸.À¸7À¸>À¸RÀ¸€À¸™À¸°À¸áÀ¹À¹À¹À¹+À¹‹À¹’À¹¦À¹ÕÀ¹ïÀºÀº9Àº_ÀºhÀºoÀºƒÀº³ÀºÎÀºçÀ»À»@À»IÀ»PÀ»dÀ»À»§À»¼À»ëÀ¼À¼À¼!À¼5À¼bÀ¼zÀ¼À¼ÀÀ¼æÀ¼ïÀ¼öÀ½
-À½6À½MÀ½bÀ½‘À½·À½ÀÀ½ÇÀ½ÛÀ¾À¾*À¾EÀ¾zÀ¾ À¾©À¾°À¾ÄÀ¾øÀ¿À¿4À¿kÀ¿‘À¿šÀ¿¡À¿µÀ¿èÀÀÀÀ"ÀÀHÀÀQÀÀXÀÀlÀÀÀÀ»ÀÀÖÀÁÀÁ1ÀÁ:ÀÁAÀÁUÀÁÀÁ´ÀÁ×ÀÂÀÂ:ÀÂCÀÂJÀÂ^ÀÂÀÂ©ÀÂÂÀÂõÀÃÀÃ$ÀÃ+ÀÃ?ÀÃmÀÃ†ÀÃÀÃÎÀÃôÀÃıÀÄÀÄÀÄNÀÄoÀÄÀÄÇÀÄíÀÄöÀÄıÀÅÀÅ>ÀÅVÀÅlÀÅœÀÅÂÀÅËÀÅÒÀÅæÀÆÀÆ1ÀÆJÀÆ}ÀÆ£ÀÆ¬ÀÆ³ÀÆÇÀÆñÀÇÀÇÀÇFÀÇlÀÇuÀÇ|ÀÇÀÇÃÀÇáÀÇıÀÈ3ÀÈYÀÈbÀÈiÀÈ}ÀÈ³ÀÈÔÀÈóÀÉ,ÀÉRÀÉ[ÀÉbÀÉvÀÉªÀÉÉÀÉæÀÊÀÊCÀÊLÀÊSÀÊgÀÊ›ÀÊºÀÊ×ÀËÀË4ÀË=ÀËDÀËXÀË‡ÀË¡ÀË¹ÀËëÀÌÀÌÀÌ!ÀÌ5ÀÌlÀÌÀÌ®ÀÌèÀÍÀÍÀÍÀÍ2ÀÍ]ÀÍsÀÍ‡ÀÍµÀÍÛÀÍäÀÍëÀÍÿÀÎ.ÀÎHÀÎ`ÀÎ’ÀÎ¸ÀÎÁÀÎÈÀÎÜÀÏÀÏ'ÀÏ@ÀÏsÀÏ™ÀÏ¢ÀÏ©ÀÏ½ÀÏòÀĞÀĞ0ÀĞhÀĞÀĞ—ÀĞÀĞ²ÀĞŞÀĞõÀÑ
-ÀÑ0ÀÑ9ÀÑ@ÀÑTÀÑ‚ÀÑ›ÀÑ²ÀÑãÀÒ	ÀÒÀÒÀÒ-ÀÒYÀÒpÀÒ…ÀÒ´ÀÒÚÀÒãÀÒêÀÒşÀÓ*ÀÓAÀÓVÀÓ|ÀÓ…ÀÓŒÀÓ ÀÓĞÀÓëÀÔÀÔ7ÀÔ]ÀÔfÀÔmÀÔÀÔ´ÀÔÒÀÔîÀÕ$ÀÕJÀÕSÀÕZÀÕnÀÕÀÕ¹ÀÕÒÀÖÀÖ+ÀÖ4ÀÖ;ÀÖOÀÖ‚ÀÖ ÀÖ¼ÀÖâÀÖëÀÖòÀ×À×3À×KÀ×aÀ×‡À×À×—À×ÍÀ×áÀØÀØ*ÀØBÀØtÀØšÀØ£ÀØªÀØ¾ÀØÓÀØôÀÙÀÙLÀÙrÀÙ{ÀÙ‚ÀÙ–ÀÙ«ÀÙÅÀÙİÀÚÀÚ5ÀÚ>ÀÚEÀÚIÀÚKÀÚLÀÚÀÚÍÀÛ ÀÛqÀÛÀÀÜÀÜ?ÀÜoÀÜtÀÜvÀÜwÀÜ¹ÀÜíÀİÀİGÀİIÀİJÀİ”Àİ·Àİ»ÀŞÀŞQÀŞ]ÀŞaÀŞ°ÀŞşÀßÀßNÀß’Àß–ÀßçÀà2ÀàÀà£Àà§ÀàµÀà¹ÀáÀáRÀá`Àá¢ÀáÌÀâÀâmÀâºÀâîÀã1Àã‚ÀãªÀãğÀãşÀäÀäoÀäxÀäyÀäĞÀåÀå[ÀåxÀå‰ÀåµÀåãÀæÀæGÀæ{Àæ´ÀæìÀç0ÀçaÀçjÀçkÀçÀçÊÀçËÀç×Àè7Àè8ÀèDÀè`Àè²Àè³Àè¿ÀèæÀéEÀéFÀéRÀéyÀéÚÀéÛÀêÀêÀê\Àê©ÀêùÀë3Àë9ÀëŠÀëÑÀìÀìÀìJÀìfÀìÀì£ÀìÊÀìéÀíÀí.ÀíIÀíPÀí~Àí”Àí¼ÀíÜÀî Àî:ÀîXÀîˆÀîÂÀîöÀï Àï)Àï0Àï4Àï5ÀïAÀïzÀïÉÀïäÀğ)ÀğÀğ¶ÀğäÀğúÀñ:ÀñAÀñEÀñGÀñHÀñ—ÀñçÀò7Àò„Àò¼ÀòÀÀóÀó\Àó‘Àó¹Àô	Àô'ÀôrÀô“Àô¾ÀôëÀõ+ÀõVÀõÀõ™Àõ¢Àõ£ÀõøÀöÀöÀöÀö'ÀöJÀö–Àö—Àö´ÀöÙÀöÚÀ÷(À÷AÀ÷MÀ÷¦À÷§À÷³À÷ÖÀø!ÀøIÀø{Àø¬ÀøëÀøïÀøñÀøòÀùAÀùoÀùsÀùÂÀùãÀùüÀú8Àú9Àú‰ÀúÓÀúãÀûÀû	Àû@ÀûFÀû—ÀûÁÀûÛÀûÜÀü'ÀübÀüÀü©ÀüÌÀüæÀüûÀıÀı*ÀıRÀıXÀı{ÀıÀıÀı‚Àı¿ÀıÃÀşÀşUÀş†ÀşŠÀşØÀÿ(ÀÿsÀÿ‘Àÿ•ÀÿèÀ <À –À šÀ çÀ6À…ÀÀ“ÀÚÀŞÀğÀşÀÀ,À@À‹ÀÀµÀÍÀÜÀ÷ÀÀÀÀ!ÀsÀ¥ÀÀÀAÀpÀvÀÆÀşÀBÀlÀ–ÀÂÀîÀïÀÀ?À@ÀcÀÀÀÎÀÔÀ!ÀoÀˆÀÁÀÂÀÀÀ]À­ÀıÀ	?À	EÀ	À	İÀ	ŞÀ
-#À
-)À
-uÀ
-ÆÀÀKÀQÀÀåÀæÀ5À~À„ÀËÀÀ-À3ÀCÀIÀ•ÀÉÀÀ;ÀqÀ©ÀªÀúÀ À[À¸À¾ÀÎÀÔÀÀQÀÀ¼ÀÀoÀvÀzÀ{ÀÆÀÜÀÀ9ÀjÀ•ÀœÀ À¡À×ÀİÀ(ÀyÀÄÀÀJÀmÀsÀƒÀ‰ÀİÀÀzÀ•À–ÀÊÀĞÀÀjÀµÀùÀ;À^ÀdÀtÀzÀÎÀ ÀiÀ‚ÀƒÀ×ÀİÀ-ÀiÀoÀ¶ÀâÀÀRÀ£ÀÓÀíÀîÀ"À&À'ÀYÀ£À¾ÀÎÀÔÀîÀ,ÀdÀkÀoÀpÀ¾ÀëÀñÀAÀtÀ¸ÀæÀÀ$ÀZÀgÀ…ÀÀ¬ÀãÀğÀÀÀÀ#À$À0ÀSÀÀ“À™ÀüÀ  À À À FÀ GÀ SÀ ˜À ÃÀ!À!aÀ!eÀ!fÀ!rÀ!À!üÀ" À"   6/// @docImport 'package:material_ui/material_ui.dart';E€Ğ €á  L  w  •  ·  Ô  ï  ‚  ‚/  ‚Z  ‚|  ‚œ  ‚¸  ‚Ò  ‚ğ  ƒ  ƒ(  ƒD  ƒZ  ƒs  ƒ“  ƒ´  ƒĞ  ƒí  „	  „,  „K  „p  „”  „±  „Ô  …   …!  …;  …V  …p …‡…¨…ª  …É  …â  †  †(  †F  †g  †  †¥  †Ì  †ñ  ‡  ‡5  ‡[  ‡{  ‡£  ‡¾  ‡İ  ‡ı  ˆ  ˆD  ˆ`  ˆ  ˆ›  ˆ¸  ˆÓ  ˆô  ‰  ‰2  ‰S  ‰w  ‰”  ‰¯‰Ö‰å‰è	  ‹! ‹+      ŠüŠü2 /// Creates an [Adaptation].ŠõŠõŠõ     ‹2‹20‹X/// The adaptation's type.    ZZd   kkm  ‹f‹f…%T„&/// Typically, this is overridden to return an instance of a custom component
-/// ThemeData class, like [SwitchThemeData], instead of the defaultValue.
-///
-/// Factory constructors that support adaptations - currently only
-/// [Switch.adaptive] - look for a type-specific adaptation in
-/// [ThemeData.adaptationMap] when computing their effective default component
-/// theme. If a matching adaptation is not found, the component may choose to
-/// use a default adaptation. For example, the [Switch.adaptive] component
-/// uses an empty [SwitchThemeData] if a matching adaptation is not found, for
-/// the sake of backwards compatibility.
-///
-/// <callout-box>
-///
-/// This sample shows how to create and use subclasses of [Adaptation] that
-/// define adaptive [SwitchThemeData]s. The [adapt] method in this example is
-/// overridden to only customize cupertino-style switches, but it can also be
-/// used to customize any other platforms.
-///
-/// {@macro material_ui.dartpad_guide}
-///
-/// {@example /example/lib/switch/switch.4.dart#body}
-///
-/// </callout-box> ŠOŠO†>Šê€”/// Defines a customized theme for components with an `adaptive` factory constructor.
-///
-/// Currently, only [Switch.adaptive] supports this class.  ”a ”o      ”,”,F ,/// Enable const constructor for subclasses.”””     ”v”v1”/// The extension's type.    ”«”«€‘•1o/// Creates a copy of this theme extension with the given fields
-/// replaced by the non-null parameter values.   •Á•Á"•Ş   •å•å•ì  •@•@€¯•¼c/// Linearly interpolate with another [ThemeExtension] object.
-///
-/// {@macro dart.ui.shadow.lerp} …b“ü‚Ê/// An interface that defines custom additions to a [ThemeData] object.
-///
-/// Learn more about [ThemeExtension] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=8-szcYzFVao).
-///
-/// Typically used for custom colors. To use, subclass [ThemeExtension],
-/// define a number of fields (e.g. [Color]s), and implement the [copyWith] and
-/// [lerp] methods. The latter will ensure smooth transitions of properties when
-/// switching themes.
-///
-/// <callout-box>
-///
-/// This sample shows how to create and use a subclass of [ThemeExtension] that
-/// defines two colors.
-///
-/// {@macro material_ui.dartpad_guide}
-///
-/// {@example /example/lib/theme/theme_extension.1.dart#body}
-///
-/// </callout-box>    Ÿ¸e @/// Standard contrast, corresponding to a contrast level of 0.0. € w "a w>/// Medium contrast, corresponding to a contrast level of 0.5. â Û ˆ] Û</// High contrast, corresponding to a contrast level of 1.0.    œMœM„›Ÿ¦ƒC/// Named contrast levels for Material 3 color schemes.
-///
-/// Material 3 baseline color schemes provide standard, medium, and high
-/// contrast levels. When the `colorSchemeSeed` parameter of the [ThemeData]
-/// constructor is null, use [standard], [medium], or [high] to select a
-/// token-backed baseline color scheme with that contrast level.
-///
-/// A custom `double` between -1.0 and 1.0 can also be passed as the
-/// `contrastLevel` parameter of the [ThemeData] constructor when
-/// `colorSchemeSeed` is provided, in which case the value is passed to
-/// [ColorScheme.fromSeed].
-///
-/// See also:
-///
-///  * [ColorScheme.fromSeed], which generates a color scheme from a seed color,
-///    brightness, and contrast level.
-///  * <https://m3.material.io/styles/color/system/overview>, the Material 3
-///    color system overview. ´ä´ì ´õ    \  ¶*¶*)¶H   ¶Y¶Y ¶_   ¶¶3¶œ   ¶¸¶¸-¶Û   ·8·8·@   ·Z·Z,·q   ·Œ·Œ*·¢   ·¼·¼·Ì   ·Ú·Ú"·î   ¸¸+¸    ¸3¸3¸9   ¸K¸K¸Q   ¸f¸f¸u   ¸•¸•¸¢   ¸³¸³¸¿   ¸Ï¸Ï¸Ö   ¸ë¸ë¸ó   ¹å¹å¹ì   ¹ı¹ıº   ººº   º-º-º4   ºFºFºM   º]º]ºd   ºxºxº   ººº•   º¥º¥º¬   º¾º¾ºÅ   ºÛºÛºâ   ºùºù»   »»»"   »?»?»F   »`»`»g   »x»x»   »»»—   »Ò»Ò»Ú   »ê»ê »ø   ¼¼¼   ¼%¼%¼4   ¼C¼C¼R   ¼h¼h¼s   ¼‰¼‰¼”   ¼£¼£¼¯   ¼×¼×$¼ì   ½D½D½L   ½]½]½m   ½}½}$½–   ½§½§(½¾   ½Õ½Õ6½ó   ¾¾&¾'   ¾=¾=¾N   ¾_¾_¾n   ¾}¾}(¾”   ¾«¾« ¾¾   ¾Ñ¾Ñ¾à   ¾ï¾ï"¿   ¿¿$¿,   ¿A¿A¿R   ¿c¿c¿u   ¿‡¿‡¿˜   ¿©¿©(¿À   ¿×¿×,¿ğ   À @	À @	*À @!   À @9À @9(À @P   À @gÀ @g8À @†   À @¥À @¥$À @º   À @ÏÀ @Ï À @â   À @õÀ @õ0À A   À A+À A+À A=   À AOÀ AO$À Ad   À AyÀ AyÀ Aˆ   À A—À A—*À A¯   À AÇÀ AÇ0À Aâ   À AıÀ Aı,À B   À B/À B/,À BH   À BaÀ Ba"À Bu   À B‰À B‰2À B¥   À BÁÀ BÁÀ BÑ   À BáÀ Bá"À Bõ   À C	À C	$À C   À C3À C3.À CM   À CgÀ CgÀ Cx   À C‰À C‰ À Cœ   À C¯À C¯À CÀ   À CÑÀ CÑÀ Câ   À CóÀ Có$À D   À DÀ D*À D5   À DMÀ DM$À Db   À DwÀ Dw*À D   À D§À D§À D¹   À EÀ E€˜À E‹   À EŸÀ EŸ€¥À F/   À FJÀ FJ€À FÙ À EÀ EÀ EÀ EqÀ EÀ E6À EŸÀ E À EªÀ F"À E²À EèÀ FJÀ FKÀ FUÀ FÌÀ F]À F’¨Ã¨ÃÀ Xò ‹°/// Create a [ThemeData] that's used to configure a [Theme].
-///
-/// The [colorScheme] and [textTheme] are used by the Material components to
-/// compute default values for visual properties. The API documentation for
-/// each component widget explains exactly how the defaults are computed.
-///
-/// When providing a [ColorScheme], apps can either provide one directly with
-/// the [colorScheme] parameter, or have one generated for them. A provided
-/// [colorScheme] is used directly and is not affected by [brightness],
-/// [colorSchemeSeed], or [contrastLevel].
-///
-/// If a [colorSchemeSeed] is provided, [ColorScheme.fromSeed] generates the
-/// color scheme from [colorSchemeSeed], [brightness], and [contrastLevel].
-/// In this case, [contrastLevel] can be any value between -1.0 and 1.0
-/// inclusive. All of the color scheme's contrasting colors will meet
-/// accessibility guidelines for readability. (See [ColorScheme.fromSeed] for
-/// more details.)
-///
-/// If [colorSchemeSeed] is null, use [brightness] and [contrastLevel] to
-/// select a token-backed Material 3 baseline color scheme.
-/// Use [ContrastLevel.standard], [ContrastLevel.medium], or
-/// [ContrastLevel.high] to choose between the standard, medium, and high
-/// contrast baselines. Other custom [contrastLevel] values, such as 0.6,
-/// require a [colorSchemeSeed].
-///
-/// If the app wants to customize a generated color scheme, it can use
-/// [ColorScheme.fromSeed] directly and then [ColorScheme.copyWith] on the
-/// result to override any colors that need to be replaced. The result of
-/// this can be used as the [colorScheme] directly.
-///
-/// For historical reasons, instead of using a [colorSchemeSeed] or
-/// [colorScheme], you can provide either a [primaryColor] or [primarySwatch]
-/// to construct the [colorScheme], but the results will not be as complete
-/// as when using generation from a seed color.
-///
-/// If [colorSchemeSeed] is non-null then [colorScheme], [primaryColor] and
-/// [primarySwatch] must all be null.
-///
-/// The [textTheme] [TextStyle] colors are black if the color scheme's
-/// brightness is [Brightness.light], and white for [Brightness.dark].
-///
-/// To override the appearance of specific components, provide
-/// a component theme parameter like [sliderTheme], [toggleButtonsTheme],
-/// or [bottomNavigationBarTheme].
-///
-/// When [useSystemColors] is true and the platform supports system colors, then the system colors
-/// will be used to override certain theme colors. The [colorScheme], [textTheme],
-/// [elevatedButtonTheme], [outlinedButtonTheme], [textButtonTheme], [filledButtonTheme], and
-/// [floatingActionButtonTheme] are overridden by the system colors.
-///
-/// See also:
-///
-///  * [ThemeData.from], which creates a ThemeData from a [ColorScheme].
-///  * [ThemeData.light], which creates the default light theme.
-///  * [ThemeData.dark], which creates the default dark theme.
-///  * [ColorScheme.fromSeed], which is used to create a [ColorScheme] from a seed color.  À ƒ*À ƒ3À ƒ7    T  À „lÀ „lÀ „z   À „À „(À „›   À „»À „»$À „É   À „åÀ „åÀ „ó   À …À …"À …   À …+À …+#À …9   À …TÀ …T"À …b   À …|À …|À …Š   À …˜À …˜À …¦   À …ºÀ …ºÀ …È   À …ÛÀ …ÛÀ …é   À …ûÀ …ûÀ †	   À †)À †)À †7   À ‡'À ‡'À ‡5   À ‡FÀ ‡FÀ ‡T   À ‡cÀ ‡cÀ ‡q   À ‡„À ‡„À ‡’   À ‡¤À ‡¤À ‡²   À ‡ÂÀ ‡ÂÀ ‡Ğ   À ‡äÀ ‡äÀ ‡ò   À ˆÀ ˆÀ ˆ   À ˆÀ ˆÀ ˆ-   À ˆ?À ˆ?À ˆM   À ˆcÀ ˆcÀ ˆq   À ˆˆÀ ˆˆ%À ˆ–   À ˆ³À ˆ³"À ˆÁ   À ˆÛÀ ˆÛÀ ˆé   À ˆúÀ ˆúÀ ‰   À ‰À ‰#À ‰'   À ‰bÀ ‰bÀ ‰p   À ‰À ‰À ‰   À ‰£À ‰£À ‰±   À ‰ÇÀ ‰ÇÀ ‰Õ   À ‰äÀ ‰äÀ ‰ò   À ŠÀ ŠÀ Š(   À Š=À Š=À ŠK   À Š\À Š\À Šj   À ŠzÀ ŠzÀ Šˆ   À Š™À Š™À Š§   À Š¾À Š¾&À ŠÌ   À ŠêÀ ŠêÀ Šø   À ‹À ‹À ‹   À ‹-À ‹-À ‹;   À ‹JÀ ‹JÀ ‹X   À ‹oÀ ‹oÀ ‹}   À ‹À ‹À ‹   À ‹­À ‹­À ‹»   À ‹ÏÀ ‹ÏÀ ‹İ   À ‹òÀ ‹òÀ Œ    À ŒÀ ŒÀ Œ   À Œ1À Œ1À Œ?   À ŒPÀ ŒPÀ Œ^   À ŒuÀ Œu!À Œƒ   À ŒœÀ Œœ À Œª   À ŒÂÀ ŒÂÀ ŒĞ   À ŒçÀ Œç'À Œõ   À À À "   À 7À 7À E   À XÀ X#À f   À À À    À ¡À ¡À ¯   À ÄÀ ÄÀ Ò   À áÀ á À ï   À À #À    À 0À 0!À >   À WÀ W!À e   À ~À ~À Œ   À  À  $À ®   À ÊÀ ÊÀ Ø   À èÀ èÀ ö   À 
-À 
-À    À -À -"À ;   À UÀ UÀ c   À tÀ tÀ ‚   À •À •À £   À ´À ´À Â   À ÓÀ ÓÀ á   À öÀ ö À    À À À *   À ?À ? À M   À eÀ eÀ s   À »À »€˜À ‘E   À ‘YÀ ‘Y€¬À ‘ğ   À ’À ’€¤À ’¡ À »À ¼À ÆÀ ‘+À ÎÀ ğÀ ‘YÀ ‘ZÀ ‘dÀ ‘ÜÀ ‘lÀ ‘¢À ’À ’À ’À ’À ’À ’SÀ “<À “LÀ “NÀ “eÀ “kÀ “‚À “{À “lÀ “~À ¹À ¹‘ËÀ ƒ4\/// Create a [ThemeData] given a set of exact values. Most values must be
-/// specified. They all must also be non-null except for
-/// [cupertinoOverrideTheme], and deprecated members.
-///
-/// This will rarely be used directly. It is used by [lerp] to
-/// create intermediate themes based on two themes created with the
-/// [ThemeData] constructor. À ˜YÀ ˜aÀ ˜jÀ ˜o      À ˜vÀ ˜v À ˜‹   À ˜œÀ ˜œÀ ˜§   À ˜¶À ˜¶À ˜¼  À “ˆÀ “ˆˆ±À ˜k„%/// Create a [ThemeData] based on the colors in the given [colorScheme] and
-/// text styles of the optional [textTheme].
-///
-/// If [colorScheme].brightness is [Brightness.dark] then
-/// [ThemeData.applyElevationOverlayColor] will be set to true to support
-/// the Material dark theme method for indicating elevation by applying
-/// a semi-transparent onSurface color on top of the surface color.
-///
-/// This is the recommended method to theme your application. As we move
-/// forward we will be converting all the widget implementations to only use
-/// colors or colors derived from those in [ColorScheme].
-///
-/// <callout-box>
-///
-///
-/// This example will set up an application to use the baseline Material
-/// Design light and dark themes.
-///
-/// ```dart
-/// MaterialApp(
-///   theme: ThemeData.from(colorScheme: const ColorScheme.light()),
-///   darkTheme: ThemeData.from(colorScheme: const ColorScheme.dark()),
-/// )
-/// ```
-///
-/// </callout-box>
-///
-/// See <https://material.io/design/color/> for
-/// more discussion on how to pick the right colors. À œüÀ À À       À À À   À œ=À œ=:À €¶/// A default light theme.
-///
-/// This theme does not contain text geometry. Instead, it is expected that
-/// this theme is localized using text geometry using [ThemeData.localize]. À 9À AÀ JÀ O      À QÀ QÀ W  À {À {7À K€µ/// A default dark theme.
-///
-/// This theme does not contain text geometry. Instead, it is expected that
-/// this theme is localized using text geometry using [ThemeData.localize]. À  EÀ  MÀ  VÀ  _      À  aÀ  aÀ  g  À ¶À ¶ïÀ  W|/// The default color theme. Same as [ThemeData.light].
-///
-/// This is used by [Theme.of] when no theme has been specified.
-///
-/// This theme does not contain text geometry. Instead, it is expected that
-/// this theme is localized using text geometry using [ThemeData.localize].
-///
-/// Most applications would use [Theme.of], which provides correct localized
-/// text geometry. V À «óÀ ¥‡À «ó†Ÿ/// Apply a semi-transparent overlay color on Material surfaces to indicate
-/// elevation for dark themes.
-///
-/// If [useMaterial3] is true, then this flag is ignored as there is a new
-/// [Material.surfaceTintColor] used to create an overlay for Material 3.
-/// This flag is meant only for the Material 2 elevation overlay for dark
-/// themes.
-///
-/// Material drop shadows can be difficult to see in a dark theme, so the
-/// elevation of a surface should be portrayed with an "overlay" in addition
-/// to the shadow. As the elevation of the component increases, the
-/// overlay increases in opacity. [applyElevationOverlayColor] turns the
-/// application of this overlay on or off for dark themes.
-///
-/// If true and [brightness] is [Brightness.dark], a
-/// semi-transparent version of [ColorScheme.onSurface] will be
-/// applied on top of [Material] widgets that have a [ColorScheme.surface]
-/// color. The level of transparency is based on [Material.elevation] as
-/// per the Material Dark theme specification.
-///
-/// If false the surface color will be used unmodified.
-///
-/// Defaults to false in order to maintain backwards compatibility with
-/// apps that were built before the Material Dark theme specification
-/// was published. New apps should set this to true for any themes
-/// where [brightness] is [Brightness.dark].
-///
-/// See also:
-///
-///  * [Material.elevation], which effects the level of transparency of the
-///    overlay color.
-///  * [ElevationOverlay.applyOverlay], which is used by [Material] to apply
-///    the overlay color to its surface color.
-///  * <https://material.io/design/color/dark-theme.html>, which specifies how
-///    the overlay should be applied. À ®oÀ ¬‚sÀ ®o‚%/// Components of the [CupertinoThemeData] to override from the Material
-/// [ThemeData] adaptation.
-///
-/// By default, [cupertinoOverrideTheme] is null and Cupertino widgets
-/// descendant to the Material [Theme] will adhere to a [CupertinoTheme]
-/// derived from the Material [ThemeData]. e.g. [ThemeData]'s [ColorScheme]
-/// will also inform the [CupertinoThemeData]'s `primaryColor` etc.
-///
-/// This cascading effect for individual attributes of the [CupertinoThemeData]
-/// can be overridden using attributes of this [cupertinoOverrideTheme]. À ±ÂÀ ®ŠƒBÀ ±Â‚K/// Arbitrary additions to this theme.
-///
-/// To define extensions, pass an [Iterable] containing one or more [ThemeExtension]
-/// subclasses to [ThemeData.new] or [copyWith].
-///
-/// To obtain an extension, use [extension].
-///
-/// <callout-box>
-///
-/// This sample shows how to create and use a subclass of [ThemeExtension] that
-/// defines two colors.
-///
-/// {@macro material_ui.dartpad_guide}
-///
-/// {@example /example/lib/theme/theme_extension.1.dart#body}
-///
-/// </callout-box>
-///
-/// See also:
-///
-/// * [extension], a convenience function for obtaining a specific extension. À ³¹À ²È€şÀ ³¹€Ä/// A map which contains the adaptations for the theme. The entry's key is the
-/// type of the adaptation; the value is the adaptation itself.
-///
-/// To obtain an adaptation, use [getAdaptation]. À ´œÀ ³Ë€åÀ ´œ€©/// The default [InputDecoration] values for [InputDecorator], [TextField],
-/// and [TextFormField] are based on this theme.
-///
-/// See [InputDecoration.applyDefaults]. À µÁÀ ´µ!À µÁ€å/// Configures the hit test size of certain Material widgets.
-///
-/// Defaults to a [platform]-appropriate size: [MaterialTapTargetSize.padded]
-/// on mobile platforms, [MaterialTapTargetSize.shrinkWrap] on desktop
-/// platforms. À ·À µÛ;À ·/// Default [MaterialPageRoute] transitions per [TargetPlatform].
-///
-/// [MaterialPageRoute.buildTransitions] delegates to a [platform] specific
-/// [PageTransitionsBuilder]. If a matching builder is not found, a builder
-/// whose platform is null is used. À ¼üÀ ·…éÀ ¼ü…™/// The platform the material widgets should adapt to target.
-///
-/// Defaults to the current platform, as exposed by [defaultTargetPlatform].
-/// This should be used in order to style UI elements according to platform
-/// conventions.
-///
-/// Widgets from the material library should use this getter (via [Theme.of])
-/// to determine the current platform for the purpose of emulating the
-/// platform behavior (e.g. scrolling or haptic effects). Widgets and render
-/// objects at lower layers that try to emulate the underlying platform
-/// can depend on [defaultTargetPlatform] directly, or may require
-/// that the target platform be provided as an argument. The
-/// [dart:io.Platform] object should only be used directly when it's critical
-/// to actually know the current platform, without any overrides possible (for
-/// example, when a system API is about to be called).
-///
-/// In a test environment, the platform returned is [TargetPlatform.android]
-/// regardless of the host platform. (Android was chosen because the tests
-/// were originally written assuming Android-like behavior, and we added
-/// platform adaptations for other platforms later). Tests can check behavior
-/// for other platforms by setting the [platform] of the [Theme] explicitly to
-/// another [TargetPlatform] value, or by setting
-/// [debugDefaultTargetPlatformOverride].
-///
-/// Determines the defaults for [typography] and [materialTapTargetSize]. À ½rÀ ½	wÀ ½rM/// A theme for customizing the colors, thickness, and shape of [Scrollbar]s. À ¿VÀ ½…ŞÀ ¿V™/// Defines the appearance of ink splashes produces by [InkWell]
-/// and [InkResponse].
-///
-/// See also:
-///
-///  * [InkSplash.splashFactory], which defines the default splash.
-///  * [InkRipple.splashFactory], which defines a splash that spreads out
-///    more aggressively than the default.
-///  * [InkSparkle.splashFactory], which defines a more aggressive and organic
-///    splash with sparkle effects. À Ï±À ¿hUÀ Ï±—/// A temporary flag that can be used to opt-out of Material 3 features.
-///
-/// This flag is _true_ by default. If false, then components will
-/// continue to use the colors, typography and other features of
-/// Material 2.
-///
-/// In the long run this flag will be deprecated and eventually
-/// only Material 3 will be supported. We recommend that applications
-/// migrate to Material 3 as soon as that's practical. Until that migration
-/// is complete, this flag can be set to false.
-///
-/// ## Defaults
-///
-/// If a [ThemeData] is _constructed_ with [useMaterial3] set to true, then
-/// some properties will get updated defaults. However, the
-/// [ThemeData.copyWith] method with [useMaterial3] set to true will _not_
-/// change any of these properties in the resulting [ThemeData].
-///
-/// <style>table,td,th { border-collapse: collapse; padding: 0.45em; } td { border: 1px solid }</style>
-///
-/// | Property        | Material 3 default             | Material 2 default             |
-/// | :-------------- | :----------------------------- | :----------------------------- |
-/// | [colorScheme]   | M3 baseline light color scheme | M2 baseline light color scheme |
-/// | [typography]    | [Typography.material2021]      | [Typography.material2014]      |
-/// | [splashFactory] | [InkSparkle]* or [InkRipple]   | [InkSplash]                    |
-///
-/// \* if the target platform is Android and the app is not
-/// running on the web, otherwise it will fallback to [InkRipple].
-///
-/// If [brightness] is [Brightness.dark] then the default color scheme will
-/// be either the M3 baseline dark color scheme or the M2 baseline dark color
-/// scheme depending on [useMaterial3].
-///
-/// ## Affected widgets
-///
-/// This flag affects styles and components.
-///
-/// ### Styles
-///   * Color: [ColorScheme], [Material] (see table above)
-///   * Shape: (see components below)
-///   * Typography: [Typography] (see table above)
-///
-/// ### Components
-///   * Badges: [Badge]
-///   * Bottom app bar: [BottomAppBar]
-///   * Bottom sheets: [BottomSheet]
-///   * Buttons
-///     - Common buttons: [ElevatedButton], [FilledButton], [FilledButton.tonal], [OutlinedButton], [TextButton]
-///     - FAB: [FloatingActionButton], [FloatingActionButton.extended]
-///     - Icon buttons: [IconButton], [IconButton.filled] (*new*), [IconButton.filledTonal], [IconButton.outlined]
-///     - Segmented buttons: [SegmentedButton] (replacing [ToggleButtons])
-///   * Cards: [Card]
-///   * Checkbox: [Checkbox], [CheckboxListTile]
-///   * Chips:
-///     - [ActionChip] (used for Assist and Suggestion chips),
-///     - [FilterChip], [ChoiceChip] (used for single selection filter chips),
-///     - [InputChip]
-///   * Date pickers: [showDatePicker], [showDateRangePicker], [DatePickerDialog], [DateRangePickerDialog], [InputDatePickerFormField]
-///   * Dialogs: [AlertDialog], [Dialog.fullscreen]
-///   * Divider: [Divider], [VerticalDivider]
-///   * Lists: [ListTile]
-///   * Menus: [MenuAnchor], [DropdownMenu], [MenuBar]
-///   * Navigation bar: [NavigationBar] (replacing [BottomNavigationBar])
-///   * Navigation drawer: [NavigationDrawer] (replacing [Drawer])
-///   * Navigation rail: [NavigationRail]
-///   * Progress indicators: [CircularProgressIndicator], [LinearProgressIndicator]
-///   * Radio button: [Radio], [RadioListTile]
-///   * Search: [SearchBar], [SearchAnchor],
-///   * Snack bar: [SnackBar]
-///   * Slider: [Slider], [RangeSlider]
-///   * Switch: [Switch], [SwitchListTile]
-///   * Tabs: [TabBar], [TabBar.secondary]
-///   * TextFields: [TextField] together with its [InputDecoration]
-///   * Time pickers: [showTimePicker], [TimePickerDialog]
-///   * Top app bar: [AppBar], [SliverAppBar], [SliverAppBar.medium], [SliverAppBar.large]
-///
-/// In addition, this flag enables features introduced in Android 12.
-///   * Stretch overscroll: [MaterialScrollBehavior]
-///   * Ripple: `splashFactory` (see table above)
-///
-/// See also:
-///
-///   * [Material 3 specification](https://m3.material.io/). À ×ÏÀ ÏÂˆÀ ×Ï‡°/// The density value for specifying the compactness of various UI components.
-///
-/// {@template material_ui.themedata.visualDensity}
-/// Density, in the context of a UI, is the vertical and horizontal
-/// "compactness" of the elements in the UI. It is unitless, since it means
-/// different things to different UI elements. For buttons, it affects the
-/// spacing around the centered label of the button. For lists, it affects the
-/// distance between baselines of entries in the list.
-///
-/// Typically, density values are integral, but any value in range may be
-/// used. The range includes values from [VisualDensity.minimumDensity] (which
-/// is -4), to [VisualDensity.maximumDensity] (which is 4), inclusive, where
-/// negative values indicate a denser, more compact, UI, and positive values
-/// indicate a less dense, more expanded, UI. If a component doesn't support
-/// the value given, it will clamp to the nearest supported value.
-///
-/// The default for visual densities is zero for both vertical and horizontal
-/// densities, which corresponds to the default visual density of components
-/// in the Material Design specification.
-///
-/// As a rule of thumb, a change of 1 or -1 in density corresponds to 4
-/// logical pixels. However, this is not a strict relationship since
-/// components interpret the density values appropriately for their needs.
-///
-/// A larger value translates to a spacing increase (less dense), and a
-/// smaller value translates to a spacing decrease (more dense).
-///
-/// In Material Design 3, the [visualDensity] does not override the default
-/// visual for the following components which are set to [VisualDensity.standard]
-/// for all platforms:
-///
-///  * [IconButton] - To override the default value of [IconButton.visualDensity],
-///    use [ThemeData.iconButtonTheme] instead.
-///  * [Checkbox] - To override the default value of [Checkbox.visualDensity],
-///    use [ThemeData.checkboxTheme] instead.
-/// {@endtemplate} À Ø6À ×íTÀ Ø6:/// The default color of [MaterialType.canvas] [Material]. À ØÀ ØFPÀ Ø8/// The color of [Material] when it is used as a [Card]. À ÚGÀ Ø›·À ÚG‹/// {@macro material_ui.color_scheme.ColorScheme}
-///
-/// This property was added much later than the theme's set of highly specific
-/// colors, like [cardColor], [canvasColor] etc. New components can be defined
-/// exclusively in terms of [colorScheme]. Existing components will gradually
-/// migrate to it, to the extent that is possible without significant
-/// backwards compatibility breaks. À ÛÀ ÚW€½À Û€/// The color used for widgets that are inoperative, regardless of
-/// their state. For example, a disabled checkbox (which may be
-/// checked or unchecked). À Ü À ÛÀ Ü €ğ/// The color of [Divider]s and [PopupMenuDivider]s, also used
-/// between [ListTile]s, between rows in [DataTable]s, and so forth.
-///
-/// To create an appropriate [BorderSide] that uses this color, consider
-/// [Divider.createBorderSide]. À Ü‡À Ü1`À Ü‡G/// The focus color used indicate that a component has the input focus. À İÀ Ü–€ŠÀ İk/// The highlight color used during ink splash animations or to
-/// indicate an item in a menu is selected. À İÀ İ%qÀ İW/// The color to use for hint text or placeholder text, e.g. in
-/// [TextField] fields. À ŞÀ İ›pÀ ŞU/// The hover color used to indicate when a pointer is hovering over a
-/// component. À ß‰À Ş…À ß‰`/// The background color for major parts of the app (toolbars, tab bars, etc)
-///
-/// The theme's [colorScheme] property contains [ColorScheme.primary], as
-/// well as a color that contrasts well with the primary color called
-/// [ColorScheme.onPrimary]. It might be simpler to just configure an app's
-/// visuals in terms of the theme's [colorScheme]. À ßÔÀ ßšJÀ ßÔ+/// A darker version of the [primaryColor]. À à$À ßéLÀ à$,/// A lighter version of the [primaryColor]. À àßÀ à:€¼À àß€”/// The default color of the [Material] that underlies the [Scaffold]. The
-/// background color for a typical material app or a page within the app. À â/À àûHÀ â/S/// The color of the header of a [PaginatedDataTable] when there are selected rows. À ä.À âHñÀ ä.Ç/// The color that the [Material] widget uses to draw elevation shadows.
-///
-/// Defaults to fully opaque black.
-///
-/// Shadows can be difficult to see in a dark theme, so the elevation of a
-/// surface should be rendered with an "overlay" in addition to the shadow.
-/// As the elevation of the component increases, the overlay increases in
-/// opacity. The [applyElevationOverlayColor] property turns the elevation
-/// overlay on or off for dark themes. À äÇÀ ä>€”À äÇt/// The color of ink splashes.
-///
-/// See also:
-///  * [splashFactory], which defines the appearance of the splash. À åoÀ ä×€­À åo€‡/// The color used for widgets in their inactive (but enabled)
-/// state. For example, an unchecked checkbox. See also [disabledColor]. À æ À å¨aÀ æ A/// An icon theme that contrasts with the card and canvas colors. À æ]À æ_À æ]8/// An icon theme that contrasts with the primary color. À æ¼À ærZÀ æ¼7/// A text theme that contrasts with the primary color. À é£À æÑ‚ÛÀ é£‚«/// Text with a color that contrasts with the card and canvas colors.
-///
-/// When a [TextTheme] is passed to the [ThemeData] constructor, it is merged
-/// field by field with the default text theme from [typography]. If
-/// [typography] is created with [Typography.material2025], overriding a
-/// baseline style (such as [TextTheme.bodyMedium]) does not change its
-/// emphasized variant (such as [TextTheme.bodyMediumEmphasized]), which keeps
-/// the default typeface. To use a custom font for every style, including the
-/// emphasized styles, use the `fontFamily` and `fontFamilyFallback`
-/// constructor parameters, or provide the emphasized styles in the custom
-/// [TextTheme]. À êNÀ é±€§À êN€…/// The color and geometry [TextTheme] values used to configure [textTheme].
-///
-/// Defaults to a [platform]-appropriate typography. À ëÀ êt€ªÀ ë{/// A theme for customizing icons of [BackButtonIcon], [CloseButtonIcon],
-/// [DrawerButtonIcon], or [EndDrawerButtonIcon]. À ë¥À ë#€À ë¥g/// A theme for customizing the color, elevation, brightness, iconTheme and
-/// textTheme of [AppBar]s. À ëÿÀ ëµTÀ ëÿ2/// A theme for customizing the color of [Badge]s. À ìzÀ ìwÀ ìzK/// A theme for customizing the color and text style of a [MaterialBanner]. À ìùÀ ìŠ€€À ìùP/// A theme for customizing the shape, elevation, and color of a [BottomAppBar]. À í’À í€›À í’[/// A theme for customizing the appearance and layout of [BottomNavigationBar]
-/// widgets. À îÀ í¯|À îN/// A theme for customizing the color, elevation, and shape of a bottom sheet. À î®À î0€‰À î®c/// Defines the default configuration of button widgets, like [DropdownButton]
-/// and [ButtonBar]. À ïAÀ î¾€ŒÀ ïAh/// The colors and styles used to render [Card].
-///
-/// This is the value returned from [CardTheme.of]. À ï¾À ïO€€À ï¾P/// A theme for customizing the appearance and layout of [CarouselView] widgets. À ğ;À ïÔtÀ ğ;L/// A theme for customizing the appearance and layout of [Checkbox] widgets. À ğÑÀ ğM€À ğÑi/// The colors and styles used to render [Chip]s.
-///
-/// This is the value returned from [ChipTheme.of]. À ñNÀ ğß}À ñNQ/// A theme for customizing the appearance and layout of [DataTable]
-/// widgets. À ñØÀ ña€†À ñØX/// A theme for customizing the appearance and layout of [DatePickerDialog]
-/// widgets. À ò7À ñìVÀ ò72/// A theme for customizing the shape of a dialog. À òÌÀ òG€‘À òÌi/// A theme for customizing the color, thickness, and indents of [Divider]s,
-/// [VerticalDivider]s, etc. À ó@À òİnÀ ó@J/// A theme for customizing the appearance and layout of [Drawer] widgets. À ó¿À óP€€À ó¿P/// A theme for customizing the appearance and layout of [DropdownMenu] widgets. À ôPÀ óÕ€À ôPX/// A theme for customizing the appearance and internal layout of
-/// [ElevatedButton]s. À ôÎÀ ôhxÀ ôÎF/// A theme for customizing the visual properties of [ExpansionTile]s. À õ\À ôå€ˆÀ õ\V/// A theme for customizing the appearance and internal layout of
-/// [FilledButton]s. À õ÷À õr€À õ÷\/// A theme for customizing the shape, elevation, and color of a
-/// [FloatingActionButton]. À öˆÀ ö€‚À öˆT/// A theme for customizing the appearance and internal layout of
-/// [IconButton]s. À öøÀ öœiÀ öøA/// A theme for customizing the appearance of [ListTile] widgets. À ÷vÀ ÷
-€À ÷vI/// A theme for customizing the appearance of [LoadingIndicator] widgets. À ø7À ÷€³À ø7€‹/// A theme for customizing the color, shape, elevation, and other [MenuStyle]
-/// aspects of the menu bar created by the [MenuBar] widget. À øüÀ øH€ÃÀ øü€•/// A theme for customizing the color, shape, elevation, and text style of
-/// cascading menu buttons created by [SubmenuButton] or [MenuItemButton]. À ù¶À ù€¯À ù¶€/// A theme for customizing the color, shape, elevation, and other [MenuStyle]
-/// attributes of menus created by the [SubmenuButton] widget. À úMÀ ùÄ€›À úMg/// A theme for customizing the background color, text style, and icon themes
-/// of a [NavigationBar]. À úóÀ úd€¤À úój/// A theme for customizing the background color, text style, and icon themes
-/// of a [NavigationDrawer]. À û£À û€©À û£s/// A theme for customizing the background color, elevation, text style, and
-/// icon themes of a [NavigationRail]. À ü6À û»€À ü6X/// A theme for customizing the appearance and internal layout of
-/// [OutlinedButton]s. À üÇÀ üN€‡À üÇ[/// A theme for customizing the color, shape, elevation, and text style of
-/// popup menus. À ıSÀ üÚ€À ıSU/// A theme for customizing the appearance and layout of [ProgressIndicator] widgets. À ıÏÀ ınkÀ ıÏI/// A theme for customizing the appearance and layout of [Radio] widgets. À şGÀ ıŞwÀ şGM/// A theme for customizing the appearance and layout of [SearchBar] widgets. À şßÀ şZ€”À şßh/// A theme for customizing the appearance and layout of search views created by [SearchAnchor] widgets. À ÿhÀ şó€‰À ÿhS/// A theme for customizing the appearance and layout of [SegmentedButton] widgets. À ÿäÀ ÿnÀ ÿäJ/// A theme for customizing the appearance and layout of [Slider] widgets. À bÀ ÿô{À bS/// A theme for customizing colors, shape, elevation, and behavior of a [SnackBar]. À ×À tnÀ ×J/// A theme for customizing the appearance and layout of [Switch] widgets. ÀPÀ çtÀPP/// A theme for customizing the size, shape, and color of the tab bar indicator. ÀÓÀ`€‚ÀÓT/// A theme for customizing the appearance and internal layout of
-/// [TextButton]s. ÀwÀç€¢Àwn/// A theme for customizing the appearance for text selection in [TextField] and
-/// [SelectableText] widgets. ÀøÀyÀøM/// A theme for customizing the appearance and layout of time picker widgets. À}À€ƒÀ}Q/// A theme for customizing the appearance and layout of [ToggleButtons] widgets. ÀùÀ”qÀùK/// A theme for customizing the appearance and layout of [Tooltip] widgets. ÀÀ)À ÀdÀeÀoÀáÀuÀ©ÀñÀ3€ÓÀñ./// The background color of [Dialog] elements.ÀGÀHÀRÀÃÀXÀ‹ÀÓÀ€ÖÀÓ9/// The color of the selected tab indicator in a tab bar.À6²À6“À6‚1À6“ À7YÀ7cÀ7‰À7dÀ7€À7ŠÀ7§À7‹À78À6¸€ğÀ78>/// Caches localized themes to speed up the [localize] method.   À ¢¼À ¢¼À £´€Ş/// The overall theme brightness.
-///
-/// The default [TextStyle] color for the [textTheme] is black if the
-/// theme is constructed with [Brightness.light] and white if the
-/// theme is constructed with [Brightness.dark].  ÀZÀ[ÀeÀÄÀkÀ‹À
-À
-€øÀßM/// A theme for customizing the appearance and layout of [ButtonBar] widgets.  ÀŠ{ÀŠ|ÀŠ{ÀŠ{‰âÀŠ  À ¡dÀ ¡dÀ ¡d   À  ©À  ©€æÀ ¡V€—/// Used to obtain a particular [Adaptation] from [adaptationMap].
-///
-/// To get an adaptation, use `Theme.of(context).getAdaptation<MyAdaptation>()`.   À ¡ÒÀ ¡Ò(À ¡ï  À ¡“À ¡“%À ¡¸ À ²¨À ²¨À ²¨   À ±ÑÀ ±Ñ€óÀ ²€¿/// Used to obtain a particular [ThemeExtension] from [extensions].
-///
-/// Obtain with `Theme.of(context).extension<MyThemeExtension>()`.
-///
-/// See [extensions] for an interactive example. U  ÀÌÀÌ)Àê   ÀûÀû À	   À	!À	!3À	>   À	ZÀ	Z-À	}   À	À	À	•   À	¯À	¯,À	Æ   À	áÀ	á*À	÷   À
-À
-À
-!   À
-/À
-/"À
-C   À
-WÀ
-W+À
-u   À
-ˆÀ
-ˆÀ
-—   À
-·À
-·À
-Ä   À
-ÕÀ
-ÕÀ
-á   ÀĞÀĞÀ×   ÀèÀèÀï   ÀşÀşÀ   ÀÀÀ   À1À1À8   ÀHÀHÀO   ÀcÀcÀj   ÀyÀyÀ€   ÀÀÀ—   À©À©À°   ÀÆÀÆÀÍ   ÀäÀäÀë   ÀÀÀ   À)À)À0   ÀAÀAÀH   ÀYÀYÀ`   À›À›Àª   À¹À¹ÀÈ   ÀŞÀŞÀé   ÀÿÀÿÀ
-   ÀÀÀ%   ÀMÀM$Àb   ÀºÀºÀÂ   ÀÓÀÓÀã   ÀóÀó$À   ÀÀ(À4   ÀKÀK6Ài   À‡À‡&À   À³À³ÀÄ   ÀÕÀÕÀä   ÀóÀó(À
-   À!À! À4   ÀGÀGÀV   ÀeÀe"Ày   ÀÀ$À¢   À·À·ÀÈ   ÀÙÀÙÀë   ÀıÀıÀ   ÀÀ(À6   ÀMÀM,Àf   ÀÀ*À—   À¯À¯(ÀÆ   ÀİÀİ8Àü   ÀÀ$À0   ÀEÀE ÀX   ÀkÀk0À†   À¡À¡À³   ÀÅÀÅ$ÀÚ   ÀïÀïÀş   ÀÀ*À%   À=À=0ÀX   ÀsÀs,ÀŒ   À¥À¥,À¾   À×À×"Àë   ÀÿÀÿ2À   À7À7ÀG   ÀWÀW"Àk   ÀÀ$À”   À©À©.ÀÃ   ÀİÀİÀî   ÀÿÀÿ À   À%À%À6   ÀGÀGÀX   ÀiÀi$À~   À“À“*À«   ÀÃÀÃ$ÀØ   ÀíÀí*À   ÀÀÀ/   ÀwÀwrÀİ   ÀïÀï€˜Ày   ÀÀ€¥À   À8À8€ÀÇ ÀwÀxÀ‚ÀÑÀŠÀÒÀÀUÀ—ÀïÀğÀúÀ_ÀÀ$ÀÀÀ˜ÀÀ ÀÖÀ8À9ÀCÀºÀKÀ€ÀæÀæ®rÀ€˜/// Creates a copy of this theme but with the given fields replaced with the new values.
-///
-/// The [brightness] value is applied to the [colorScheme].   À9uÀ9uÀ9   À9ŠÀ9ŠÀ9”  À7­À7­†À9lŸ/// Returns a new theme built by merging the text geometry provided by the
-/// [localTextGeometry] theme with the [baseTheme].
-///
-/// For those text styles in the [baseTheme] whose [TextStyle.inherit] is set
-/// to true, the returned theme's text styles inherit the geometric properties
-/// of [localTextGeometry]. The resulting text styles' [TextStyle.inherit] is
-/// set to those provided by [localTextGeometry].   À>ÈÀ>ÈÀ>Î  À=·À=·ƒºÀ>­€Ù/// Determines whether the given [Color] is [Brightness.light] or
-/// [Brightness.dark].
-///
-/// This compares the luminosity of the given color to a threshold value that
-/// matches the Material Design specification.   ÀBSÀBSÀB]   ÀBdÀBdÀBn   ÀBuÀBuÀB|  ÀAuÀAuƒOÀB9€/// Linearly interpolate between two [extensions].
-///
-/// Includes all theme extensions in [a] and [b].
-///
-/// {@macro dart.ui.shadow.lerp}   ÀEÄÀEÄ4ÀEæ  ÀDÈÀDÈ‚wÀE¢€©/// Convert the [extensionsIterable] passed to [ThemeData.new] or [copyWith]
-/// to the stored [extensions] map, where each entry's key consists of the extension's type.   ÀGCÀGC-ÀGM    ÀWâÀWâÀWì   ÀWïÀWïÀWù   ÀWüÀWüÀX  ÀWtÀWtŸÑÀWİQ/// Linearly interpolate between two themes.
-///
-/// {@macro dart.ui.shadow.lerp}   ÀwfÀwfÀwm ÀwIÀwJÀwIÀwI“.Àwc    À”†À”†&À”¢ À”aÀ”bÀ”aÀ”aÀ EçÀ”r ¨¨‘ ê êÀ¹`¨¡‡/// Defines the configuration of the overall visual [Theme] for a [MaterialApp]
-/// or a widget subtree within the app.
-///
-/// The [MaterialApp] theme property can be used to configure the appearance
-/// of the entire app. Widget subtrees within an app can override the app's
-/// theme by including a [Theme] widget at the top of the subtree.
-///
-/// Widgets whose appearance should align with the overall theme can obtain the
-/// current theme's configuration with [Theme.of]. Material components typically
-/// depend exclusively on the [colorScheme] and [textTheme]. These properties
-/// are guaranteed to have non-null values.
-///
-/// The static [Theme.of] method finds the [ThemeData] value specified for the
-/// nearest [BuildContext] ancestor. This lookup is inexpensive, essentially
-/// just a single HashMap access. It can sometimes be a little confusing
-/// because [Theme.of] can not see a [Theme] widget that is defined in the
-/// current build method's context. To overcome that, create a new custom widget
-/// for the subtree that appears below the new [Theme], or insert a widget
-/// that creates a new BuildContext, like [Builder].
-///
-/// <callout-box>
-///
-/// This example demonstrates how a typical [MaterialApp] specifies
-/// and uses a custom [Theme]. The theme's [ColorScheme] is based on a
-/// single "seed" color and configures itself to match the platform's
-/// current light or dark color configuration. The theme overrides the
-/// default configuration of [FloatingActionButton] to show how to
-/// customize the appearance a class of components.
-///
-/// {@macro material_ui.dartpad_guide}
-///
-/// {@example /example/lib/theme_data/theme_data.0.dart#body}
-///
-/// </callout-box>
-///
-/// See <https://material.io/design/color/> for
-/// more discussion on how to pick the right colors.  Àã¬ ÀãË      ÀãÍÀãÍ Àãà ÀãöÀãúÀãûÀãüÀäuÀäÀäÀä`ÀäCÀäÀä+Àä,ÀäFÀäLÀä^Àä_ÀäaÀäbÀäkÀälÀã3Àã3D t/// Create a [MaterialBasedCupertinoThemeData] based on a Material [ThemeData]
-/// and its `cupertinoOverrideTheme`.  Àä{ÀäšÀäœ      ÀäÀäÀä¢   Àä²Àä²Àä· #Àå~ÀåƒÀå„Àå‡ÀçgÀå‘Àå¨Àå©Àå½ÀåÔÀåÕÀåëÀæÀæÀæ$Àæ;Àæ<ÀæOÀæfÀægÀæƒÀæšÀæ›ÀæéÀæ¼ÀæÓÀæÔÀæøÀçÀçÀçÀçÀç8ÀçOÀçPÀä{Àä{‚îÀä›   Àç}ÀçmÀç}  Àç±Àç9Àç±   ÀçÍÀçÎÀçÍÀçÍiÀçè   Àè:Àè;Àè:Àè:wÀèP   ÀèµÀè¶ÀèµÀèµ€ÀèË   ÀéHÀéIÀéHÀéH€‘Àé^     ÀìNÀìNÀìZ   ÀìjÀìjÀìq   ÀìƒÀìƒÀìŠ   Àì§Àì§!Àì¿   ÀìÎÀìÎÀìÕ   ÀìíÀìíÀìô   ÀíÀíÀí   Àí2Àí2Àí8 ÀìÀìÀéİÀéİ…VÀì?‚!/// Copies the [ThemeData]'s `cupertinoOverrideTheme`.
-///
-/// Only the specified override attributes of the [ThemeData]'s
-/// `cupertinoOverrideTheme` and the newly specified parameters are in the
-/// returned [CupertinoThemeData]. No derived attributes from iOS defaults or
-/// from cascaded Material theme attributes are copied.
-///
-/// This [copyWith] cannot change the base Material [ThemeData]. To change the
-/// base Material [ThemeData], create a new Material [Theme] and use
-/// [ThemeData.copyWith] on the Material [ThemeData] instead.   ÀïbÀïbÀïo Àï7Àï8Àï7Àï7‚ÀïV  ÀİJÀİJ“üÀâô„/// A [CupertinoThemeData] that defers unspecified theme attributes to an
-/// upstream Material [ThemeData].
-///
-/// This type of [CupertinoThemeData] is used by the Material [Theme] to
-/// harmonize the [CupertinoTheme] with the material theme's colors and text
-/// styles.
-///
-/// In the most basic case, [ThemeData]'s `cupertinoOverrideTheme` is null and
-/// descendant Cupertino widgets' styling is derived from the Material theme.
-///
-/// To override individual parts of the Material-derived Cupertino styling,
-/// `cupertinoOverrideTheme`'s construction parameters can be used.
-///
-/// To completely decouple the Cupertino styling from Material theme derivation,
-/// another [CupertinoTheme] widget can be inserted as a descendant of the
-/// Material [Theme]. On a [MaterialApp], this can be done using the `builder`
-/// parameter on the constructor.
-///
-/// See also:
-///
-///  * [CupertinoThemeData], whose null constructor parameters default to
-///    reasonable iOS styling defaults rather than harmonizing with a Material
-///    theme.
-///  * [Theme], widget which inserts a [CupertinoTheme] with this
-///    [MaterialBasedCupertinoThemeData].  Àô) ÀôH      ÀôJÀôJ%Àôf $ÀôxÀô†ÀôˆÀô‘ÀõŸÀô›Àô¦Àô¨Àô³Àô´Àô¼Àõ–ÀôÈÀôÑÀôÓÀôÜÀôİÀôõÀôÿÀõÀõÀõ
-ÀõÀõÀõ#Àõ$Àõ5Àõ<Àõ>ÀõGÀõHÀõ`ÀõiÀõkÀõtÀõuÀó»Àó»æ i/// Creates a Material theme with a color scheme based off of the colors from
-/// a [CupertinoThemeData].  Àö
-Àõ¥rÀö
-R/// The Material theme data with colors based on an existing [CupertinoThemeData].    ÀñHÀñH„ÒÀó—‚H/// A class for creating a Material theme with a color scheme based off of the
-/// colors from a [CupertinoThemeData]. This is intended to be used only in the
-/// case when a Material widget is unable to find a Material theme in the tree,
-/// but is able to find a Cupertino theme. Most often this will occur when a
-/// Material widget is used inside of a [CupertinoApp].
-///
-/// Besides the colors, this theme will use all the defaults from Material's
-/// [ThemeData], so if further customization is needed, it is best to manually
-/// add a Material [Theme] above the [CupertinoApp].  ÀöR Àöl      ÀömÀömÀör   Àö}Àö}Àö‚  ÀöLÀöLI    Àö©Àö™Àö©  ÀöÆÀö¶!ÀöÆ   À÷CÀ÷DÀ÷CÀ÷CbÀ÷W     À÷ÆÀ÷ÆÀ÷Í À÷©À÷ªÀ÷©À÷©EÀ÷Ã ÀöÀöÀöÀö‚ÔÀö-   Àùş Àú      Àú	Àú	Àú ÀúÀú$Àú5Àú2Àú%Àú4ÀùşÀùş9  ÀùôÀùôÀùô Àù÷Àù÷Àù÷ ÀûÀûÀúşÀûÀúÿÀûÀúõÀú;€ËÀúõ€£/// In Dart the map literal uses a linked hash-map implementation, whose keys
-/// are stored such that [Map.keys] returns them in the order they were
-/// inserted. ÀûÍÀû€ÎÀûÍ€¯/// Maximum number of entries to store in the cache.
-///
-/// Once this many entries have been cached, the entry inserted least recently
-/// is evicted when adding a new entry.     ÀürÀürÀüt   ÀüyÀüyÀü†  ÀûŞÀûŞ Àüf€/// Returns the previously cached value for the given key, if available;
-/// if not, calls the given callback to obtain it first. ÀøòÀøò„Àùé€ğ/// Cache of objects of limited size that uses the first in first out eviction
-/// strategy (a.k.a least recently inserted).
-///
-/// The key that was inserted before all other keys is evicted first, i.e. the
-/// one inserted least recently.  À À      ÀÀÀ   À,À,À1 À'À<ÀHÀNÀiÀXÀOÀ[ÀrÀxÀ“À‚ÀyÀ…ÀœÀ¢À¿À®À£À±ÀÈÀÎÀëÀÚÀÏÀİÀCÀCª €´/// A const constructor for [VisualDensity].
-///
-/// The [horizontal] and [vertical] arguments must be in the interval between
-/// [minimumDensity] and [maximumDensity], inclusive. À9À:À(ÀñLÀ( /// The minimum allowed density.ÀŠÀyÀBKÀy /// The maximum allowed density.À°À½À¾À¥À’-À¥€í/// The default profile for [VisualDensity] in [ThemeData].
-///
-/// This default value represents a visual density that is less dense than
-/// either [comfortable] or [compact], and corresponds to density values of
-/// zero in both axes.À	¬À	¹À	ÚÀ	ºÀ	ÄÀ	ÆÀ	ÇÀ	ÌÀ	ÔÀ	ÖÀ	×À	ÀÄ‚À	®/// The profile for a "comfortable" interpretation of [VisualDensity].
-///
-/// Individual components will interpret the density value independently,
-/// making themselves more visually dense than [standard] and less dense than
-/// [compact] to different degrees based on the Material Design specification
-/// of the "comfortable" setting for their particular use case.
-///
-/// It corresponds to a density value of -1 in both axes.À´ÀÁÀâÀÂÀÌÀÎÀÏÀÔÀÜÀŞÀßÀªÀ	à‚Àª/// The profile for a "compact" interpretation of [VisualDensity].
-///
-/// Individual components will interpret the density value independently,
-/// making themselves more visually dense than [standard] and [comfortable] to
-/// different degrees based on the Material Design specification of the
-/// "comfortable" setting for their particular use case.
-///
-/// It corresponds to a density value of -2 in both axes. À‰À£‚ğÀ‰‚¼/// The horizontal visual density of UI components.
-///
-/// This property affects only the horizontal spacing between and within
-/// components, to allow for different UI visual densities. It does not affect
-/// text sizes, icon sizes, or padding values. The default value is 0.0,
-/// corresponding to the metrics specified in the Material Design
-/// specification. The value can range from [minimumDensity] to
-/// [maximumDensity], inclusive.
-///
-/// See also:
-///
-///  * [ThemeData.visualDensity], where this property is used to specify the base
-///    horizontal density of Material components.
-///  * [Material design guidance on density](https://material.io/design/layout/applying-density.html). ÀxÀ˜‚èÀx‚¶/// The vertical visual density of UI components.
-///
-/// This property affects only the vertical spacing between and within
-/// components, to allow for different UI visual densities. It does not affect
-/// text sizes, icon sizes, or padding values. The default value is 0.0,
-/// corresponding to the metrics specified in the Material Design
-/// specification. The value can range from [minimumDensity] to
-/// [maximumDensity], inclusive.
-///
-/// See also:
-///
-///  * [ThemeData.visualDensity], where this property is used to specify the base
-///    vertical density of Material components.
-///  * [Material design guidance on density](https://material.io/design/layout/applying-density.html).   ÀèÀè‚ÀÀV‚:/// Returns a [VisualDensity] that is adaptive based on the current platform
-/// on which the framework is executing, from [defaultTargetPlatform].
-///
-/// When [defaultTargetPlatform] is a desktop platform, this returns
-/// [compact], and for other platforms, it returns a default-constructed
-/// [VisualDensity].
-///
-/// See also:
-///
-/// * [defaultDensityForPlatform] which returns a [VisualDensity] that is
-///   adaptive based on the platform given to it.
-/// * [defaultTargetPlatform] which returns the platform on which the
-///   framework is currently executing.   À…À…‚ ÀïP/// The base adjustment in logical pixels of the visual density of UI components.
-///
-/// The input density values are multiplied by a constant to arrive at a base
-/// size adjustment that fits Material Design guidelines.
-///
-/// Individual components may adjust this value based upon their own
-/// individual interpretation of density.  À À À À BÀ      À‚À‚À‘  À¬À¬‚ÍÀh”/// Returns a [VisualDensity] that is adaptive based on the given [platform].
-///
-/// For mobile platforms (Android, iOS, Fuchsia), this returns [VisualDensity.standard],
-/// and for desktop platforms (macOS, Windows, Linux), it returns [VisualDensity.compact].
-///
-/// See also:
-///
-/// * [adaptivePlatformDensity] which returns a [VisualDensity] that is
-///   adaptive based on [defaultTargetPlatform].   ÀöÀöÀş   À
-À
-À  À}À}"Àì\/// Copy the current [VisualDensity] with the given values replacing the
-/// current values.   ÀuÀuÀƒ   À†À†À”   À—À—À  À)À)EÀp//// Linearly interpolate between two densities.   ÀšÀšÀ©  ÀrÀr‚°À…€ù/// Return a copy of [constraints] whose minimum width and height have been
-/// updated with the [baseSizeAdjustment].
-///
-/// The resulting minWidth and minHeight values are clamped to not exceed the
-/// maxWidth and maxHeight values, respectively.   ÀCÀCÀJ À&À'À&À&€ÙÀ@    À nÀ n&À Š À IÀ JÀ IÀ IÀ Z   À!hÀ!iÀ!hÀ!h€—À!{ ÀÀÀı‚Àı‚¤À†‰/// Defines the visual density of user interface components.
-///
-/// Density, in the context of a UI, is the vertical and horizontal
-/// "compactness" of the components in the UI. It is unitless, since it means
-/// different things to different UI components.
-///
-/// The default for visual densities is zero for both vertical and horizontal
-/// densities, which corresponds to the default visual density of components in
-/// the Material Design specification. It does not affect text sizes, icon
-/// sizes, or padding values.
-///
-/// The default visual density varies by platform: mobile platforms (Android, iOS,
-/// Fuchsia) use [VisualDensity.standard], while desktop platforms (macOS, Windows,
-/// Linux) use [VisualDensity.compact]. See [defaultDensityForPlatform] for more details.
-///
-/// For example, for buttons, it affects the spacing around the child of the
-/// button. For lists, it affects the distance between baselines of entries in
-/// the list. For chips, it only affects the vertical size, not the horizontal
-/// size.
-///
-/// Here are some examples of widgets that respond to density changes:
-///
-///  * [Checkbox]
-///  * [Chip]
-///  * [ElevatedButton]
-///  * [FilledButton]
-///  * [IconButton]
-///  * [InputDecorator] (which gives density support to [TextField], etc.)
-///  * [ListTile]
-///  * [MaterialButton]
-///  * [OutlinedButton]
-///  * [Radio]
-///  * [RawMaterialButton]
-///  * [TextButton]
-///
-/// See also:
-///
-///  * [ThemeData.visualDensity], where this property is used to specify the base
-///    horizontal density of Material components.
-///  * [Material design guidance on density](https://material.io/design/layout/applying-density.html).    ˜«˜«€î™“€İ/// Expands the minimum tap target size to 48px by 48px.
-///
-/// This is the default value of [ThemeData.materialTapTargetSize] and the
-/// recommended size to conform to Android accessibility scanner
-/// recommendations. ™™i™ıZ/// Shrinks the tap target size to the minimum provided by the Material
-/// specification.    •ó•ó„˜‘‚˜/// Configures the tap target and layout size of certain Material widgets.
-///
-/// Changing the value in [ThemeData.materialTapTargetSize] will affect the
-/// accessibility experience.
-///
-/// Some of the impacted widgets include:
-///
-///   * [FloatingActionButton], only the mini tap target size is increased.
-///   * [MaterialButton]
-///   * [OutlinedButton]
-///   * [TextButton]
-///   * [ElevatedButton]
-///   * [IconButton]
-///   * The time picker widget ([showTimePicker])
-///   * [SnackBar]
-///   * [Chip]
-///   * [RawChip]
-///   * [InputChip]
-///   * [ChoiceChip]
-///   * [FilterChip]
-///   * [ActionChip]
-///   * [Radio]
-///   * [Switch]
-///   * [Checkbox]   šmšm4š˜(/// The Material Design 3 style variant. š¦š¦¢œ5|/// The Material Design 3 Expressive style variant.
-///
-/// Material 3 Expressive support is under development. Apps or components
-/// that opt into this variant may see visual changes as more Expressive
-/// features get added.
-///
-/// See also:
-///
-///  * [Material Design 3 Expressive updates](https://m3.material.io/#9f2db05b-ebbb-47c2-892d-1cca35afa386) for design guidelines.    šš‚?š\J/// Defines the Material Design style variant used by Material components.      ÀÚnÀÚnÀÚy   ÀÚ…ÀÚ…ÀÚŒ  ÀÚLÀÚL‚)ÀÚX    ÀÜ¡ÀÜ¡ÀÜ¨  ÀÜwÀÜw€ÑÀÜ|        €˜  $package:material_ui/material_ui.dart È &p€€€Æ€Ï€ĞLvw•·Ôï‚‚/‚Z‚|‚œ‚¸‚Ò‚ğƒƒ(ƒDƒZƒsƒ“ƒ´ƒĞƒí„	„,„K„p„”„±„Ô… …!…;…V…p…ª…É…â††(†F†g††¥†Ì†ñ‡‡5‡[‡{‡£‡¾‡İ‡ıˆˆDˆ`ˆˆ›ˆ¸ˆÓˆô‰‰2‰S‰w‰”‰®‰¯‰ç‰èŠŠŠ0ŠNŠOŠ¥Š©ŠäŠú‹‹/‹0‹M‹c‹d‹´Œ ŒŒKŒŒŒİ-zËöüd´17ƒÎ÷ı5;PŒ×Û‘P‘T‘‘í’>’T’X’j’n’¾’Ö’Ú“$“m“”“˜“Ö“Ú“í”*”Y”s”t””¨”©”ì••=•>••…•¨•ğ•ò•ó–>–B––¬–°–Ú–Ş—*—C—\—q—Š—Ÿ—Ñ—ä—ó˜˜˜.˜C˜X˜h˜y˜Œ˜©˜ä˜ê™7™z™‘™›™œ™æ™ûš	šššWškš–š£š¤šÚšà›-›x›’›˜›¨›®œ3œJœLœMœ…œ‰œÒh©­ò4|˜œª®ÿŸ&ŸsŸ‘Ÿ¶Ÿù    a … † Å ç é ê¡:¡b¡f¡³¡ÿ¢B¢F¢–¢ç£5£a£e£´¤¤J¤•¤æ¥1¥f¥j¥|¥€¥Ä¦¦Q¦˜¦Û§§§]§¦§Í§Ñ¨¨¨&¨*¨Z¨¨¨›¨Á© ©©U©£©ï©õªEª“ªİ«
-««_«­«÷¬?¬¬¤¬ª¬ö­4­s­¿®®.®4®}®Ê¯¯L¯R¯˜¯è°6°h°n°¼°ä°ê±3±|±‚±Ã²²4²:²Ÿ²ô³T³›³¡³±³·´´E´†´â´øµHµ–µä¶¶	¶&¶U¶{¶´¶ç·4·V·ˆ·¸·Ö·ş¸/¸G¸b¸„¸‘¸¯¸Ë¸ç¹¹X¹©¹á¹ùºº)ºBºYºtºŠº¡ººº×ºõ»»;»\»t»Œ»®»Î»æ¼¼!¼?¼d¼…¼Ÿ¼»¼Ó¼ı½@½Y½y½£½Ñ¾¾9¾[¾y¾§¾Í¾ë¿¿=¿_¿ƒ¿¥¿ÓÀ @À @5À @cÀ @¡À @ËÀ @ñÀ A'À AKÀ AuÀ A“À AÃÀ AùÀ B+À B]À B…À B½À BİÀ CÀ C/À CcÀ C…À C«À CÍÀ CïÀ DÀ DIÀ DsÀ D£À DÇÀ DıÀ EÀ E0À EmÀ EsÀ E›À E¬À EâÀ FÀ F$À FFÀ FWÀ FŒÀ FÈÀ FÎÀ FéÀ FğÀ GÀ GOÀ GÀ G«À H À HHÀ H‚À H¼À IÀ IÀ I…À IÀ I˜À IÀ IİÀ JÀ JÀ J@À JcÀ J‚À JÂÀ JãÀ KÀ K'À KkÀ KqÀ K¬À KßÀ L(À LCÀ LbÀ LnÀ LÀ LËÀ M
-À MIÀ MPÀ M~À MŠÀ MàÀ N)À NcÀ N©À NÌÀ NÓÀ O!À ODÀ O\À O…À O­À OĞÀ OÑÀ OŞÀ OêÀ PÀ P3À PdÀ P©À PôÀ QÀ QÀ QQÀ QÀ QÌÀ Q÷À R:À RuÀ R¨À RÍÀ RùÀ SÀ SJÀ SrÀ S}À S…À SÖÀ S×À T.À TŠÀ TìÀ TíÀ U9À UeÀ UÀ UÇÀ UğÀ VÀ VQÀ VÀ VÅÀ VËÀ VõÀ WÀ WYÀ WºÀ XÀ XLÀ XšÀ X÷À YTÀ YvÀ Y¹À YæÀ Z#À ZtÀ Z¹À ZòÀ [À [BÀ [À [©À [òÀ \À \<À \CÀ \‹À \ÛÀ ])À ]tÀ ]ÅÀ ^À ^'À ^GÀ ^ŒÀ ^°À ^ÎÀ ^ìÀ _À _2À _fÀ _mÀ _­À ` À `PÀ `QÀ `qÀ `‘À `áÀ aÀ agÀ aÄÀ aâÀ b+À b‚À bˆÀ b®À cÀ cFÀ cvÀ cÀ c…À c À cãÀ d4À d:À dmÀ dµÀ dÎÀ eÀ e<À ecÀ e–À eÊÀ eËÀ eãÀ fFÀ feÀ fÀ fµÀ féÀ gGÀ gOÀ gUÀ g€À gµÀ gîÀ h5À hlÀ h•À hÎÀ hÿÀ i(À i[À iÀ i½À iìÀ jÀ jRÀ jÀ jÊÀ kÀ kLÀ kÀ k²À kóÀ l"À lWÀ l€À l»À lüÀ m9À mvÀ m©À mìÀ nÀ nJÀ nÀ n¾À nëÀ oÀ oIÀ ovÀ o«À oæÀ pÀ pVÀ p…À p»À pîÀ q7À qœÀ qÀ q¼À rÀ r^À r®À rÔÀ rÕÀ rôÀ s,À sjÀ s À sÜÀ t*À t^À tÀ tªÀ tĞÀ tôÀ uÀ u:À uIÀ uiÀ u…À u¥À uÉÀ uëÀ v	À v/À vKÀ viÀ v‹À vµÀ váÀ wÀ wKÀ wkÀ w‹À w¿À wáÀ wıÀ x'À xCÀ xaÀ x‹À x¥À xÍÀ y1À y‚À y À yÀÀ yìÀ z&À zPÀ zpÀ zŒÀ z¸À zÜÀ zøÀ {À {FÀ {fÀ {ˆÀ {¨À {ÔÀ |À |2À |^À |šÀ |ÂÀ |æÀ }À }<À }dÀ }€À }®À }âÀ ~À ~BÀ ~hÀ ~À ~¼À ~âÀ 
-À <À \À €À  À ÀÀ èÀ €À €>À €lÀ €À €ÆÀ €ìÀ  À FÀ MÀ NÀ iÀ šÀ  À ²À ¶À ·À ‚À ‚>À ‚vÀ ‚|À ‚½À ƒÀ ƒ"À ƒ:À ƒŠÀ ƒØÀ „&À „JÀ „KÀ „hÀ „‰À „·À „áÀ „ÿÀ …'À …PÀ …xÀ …”À …¶À …×À …÷À †À †%À †DÀ †šÀ †ëÀ ‡#À ‡BÀ ‡_À ‡€À ‡ À ‡¾À ‡àÀ ‡ıÀ ˆÀ ˆ;À ˆ_À ˆ„À ˆ¯À ˆ×À ˆöÀ ‰À ‰>À ‰^À ‰{À ‰ŸÀ ‰ÃÀ ‰àÀ ‰şÀ ŠÀ Š9À ŠXÀ ŠvÀ Š•À ŠºÀ ŠæÀ ‹
-À ‹)À ‹FÀ ‹kÀ ‹ŒÀ ‹©À ‹ËÀ ‹îÀ ŒÀ Œ-À ŒLÀ ŒqÀ Œ˜À Œ¾À ŒãÀ À 3À TÀ }À À ÀÀ İÀ À ,À SÀ zÀ œÀ ÆÀ äÀ À )À QÀ pÀ ‘À °À ÏÀ òÀ À ;À aÀ À ·À ÈÀ êÀ ‘'À ‘-À ‘UÀ ‘fÀ ‘œÀ ‘ØÀ ‘ŞÀ ’À ’À ’MÀ ’‰À ’À ’±À ’êÀ “5À “^À “…À “†À “ÔÀ ”À ”	À ”EÀ ”‘À ”ÛÀ •!À •'À •rÀ •ÁÀ •ıÀ –À –À –À –XÀ –À –”À –ßÀ —À —	À —À —*À —qÀ —»À —ÃÀ —ÍÀ —ÓÀ —èÀ —îÀ ˜ À ˜WÀ ˜rÀ ˜˜À ˜²À ˜ÊÀ ˜ÑÀ ™À ™À ™eÀ ™¿À šÀ š À š6À šVÀ š€À š©À šÑÀ ›À ›+À ›hÀ ›šÀ ›ÇÀ ›ãÀ œÀ œ/À œ6À œ:À œ;À œXÀ œ^À œ¬À œúÀ -À xÀ yÀ •À ›À éÀ 7À iÀ ³À ´À îÀ ôÀ Ÿ7À Ÿ=À Ÿ‹À ŸÙÀ ŸßÀ  .À  CÀ  ¦À  §À  ìÀ  òÀ ¡EÀ ¡À ¡‘À ¡ÎÀ ¡üÀ ¢À ¢8À ¢”À ¢›À ¢µÀ ¢¹À ¢ºÀ ¢ŞÀ ¢äÀ £,À £pÀ ££À £ÚÀ £ÛÀ ¤)À ¤uÀ ¤ÁÀ ¤ãÀ ¤äÀ ¤ÿÀ ¥ À ¥NÀ ¥oÀ ¥uÀ ¥ÂÀ ¦À ¦ZÀ ¦hÀ ¦nÀ ¦ºÀ §	À §OÀ §šÀ §×À §İÀ ¨À ¨VÀ ¨£À ¨îÀ ©À ©%À ©_À ©eÀ ©¯À ©÷À ª<À ªkÀ ªqÀ ªÀ ª‡À ªÕÀ ªíÀ «<À «mÀ «¾À «æÀ ¬À ¬À ¬[À ¬yÀ ¬À ¬ÈÀ ­À ­aÀ ­§À ­­À ­ÿÀ ®JÀ ®‡À ®ˆÀ ®±À ®·À ¯À ¯AÀ ¯GÀ ¯vÀ ¯|À ¯À ¯–À ¯èÀ °À °À °TÀ °ŸÀ °ÈÀ °ÎÀ ±À ±À ±)À ±/À ±?À ±EÀ ±•À ±ÎÀ ±ÏÀ ²À ²À ²`À ²fÀ ²™À ²ÅÀ ²ÆÀ ³À ³YÀ ³_À ³“À ³ÈÀ ³ÉÀ ´À ´JÀ ´PÀ ´{À ´²À ´³À ´óÀ ´ùÀ µIÀ µ’À µ£À µØÀ µÙÀ ¶À ¶#À ¶qÀ ¶¿À ¶åÀ ·À ·À ·YÀ ·_À ·®À ·üÀ ¸À ¸À ¸eÀ ¸®À ¸ıÀ ¹GÀ ¹ŒÀ ¹ËÀ ºÀ ºlÀ º¥À º«À ºúÀ »GÀ »’À »âÀ ¼3À ¼gÀ ¼“À ¼™À ¼åÀ ½À ½À ½WÀ ½‚À ½ƒÀ ½ÆÀ ½ßÀ ½åÀ ½õÀ ½ûÀ ¾AÀ ¾À ¾ºÀ ¿À ¿1À ¿eÀ ¿fÀ ¿±À ¿·À ¿üÀ À?À ÀQÀ ÀWÀ À™À ÀáÀ Á/À ÁaÀ ÁgÀ ÁyÀ ÁÀ ÁÍÀ ÂÀ ÂXÀ Â›À Â¡À ÃÀ ÃÀ ÃmÀ ÃÉÀ Ä%À ÄÀ ÄİÀ ÄãÀ Å!À ÅfÀ ÅlÀ ÅºÀ Æ
-À Æ4À Æ:À ÆTÀ ÆZÀ Æ‰À ÆÀ Æ À ÆİÀ ÇÀ Ç:À Ç@À ÇUÀ ÇoÀ Ç˜À Ç¿À ÇÑÀ ÈDÀ ÈÀ ÉÀ ÉOÀ ÉgÀ ÉšÀ É«À ÉìÀ Ê=À ÊUÀ ÊŞÀ ËÀ ËDÀ Ë`À Ë™À ËåÀ Ì*À ÌVÀ Ì¬À ÌİÀ ÍÀ Í,À ÍVÀ ÍƒÀ Í°À ÍöÀ Î3À ÎÀ Î–À ÎŞÀ ÏÀ ÏIÀ ÏOÀ Ï_À ÏeÀ Ï¤À Ï¿À ÏÀÀ ĞÀ ĞÀ ĞMÀ Ğ“À ĞáÀ Ñ.À ÑÀ Ñ¸À Ñ¾À Ò
-À Ò[À ÒªÀ ÒùÀ ÓHÀ ÓÀ Ó“À ÓãÀ Ô2À Ô^À ÔdÀ Ô®À ÔõÀ ÕBÀ ÕHÀ Õ’À ÕÕÀ ÕÛÀ Ö)À Ö}À Ö–À ÖœÀ ÖñÀ ×#À ×tÀ ×¤À ×¹À ×ŞÀ ×ßÀ ×êÀ ×ëÀ Ø(À ØCÀ ØDÀ ØÀ Ø˜À Ø™À ØÍÀ ØÓÀ Ù$À ÙuÀ ÙÅÀ ÚÀ Ú3À ÚTÀ ÚUÀ ÚšÀ ÚÜÀ ÚùÀ ÛÀ ÛÀ ÛXÀ ÛŸÀ Û¥À ÛğÀ ÜÀ Ü.À Ü/À ÜyÀ Ü“À Ü”À ÜÖÀ İÀ İ"À İ#À İeÀ İÀ İ˜À İ™À İâÀ İóÀ ŞÀ ŞÀ Ş^À ŞdÀ Ş°À ŞøÀ ßFÀ ß{À ß—À ß˜À ßÆÀ ßæÀ ßçÀ àÀ à7À à8À à…À àÑÀ àøÀ àùÀ áOÀ á{À áãÀ â!À âEÀ âFÀ â‘À â—À â½À âÃÀ ãÀ ã^À ãªÀ ã÷À ä À ä;À ä<À ä]À äcÀ äsÀ ä¹À äÔÀ äÕÀ åÀ åaÀ å†À å‡À å¥À å¦À åêÀ æÀ æÀ æGÀ æoÀ æpÀ æªÀ æÎÀ æÏÀ çÀ çÀ çmÀ ç´À çÿÀ èIÀ èšÀ èêÀ é1À é~À é‘À é®À é¯À éşÀ êÀ ê;À êZÀ ê[À êqÀ êrÀ ê¾À êòÀ ë À ë!À ëoÀ ëÀ ë²À ë³À ëèÀ ìÀ ìÀ ìZÀ ì‡À ìˆÀ ìÛÀ íÀ íÀ í^À ímÀ í¬À í­À íşÀ î-À î.À îÀ î–À î»À î¼À îïÀ îõÀ ï+À ïLÀ ïMÀ ï À ïÑÀ ïÒÀ ğ!À ğJÀ ğKÀ ğÀ ğ…À ğ»À ğÜÀ ğİÀ ñ$À ñ3À ñ^À ñ_À ñ­À ñ¼À ñéÀ ñêÀ òÀ òDÀ òEÀ ò”À ò³À òÚÀ òÛÀ ó(À óMÀ óNÀ ó¡À óÒÀ óÓÀ ôÀ ô0À ôeÀ ôfÀ ô¯À ôâÀ ôãÀ õ'À õ>À õoÀ õpÀ õ³À õÑÀ öÀ öÀ öWÀ ölÀ ö™À öšÀ öŞÀ ÷À ÷À ÷TÀ ÷À ÷À ÷ßÀ øÀ øEÀ øFÀ ø“À øàÀ ùÀ ùÀ ù_À ù À ùÁÀ ùÂÀ úÀ ú.À úaÀ úbÀ ú²À úÑÀ û
-À ûÀ ûZÀ ûƒÀ û¸À û¹À ûıÀ üÀ üKÀ üLÀ ü™À ü¬À ü×À üØÀ ı0À ıkÀ ılÀ ı¸À ıÛÀ ıÜÀ ş,À şWÀ şXÀ şÃÀ şğÀ şñÀ ÿGÀ ÿ~À ÿÀ ÿÌÀ ÿñÀ ÿòÀ HÀ qÀ rÀ ¿À äÀ åÀ8À]À^À¢À·ÀäÀåÀ8ÀXÀ‹ÀŒÀÜÀ	À
-À^À‘À’ÀàÀÀÀXÀgÀ‡ÀÂÀÆÀÀ0À1ÀbÀqÀ¥ÀßÀãÀÀ	ÀEÀTÀ‡ÀÁÀÅÀãÀäÀ?ÀEÀƒÀšÀêÀ8À†ÀªÀ«ÀÈÀ÷À	À	VÀ	‰À	«À	İÀ
-À
-+À
-SÀ
-„À
-¦À
-³À
-ÑÀ
-íÀCÀ”ÀÌÀäÀúÀÀ-ÀDÀ_ÀuÀŒÀ¥ÀÂÀàÀÀ%À=ÀUÀwÀ—ÀµÀÚÀûÀÀ1ÀIÀsÀ¶ÀÏÀïÀÀGÀƒÀ¯ÀÑÀïÀÀCÀaÀ‰À³ÀÕÀùÀÀIÀ{À«ÀÙÀÀAÀgÀÀÁÀëÀ	À9ÀoÀ¡ÀÓÀûÀ3ÀSÀ{À¥ÀÙÀûÀ!ÀCÀeÀÀ¿ÀéÀÀ=ÀsÀ„ÀÌÀ
-ÀOÀ‘ÀÍÀÓÀëÀüÀÀ[ÀaÀ‰ÀšÀĞÀÀÀ4ÀEÀzÀ¶À¼À×ÀŞÀ À!À–À¾ÀøÀ2ÀxÀ•ÀûÀÀÀÀÀ/ÀÀÑÀ!ÀGÀHÀgÀÅÀ&À{ÀàÀüÀVÀ¨À÷À "À _À ™À êÀ!À!=À!wÀ!†À!ºÀ!èÀ"?À"yÀ"°À"áÀ#À#LÀ#}À#´À#÷À$=À$•À$äÀ%À%LÀ%À%ÀÀ%îÀ&1À&tÀ&¢À&ÓÀ&íÀ'-À'}À'•À'¸À'äÀ(	À(AÀ(£À(¯À(¹À(ıÀ)À)9À)mÀ)³À*À*QÀ*…À*³À*ùÀ+3À+aÀ+À+ŞÀ,À,IÀ,}À,ÃÀ-À-XÀ-À-üÀ.<À.vÀ.ÈÀ.ÿÀ/?À/mÀ/¶À0À0TÀ0 À0İÀ12À1cÀ1 À1àÀ2/À2cÀ2À2ÑÀ3À3EÀ3À3ÎÀ4À4NÀ4†À4¿À5À5NÀ5UÀ5YÀ5ZÀ5ªÀ5øÀ6EÀ6€À6µÀ6¶À6÷À7SÀ7ªÀ7«À7øÀ8.À84À8„À8ÕÀ9%À9YÀ9©À9ñÀ:=À:À:ÜÀ;+À;|À;ƒÀ;ÑÀ;âÀ;éÀ<7À<aÀ<bÀ<“À<ÓÀ<ŞÀ=À=RÀ=•À= À=©À=°À=´À=µÀ=ùÀ>À>À>hÀ>™À>×À?À?À?TÀ?§À?ùÀ@JÀ@|À@ÀÀ@İÀA-ÀALÀARÀAnÀArÀAsÀA¨ÀA®ÀAâÀAèÀBÀBOÀB`ÀBqÀBÀB…ÀB–ÀBèÀBùÀC#ÀC+ÀCoÀCËÀCÓÀCóÀDÀD3ÀD–ÀDŸÀD¦ÀD§ÀDÁÀDÅÀDÆÀEÀEtÀEÀÀEúÀF ÀF`ÀFœÀFæÀG4ÀG<ÀG@ÀGAÀGkÀG ÀG³ÀG¹ÀGºÀHÀHÀH<ÀH=ÀHSÀHTÀHpÀH™ÀHÌÀIÀI1ÀIcÀIlÀIÀIÃÀIõÀIşÀJÀJÀJ'ÀJXÀJ‹ÀJºÀJ»ÀJÖÀJôÀK*ÀKUÀK‘ÀKÍÀLÀLÀLeÀLrÀL}ÀL«ÀLÒÀMÀMJÀM„ÀM›ÀMâÀMïÀMúÀN0ÀN[ÀN—ÀNÓÀOÀO$ÀOkÀOxÀOƒÀOµÀOŞÀPÀPVÀPÀP§ÀPîÀPûÀQÀQHÀQ‚ÀQ¼ÀQÇÀQĞÀQÖÀQ×ÀR ÀRRÀRSÀRvÀR”ÀRÑÀS ÀSÀSvÀS´ÀSÉÀT(ÀTfÀT}ÀTŞÀUÀU3ÀU”ÀUÒÀUéÀVJÀVˆÀV ÀWÀW@ÀWKÀWTÀWZÀW[ÀWmÀWqÀWrÀW¡ÀW§ÀWÊÀXÀX#ÀX3ÀX9ÀXSÀX¥ÀXõÀYEÀYkÀYlÀY‹ÀYÍÀY÷ÀZ ÀZJÀZ§ÀZØÀ[/À[‰À[àÀ\À\iÀ\«À\êÀ]8À]GÀ]ˆÀ]ÃÀ^	À^PÀ^”À^ÒÀ_À_WÀ_•À_ÙÀ`)À`|À`áÀa=Àa~Àa¿ÀbÀb@Àb‚ÀbÙÀc,ÀcjÀc¬ÀcÆÀd ÀdjÀd°ÀeÀedÀe§ÀeËÀeïÀeúÀfÀfbÀfÀfàÀgBÀg”Àg×Àh-Àh‡ÀhÑÀiÀijÀiÌÀjÀj$ÀjCÀjNÀjXÀjÀj­ÀjËÀjÖÀjàÀkCÀkˆÀk­ÀkÒÀkİÀkçÀlBÀl•ÀlÒÀlóÀmÀmÀm)ÀmxÀmÓÀnÀnMÀnkÀn‰Àn”ÀnÀnÛÀnüÀoÀo(Ào2ÀokÀoŠÀo©Ào´Ào¾Ào÷ÀpÀp5Àp@ÀpJÀp¡ÀpàÀqÀq$Àq/Àq9ÀqÀqÖÀr1ÀrlÀrŒÀr¬Àr·ÀrÀÀs
-Às\Às¦ÀsğÀtKÀt‚Àt Àt¾ÀtÉÀtÓÀu-ÀudÀu‚Àu Àu«ÀuµÀvÀv<Àv’ÀvñÀw;ÀwBÀwFÀwGÀwSÀwvÀw¢Àw¶Àw¼ÀwİÀx1ÀxƒÀxÕÀxıÀy6Ày€ÀyÂÀyõÀz3ÀzsÀz±Àz×À{	À{9À{gÀ{—À{¨À{ÔÀ{üÀ|(À|XÀ|†À|°À|âÀ}
-À}4À}bÀ}˜À}ĞÀ~À~RÀ~~À~ªÀ~êÀÀ6ÀlÀ¢ÀÊÀôÀ€À€DÀ€pÀ€šÀ€ÆÀ€şÀDÀzÀ¦ÀÎÀ‚À‚6À‚^À‚À‚ÄÀ‚ğÀƒÀƒJÀƒ‚Àƒ¾ÀƒøÀ„0À„xÀ„¬À„ÜÀ…À…JÀ…~À…¦À…àÀ† À†\À†˜À†ÊÀ‡À‡6À‡hÀ‡œÀ‡ÚÀˆÀˆ6ÀˆbÀˆÀˆÂÀˆüÀ‰0À‰jÀ‰˜À‰ÒÀŠÀŠDÀŠtÀŠxÀŠyÀŠ…ÀŠšÀŠ¸À‹
-À‹ZÀ‹ªÀ‹ĞÀ‹ÑÀ‹ğÀŒÀŒ,ÀŒNÀŒlÀŒ†ÀŒ¢ÀŒ¾ÀŒÛÀŒ÷ÀÀÀ2ÀFÀ[ÀjÀ}ÀÀ¡À¶ÀÊÀÜÀòÀÀÀ)ÀAÀZÀyÀ•À¨À»ÀØÀúÀÀ#À;ÀLÀ^ÀxÀÀ¢À´ÀÇÀàÀ ÀÀ+À<ÀUÀjÀ{À‘À¨À»ÀÏÀâÀûÀ‘À‘0À‘IÀ‘jÀ‘À‘–À‘³À‘ÇÀ‘ŞÀ‘ïÀ’	À’&À’AÀ’\À’rÀ’À’¢À’¸À’ÏÀ’ëÀ’şÀ“À“&À“9À“PÀ“jÀ“À“›À“¯À“çÀ“ıÀ”À”0À”7À”ZÀ”^À”_À”kÀ”°À”ÛÀ•	À•YÀ•§À•õÀ–À–À–7À–KÀ–xÀ–À–­À–åÀ—À—À—À—/À—PÀ—vÀ—šÀ—ÀÀ—ÉÀ—ĞÀ—äÀ˜À˜>À˜^À˜˜À˜¾À˜ÇÀ˜ÎÀ˜âÀ™À™)À™DÀ™yÀ™ŸÀ™¨À™¯À™ÃÀ™øÀšÀš6Àš\ÀšeÀšlÀš€Àš²ÀšÓÀšòÀ›À›!À›(À›<À›mÀ›À›«À›ÑÀ›ÚÀ›áÀ›õÀœÀœ-Àœ?ÀœlÀœ’Àœ›Àœ¢Àœ¶ÀœåÀœÿÀÀIÀoÀxÀÀ“ÀÌÀåÀüÀ-ÀSÀ\ÀcÀwÀ˜À°ÀÆÀöÀŸÀŸ%ÀŸ,ÀŸ@ÀŸjÀŸƒÀŸšÀŸËÀŸñÀŸúÀ À À #À 8À OÀ dÀ “À ¹À ÂÀ ÉÀ İÀ òÀ¡À¡À¡GÀ¡mÀ¡vÀ¡}À¡‘À¡¹À¡ĞÀ¡åÀ¢À¢:À¢CÀ¢JÀ¢^À¢sÀ¢ŒÀ¢£À¢ÔÀ¢úÀ£À£
-À£À£3À£KÀ£aÀ£‘À£·À£ÀÀ£ÇÀ£ÛÀ£ğÀ¤À¤À¤HÀ¤nÀ¤wÀ¤~À¤’À¤§À¤ÁÀ¤ÙÀ¥À¥1À¥:À¥AÀ¥UÀ¥jÀ¥À¥’À¥¿À¥åÀ¥îÀ¥õÀ¦	À¦À¦4À¦HÀ¦vÀ¦œÀ¦¥À¦¬À¦ÀÀ¦ÕÀ¦ñÀ§À§?À§eÀ§nÀ§uÀ§‰À§À§»À§ÖÀ¨À¨1À¨:À¨AÀ¨UÀ¨jÀ¨‚À¨˜À¨ÈÀ¨îÀ¨÷À¨şÀ©À©'À©JÀ©kÀ©¦À©ÌÀ©ÕÀ©ÜÀ©ğÀªÀª%ÀªCÀª{Àª¡ÀªªÀª±ÀªÅÀªÚÀªñÀ«À«5À«[À«dÀ«kÀ«À«”À««À«ÀÀ«ïÀ¬À¬À¬%À¬9À¬NÀ¬oÀ¬À¬ÇÀ¬íÀ¬öÀ¬ıÀ­À­1À­‘À­˜À­¬À­ÖÀ­òÀ®À®2À®;À®BÀ®VÀ®|À®˜À®²À®ØÀ®áÀ®èÀ®üÀ¯XÀ¯_À¯sÀ¯šÀ¯°À¯ÄÀ¯òÀ°À°!À°(À°@À°TÀ°„À°ŸÀ°¸À°ŞÀ°çÀ°îÀ±À±.À±EÀ±ZÀ±‰À±¯À±¸À±¿À±ÓÀ±şÀ²À²(À²VÀ²|À²…À²ŒÀ² À²ÔÀ²ëÀ³ À³/À³UÀ³^À³eÀ³yÀ³«À³ÈÀ³ãÀ´À´>À´GÀ´NÀ´bÀ´›À´¿À´áÀµÀµCÀµLÀµSÀµgÀµ˜Àµ´ÀµÎÀ¶À¶(À¶1À¶8À¶LÀ¶xÀ¶À¶¤À¶ÊÀ¶ÓÀ¶ÚÀ¶îÀ·NÀ·UÀ·iÀ·›À·¸À·ÓÀ¸À¸.À¸7À¸>À¸RÀ¸€À¸™À¸°À¸áÀ¹À¹À¹À¹+À¹‹À¹’À¹¦À¹ÕÀ¹ïÀºÀº9Àº_ÀºhÀºoÀºƒÀº³ÀºÎÀºçÀ»À»@À»IÀ»PÀ»dÀ»À»§À»¼À»ëÀ¼À¼À¼!À¼5À¼bÀ¼zÀ¼À¼ÀÀ¼æÀ¼ïÀ¼öÀ½
-À½6À½MÀ½bÀ½‘À½·À½ÀÀ½ÇÀ½ÛÀ¾À¾*À¾EÀ¾zÀ¾ À¾©À¾°À¾ÄÀ¾øÀ¿À¿4À¿kÀ¿‘À¿šÀ¿¡À¿µÀ¿èÀÀÀÀ"ÀÀHÀÀQÀÀXÀÀlÀÀÀÀ»ÀÀÖÀÁÀÁ1ÀÁ:ÀÁAÀÁUÀÁÀÁ´ÀÁ×ÀÂÀÂ:ÀÂCÀÂJÀÂ^ÀÂÀÂ©ÀÂÂÀÂõÀÃÀÃ$ÀÃ+ÀÃ?ÀÃmÀÃ†ÀÃÀÃÎÀÃôÀÃıÀÄÀÄÀÄNÀÄoÀÄÀÄÇÀÄíÀÄöÀÄıÀÅÀÅ>ÀÅVÀÅlÀÅœÀÅÂÀÅËÀÅÒÀÅæÀÆÀÆ1ÀÆJÀÆ}ÀÆ£ÀÆ¬ÀÆ³ÀÆÇÀÆñÀÇÀÇÀÇFÀÇlÀÇuÀÇ|ÀÇÀÇÃÀÇáÀÇıÀÈ3ÀÈYÀÈbÀÈiÀÈ}ÀÈ³ÀÈÔÀÈóÀÉ,ÀÉRÀÉ[ÀÉbÀÉvÀÉªÀÉÉÀÉæÀÊÀÊCÀÊLÀÊSÀÊgÀÊ›ÀÊºÀÊ×ÀËÀË4ÀË=ÀËDÀËXÀË‡ÀË¡ÀË¹ÀËëÀÌÀÌÀÌ!ÀÌ5ÀÌlÀÌÀÌ®ÀÌèÀÍÀÍÀÍÀÍ2ÀÍ]ÀÍsÀÍ‡ÀÍµÀÍÛÀÍäÀÍëÀÍÿÀÎ.ÀÎHÀÎ`ÀÎ’ÀÎ¸ÀÎÁÀÎÈÀÎÜÀÏÀÏ'ÀÏ@ÀÏsÀÏ™ÀÏ¢ÀÏ©ÀÏ½ÀÏòÀĞÀĞ0ÀĞhÀĞÀĞ—ÀĞÀĞ²ÀĞŞÀĞõÀÑ
-ÀÑ0ÀÑ9ÀÑ@ÀÑTÀÑ‚ÀÑ›ÀÑ²ÀÑãÀÒ	ÀÒÀÒÀÒ-ÀÒYÀÒpÀÒ…ÀÒ´ÀÒÚÀÒãÀÒêÀÒşÀÓ*ÀÓAÀÓVÀÓ|ÀÓ…ÀÓŒÀÓ ÀÓĞÀÓëÀÔÀÔ7ÀÔ]ÀÔfÀÔmÀÔÀÔ´ÀÔÒÀÔîÀÕ$ÀÕJÀÕSÀÕZÀÕnÀÕÀÕ¹ÀÕÒÀÖÀÖ+ÀÖ4ÀÖ;ÀÖOÀÖ‚ÀÖ ÀÖ¼ÀÖâÀÖëÀÖòÀ×À×3À×KÀ×aÀ×‡À×À×—À×ÍÀ×áÀØÀØ*ÀØBÀØtÀØšÀØ£ÀØªÀØ¾ÀØÓÀØôÀÙÀÙLÀÙrÀÙ{ÀÙ‚ÀÙ–ÀÙ«ÀÙÅÀÙİÀÚÀÚ5ÀÚ>ÀÚEÀÚIÀÚKÀÚLÀÚÀÚÍÀÛ ÀÛqÀÛÀÀÜÀÜ?ÀÜoÀÜtÀÜvÀÜwÀÜ¹ÀÜíÀİÀİGÀİIÀİJÀİ”Àİ·Àİ»ÀŞÀŞQÀŞ]ÀŞaÀŞ°ÀŞşÀßÀßNÀß’Àß–ÀßçÀà2ÀàÀà£Àà§ÀàµÀà¹ÀáÀáRÀá`Àá¢ÀáÌÀâÀâmÀâºÀâîÀã1Àã‚ÀãªÀãğÀãşÀäÀäoÀäxÀäyÀäĞÀåÀå[ÀåxÀå‰ÀåµÀåãÀæÀæGÀæ{Àæ´ÀæìÀç0ÀçaÀçjÀçkÀçÀçÊÀçËÀç×Àè7Àè8ÀèDÀè`Àè²Àè³Àè¿ÀèæÀéEÀéFÀéRÀéyÀéÚÀéÛÀêÀêÀê\Àê©ÀêùÀë3Àë9ÀëŠÀëÑÀìÀìÀìJÀìfÀìÀì£ÀìÊÀìéÀíÀí.ÀíIÀíPÀí~Àí”Àí¼ÀíÜÀî Àî:ÀîXÀîˆÀîÂÀîöÀï Àï)Àï0Àï4Àï5ÀïAÀïzÀïÉÀïäÀğ)ÀğÀğ¶ÀğäÀğúÀñ:ÀñAÀñEÀñGÀñHÀñ—ÀñçÀò7Àò„Àò¼ÀòÀÀóÀó\Àó‘Àó¹Àô	Àô'ÀôrÀô“Àô¾ÀôëÀõ+ÀõVÀõÀõ™Àõ¢Àõ£ÀõøÀöÀöÀöÀö'ÀöJÀö–Àö—Àö´ÀöÙÀöÚÀ÷(À÷AÀ÷MÀ÷¦À÷§À÷³À÷ÖÀø!ÀøIÀø{Àø¬ÀøëÀøïÀøñÀøòÀùAÀùoÀùsÀùÂÀùãÀùüÀú8Àú9Àú‰ÀúÓÀúãÀûÀû	Àû@ÀûFÀû—ÀûÁÀûÛÀûÜÀü'ÀübÀüÀü©ÀüÌÀüæÀüûÀıÀı*ÀıRÀıXÀı{ÀıÀıÀı‚Àı¿ÀıÃÀşÀşUÀş†ÀşŠÀşØÀÿ(ÀÿsÀÿ‘Àÿ•ÀÿèÀ <À –À šÀ çÀ6À…ÀÀ“ÀÚÀŞÀğÀşÀÀ,À@À‹ÀÀµÀÍÀÜÀ÷ÀÀÀÀ!ÀsÀ¥ÀÀÀAÀpÀvÀÆÀşÀBÀlÀ–ÀÂÀîÀïÀÀ?À@ÀcÀÀÀÎÀÔÀ!ÀoÀˆÀÁÀÂÀÀÀ]À­ÀıÀ	?À	EÀ	À	İÀ	ŞÀ
-#À
-)À
-uÀ
-ÆÀÀKÀQÀÀåÀæÀ5À~À„ÀËÀÀ-À3ÀCÀIÀ•ÀÉÀÀ;ÀqÀ©ÀªÀúÀ À[À¸À¾ÀÎÀÔÀÀQÀÀ¼ÀÀoÀvÀzÀ{ÀÆÀÜÀÀ9ÀjÀ•ÀœÀ À¡À×ÀİÀ(ÀyÀÄÀÀJÀmÀsÀƒÀ‰ÀİÀÀzÀ•À–ÀÊÀĞÀÀjÀµÀùÀ;À^ÀdÀtÀzÀÎÀ ÀiÀ‚ÀƒÀ×ÀİÀ-ÀiÀoÀ¶ÀâÀÀRÀ£ÀÓÀíÀîÀ"À&À'ÀYÀ£À¾ÀÎÀÔÀîÀ,ÀdÀkÀoÀpÀ¾ÀëÀñÀAÀtÀ¸ÀæÀÀ$ÀZÀgÀ…ÀÀ¬ÀãÀğÀÀÀÀ#À$À0ÀSÀÀ“À™ÀüÀ  À À À FÀ GÀ SÀ ˜À ÃÀ!À!aÀ!eÀ!fÀ!rÀ!À!üÀ" À" ‰è&generated/color_scheme_defaults.g.dart  
-AdaptationThemeExtensionMaterialTapTargetSizeStyleVariantContrastLevel	ThemeData_defaultM3ColorScheme$_debugIsUsingPredefinedContrastLevelMaterialBasedCupertinoThemeDataCupertinoBasedMaterialThemeData_IdentityThemeDataCacheKey
-_FifoCacheVisualDensity#material_ui.themedata.visualDensity†œDensity, in the context of a UI, is the vertical and horizontal
-"compactness" of the elements in the UI. It is unitless, since it means
-different things to different UI elements. For buttons, it affects the
-spacing around the centered label of the button. For lists, it affects the
-distance between baselines of entries in the list.
-
-Typically, density values are integral, but any value in range may be
-used. The range includes values from [VisualDensity.minimumDensity] (which
-is -4), to [VisualDensity.maximumDensity] (which is 4), inclusive, where
-negative values indicate a denser, more compact, UI, and positive values
-indicate a less dense, more expanded, UI. If a component doesn't support
-the value given, it will clamp to the nearest supported value.
-
-The default for visual densities is zero for both vertical and horizontal
-densities, which corresponds to the default visual density of components
-in the Material Design specification.
-
-As a rule of thumb, a change of 1 or -1 in density corresponds to 4
-logical pixels. However, this is not a strict relationship since
-components interpret the density values appropriately for their needs.
-
-A larger value translates to a spacing increase (less dense), and a
-smaller value translates to a spacing decrease (more dense).
-
-In Material Design 3, the [visualDensity] does not override the default
-visual for the following components which are set to [VisualDensity.standard]
-for all platforms:
-
- * [IconButton] - To override the default value of [IconButton.visualDensity],
-   use [ThemeData.iconButtonTheme] instead.
- * [Checkbox] - To override the default value of [Checkbox.visualDensity],
-   use [ThemeData.checkboxTheme] instead. Úo

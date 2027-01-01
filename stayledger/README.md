@@ -12,7 +12,6 @@ StayLedger is a clean-room, open-source rental operations app for multi-floor bu
 - **Optional Google Drive Backup**: `android:allowBackup="true"` with `data_extraction_rules.xml` and `backup_rules.xml` enables Android OS Auto Backup for `stayledger_db.json` and `attachments/` (excluding `.tmp` files). You can also enable in-app **Automatic Google Drive Backup** or manually backup/restore via Android Storage Access Framework (`INTERNET` and `ACCESS_NETWORK_STATE` permissions are enabled solely for cloud backup).
 - **Phone Contact Picker (No `READ_CONTACTS` Permission)**: Load a tenant's or prospect's name and phone number straight from Google Contacts / Phone Contacts using Android's system `ACTION_PICK` picker.
 - **Zero Third-Party Trackers**: No Firebase, no analytics, no billing SDK, and no ad networks.
-- **Live Permission Audit**: Open **More → Settings & Privacy Audit** inside the app to inspect `PackageManager` requested permissions at runtime.
 
 ---
 
@@ -33,7 +32,6 @@ StayLedger is a clean-room, open-source rental operations app for multi-floor bu
 - **Complaints & Issue Analytics**: Maintenance ticket lifecycle, activity log, staff assignment, optional auto-expense logging, and category analytics.
 - **Staff, Salaries & Checklists**: Team roster with property permissions, daily attendance, monthly salary sheet (advances/deductions + auto-expense), and routine task checklists.
 - **22 CSV Exports & Full JSON Backup/Restore**: Uses Android Storage Access Framework (`ACTION_CREATE_DOCUMENT` / `ACTION_OPEN_DOCUMENT`) so no broad storage permissions are needed.
-- **Offline Tenant Self-View Mode**: Switch into any tenant's simplified view to check room, dues, receipts, today's menu, notices, gate logs, and raise complaints—all on-device.
 
 ---
 

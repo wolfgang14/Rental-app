@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:stayledger/main.dart';
 import 'package:stayledger/models/models.dart';
 import 'package:stayledger/screens/people_screen.dart';
-import 'package:stayledger/screens/reports_screen.dart';
+import 'package:stayledger/screens/settings_privacy_screen.dart';
 import 'package:stayledger/screens/rooms_screen.dart';
 import 'package:stayledger/services/app_store.dart';
 import 'package:stayledger/services/cloud_backup_service.dart';
@@ -347,11 +347,11 @@ void main() {
     await tester.tap(find.byTooltip('Settings & More'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
-      find.text('Settings & Privacy Audit'),
+      find.text('Settings'),
       300,
       scrollable: find.byType(Scrollable).last,
     );
-    await tester.tap(find.text('Settings & Privacy Audit'));
+    await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
 
     expect(find.text('Google Drive Backup & Sync'), findsOneWidget);
@@ -911,7 +911,7 @@ void main() {
     expect(store.data.autoCloudBackupEnabled, isFalse);
   });
 
-  testWidgets('Reports & Backups and Settings display Google Drive backup controls',
+  testWidgets('Settings displays Google Drive backup controls',
       (WidgetTester tester) async {
     final adapter = FakeCloudBackupAdapter();
     final store = AppStore(
@@ -921,10 +921,9 @@ void main() {
     )..loaded = true;
     addTearDown(store.dispose);
 
-    await tester.pumpWidget(MaterialApp(home: ReportsScreen(store: store)));
+    await tester.pumpWidget(MaterialApp(home: SettingsPrivacyScreen(store: store)));
     await tester.pumpAndSettle();
 
-    expect(find.text('Reports & Backups'), findsOneWidget);
     expect(find.text('Google Drive Backup & Sync'), findsOneWidget);
     expect(find.text('Automatic Google Drive Backup'), findsOneWidget);
     expect(find.text('Backup Now to Google Drive'), findsOneWidget);

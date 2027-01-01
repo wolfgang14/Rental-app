@@ -15,99 +15,64 @@ class SettingsPrivacyScreen extends StatefulWidget {
 }
 
 class _SettingsPrivacyScreenState extends State<SettingsPrivacyScreen> {
-  List<String>? _permissions;
-
-  @override
-  void initState() {
-    super.initState();
-    _loadPerms();
-  }
-
-  Future<void> _loadPerms() async {
-    final perms = await LocalIo.getRequestedPermissions();
-    if (mounted) setState(() => _permissions = perms);
-  }
-
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: widget.store,
       builder: (context, _) {
         final store = widget.store;
-        final perms = _permissions ?? const [];
-        final hasInternet =
-            perms.any((p) => p.toUpperCase().contains('INTERNET'));
-        final autoBackup = store.data.autoCloudBackupEnabled;
-        final isDark = Theme.of(context).brightness == Brightness.dark;
-
         return Scaffold(
-          appBar: AppBar(title: const Text('Settings & Privacy Audit')),
+          appBar: AppBar(title: const Text('Settings')),
           body: ListView(
             padding: EdgeInsets.fromLTRB(
                 14, 10, 14, MediaQuery.paddingOf(context).bottom + 24),
             children: [
-              // Live Privacy & Storage Audit Card
-              Card(
-                color: isDark
-                    ? const Color(0xFF0F2E22)
-                    : const Color(0xFFF0FDF4),
-                child: Padding(
-                  padding: const EdgeInsets.all(14),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Icon(
-                            hasInternet
-                                ? Icons.cloud_done_outlined
-                                : Icons.verified_user,
-                            color: AppTheme.success,
-                          ),
-                          const SizedBox(width: 8),
-                          const Expanded(
-                            child: Text(
-                              'Local-First Storage • Optional Cloud Backup',
-                              style: TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w800,
-                                color: AppTheme.success,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 10),
-                      _auditRow('Primary Storage', 'On-device (stayledger_db.json)'),
-                      _auditRow(
-                        'INTERNET Permission',
-                        hasInternet
-                            ? 'Enabled (Google Drive backup)'
-                            : 'Not requested',
-                      ),
-                      _auditRow(
-                        'Google Drive Sync',
-                        autoBackup
-                            ? 'Auto Backup Enabled'
-                            : 'Manual / Off (OS Auto Backup ready)',
-                      ),
-                      _auditRow('Analytics / Telemetry SDKs', 'NONE'),
-                      _auditRow('Ads / Tracking', 'NONE'),
-                      _auditRow('Paid Features / Subscriptions', 'NONE (100% Free)'),
-                      _auditRow('License', 'MIT Open Source'),
-                      _auditRow(
-                          'Local DB Size',
-                          '${(store.dbSizeBytes / 1024).toStringAsFixed(1)} KB'),
-                      _auditRow(
-                          'All Requested Permissions',
-                          perms.isEmpty ? 'None (0 permissions)' : perms.join(', ')),
-                    ],
-                  ),
-                ),
-              ),
-
               const SectionHeader(title: 'Cloud Backup'),
               CloudBackupCard(store: store),
+              const SizedBox(height: 10),
+              Card(
+                child: Column(
+                  children: [
+                    ListTile(
+                      leading: const Icon(Icons.download_outlined,
+                          color: AppTheme.primary),
+                      title: const Text('Export Backup File'),
+                      subtitle: const Text('Save a JSON copy on this device'),
+                      onTap: () async {
+                        final saved = await LocalIo.exportFile(
+                          fileName: 'stayledger_backup_${todayIso()}.json',
+                          mimeType: 'application/json',
+                          content: store.data.toPrettyJson(),
+                        );
+                        if (!context.mounted) return;
+                        showSnack(
+                          context,
+                          saved != null
+                              ? 'Backup saved: $saved'
+                              : 'Backup cancelled',
+                        );
+                      },
+                    ),
+                    const Divider(height: 1),
+                    ListTile(
+                      leading: const Icon(Icons.upload_outlined,
+                          color: AppTheme.primary),
+                      title: const Text('Restore from File'),
+                      subtitle: const Text('Replaces current records'),
+                      onTap: () async {
+                        final raw = await LocalIo.importFile();
+                        if (raw == null || !context.mounted) return;
+                        final ok = store.importFromJsonString(raw);
+                        showSnack(
+                          context,
+                          ok ? 'Backup restored' : 'Invalid backup JSON file',
+                          isError: !ok,
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ),
 
               const SectionHeader(title: 'Appearance'),
               Card(
@@ -246,20 +211,11 @@ class _SettingsPrivacyScreenState extends State<SettingsPrivacyScreen> {
                 ),
               ),
 
-              const SectionHeader(title: 'Open Source Notice'),
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(14),
-                  child: Text(
-                    'StayLedger is an original, clean-room, open-source (MIT License) local-first building & rental property management app. '
-                    'It contains no proprietary code, no third-party tracking plugins, no ads, and no paid tiers. '
-                    'All core data stays fast and accessible offline on this device, with optional Google Drive cloud backup '
-                    '(via in-app sync and Android Auto Backup) and manual local JSON/CSV export.',
-                    style: TextStyle(
-                        fontSize: 12.5,
-                        color: Theme.of(context).colorScheme.onSurfaceVariant),
-                  ),
-                ),
+              const SizedBox(height: 16),
+              const Text(
+                'StayLedger • Free and open source (MIT)\nNo ads or tracking',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 12, color: AppTheme.slate),
               ),
             ],
           ),
@@ -267,22 +223,4 @@ class _SettingsPrivacyScreenState extends State<SettingsPrivacyScreen> {
       },
     );
   }
-
-  Widget _auditRow(String k, String v) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 3),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(
-              width: 155,
-              child: Text(k,
-                  style: const TextStyle(
-                      fontSize: 12, fontWeight: FontWeight.w600)),
-            ),
-            Expanded(
-              child: Text(v, style: const TextStyle(fontSize: 12)),
-            ),
-          ],
-        ),
-      );
 }
