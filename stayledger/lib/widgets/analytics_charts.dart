@@ -689,3 +689,101 @@ class _CumulativePainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _CumulativePainter old) => true;
 }
+
+/// One bar per month: green above the zero line for profit, red below for loss.
+class NetProfitBarChart extends StatelessWidget {
+  final List<MonthTotal> months;
+
+  const NetProfitBarChart({super.key, required this.months});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      height: 190,
+      child: CustomPaint(
+        painter: _NetProfitPainter(
+          months: months,
+          labelColor: Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
+      ),
+    );
+  }
+}
+
+class _NetProfitPainter extends CustomPainter {
+  final List<MonthTotal> months;
+  final Color labelColor;
+
+  _NetProfitPainter({required this.months, required this.labelColor});
+
+  void _text(Canvas canvas, String text, Offset Function(Size) at) {
+    final tp = TextPainter(
+      text: TextSpan(
+        text: text,
+        style: TextStyle(fontSize: 9.5, color: labelColor),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    tp.paint(canvas, at(Size(tp.width, tp.height)));
+  }
+
+  String _short(double v) {
+    final sign = v < 0 ? '-' : '';
+    final a = v.abs();
+    if (a >= 100000) return '$sign₹${(a / 100000).toStringAsFixed(1)}L';
+    if (a >= 1000) return '$sign₹${(a / 1000).toStringAsFixed(0)}k';
+    return '$sign₹${a.toStringAsFixed(0)}';
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (months.isEmpty) return;
+    const leftPad = 44.0;
+    const topPad = 8.0;
+    const bottomPad = 20.0;
+    final plotW = math.max(1.0, size.width - leftPad);
+    final plotH = math.max(1.0, size.height - topPad - bottomPad);
+    final high = months.fold<double>(0, (m, e) => math.max(m, e.net));
+    final low = months.fold<double>(0, (m, e) => math.min(m, e.net));
+    final span = math.max(1.0, high - low);
+    double yAt(double v) => topPad + plotH * (high - v) / span;
+    final zero = yAt(0);
+
+    for (final v in {high, 0.0, low}) {
+      canvas.drawLine(
+        Offset(leftPad, yAt(v)),
+        Offset(size.width, yAt(v)),
+        Paint()..color = labelColor.withValues(alpha: 0.25),
+      );
+      _text(canvas, _short(v),
+          (s) => Offset(leftPad - s.width - 5, yAt(v) - s.height / 2));
+    }
+
+    final slot = plotW / months.length;
+    final barW = math.max(1.0, math.min(22.0, slot * 0.6));
+    final step = math.max(1, (months.length / 6).ceil());
+    for (var i = 0; i < months.length; i++) {
+      final cx = leftPad + slot * i + slot / 2;
+      final net = months[i].net;
+      if (net != 0) {
+        final y = yAt(net);
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTRB(cx - barW / 2, math.min(y, zero), cx + barW / 2,
+                math.max(y, zero)),
+            const Radius.circular(5),
+          ),
+          Paint()..color = net > 0 ? kEmeraldColor : kCoralColor,
+        );
+      }
+      if (i % step == 0) {
+        _text(canvas, monthLabel(months[i].monthKey).split(' ').first,
+            (s) => Offset(cx - s.width / 2, topPad + plotH + 5));
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _NetProfitPainter old) => true;
+}

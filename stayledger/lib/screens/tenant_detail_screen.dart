@@ -506,6 +506,7 @@ class TenantDetailScreen extends StatelessWidget {
                   const SizedBox(height: 8),
                   TextField(
                       controller: rentCtrl,
+                      onTap: () => selectIfZero(rentCtrl),
                       keyboardType: TextInputType.number,
                       onChanged: (_) => setS(() {}),
                       decoration: const InputDecoration(
@@ -513,6 +514,7 @@ class TenantDetailScreen extends StatelessWidget {
                   const SizedBox(height: 8),
                   TextField(
                       controller: utilCtrl,
+                      onTap: () => selectIfZero(utilCtrl),
                       keyboardType: TextInputType.number,
                       onChanged: (_) => setS(() {}),
                       decoration: const InputDecoration(
@@ -520,6 +522,7 @@ class TenantDetailScreen extends StatelessWidget {
                   const SizedBox(height: 8),
                   TextField(
                       controller: dmgCtrl,
+                      onTap: () => selectIfZero(dmgCtrl),
                       keyboardType: TextInputType.number,
                       onChanged: (_) => setS(() {}),
                       decoration: const InputDecoration(
@@ -527,6 +530,7 @@ class TenantDetailScreen extends StatelessWidget {
                   const SizedBox(height: 8),
                   TextField(
                       controller: noticeCtrl,
+                      onTap: () => selectIfZero(noticeCtrl),
                       keyboardType: TextInputType.number,
                       onChanged: (_) => setS(() {}),
                       decoration: const InputDecoration(
@@ -757,6 +761,7 @@ class TenantDetailScreen extends StatelessWidget {
                     Expanded(
                       child: TextField(
                           controller: rentCtrl,
+                          onTap: () => selectIfZero(rentCtrl),
                           keyboardType: TextInputType.number,
                           decoration: const InputDecoration(
                               labelText: 'Monthly Rent (₹)')),
@@ -765,6 +770,7 @@ class TenantDetailScreen extends StatelessWidget {
                     Expanded(
                       child: TextField(
                           controller: depCtrl,
+                          onTap: () => selectIfZero(depCtrl),
                           keyboardType: TextInputType.number,
                           decoration:
                               const InputDecoration(labelText: 'Deposit (₹)')),

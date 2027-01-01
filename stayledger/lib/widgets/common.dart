@@ -190,6 +190,12 @@ String fmtMoney(double amount, {String symbol = '₹'}) {
   return '${neg ? '-' : ''}$symbol$formatted';
 }
 
+void selectIfZero(TextEditingController c) {
+  if (c.text == '0' || c.text == '0.0') {
+    c.selection = TextSelection(baseOffset: 0, extentOffset: c.text.length);
+  }
+}
+
 String todayIso() {
   final now = DateTime.now();
   return '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';

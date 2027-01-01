@@ -1052,7 +1052,7 @@ void showElectricityDialog(BuildContext context, AppStore store) {
   final closeCtrl = TextEditingController(
       text: lastFirst != null ? lastFirst.closingReading.toStringAsFixed(0) : '0');
   final rateCtrl =
-      TextEditingController(text: '${prop?.electricityRate ?? 9.0}');
+      TextEditingController(text: '${prop?.electricityRate ?? 0}');
   final flatCtrl = TextEditingController(text: '');
   final dateCtrl = TextEditingController(text: todayIso());
   bool isFlat = false;
@@ -1099,7 +1099,7 @@ void showElectricityDialog(BuildContext context, AppStore store) {
                         openCtrl.text = last.closingReading.toStringAsFixed(0);
                       }
                       rateCtrl.text =
-                          '${store.propertyById(rm.propertyId)?.electricityRate ?? 9.0}';
+                          '${store.propertyById(rm.propertyId)?.electricityRate ?? 0}';
                     });
                   },
                 ),
@@ -1148,6 +1148,7 @@ void showElectricityDialog(BuildContext context, AppStore store) {
                   const SizedBox(height: 8),
                   TextField(
                     controller: rateCtrl,
+                    onTap: () => selectIfZero(rateCtrl),
                     keyboardType: TextInputType.number,
                     onChanged: (_) => setS(() {}),
                     decoration:

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stayledger/models/models.dart';
 import 'package:stayledger/screens/analytics_screen.dart';
+import 'package:stayledger/screens/net_profit_screen.dart';
 import 'package:stayledger/services/analytics_data.dart';
 import 'package:stayledger/services/app_store.dart';
 import 'package:stayledger/widgets/analytics_charts.dart';
@@ -288,6 +289,16 @@ void main() {
     expect(early.monthExpenses, 0);
   });
 
+  testWidgets('NetProfitScreen shows chart and analysis for all time',
+      (WidgetTester tester) async {
+    final store = _buildAnalyticsStore();
+    await tester.pumpWidget(MaterialApp(home: NetProfitScreen(store: store)));
+    await tester.tap(find.text('All Time'));
+    await tester.pumpAndSettle();
+    expect(find.byType(NetProfitBarChart), findsOneWidget);
+    expect(find.text('Analysis'), findsOneWidget);
+  });
+
   testWidgets('AnalyticsScreen renders CustomPainter charts, timeframe switch, and Overdue jump',
       (WidgetTester tester) async {
     final store = _buildAnalyticsStore();
@@ -338,6 +349,8 @@ void main() {
       300,
       scrollable: verticalScroll,
     );
+    await tester.ensureVisible(find.text('View Overdue'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('View Overdue'));
     await tester.pumpAndSettle();
     expect(jumpedToOverdue, isTrue);

@@ -8,6 +8,7 @@ import 'dashboard_screen.dart';
 import 'electricity_screen.dart';
 import 'money_screen.dart';
 import 'more_screen.dart';
+import 'net_profit_screen.dart';
 import 'people_screen.dart';
 import 'reports_screen.dart';
 import 'rooms_screen.dart';
@@ -73,6 +74,11 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
               context,
               MaterialPageRoute(builder: (_) => ReportsScreen(store: store)),
             ),
+            onOpenProfit: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (_) => NetProfitScreen(store: store)),
+            ),
             onQuickAddTenant: () => showTenantOnboardingSheet(context, store),
             onQuickCollect: () => showCollectPaymentSheet(context, store),
             onQuickExpense: () => showAddExpenseSheet(context, store),
@@ -94,10 +100,6 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
           ),
           MoneyScreen(store: store),
           ElectricityScreen(store: store),
-          AnalyticsScreen(
-            store: store,
-            onOpenOverdueDues: () => setState(() => _index = 3),
-          ),
         ];
 
         final selectedPropLabel = store.selectedPropertyId == null
@@ -155,6 +157,28 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                 ),
               ),
               IconButton(
+                tooltip: 'Analytics',
+                icon: const Icon(Icons.insights_outlined),
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (routeContext) => Scaffold(
+                      appBar: AppBar(title: const Text('Analytics')),
+                      body: AnimatedBuilder(
+                        animation: store,
+                        builder: (_, _) => AnalyticsScreen(
+                          store: store,
+                          onOpenOverdueDues: () {
+                            Navigator.pop(routeContext);
+                            setState(() => _index = 3);
+                          },
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              IconButton(
                 tooltip: 'Settings & More',
                 icon: const Icon(Icons.settings_outlined),
                 onPressed: () => Navigator.push(
@@ -200,11 +224,6 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                   icon: Icon(Icons.electric_bolt_outlined),
                   selectedIcon: Icon(Icons.electric_bolt),
                   label: 'Electricity',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.analytics_outlined),
-                  selectedIcon: Icon(Icons.analytics),
-                  label: 'Analytics',
                 ),
               ],
             ),

@@ -419,7 +419,7 @@ void showRecordElectricityBillSheet(BuildContext context, AppStore store) {
     text: store.lastClosingReadingForRoom(roomId).toStringAsFixed(0),
   );
   final rateCtrl = TextEditingController(
-    text: '${store.propertyById(propertyId)?.electricityRate ?? 9.0}',
+    text: '${store.propertyById(propertyId)?.electricityRate ?? 0}',
   );
   final billDateCtrl = TextEditingController(text: todayIso());
   final dueDateCtrl = TextEditingController(
@@ -483,7 +483,7 @@ void showRecordElectricityBillSheet(BuildContext context, AppStore store) {
                           currCtrl.text = last.toStringAsFixed(0);
                         }
                         rateCtrl.text =
-                            '${store.propertyById(v)?.electricityRate ?? 9.0}';
+                            '${store.propertyById(v)?.electricityRate ?? 0}';
                         validationError = null;
                       });
                     },
@@ -564,6 +564,7 @@ void showRecordElectricityBillSheet(BuildContext context, AppStore store) {
                   const SizedBox(height: 10),
                   TextField(
                     controller: rateCtrl,
+                    onTap: () => selectIfZero(rateCtrl),
                     keyboardType:
                         const TextInputType.numberWithOptions(decimal: true),
                     onChanged: (_) => setS(() {}),

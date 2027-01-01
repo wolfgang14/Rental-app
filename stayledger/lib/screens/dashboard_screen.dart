@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../services/analytics_data.dart';
 import '../services/app_store.dart';
 import '../widgets/common.dart';
 
@@ -7,6 +8,7 @@ class DashboardScreen extends StatelessWidget {
   final AppStore store;
   final void Function(int tabIndex) onNavigateTab;
   final VoidCallback onOpenReports;
+  final VoidCallback onOpenProfit;
   final VoidCallback onQuickAddTenant;
   final VoidCallback onQuickCollect;
   final VoidCallback onQuickExpense;
@@ -17,6 +19,7 @@ class DashboardScreen extends StatelessWidget {
     required this.store,
     required this.onNavigateTab,
     required this.onOpenReports,
+    required this.onOpenProfit,
     required this.onQuickAddTenant,
     required this.onQuickCollect,
     required this.onQuickExpense,
@@ -29,7 +32,11 @@ class DashboardScreen extends StatelessWidget {
     final expected = store.expectedForMonth(mk);
     final collected = store.collectedForMonth(mk);
     final expenses = store.expensesForMonth(mk);
-    final profit = collected - expenses;
+    final totals = CollectionTotals.compute(
+      store,
+      propertyId: store.selectedPropertyId,
+    );
+    final profit = totals.monthCollected - totals.monthExpenses;
     final pending = store.totalPendingDues;
     final overdue = store.totalOverdueDues;
 
@@ -207,7 +214,7 @@ class DashboardScreen extends StatelessWidget {
                   value: fmtMoney(profit),
                   icon: Icons.trending_up_rounded,
                   color: profit >= 0 ? AppTheme.success : AppTheme.danger,
-                  onTap: onOpenReports,
+                  onTap: onOpenProfit,
                 ),
               ),
             ],

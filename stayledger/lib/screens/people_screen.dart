@@ -611,6 +611,7 @@ void showTenantOnboardingSheet(
                     Expanded(
                       child: TextField(
                         controller: rentCtrl,
+                        onTap: () => selectIfZero(rentCtrl),
                         keyboardType: TextInputType.number,
                         decoration: const InputDecoration(
                             labelText: 'Monthly Rent (₹)'),
@@ -620,6 +621,7 @@ void showTenantOnboardingSheet(
                     Expanded(
                       child: TextField(
                         controller: depCtrl,
+                        onTap: () => selectIfZero(depCtrl),
                         keyboardType: TextInputType.number,
                         decoration: const InputDecoration(
                             labelText: 'Security Deposit (₹)'),

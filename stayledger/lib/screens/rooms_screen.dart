@@ -841,7 +841,7 @@ class _RoomsScreenState extends State<RoomsScreen>
       BuildContext context, AppStore store, Room room) {
     final nameCtrl = TextEditingController();
     final phoneCtrl = TextEditingController();
-    final tokenCtrl = TextEditingController(text: '2000');
+    final tokenCtrl = TextEditingController(text: '0');
     final dateCtrl = TextEditingController(text: todayIso());
     showDialog(
       context: context,
@@ -885,6 +885,7 @@ class _RoomsScreenState extends State<RoomsScreen>
                 const SizedBox(height: 8),
                 TextField(
                     controller: tokenCtrl,
+                    onTap: () => selectIfZero(tokenCtrl),
                     keyboardType: TextInputType.number,
                     decoration:
                         const InputDecoration(labelText: 'Token Amount (₹)')),
@@ -1110,8 +1111,8 @@ class _RoomsScreenState extends State<RoomsScreen>
     final countCtrl = TextEditingController(text: '2');
     String sharing = 'Single';
     final bedsCtrl = TextEditingController(text: '1');
-    final rentCtrl = TextEditingController(text: '8500');
-    final depCtrl = TextEditingController(text: '17000');
+    final rentCtrl = TextEditingController(text: '0');
+    final depCtrl = TextEditingController(text: '0');
     final meterPrefixCtrl = TextEditingController();
     bool isAc = false;
 
@@ -1280,6 +1281,7 @@ class _RoomsScreenState extends State<RoomsScreen>
                         Expanded(
                           child: TextField(
                             controller: rentCtrl,
+                            onTap: () => selectIfZero(rentCtrl),
                             keyboardType: TextInputType.number,
                             decoration: const InputDecoration(
                               labelText: 'Default Rent/mo (₹)',
@@ -1290,6 +1292,7 @@ class _RoomsScreenState extends State<RoomsScreen>
                         Expanded(
                           child: TextField(
                             controller: depCtrl,
+                            onTap: () => selectIfZero(depCtrl),
                             keyboardType: TextInputType.number,
                             decoration: const InputDecoration(
                               labelText: 'Deposit (₹)',
@@ -1401,9 +1404,9 @@ class _RoomsScreenState extends State<RoomsScreen>
                           padWidth: padWidth,
                           sharingType: sharing,
                           bedCount: capacity,
-                          defaultRent: double.tryParse(rentCtrl.text) ?? 8500,
+                          defaultRent: double.tryParse(rentCtrl.text) ?? 0,
                           defaultDeposit:
-                              double.tryParse(depCtrl.text) ?? 17000,
+                              double.tryParse(depCtrl.text) ?? 0,
                           isAc: isAc,
                           meterPrefix: meterPrefixCtrl.text.trim(),
                         );
@@ -1497,9 +1500,9 @@ class _RoomsScreenState extends State<RoomsScreen>
         TextEditingController(text: existing?.roomNumber ?? '');
     final bedsCtrl = TextEditingController(text: '1');
     final rentCtrl = TextEditingController(
-        text: (existing?.defaultRent ?? 8500).toStringAsFixed(0));
+        text: (existing?.defaultRent ?? 0).toStringAsFixed(0));
     final depCtrl = TextEditingController(
-        text: (existing?.defaultDeposit ?? 17000).toStringAsFixed(0));
+        text: (existing?.defaultDeposit ?? 0).toStringAsFixed(0));
     final meterCtrl = TextEditingController(text: existing?.meterId ?? '');
     final flatElecCtrl = TextEditingController(
         text: (existing?.flatElectricityPerBed ?? 0).toStringAsFixed(0));
@@ -1612,6 +1615,7 @@ class _RoomsScreenState extends State<RoomsScreen>
                     Expanded(
                       child: TextField(
                           controller: rentCtrl,
+                          onTap: () => selectIfZero(rentCtrl),
                           keyboardType: TextInputType.number,
                           decoration: const InputDecoration(
                               labelText: 'Default Rent/mo (₹)')),
@@ -1620,6 +1624,7 @@ class _RoomsScreenState extends State<RoomsScreen>
                     Expanded(
                       child: TextField(
                           controller: depCtrl,
+                          onTap: () => selectIfZero(depCtrl),
                           keyboardType: TextInputType.number,
                           decoration:
                               const InputDecoration(labelText: 'Deposit (₹)')),
@@ -1665,9 +1670,9 @@ class _RoomsScreenState extends State<RoomsScreen>
                           sharingType: sharing,
                           bedCount:
                               (int.tryParse(bedsCtrl.text) ?? 1).clamp(1, 12),
-                          defaultRent: double.tryParse(rentCtrl.text) ?? 8000,
+                          defaultRent: double.tryParse(rentCtrl.text) ?? 0,
                           defaultDeposit:
-                              double.tryParse(depCtrl.text) ?? 16000,
+                              double.tryParse(depCtrl.text) ?? 0,
                           isAc: isAc,
                           meterId: meterCtrl.text.trim(),
                           flatElectricityPerBed:
@@ -1719,11 +1724,11 @@ void showPropertyEditorSheet(BuildContext context, AppStore store,
       TextEditingController(text: '${existing?.defaultDueDay ?? 5}');
   final graceCtrl = TextEditingController(text: '${existing?.graceDays ?? 2}');
   final lateAmtCtrl =
-      TextEditingController(text: '${existing?.lateFeeAmount.round() ?? 50}');
+      TextEditingController(text: '${existing?.lateFeeAmount.round() ?? 0}');
   final lateCapCtrl =
-      TextEditingController(text: '${existing?.lateFeeCap.round() ?? 500}');
+      TextEditingController(text: '${existing?.lateFeeCap.round() ?? 0}');
   final elecCtrl =
-      TextEditingController(text: '${existing?.electricityRate ?? 9.0}');
+      TextEditingController(text: '${existing?.electricityRate ?? 0}');
   final curfewCtrl =
       TextEditingController(text: existing?.curfewTime ?? '23:00');
   String type = normalizePropertyType(existing?.type);
@@ -1859,6 +1864,7 @@ void showPropertyEditorSheet(BuildContext context, AppStore store,
                   Expanded(
                     child: TextField(
                         controller: elecCtrl,
+                        onTap: () => selectIfZero(elecCtrl),
                         keyboardType: TextInputType.number,
                         decoration:
                             const InputDecoration(labelText: '₹/kWh')),
@@ -1886,6 +1892,7 @@ void showPropertyEditorSheet(BuildContext context, AppStore store,
                   Expanded(
                     child: TextField(
                         controller: lateAmtCtrl,
+                        onTap: () => selectIfZero(lateAmtCtrl),
                         keyboardType: TextInputType.number,
                         decoration:
                             const InputDecoration(labelText: 'Late Fee (₹)')),
@@ -1894,6 +1901,7 @@ void showPropertyEditorSheet(BuildContext context, AppStore store,
                   Expanded(
                     child: TextField(
                         controller: lateCapCtrl,
+                        onTap: () => selectIfZero(lateCapCtrl),
                         keyboardType: TextInputType.number,
                         decoration:
                             const InputDecoration(labelText: 'Max Cap (₹)')),
@@ -2044,9 +2052,9 @@ void showPropertyEditorSheet(BuildContext context, AppStore store,
                           (int.tryParse(dueDayCtrl.text) ?? 5).clamp(1, 31),
                       graceDays: (int.tryParse(graceCtrl.text) ?? 2).clamp(0, 15),
                       lateFeeType: lateFeeType,
-                      lateFeeAmount: double.tryParse(lateAmtCtrl.text) ?? 50,
-                      lateFeeCap: double.tryParse(lateCapCtrl.text) ?? 500,
-                      electricityRate: double.tryParse(elecCtrl.text) ?? 9.0,
+                      lateFeeAmount: double.tryParse(lateAmtCtrl.text) ?? 0,
+                      lateFeeCap: double.tryParse(lateCapCtrl.text) ?? 0,
+                      electricityRate: double.tryParse(elecCtrl.text) ?? 0,
                       defaultNoticeDays: existing?.defaultNoticeDays ?? 30,
                       defaultLockInMonths: existing?.defaultLockInMonths ?? 3,
                       curfewTime: curfewCtrl.text.trim(),

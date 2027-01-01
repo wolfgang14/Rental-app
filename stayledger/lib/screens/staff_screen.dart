@@ -296,7 +296,7 @@ class _StaffScreenState extends State<StaffScreen>
     final nameCtrl = TextEditingController(text: existing?.name ?? '');
     final phoneCtrl = TextEditingController(text: existing?.phone ?? '');
     final salCtrl = TextEditingController(
-        text: (existing?.monthlySalary ?? 14000).toStringAsFixed(0));
+        text: (existing?.monthlySalary ?? 0).toStringAsFixed(0));
     String role = existing?.role ?? 'Caretaker';
     showDialog(
       context: context,
@@ -333,6 +333,7 @@ class _StaffScreenState extends State<StaffScreen>
               const SizedBox(height: 8),
               TextField(
                   controller: salCtrl,
+                  onTap: () => selectIfZero(salCtrl),
                   keyboardType: TextInputType.number,
                   decoration:
                       const InputDecoration(labelText: 'Monthly Salary (₹)')),
@@ -350,7 +351,7 @@ class _StaffScreenState extends State<StaffScreen>
                 name: nameCtrl.text.trim(),
                 phone: phoneCtrl.text.trim(),
                 role: role,
-                monthlySalary: double.tryParse(salCtrl.text) ?? 12000,
+                monthlySalary: double.tryParse(salCtrl.text) ?? 0,
                 active: existing?.active ?? true,
                 permissions: existing?.permissions ?? ['Rooms', 'Tenants'],
                 assignedPropertyIds: existing?.assignedPropertyIds ??
@@ -391,11 +392,13 @@ class _StaffScreenState extends State<StaffScreen>
             const SizedBox(height: 8),
             TextField(
                 controller: advCtrl,
+                onTap: () => selectIfZero(advCtrl),
                 keyboardType: TextInputType.number,
                 decoration: const InputDecoration(labelText: 'Advance (₹)')),
             const SizedBox(height: 8),
             TextField(
                 controller: dedCtrl,
+                onTap: () => selectIfZero(dedCtrl),
                 keyboardType: TextInputType.number,
                 decoration: const InputDecoration(labelText: 'Deduction (₹)')),
           ],
