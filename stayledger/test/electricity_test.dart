@@ -30,6 +30,38 @@ void main() {
     return store;
   }
 
+  test('Water is added to the bill and overpayment carries forward', () {
+    final store = buildStore();
+    ElectricityBill bill(String date, double current, {double water = 0}) =>
+        store.addElectricityBill(
+          propertyId: 'p1',
+          roomId: 'r1',
+          tenantId: 't1',
+          previousReading: 0,
+          currentReading: current,
+          ratePerUnit: 1,
+          waterCharge: water,
+          billingDate: date,
+          dueDate: date,
+        );
+
+    final first = bill('2026-11-01', 13, water: 50);
+    expect(first.totalAmount, 63);
+    final pay = store.recordElectricityPayment(
+        billId: first.id, amount: 100, paymentDate: '2026-11-02')!;
+    expect(first.balance, 0);
+    expect(store.electricityCreditFor(first), 37);
+
+    final second = bill('2026-12-01', 80);
+    expect(second.balance, 43);
+    expect(store.electricityCreditFor(second), 0);
+
+    // Removing the payment takes the advance back from the later bill too.
+    store.deleteElectricityPayment(pay.id);
+    expect(first.balance, 63);
+    expect(second.balance, 80);
+  });
+
   test('Standalone electricity bill & payments never distort rent totals or analytics', () {
     final store = buildStore();
     final initialRentDuesCount = store.data.dues.length;

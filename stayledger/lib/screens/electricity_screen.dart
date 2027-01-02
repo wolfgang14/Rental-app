@@ -56,6 +56,19 @@ class _ElectricityScreenState extends State<ElectricityScreen>
         .firstOrNull;
   }
 
+  Widget _chargeColumn(String label, double amount) => Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(label,
+                style: const TextStyle(fontSize: 10.5, color: AppTheme.slate)),
+            Text(fmtMoney(amount),
+                style:
+                    const TextStyle(fontSize: 13, fontWeight: FontWeight.w800)),
+          ],
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     final store = widget.store;
@@ -109,6 +122,14 @@ class _ElectricityScreenState extends State<ElectricityScreen>
                       ),
                     ],
                   ),
+                  if (store.totalElectricityCredit > 0) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      'Advance held: ${fmtMoney(store.totalElectricityCredit)}',
+                      style: const TextStyle(
+                          fontWeight: FontWeight.w700, color: AppTheme.success),
+                    ),
+                  ],
                   const SizedBox(height: 8),
                   Row(
                     children: [
@@ -332,6 +353,24 @@ class _ElectricityScreenState extends State<ElectricityScreen>
                   const SizedBox(height: 8),
                   Row(
                     children: [
+                      _chargeColumn('Electricity', bill.electricityCharge),
+                      _chargeColumn('Water', bill.waterCharge),
+                      _chargeColumn('Total Due', bill.balance),
+                    ],
+                  ),
+                  if (store.electricityCreditFor(bill) > 0) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      'Advance ${fmtMoney(store.electricityCreditFor(bill))} will be set off against the next bill',
+                      style: const TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w700,
+                          color: AppTheme.success),
+                    ),
+                  ],
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
                       Expanded(
                         child: Text(
                           bill.balance > 0.01
@@ -426,6 +465,7 @@ void showRecordElectricityBillSheet(BuildContext context, AppStore store) {
     text: formatIsoDate(DateTime.now().add(const Duration(days: 7))),
   );
   final notesCtrl = TextEditingController();
+  final waterCtrl = TextEditingController(text: '0');
   String? validationError;
 
   showModalBottomSheet<void>(
@@ -441,7 +481,8 @@ void showRecordElectricityBillSheet(BuildContext context, AppStore store) {
         final rateVal = double.tryParse(rateCtrl.text.trim()) ?? 0;
         final isValidReading = currVal >= prevVal;
         final units = isValidReading ? (currVal - prevVal) : 0.0;
-        final totalAmt = units * rateVal;
+        final waterVal = double.tryParse(waterCtrl.text.trim()) ?? 0;
+        final totalAmt = units * rateVal + waterVal;
 
         return SafeArea(
           top: false,
@@ -572,6 +613,16 @@ void showRecordElectricityBillSheet(BuildContext context, AppStore store) {
                         const InputDecoration(labelText: 'Rate per Unit (₹)'),
                   ),
                   const SizedBox(height: 10),
+                  TextField(
+                    controller: waterCtrl,
+                    onTap: () => selectIfZero(waterCtrl),
+                    keyboardType:
+                        const TextInputType.numberWithOptions(decimal: true),
+                    onChanged: (_) => setS(() => validationError = null),
+                    decoration:
+                        const InputDecoration(labelText: 'Water Charges (₹)'),
+                  ),
+                  const SizedBox(height: 10),
                   Row(
                     children: [
                       Expanded(
@@ -648,7 +699,7 @@ void showRecordElectricityBillSheet(BuildContext context, AppStore store) {
                     ),
                     child: Text(
                       isValidReading
-                          ? 'Units: ${units.toStringAsFixed(1)} kWh  ×  ₹${rateVal.toStringAsFixed(2)}  =  ${fmtMoney(totalAmt)}'
+                          ? 'Units: ${units.toStringAsFixed(1)} kWh  ×  ₹${rateVal.toStringAsFixed(2)}  +  Water ${fmtMoney(waterVal)}  =  ${fmtMoney(totalAmt)}'
                           : 'Current reading must be ≥ Previous reading',
                       style: TextStyle(
                         fontWeight: FontWeight.w800,
@@ -676,7 +727,12 @@ void showRecordElectricityBillSheet(BuildContext context, AppStore store) {
                               'Current reading cannot be less than previous reading.');
                           return;
                         }
-                        if (rateVal <= 0) {
+                        if (waterVal < 0) {
+                          setS(() => validationError =
+                              'Water charges cannot be negative.');
+                          return;
+                        }
+                        if (rateVal <= 0 && (units > 0 || waterVal <= 0)) {
                           setS(() =>
                               validationError = 'Enter a positive rate per unit.');
                           return;
@@ -688,6 +744,7 @@ void showRecordElectricityBillSheet(BuildContext context, AppStore store) {
                           previousReading: prevVal,
                           currentReading: currVal,
                           ratePerUnit: rateVal,
+                          waterCharge: waterVal,
                           billingDate: billDateCtrl.text.trim(),
                           dueDate: dueDateCtrl.text.trim(),
                           notes: notesCtrl.text.trim(),
@@ -695,7 +752,7 @@ void showRecordElectricityBillSheet(BuildContext context, AppStore store) {
                         Navigator.pop(ctx);
                         showSnack(
                           context,
-                          'Electricity bill saved (${fmtMoney(totalAmt)})',
+                          'Bill saved (${fmtMoney(totalAmt)})',
                         );
                       },
                       child: const Text('Save Standalone Electricity Bill'),
@@ -796,6 +853,7 @@ void showCollectElectricitySheet(
                     decoration: InputDecoration(
                       labelText:
                           'Collection Amount (₹) • Bal ${fmtMoney(bill.balance)}',
+                      helperText: 'Any extra is credited to the next bill',
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -868,9 +926,12 @@ void showCollectElectricitySheet(
                         );
                         Navigator.pop(ctx);
                         if (pay != null) {
+                          final advance = store.electricityCreditFor(bill);
                           showSnack(
                             context,
-                            'Collected ${fmtMoney(amt)} (Electricity)',
+                            advance > 0
+                                ? 'Collected ${fmtMoney(amt)} • ${fmtMoney(advance)} held as advance'
+                                : 'Collected ${fmtMoney(amt)}',
                           );
                         }
                       },

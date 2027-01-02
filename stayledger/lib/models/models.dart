@@ -816,7 +816,8 @@ class ElectricityBill {
   double previousReading;
   double currentReading;
   double ratePerUnit;
-  double totalAmount;
+  double totalAmount; // electricity plus water
+  double waterCharge;
   double amountPaid;
   String billingDate; // YYYY-MM-DD
   String dueDate; // YYYY-MM-DD
@@ -832,14 +833,18 @@ class ElectricityBill {
     required this.ratePerUnit,
     double? totalAmount,
     this.amountPaid = 0,
+    this.waterCharge = 0,
     required this.billingDate,
     required this.dueDate,
     this.notes = '',
   }) : totalAmount = totalAmount ??
-            ((currentReading - previousReading).clamp(0, 1e9) * ratePerUnit);
+            ((currentReading - previousReading).clamp(0, 1e9) * ratePerUnit +
+                waterCharge);
 
   double get unitsConsumed => (currentReading - previousReading).clamp(0, 1e9);
   double get balance => (totalAmount - amountPaid).clamp(0, 1e12);
+  double get electricityCharge =>
+      (totalAmount - waterCharge).clamp(0, 1e12);
   String get monthKey =>
       billingDate.length >= 7 ? billingDate.substring(0, 7) : '';
 
@@ -859,6 +864,7 @@ class ElectricityBill {
         'unitsConsumed': unitsConsumed,
         'ratePerUnit': ratePerUnit,
         'totalAmount': totalAmount,
+        'waterCharge': waterCharge,
         'amountPaid': amountPaid,
         'billingDate': billingDate,
         'dueDate': dueDate,
@@ -877,6 +883,7 @@ class ElectricityBill {
         totalAmount: j['totalAmount'] is num
             ? (j['totalAmount'] as num).toDouble()
             : null,
+        waterCharge: ((j['waterCharge'] ?? 0) as num).toDouble(),
         amountPaid: ((j['amountPaid'] ?? 0) as num).toDouble(),
         billingDate: (j['billingDate'] ?? '') as String,
         dueDate: (j['dueDate'] ?? (j['billingDate'] ?? '')) as String,

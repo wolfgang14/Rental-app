@@ -40,7 +40,9 @@ List<OpenDue> openDues(AppStore store, {String? propertyId}) {
           isElectricity: true,
           propertyId: b.propertyId,
           tenantId: b.tenantId,
-          title: 'Electricity bill',
+          title: b.waterCharge > 0
+              ? 'Electricity & water bill'
+              : 'Electricity bill',
           dueDate: b.dueDate,
           balance: b.balance,
         ),

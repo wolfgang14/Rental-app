@@ -336,7 +336,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                       snap.electricityPending > 0) ...[
                     const Divider(height: 18),
                     _noiRow(
-                      'Electricity (Separate)',
+                      'Electricity & Water (Separate)',
                       '${fmtMoney(snap.electricityCollected)} / ${fmtMoney(snap.electricityBilled)}',
                       subLabel:
                           'Pending: ${fmtMoney(snap.electricityPending)} • Excluded from Rent %',

@@ -1318,6 +1318,7 @@ Prepared offline with StayLedger (Open Source)
     required double currentReading,
     required double ratePerUnit,
     double? totalAmount,
+    double waterCharge = 0,
     required String billingDate,
     required String dueDate,
     String notes = '',
@@ -1332,12 +1333,14 @@ Prepared offline with StayLedger (Open Source)
       previousReading: previousReading,
       currentReading: currentReading,
       ratePerUnit: ratePerUnit,
-      totalAmount: computed,
+      totalAmount: computed + waterCharge,
+      waterCharge: waterCharge,
       billingDate: billingDate,
       dueDate: dueDate.trim().isEmpty ? billingDate : dueDate.trim(),
       notes: notes,
     );
     data.electricityBills.insert(0, bill);
+    _applyElectricityCredit(_creditKey(bill.tenantId, bill.roomId));
     _commit();
     return bill;
   }
@@ -1365,13 +1368,81 @@ Prepared offline with StayLedger (Open Source)
       note: note,
     );
     data.electricityPayments.insert(0, pay);
+    // Anything above this bill's balance goes to other open bills, and the
+    // rest is held for the next one.
+    _applyElectricityCredit(_creditKey(bill.tenantId, bill.roomId));
     _commit();
     return pay;
   }
 
+  // ---------- Electricity advance (overpayments) ----------
+  // The advance is whatever was paid but not yet set off against a bill, so it
+  // stays correct when bills or payments are deleted.
+  String _creditKey(String tenantId, String roomId) =>
+      tenantId.isNotEmpty ? 't:$tenantId' : 'r:$roomId';
+
+  double _rawElectricityCredit(String key) =>
+      data.electricityPayments
+          .where((p) => _creditKey(p.tenantId, p.roomId) == key)
+          .fold(0.0, (a, p) => a + p.amount) -
+      data.electricityBills
+          .where((b) => _creditKey(b.tenantId, b.roomId) == key)
+          .fold(0.0, (a, b) => a + b.amountPaid);
+
+  /// Advance held for the tenant (or shared room) that [bill] belongs to.
+  double electricityCreditFor(ElectricityBill bill) {
+    final c = _rawElectricityCredit(_creditKey(bill.tenantId, bill.roomId));
+    return c > 0.01 ? c : 0;
+  }
+
+  double get totalElectricityCredit {
+    final bills = <String, ElectricityBill>{
+      for (final b in visibleElectricityBills)
+        _creditKey(b.tenantId, b.roomId): b,
+    };
+    return bills.values.fold(0.0, (a, b) => a + electricityCreditFor(b));
+  }
+
+  void _applyElectricityCredit(String key) {
+    var credit = _rawElectricityCredit(key);
+    final open = data.electricityBills
+        .where((b) =>
+            _creditKey(b.tenantId, b.roomId) == key && b.balance > 0.01)
+        .toList()
+      ..sort((a, b) => a.billingDate.compareTo(b.billingDate));
+    for (final b in open) {
+      if (credit <= 0.01) break;
+      final used = credit < b.balance ? credit : b.balance;
+      b.amountPaid += used;
+      credit -= used;
+    }
+  }
+
+  /// After money is removed, takes it back from the newest bills first.
+  void _reverseElectricityCredit(String key, double creditBefore) {
+    final floor = creditBefore < 0 ? creditBefore : 0.0;
+    var deficit = floor - _rawElectricityCredit(key);
+    final bills = data.electricityBills
+        .where((b) => _creditKey(b.tenantId, b.roomId) == key)
+        .toList()
+      ..sort((a, b) => b.billingDate.compareTo(a.billingDate));
+    for (final b in bills) {
+      if (deficit <= 0.01) break;
+      final back = deficit < b.amountPaid ? deficit : b.amountPaid;
+      b.amountPaid -= back;
+      deficit -= back;
+    }
+    _applyElectricityCredit(key);
+  }
+
   void deleteElectricityBill(String billId) {
+    final bill = data.electricityBills.where((b) => b.id == billId).firstOrNull;
+    if (bill == null) return;
+    final key = _creditKey(bill.tenantId, bill.roomId);
+    final before = _rawElectricityCredit(key);
     data.electricityBills.removeWhere((b) => b.id == billId);
     data.electricityPayments.removeWhere((p) => p.billId == billId);
+    _reverseElectricityCredit(key, before);
     _commit();
   }
 
@@ -1379,12 +1450,10 @@ Prepared offline with StayLedger (Open Source)
     final pay =
         data.electricityPayments.where((p) => p.id == paymentId).firstOrNull;
     if (pay == null) return;
-    final bill =
-        data.electricityBills.where((b) => b.id == pay.billId).firstOrNull;
-    if (bill != null) {
-      bill.amountPaid = (bill.amountPaid - pay.amount).clamp(0.0, bill.totalAmount);
-    }
+    final key = _creditKey(pay.tenantId, pay.roomId);
+    final before = _rawElectricityCredit(key);
     data.electricityPayments.removeWhere((p) => p.id == paymentId);
+    _reverseElectricityCredit(key, before);
     _commit();
   }
 
@@ -1413,10 +1482,16 @@ Prepared offline with StayLedger (Open Source)
       ..writeln('Curr Read. : ${bill.currentReading.toStringAsFixed(1)} kWh')
       ..writeln('Units Used : ${bill.unitsConsumed.toStringAsFixed(1)} kWh')
       ..writeln('Rate/Unit  : ₹${bill.ratePerUnit.toStringAsFixed(2)}')
+      ..writeln('Electricity: ${fmtMoney(bill.electricityCharge)}')
+      ..writeln('Water      : ${fmtMoney(bill.waterCharge)}')
       ..writeln('Total Bill : ${fmtMoney(bill.totalAmount)}')
       ..writeln('Amount Paid: ${fmtMoney(bill.amountPaid)}')
       ..writeln('Balance    : ${fmtMoney(bill.balance)}')
       ..writeln('Status     : ${bill.status.toUpperCase()}');
+    final advance = electricityCreditFor(bill);
+    if (advance > 0) {
+      buf.writeln('Advance    : ${fmtMoney(advance)} (for next bill)');
+    }
     if (latestPay != null) {
       buf
         ..writeln('----------------------------------------')
@@ -1533,6 +1608,7 @@ Prepared offline with StayLedger (Open Source)
           ),
         );
         billedCount++;
+        _applyElectricityCredit(_creditKey(t.id, roomId));
       }
     }
     _commit();
@@ -1567,6 +1643,9 @@ Prepared offline with StayLedger (Open Source)
               '${r.units.toStringAsFixed(1)} kWh @ ₹${r.ratePerUnit} split ${occupants.length} ways',
         ),
       );
+    }
+    for (final t in occupants) {
+      _applyElectricityCredit(_creditKey(t.id, r.roomId));
     }
     r.billed = true;
     r.splitCount = occupants.length;

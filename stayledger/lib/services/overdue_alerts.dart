@@ -38,7 +38,7 @@ class OverdueAlerts {
           'at': at.millisecondsSinceEpoch,
           'date': day,
           'type': electricity ? 'electricity' : 'rent',
-          'title': electricity ? 'Electricity overdue' : 'Rent overdue',
+          'title': electricity ? 'Electricity & water overdue' : 'Rent overdue',
           'body':
               '${fmtMoney(total)} overdue across ${late.length} ${late.length == 1 ? 'entry' : 'entries'}',
         });
